@@ -18,5 +18,6 @@ installer. Les jetons sont publiés sur GitHub Packages.
 
 - Installer le package demande un jeton GitHub `read:packages` et un `.npmrc` qui associe `@laucoin` à
   `https://npm.pkg.github.com`.
-- Les PR sont fusionnées sans squash : chaque commit compte pour la version.
+- Les PR sont fusionnées sans squash : chaque commit compte pour la version. Remplacé par
+  l'[ADR-005](005-fusion-en-squash.md).
 - Le type de chaque commit décide de la version ; un changement cassant porte `!` et un pied `BREAKING CHANGE:`.

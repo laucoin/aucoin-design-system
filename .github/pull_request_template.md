@@ -6,7 +6,7 @@ Closes #
 
 ## 🏷️ Version attendue
 
-<!-- semantic-release la calcule depuis les commits : elle doit correspondre à leurs types. -->
+<!-- Fusion en squash : semantic-release la calcule depuis le titre de la PR, dont le type doit y correspondre. -->
 
 - [ ] Majeure (`!`) : composant, attribut, événement, slot, part ou variable CSS retiré ou renommé
 - [ ] Mineure (`feat`) : composant ou option ajouté
@@ -35,3 +35,8 @@ Closes #
 ## 💬️ Notes pour les relecteurs
 
 <!-- points d'attention, compromis ; supprimer si rien -->
+
+<!--
+Changement cassant seulement, en dernier : tout ce qui suit finit dans les notes de version.
+BREAKING CHANGE: ce qui change pour le consommateur et ce qu'il doit modifier.
+-->

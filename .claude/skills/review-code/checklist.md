@@ -6,15 +6,15 @@ reviewer only confirms the check ran green.
 
 ## W. Web components
 
-| Id  | Check                                                                                              | How to verify                                               | Rule      |
-| --- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | --------- |
-| W1  | A new `ads-` component is needed: Web Awesome themed by the tokens is not enough                   | The one-sentence reason for each new component              | CLAUDE.md |
-| W2  | Built on the closest Web Awesome element when one exists                                           | Compare with Web Awesome's elements of the pinned version   | CLAUDE.md |
-| W3  | Every attribute, property, event, slot, CSS part and custom property is documented in French JSDoc | Read the JSDoc of each public member                        | CLAUDE.md |
-| W4  | Events prefixed `ads-`; attributes reflect their properties                                        | Read `@property` and dispatched events                      | CLAUDE.md |
-| W5  | Public API removed or renamed only in a commit with `!` and a `BREAKING CHANGE:` footer            | Compare public members with `main`; read the commit message | CLAUDE.md |
-| W6  | Form controls are form-associated: value, validity, reset and disabled handled                     | Read the form callbacks                                     | CLAUDE.md |
-| W7  | Runtime dependencies are Lit, Web Awesome and the tokens only                                      | Read `dependencies` in `package.json`                       | CLAUDE.md |
+| Id  | Check                                                                                                             | How to verify                                                     | Rule      |
+| --- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | --------- |
+| W1  | A new `ads-` component is needed: Web Awesome themed by the tokens is not enough                                  | The one-sentence reason for each new component                    | CLAUDE.md |
+| W2  | Built on the closest Web Awesome element when one exists                                                          | Compare with Web Awesome's elements of the pinned version         | CLAUDE.md |
+| W3  | Every attribute, property, event, slot, CSS part and custom property is documented in French JSDoc                | Read the JSDoc of each public member                              | CLAUDE.md |
+| W4  | Events prefixed `ads-`; attributes reflect their properties                                                       | Read `@property` and dispatched events                            | CLAUDE.md |
+| W5  | Public API removed or renamed only in a PR titled with `!` whose summary ends with a `BREAKING CHANGE:` paragraph | Compare public members with `main`; read the PR title and summary | CLAUDE.md |
+| W6  | Form controls are form-associated: value, validity, reset and disabled handled                                    | Read the form callbacks                                           | CLAUDE.md |
+| W7  | Runtime dependencies are Lit, Web Awesome and the tokens only                                                     | Read `dependencies` in `package.json`                             | CLAUDE.md |
 
 ## D. Visual source
 
@@ -61,7 +61,7 @@ reviewer only confirms the check ran green.
 | T1  | Shell scripts and workflow steps fail on error, quote every variable, never interpolate `${{ }}` inputs inside `run:` | Read each touched script and `run:` block | CLAUDE.md |
 | T2  | Workflows declare the fewest `permissions:` they need                                                                 | Read each touched workflow                | CLAUDE.md |
 | T3  | Every new command, script or variable is documented in `CLAUDE.md` or `README.md`                                     | Grep the new names in both files          | CLAUDE.md |
-| T4  | Commit types match the version the PR announces                                                                       | Read the commits and the PR template      | CLAUDE.md |
+| T4  | The type of the PR title matches the version the PR announces                                                         | Read the PR title and the PR template     | CLAUDE.md |
 
 ## S. Simplicity
 

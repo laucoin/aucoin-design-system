@@ -70,10 +70,10 @@ La CI lance `pnpm format:check`, `pnpm typecheck` et `pnpm lint` sur chaque PR ;
 ## Contribuer 💻
 
 La branche `main` contient la dernière version du design system. Chaque version publiée porte un tag `X.Y.Z`, sans
-préfixe, posé par [semantic-release](https://semantic-release.gitbook.io) à partir des commits.
+préfixe, posé par [semantic-release](https://semantic-release.gitbook.io) à partir des titres des PR fusionnées.
 
 > **Attention :** tout développement doit être fait sur une branche séparée : chaque changement atteint `main` via une
-> pull request, fusionnée sans squash.
+> pull request, fusionnée en squash : son titre devient le commit qui décide de la version.
 
 | Élément | Nommage                                                                   | Exemple                      |
 | ------- | ------------------------------------------------------------------------- | ---------------------------- |
@@ -82,12 +82,12 @@ préfixe, posé par [semantic-release](https://semantic-release.gitbook.io) à p
 | PR      | Vers `main`, titrée comme un commit, avec le niveau de version attendu    | `feat(#4): ajoute le bouton` |
 | Version | Tag [semver](https://semver.org/lang/fr/) `X.Y.Z` posé par la CI          | `1.2.0`                      |
 
-| Changement                                                                   | Commit                                                      | Version   |
-| ---------------------------------------------------------------------------- | ----------------------------------------------------------- | --------- |
-| Composant, attribut, événement, slot, part ou variable CSS retiré ou renommé | `feat!`, `fix!` + pied `BREAKING CHANGE:`                   | Majeure   |
-| Composant ou option ajouté                                                   | `feat`                                                      | Mineure   |
-| Comportement ou rendu corrigé, performance, retour arrière                   | `fix`, `perf`, `revert`                                     | Correctif |
-| Outillage, doc, CI, tests, refactorisation, style                            | `build`, `chore`, `ci`, `docs`, `refactor`, `style`, `test` | Aucune    |
+| Changement                                                                   | Titre de PR                                                  | Version   |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------ | --------- |
+| Composant, attribut, événement, slot, part ou variable CSS retiré ou renommé | `feat!`, `fix!` + paragraphe `BREAKING CHANGE:` en fin de PR | Majeure   |
+| Composant ou option ajouté                                                   | `feat`                                                       | Mineure   |
+| Comportement ou rendu corrigé, performance, retour arrière                   | `fix`, `perf`, `revert`                                      | Correctif |
+| Outillage, doc, CI, tests, refactorisation, style                            | `build`, `chore`, `ci`, `docs`, `refactor`, `style`, `test`  | Aucune    |
 
 - Issues et pull requests suivent les gabarits de [`.github/`](.github).
 
