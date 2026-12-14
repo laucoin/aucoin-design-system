@@ -1,0 +1,83 @@
+name: "🗺️ Epic"
+description: Un groupe de composants, ou un changement commun à plusieurs composants, avant ses stories
+title: "🗺️ epic: "
+labels: ["epic"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: "🎯 But"
+      description: Ce que gagne celui qui intègre le design system, en une ou deux phrases.
+      placeholder: "Une application construit ses formulaires sans écrire de CSS."
+    validations:
+      required: true
+
+  - type: textarea
+    id: components
+    attributes:
+      label: "🧩 Composants"
+      description: Les composants `ads-` couverts par l'epic, et l'élément Web Awesome sur lequel chacun s'appuie.
+      value: |
+        - `ads-` :
+    validations:
+      required: true
+
+  - type: textarea
+    id: visual-source
+    attributes:
+      label: "🎨 Source visuelle"
+      description: Versions épinglées des jetons et de Web Awesome.
+      value: |
+        - `@laucoin/aucoin-design-tokens` :
+        - Web Awesome :
+    validations:
+      required: true
+
+  - type: textarea
+    id: docs
+    attributes:
+      label: "📚 Doc et ADR à écrire"
+      value: |
+        -
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: attack-surface
+    attributes:
+      label: "🛡️ Surface d'attaque"
+      description: "Contenu fourni par l'utilisateur rendu, fichiers, liens, presse-papiers"
+      options:
+        - label:
+            "Cette epic rend du contenu fourni par l'utilisateur, manipule des fichiers, des liens ou le presse-papiers
+            : revue de sécurité avant la dernière fusion"
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+        ### 🧩 Stories : sous-issues de cette epic, label `story`
+
+  - type: checkboxes
+    id: definition-of-ready
+    attributes:
+      label: "🚦 Définition de prêt"
+      options:
+        - label: "Epic validée : but, composants, source visuelle"
+        - label: "Toutes les stories rédigées et validées"
+        - label: "Critères d'acceptation testables, en given / when / then"
+        - label: "API publique de chaque composant écrite"
+        - label: "Doc et ADR à écrire identifiés"
+        - label: "Plus aucune question ouverte"
+
+  - type: checkboxes
+    id: definition-of-done
+    attributes:
+      label: "🏁 Définition de terminé"
+      options:
+        - label: "Chaque story : critères d'acceptation verts, PR relue"
+        - label: "Contrôles automatiques et relecture IA sans blocage ni nit"
+        - label: "Chaque composant essayé dans Storybook, en clair et en sombre, au clavier seul"
+        - label: "L'utilisateur a essayé les composants"
+        - label: "Doc et ADR à jour"
+        - label: "Si surface d'attaque : revue de sécurité sans blocage"
