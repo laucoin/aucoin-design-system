@@ -37,9 +37,10 @@ At most 5 commits. Above that, stop and tell the user the issue is too big.
 1. Run `review-code` on the diff against `main`. Fix every blocker and should-fix; nits too.
 2. Rebase with `--autosquash` so no `fixup!` commit is left.
 3. Push the `claude/` branch.
-4. Open the PR into `main`, titled `<type>(#<issue>): <summary in French>` like a commit (never the issue's emoji
-   title), with `.github/pull_request_template.md`: summary with `Closes #<issue>`, expected version matching the commit
-   types, how to test, definition of done ticked honestly, screenshots light and dark.
+4. Open the PR into `main`, titled `<type>(#<issue>): <summary in French>` like a commit (never the issue's emoji title;
+   `!` after the type for a breaking change), with `.github/pull_request_template.md`: summary with `Closes #<issue>`
+   and a `BREAKING CHANGE:` paragraph, last, if any, expected version matching the type of the title, how to test,
+   definition of done ticked honestly, screenshots light and dark.
 
 ## After review
 

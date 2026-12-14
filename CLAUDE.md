@@ -49,12 +49,14 @@ Not decided yet; never assume an answer. Each one is settled with the user, then
 
 ## Versions
 
-- semantic-release computes the version from the commits merged on `main`, sets the tag `X.Y.Z` without a `v` prefix,
-  writes the release notes and publishes the package. Nobody sets a tag by hand (ADR-004).
-- Major: `!` after the type and a `BREAKING CHANGE:` footer saying what to change, for any public API removed or
-  renamed. Minor: `feat`, a component or an option added. Patch: `fix`, `perf` or `revert`, a behaviour or a rendering
-  fixed. `build`, `chore`, `ci`, `docs`, `refactor`, `style`, `test`: no release.
-- Every PR says which bump it calls for; its commit types must match it.
+- PRs are squash-merged: the PR title becomes the one commit on `main`. semantic-release computes the version from those
+  commits, sets the tag `X.Y.Z` without a `v` prefix, writes the release notes and publishes the package. Nobody sets a
+  tag by hand (ADR-004, ADR-005). The repository allows squash only, with `PR_TITLE` as commit title and `PR_BODY` as
+  commit message: keep it so.
+- Major: `!` after the type in the PR title, and a `BREAKING CHANGE:` paragraph, last in the PR summary, saying what to
+  change, for any public API removed or renamed. Minor: `feat`, a component or an option added. Patch: `fix`, `perf` or
+  `revert`, a behaviour or a rendering fixed. `build`, `chore`, `ci`, `docs`, `refactor`, `style`, `test`: no release.
+- Every PR says which bump it calls for; the type of its title must match it.
 - Package `@laucoin/aucoin-design-system` on GitHub Packages; Storybook on GitHub Pages. Both are published by CI only.
 - Tokens, Lit, Web Awesome, npm and GitHub Actions bumps come from Dependabot PRs; the user merges them by hand, never
   an automatic merge. Dependabot PRs are exempt from the issue, branch and commit naming rules below. A tokens, Lit or
@@ -75,8 +77,8 @@ Entries: a raw need → `refine-need`; an existing issue → `check-issue`; then
   summary starts with `Closes #<issue>`. No stacked PRs.
 - Conventional Commits with the issue number: `feat(#15): …`, plus the task number: `feat(#15-2): …`. At most 5 commits
   per PR, each one builds. Review feedback fixes the faulty commit (`git commit --fixup`, then
-  `git rebase --autosquash main`). PRs are merged with a merge commit or a rebase, never squashed: semantic-release
-  reads every commit.
+  `git rebase --autosquash main`). The commits of a PR follow the same convention; only its title and summary reach
+  `main`.
 - `.github/` templates for PRs, epics, stories and bugs; never an improvised format.
 - Design: the AI proposes and takes initiative; the `ui-designer` and `web-components` agents challenge every component
   before it is written. Implementation: what the issue requires, nothing more.
