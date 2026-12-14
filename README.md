@@ -57,11 +57,15 @@ Instructions pour les agents IA, en anglais : [CLAUDE.md](CLAUDE.md).
    git config core.hooksPath .githooks
    ```
 
-### Formater
+### Vérifier
 
-```shell
-pnpm format
-```
+| Commande         | Vérifie                                                         |
+| ---------------- | --------------------------------------------------------------- |
+| `pnpm format`    | Formate tous les fichiers avec Prettier                         |
+| `pnpm typecheck` | Types TypeScript, en mode strict                                |
+| `pnpm lint`      | ESLint : typescript-eslint strict, règles Lit et web components |
+
+La CI lance `pnpm format:check`, `pnpm typecheck` et `pnpm lint` sur chaque PR ; une erreur bloque la fusion.
 
 ## Contribuer 💻
 

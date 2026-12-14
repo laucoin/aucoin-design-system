@@ -59,6 +59,7 @@ Not decided yet; never assume an answer. Each one is settled with the user, then
 - Tokens, Lit, Web Awesome, npm and GitHub Actions bumps come from Dependabot PRs; the user merges them by hand, never
   an automatic merge. Dependabot PRs are exempt from the issue, branch and commit naming rules below. A tokens, Lit or
   Web Awesome bump is a dedicated PR, never mixed with a component change.
+- TypeScript stays on 6.0 while typescript-eslint does not support TypeScript 7; Dependabot ignores its majors.
 
 ## Way of working
 
@@ -105,13 +106,13 @@ Clean, dumb code: the simplest thing that works, readable by someone who did not
 
 ## Review before PR
 
-1. Automated checks, blocking: `pnpm format:check`.
+1. Automated checks, blocking: `pnpm format:check`, `pnpm typecheck` (TypeScript strict), `pnpm lint` (ESLint with
+   typescript-eslint strict, `lit` and `wc`).
 2. Every touched component tried in Storybook, light and dark, keyboard only.
 3. Then one AI review of the diff (`review-code` skill). Each blocker cites its rule or ADR.
 4. Epic flagged "attack surface" (user content rendered, files, links, clipboard): `/security-review` on the diff.
 
-Planned blocking checks, each added by its own story: TypeScript strict, ESLint (`lit`, `wc`), Vitest in a browser, axe
-in Storybook, size budget per component.
+Planned blocking checks, each added by its own story: Vitest in a browser, axe in Storybook, size budget per component.
 
 ## Setup
 
