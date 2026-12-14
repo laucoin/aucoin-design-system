@@ -30,6 +30,7 @@ Instructions pour les agents IA, en anglais : [CLAUDE.md](CLAUDE.md).
 
 - [NVM](https://github.com/nvm-sh/nvm) pour Node (version dans [`.nvmrc`](.nvmrc)) et
   [pnpm](https://pnpm.io/installation)
+- [GitHub CLI](https://cli.github.com) connectée, pour lire les jetons sur GitHub Packages
 
 #### Versions supportées
 
@@ -47,11 +48,19 @@ Instructions pour les agents IA, en anglais : [CLAUDE.md](CLAUDE.md).
    ```shell
    cd aucoin-design-system/
    ```
-3. Installer Node et les dépendances
+3. Donner à pnpm l'accès à GitHub Packages, une fois par poste : `read:packages` ajouté au jeton de `gh`, et la ligne
+   d'authentification dans `~/.npmrc`, sans secret (pnpm ignore les identifiants du `.npmrc` d'un dépôt)
    ```shell
-   nvm install && npm install --global pnpm && pnpm install
+   gh auth refresh -h github.com -s read:packages
+   grep -qs '^//npm.pkg.github.com/:_authToken=' ~/.npmrc ||
+     printf '\n%s\n' '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' >> ~/.npmrc
    ```
-4. Activer les hooks git : message de commit en Conventional Commits, fichiers indexés formatés, confirmation avant un
+4. Installer Node et les dépendances, avec le jeton de `gh` passé le temps de la commande
+   ```shell
+   nvm install && npm install --global pnpm && NODE_AUTH_TOKEN=$(gh auth token) pnpm install
+   ```
+   Une erreur 401 sur `npm.pkg.github.com` : l'étape 3 n'a pas été faite, ou le jeton de `gh` n'a pas `read:packages`.
+5. Activer les hooks git : message de commit en Conventional Commits, fichiers indexés formatés, confirmation avant un
    push sur `main`, un push forcé ou une suppression de branche ou de tag
    ```shell
    git config core.hooksPath .githooks
