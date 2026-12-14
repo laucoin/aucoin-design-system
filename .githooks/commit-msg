@@ -1,0 +1,55 @@
+#!/bin/sh
+FILE="$1"
+SUBJECT=$(head -n 1 "$FILE")
+TYPES='build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test'
+REGEX="^($TYPES)(\([#A-Za-z0-9_-]+\))?!?: .+"
+
+is_valid() { printf '%s' "$1" | grep -Eq "$REGEX"; }
+
+replace_subject() {
+	BODY=$(tail -n +2 "$FILE")
+	{
+		printf '%s\n' "$1"
+		[ -n "$BODY" ] && printf '%s\n' "$BODY"
+	} > "$FILE"
+}
+
+case "$SUBJECT" in
+	"Merge "*|'Revert "'*|"fixup! "*|"squash! "*|"amend! "*|"[skip ci]"*) exit 0 ;;
+esac
+is_valid "$SUBJECT" && exit 0
+
+if printf '%s' "$SUBJECT" | grep -Eiq '^wip([^[:alpha:]]|$)'; then
+	replace_subject "[skip ci] $SUBJECT"
+	echo "WIP commit: \"[skip ci]\" prefix added"
+	exit 0
+fi
+
+if printf '%s' "$SUBJECT" | grep -Eq '^[A-Za-z_]+[[:space:]]*(\([^)]*\))?!?[[:space:]]*:'; then
+	TYPE=''
+else
+	BRANCH=$(git branch --show-current)
+	TYPE=$(printf '%s' "$BRANCH" | cut -d/ -f2 | grep -Ex "$TYPES")
+fi
+ISSUE=$(printf '%s' "${BRANCH##*/}" | grep -Ex '[0-9]+')
+if [ -n "$TYPE" ]; then
+	if [ -n "$ISSUE" ]; then CANDIDATE="$TYPE(#$ISSUE): $SUBJECT"; else CANDIDATE="$TYPE: $SUBJECT"; fi
+	if is_valid "$CANDIDATE"; then
+		replace_subject "$CANDIDATE"
+		echo "Commit message rewritten from branch \"$BRANCH\": $CANDIDATE"
+		exit 0
+	fi
+fi
+
+cat >&2 <<MSG_END
+
+✖ Commit message "$SUBJECT" does not follow Conventional Commits.
+
+  Expected: <type>(#<issue>): <summary>   e.g. feat(#15): ajoute le bouton
+  Types:    $(printf '%s' "$TYPES" | sed 's/|/, /g')
+  Breaking change: "!" before the colon and a "BREAKING CHANGE:" footer,
+                   e.g. feat(#15)!: renomme l'attribut variant
+  Or start with "wip" to skip CI.
+
+MSG_END
+exit 1

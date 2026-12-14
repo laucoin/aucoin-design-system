@@ -1,0 +1,90 @@
+name: "🧩 Story"
+description: Un composant, ou un outil, livrable et utilisable seul
+title: "🧩 story: "
+labels: ["story"]
+body:
+  - type: input
+    id: epic
+    attributes:
+      label: "🗺️ Epic"
+      description: Vide pour une issue seule.
+      placeholder: "#12"
+    validations:
+      required: false
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: "🎯 But"
+      placeholder: "En tant que ..., je veux ... afin de ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: components
+    attributes:
+      label: "🧩 Composants concernés"
+      description: Composants `ads-` touchés, et l'élément Web Awesome sur lequel chacun s'appuie.
+      value: |
+        -
+    validations:
+      required: true
+
+  - type: textarea
+    id: api
+    attributes:
+      label: "🔌 API publique"
+      description: Attributs et propriétés, événements, slots, parts et variables CSS ajoutés, changés ou retirés.
+      value: |
+        - Attributs :
+        - Événements :
+        - Slots :
+        - Parts et variables CSS :
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: "✅ Critères d'acceptation"
+      description: Un scénario par comportement, testable dans Storybook.
+      render: gherkin
+      value: |
+        Scénario :
+          Étant donné
+          Quand
+          Alors
+    validations:
+      required: true
+
+  - type: textarea
+    id: states-errors
+    attributes:
+      label: "⚠️ États et erreurs"
+      description: Repos, survol, focus, appuyé, désactivé, erreur, chargement ; ce que voit et entend l'utilisateur.
+      value: |
+        -
+    validations:
+      required: true
+
+  - type: dropdown
+    id: bump
+    attributes:
+      label: "🏷️ Version attendue"
+      options:
+        - Majeure (composant, attribut, événement, slot, part ou variable CSS retiré ou renommé)
+        - Mineure (composant ou option ajouté)
+        - Correctif (comportement ou rendu corrigé)
+        - Aucune (outillage, doc, CI)
+    validations:
+      required: true
+
+  - type: textarea
+    id: tasks
+    attributes:
+      label: "☑️ Tâches"
+      description: Prérequis de la story, un commit chacune.
+      value: |
+        - [ ]
+    validations:
+      required: false

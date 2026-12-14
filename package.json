@@ -1,0 +1,12 @@
+{
+	"name": "@laucoin/aucoin-design-system",
+	"private": true,
+	"packageManager": "pnpm@12.29.0",
+	"scripts": {
+		"format": "prettier --write .",
+		"format:check": "prettier --check ."
+	},
+	"devDependencies": {
+		"prettier": "3.10.2"
+	}
+}

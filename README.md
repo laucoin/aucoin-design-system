@@ -1,0 +1,99 @@
+# Aucoin Design System
+
+[![Lit](https://img.shields.io/badge/Lit-324FFF?logo=lit&logoColor=white)](https://lit.dev)
+[![Web Awesome](https://img.shields.io/badge/Web_Awesome-F36D00)](https://webawesome.com)
+
+## Ce dépôt 📖
+
+Design system d'Aucoin : des web components préfixés `ads-`, écrits avec [Lit](https://lit.dev) sur
+[Web Awesome](https://webawesome.com), utilisables avec n'importe quel framework ou sans framework. Toutes les valeurs
+visuelles viennent d'[aucoin-design-tokens](https://github.com/laucoin/aucoin-design-tokens)
+([ADR-002](docs/adr/002-lit-web-awesome-jetons.md)).
+
+Le catalogue cible est décrit dans l'[ADR-003](docs/adr/003-catalogue.md) et livré epic par epic. Aucun composant
+n'existe encore.
+
+| Dossier     | Contenu                                        |
+| ----------- | ---------------------------------------------- |
+| `docs/adr/` | [Décisions d'architecture](docs/adr/README.md) |
+| `.claude/`  | Agents, skills et permissions de l'IA          |
+| `.github/`  | Gabarits d'issues et de PR, CI, Dependabot     |
+
+Instructions pour les agents IA, en anglais : [CLAUDE.md](CLAUDE.md).
+
+## Comment l'utiliser ? ⚙️
+
+> **Note :** le package `@laucoin/aucoin-design-system` sera publié sur GitHub Packages, et sa documentation Storybook
+> sur GitHub Pages, dès le premier composant ([ADR-004](docs/adr/004-distribution-et-versions.md)).
+
+### Prérequis pour contribuer
+
+- [NVM](https://github.com/nvm-sh/nvm) pour Node (version dans [`.nvmrc`](.nvmrc)) et
+  [pnpm](https://pnpm.io/installation)
+
+#### Versions supportées
+
+| Outil | Version                     | Politique                               |
+| ----- | --------------------------- | --------------------------------------- |
+| Node  | Celle de [`.nvmrc`](.nvmrc) | LTS seulement, montée par une PR dédiée |
+
+### Installer
+
+1. Cloner ce dépôt avec :
+   ```shell
+   git clone git@github.com:laucoin/aucoin-design-system.git
+   ```
+2. Se placer dans le répertoire du projet
+   ```shell
+   cd aucoin-design-system/
+   ```
+3. Installer Node et les dépendances
+   ```shell
+   nvm install && npm install --global pnpm && pnpm install
+   ```
+4. Activer les hooks git : message de commit en Conventional Commits, fichiers indexés formatés, confirmation avant un
+   push sur `main`, un push forcé ou une suppression de branche ou de tag
+   ```shell
+   git config core.hooksPath .githooks
+   ```
+
+### Formater
+
+```shell
+pnpm format
+```
+
+## Contribuer 💻
+
+La branche `main` contient la dernière version du design system. Chaque version publiée porte un tag `X.Y.Z`, sans
+préfixe, posé par [semantic-release](https://semantic-release.gitbook.io) à partir des commits.
+
+> **Attention :** tout développement doit être fait sur une branche séparée : chaque changement atteint `main` via une
+> pull request, fusionnée sans squash.
+
+| Élément | Nommage                                                                   | Exemple                      |
+| ------- | ------------------------------------------------------------------------- | ---------------------------- |
+| Branche | `<pseudo>/<type>/<n° issue>`, `claude/…` pour l'IA                        | `laucoin/feat/4`             |
+| Commit  | [Conventional Commits](https://www.conventionalcommits.org/) + n° d'issue | `feat(#4): ajoute le bouton` |
+| PR      | Vers `main`, titrée comme un commit, avec le niveau de version attendu    | `feat(#4): ajoute le bouton` |
+| Version | Tag [semver](https://semver.org/lang/fr/) `X.Y.Z` posé par la CI          | `1.2.0`                      |
+
+| Changement                                                                   | Commit                                                      | Version   |
+| ---------------------------------------------------------------------------- | ----------------------------------------------------------- | --------- |
+| Composant, attribut, événement, slot, part ou variable CSS retiré ou renommé | `feat!`, `fix!` + pied `BREAKING CHANGE:`                   | Majeure   |
+| Composant ou option ajouté                                                   | `feat`                                                      | Mineure   |
+| Comportement ou rendu corrigé, performance, retour arrière                   | `fix`, `perf`, `revert`                                     | Correctif |
+| Outillage, doc, CI, tests, refactorisation, style                            | `build`, `chore`, `ci`, `docs`, `refactor`, `style`, `test` | Aucune    |
+
+- Issues et pull requests suivent les gabarits de [`.github/`](.github).
+
+## Contributeurs 🧑‍💻
+
+<table>
+  <tbody>
+    <tr>
+      <td align="center" valign="top" width="14.28%"><a href="https://doc.laucoin.fr/resume"><img src="https://avatars.githubusercontent.com/u/31480129?v=4&s=100" width="100px;" alt="Luc AUCOIN"/><br /><sub><b>Luc AUCOIN</b></sub></a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://claude.ai"><img src="https://github.com/anthropics.png" width="100px;" alt="Claude"/><br /><sub><b>Claude</b></sub></a><br />un ami fidèle</td>
+    </tr>
+  </tbody>
+</table>

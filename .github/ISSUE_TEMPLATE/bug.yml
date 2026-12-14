@@ -1,0 +1,47 @@
+name: "🐛 Bug"
+description: Un composant mal affiché, un comportement cassé ou une règle non respectée
+title: "🐛 bug: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: "🔄 Comportement observé vs attendu"
+      value: |
+        - **Observé** :
+        - **Attendu** :
+    validations:
+      required: true
+
+  - type: input
+    id: component
+    attributes:
+      label: "🧩 Composant et version"
+      placeholder: "ex. ads-button 1.4.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: "🔁 Reproduction"
+      description: Le HTML minimal, ou la story Storybook, qui montre le défaut.
+      render: html
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: "🌐 Navigateur, appareil et framework"
+      placeholder: "ex. Safari iOS 20, mode sombre, dans une app Angular"
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: "📸 Captures d'écran"
+      placeholder: "Glissez ou collez vos captures ici..."
+    validations:
+      required: false
