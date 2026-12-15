@@ -1,0 +1,7 @@
+{
+	"dist/index.js": 1024,
+	"dist/i18n.js": 2048,
+	"dist/theme/theme.css": 3072,
+	"dist/theme/light.css": 512,
+	"dist/theme/dark.css": 512
+}

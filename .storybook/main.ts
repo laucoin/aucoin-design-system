@@ -9,7 +9,7 @@ const config: StorybookConfig = {
 		{ from: `${fontAwesomeSvgs}/solid`, to: "icons/solid" },
 		{ from: `${fontAwesomeSvgs}/regular`, to: "icons/regular" },
 	],
-	addons: ["@storybook/addon-docs"],
+	addons: ["@storybook/addon-docs", "@storybook/addon-a11y", "@storybook/addon-vitest"],
 	framework: "@storybook/web-components-vite",
 	core: { disableTelemetry: true },
 };

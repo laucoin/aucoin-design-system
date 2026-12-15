@@ -34,8 +34,9 @@ Not decided yet; never assume an answer. Each one is settled with the user, then
 
 ## Component rules
 
-- One component = one custom element `ads-<name>`, one folder, its story, its tests. Built on the closest Web Awesome
-  element when one exists; a Lit element of its own only when Web Awesome has nothing close.
+- One component = one custom element `ads-<name>`, one folder `src/components/<name>/`, its story, its tests: one test
+  per acceptance criterion, no coverage threshold. Built on the closest Web Awesome element when one exists; a Lit
+  element of its own only when Web Awesome has nothing close.
 - No colour, size, font, radius, shadow or duration written in a component: tokens through CSS custom properties only
   (`--wa-*` fed by the tokens in `src/theme/`, ADR-006; `--ads-*` for what Web Awesome does not cover). Light and dark
   both handled.
@@ -122,12 +123,11 @@ Clean, dumb code: the simplest thing that works, readable by someone who did not
 1. Automated checks, blocking: `pnpm format:check`, `pnpm typecheck` (TypeScript strict), `pnpm lint` (ESLint with
    typescript-eslint strict, `lit` and `wc`), `pnpm check-theme` (every `--wa-*` reads a token and exists in Web
    Awesome, contrast in light and dark), `pnpm build` then `pnpm check-package` (publint, every JS entry imported in
-   Node without a DOM), `pnpm build-storybook`.
+   Node without a DOM), `pnpm check-size` (gzip budget of every entry, `size-budget.json`), `pnpm test` (Vitest in
+   Chromium: module tests, and every story with axe, any violation fails), `pnpm build-storybook`.
 2. Every touched component tried in Storybook, light and dark, keyboard only.
 3. Then one AI review of the diff (`review-code` skill). Each blocker cites its rule or ADR.
 4. Epic flagged "attack surface" (user content rendered, files, links, clipboard): `/security-review` on the diff.
-
-Planned blocking checks, each added by its own story: Vitest in a browser, axe in Storybook, size budget per component.
 
 ## Setup
 
