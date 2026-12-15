@@ -21,9 +21,14 @@ export const buttonStyles = css`
 
 	/* Un libellé long passe à la ligne au lieu de déborder (WCAG 1.4.10) */
 	wa-button::part(button) {
-		height: auto;
+		height: 100%;
 		min-height: var(--wa-form-control-height);
 		white-space: normal;
+	}
+
+	/* Détache l'anneau de focus d'un voisin de la même couleur, dans un ads-button-group (WCAG 2.4.7) */
+	wa-button::part(button):focus-visible {
+		box-shadow: 0 0 0 var(--wa-focus-ring-offset) var(--wa-color-surface-default);
 	}
 
 	wa-button[disabled] {
