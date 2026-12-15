@@ -3,14 +3,9 @@ import { html, LitElement } from "lit";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import "@awesome.me/webawesome/dist/styles/themes/default.css";
-import "@laucoin/aucoin-design-tokens/css/dark.css";
-import "@laucoin/aucoin-design-tokens/css/tokens.css";
+import "../../testing/theme.js";
 import { announcedNames } from "../../testing/announced-roles.js";
 import { emulateMedia } from "../../testing/media.js";
-import "../../theme/dark.css";
-import "../../theme/light.css";
-import "../../theme/theme.css";
 import type { AdsMenuItem } from "../menu-item/menu-item.js";
 import "./menu.js";
 import type { AdsMenu } from "./menu.js";

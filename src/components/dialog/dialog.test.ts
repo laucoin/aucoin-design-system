@@ -2,14 +2,9 @@ import "@awesome.me/webawesome/dist/components/select/select.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import "@awesome.me/webawesome/dist/styles/themes/default.css";
-import "@laucoin/aucoin-design-tokens/css/dark.css";
-import "@laucoin/aucoin-design-tokens/css/tokens.css";
+import "../../testing/theme.js";
 import { modes, setMode, textContrast } from "../../testing/contrast.js";
 import { emulateMedia } from "../../testing/media.js";
-import "../../theme/dark.css";
-import "../../theme/light.css";
-import "../../theme/theme.css";
 import "./dialog.js";
 import type { AdsDialog } from "./dialog.js";
 
