@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-Bc_amcg3.js";e();

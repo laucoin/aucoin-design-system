@@ -1,0 +1,64 @@
+{
+  "v": 1,
+  "components": {
+    "composants-ads-button": {
+      "id": "composants-ads-button",
+      "name": "ads-button",
+      "description": "Bouton qui déclenche une action, envoie ou remet à zéro un formulaire, ou ouvre un lien avec `href`. En chargement ou\ndésactivé, il n'émet aucun `click`.\n\nLimite des navigateurs : dans un formulaire de plusieurs champs natifs, la touche Entrée n'envoie rien sans un\n`<button type=\"submit\">` natif.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-button.json#/components/composants-ads-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-button.json#/components/composants-ads-button"
+      }
+    },
+    "composants-ads-icon-button": {
+      "id": "composants-ads-icon-button",
+      "name": "ads-icon-button",
+      "description": "Bouton réduit à une icône, pour une action compacte. `label` lui donne son nom ; `ads-tooltip` peut le montrer à\nl'écran.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-icon-button.json#/components/composants-ads-icon-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-icon-button.json#/components/composants-ads-icon-button"
+      }
+    },
+    "composants-ads-icon": {
+      "id": "composants-ads-icon",
+      "name": "ads-icon",
+      "description": "Pictogramme Font Awesome Free, servi par l'application. Il prend la couleur et la taille du texte qui l'entoure.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-icon.json#/components/composants-ads-icon"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-icon.json#/components/composants-ads-icon"
+      }
+    },
+    "composants-ads-spinner": {
+      "id": "composants-ads-spinner",
+      "name": "ads-spinner",
+      "description": "Indicateur d'attente, quand la durée n'est pas connue. Il prend la couleur et la taille du texte qui l'entoure, et\nreste immobile quand l'utilisateur a demandé de réduire les animations.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-spinner.json#/components/composants-ads-spinner"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-spinner.json#/components/composants-ads-spinner"
+      }
+    },
+    "composants-ads-tooltip": {
+      "id": "composants-ads-tooltip",
+      "name": "ads-tooltip",
+      "description": "Texte court qui précise un élément, au survol et au focus. Échap la ferme.\n\nElle peut ne pas s'afficher sur un écran tactile : elle ne porte jamais une information absente ailleurs, et l'élément\ndécrit garde son propre nom. Son contenu n'est pas interactif.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-tooltip.json#/components/composants-ads-tooltip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-tooltip.json#/components/composants-ads-tooltip"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "custom-elements-manifest",
+    "durationMs": 0
+  }
+}
