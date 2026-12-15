@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "docs": {
+    "introduction--docs": {
+      "id": "introduction--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/introduction--docs.json#/components/introduction--docs/docs/introduction--docs"
+      },
+      "title": "Introduction",
+      "summary": "# Aucoin Design System Des web components préfixés `ads-`, écrits avec [Lit](https://lit.d..."
+    }
+  }
+}
