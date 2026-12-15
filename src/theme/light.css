@@ -4,7 +4,10 @@
 	--wa-color-scheme: light;
 	--wa-color-shadow: var(--color-translucent-slate-900-12);
 
-	/* Survol et appui : formules de Web Awesome, redéclarées ici pour suivre la surface d'un conteneur */
+	/*
+	 * Survol et appui : formules de Web Awesome, redéclarées ici pour suivre la surface d'un conteneur. L'appui éclaircit
+	 * deux fois moins que chez Web Awesome : le bouton vert appuyé descendrait sinon à 4,15:1.
+	 */
 	--wa-color-mix-hover: oklch(from currentColor calc(1 - l) c h) 10%;
-	--wa-color-mix-active: var(--wa-color-surface-default) 10%;
+	--wa-color-mix-active: var(--wa-color-surface-default) 5%;
 }
