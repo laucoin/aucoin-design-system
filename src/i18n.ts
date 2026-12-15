@@ -16,6 +16,10 @@ interface AdsTerms {
 	patternMismatch: string;
 	incompleteMask: (example: string) => string;
 	tooShort: (minimum: number) => string;
+	invalidNumber: string;
+	numberTooLow: (minimum: string) => string;
+	numberTooHigh: (maximum: string) => string;
+	numberStep: (nearest: string[]) => string;
 }
 
 type TermParameters<Term> = Term extends (...parameters: infer Parameters) => string ? Parameters : [];
@@ -37,6 +41,13 @@ const adsFrench: AdsTerms & Partial<Translation> = {
 	patternMismatch: "Respectez le format demandé",
 	incompleteMask: (example) => `Complétez la valeur, au format ${example}`,
 	tooShort: (minimum) => `Saisissez au moins ${String(minimum)} ${minimum > 1 ? "caractères" : "caractère"}`,
+	invalidNumber: "Saisissez un nombre",
+	numberTooLow: (minimum) => `Le minimum est ${minimum}`,
+	numberTooHigh: (maximum) => `Le maximum est ${maximum}`,
+	numberStep: (nearest) =>
+		nearest.length > 1
+			? `Valeurs acceptées les plus proches : ${nearest.join(" et ")}`
+			: `Valeur acceptée la plus proche : ${nearest.join()}`,
 	clearEntry: "Effacer",
 	showPassword: "Afficher le mot de passe",
 	numCharactersRemaining: (count) =>
@@ -53,7 +64,16 @@ const adsEnglish: AdsTerms & Partial<Translation> = {
 	patternMismatch: "Match the requested format",
 	incompleteMask: (example) => `Complete the value, in the format ${example}`,
 	tooShort: (minimum) => `Enter at least ${String(minimum)} ${minimum > 1 ? "characters" : "character"}`,
+	invalidNumber: "Enter a number",
+	numberTooLow: (minimum) => `The minimum is ${minimum}`,
+	numberTooHigh: (maximum) => `The maximum is ${maximum}`,
+	numberStep: (nearest) =>
+		nearest.length > 1
+			? `Nearest accepted values: ${nearest.join(" and ")}`
+			: `Nearest accepted value: ${nearest.join()}`,
 	clearEntry: "Clear",
+	increment: "Increase",
+	decrement: "Decrease",
 };
 
 const frenchTranslation: AdsTranslation = { ...french, ...adsFrench };
