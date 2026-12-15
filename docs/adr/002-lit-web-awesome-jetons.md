@@ -18,4 +18,4 @@ aucune n'est écrite dans un composant.
 - Les jetons doivent être publiés sur GitHub Packages avant le premier composant
   ([aucoin-design-tokens#15](https://github.com/laucoin/aucoin-design-tokens/issues/15)).
 - Une montée de Lit, de Web Awesome ou des jetons est une PR dédiée, qui revérifie chaque composant.
-- La façon dont les jetons alimentent les variables `--wa-*` reste à décider.
+- Les jetons alimentent les variables `--wa-*` par un fichier de thème unique ([ADR-006](006-theme-web-awesome.md)).
