@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{M as t,a as n,b as r,j as i,o as a,s as o}from"./blocks-D_2AIkrX.js";import{n as s,t as c}from"./github-links-Bh34lSt8.js";var l;function u(){return(u=e((()=>{l=`# Aucoin Design System
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{M as t,a as n,b as r,j as i,o as a,s as o}from"./blocks-DfzFR-nF.js";import{n as s,t as c}from"./github-links-Bh34lSt8.js";var l;function u(){return(u=e((()=>{l=`# Aucoin Design System
 
 [![Lit](https://img.shields.io/badge/Lit-324FFF?logo=lit&logoColor=white)](https://lit.dev)
 [![Web Awesome](https://img.shields.io/badge/Web_Awesome-F36D00)](https://webawesome.com)
@@ -19,9 +19,9 @@ n'existe encore.
 | \`.claude/\`  | Agents, grille de relecture et permissions de l'IA |
 | \`.github/\`  | Gabarits d'issues et de PR, CI, Dependabot         |
 
-Instructions pour les agents IA, en anglais : [CLAUDE.md](CLAUDE.md). Elles s'appuient en partie sur les skills définis
-dans [Ponos](https://github.com/laucoin/Ponos), dépôt privé : rédaction des issues et des ADR, livraison, relecture. Ce
-dépôt ne garde que ce qui lui est propre.
+Instructions pour les agents IA, en anglais : [CLAUDE.md](CLAUDE.md). Elles s'appuient en partie sur la configuration
+globale de [Ponos](https://github.com/laucoin/Ponos), dépôt privé : format de réponse, rédaction des issues et des ADR,
+livraison, relecture. Ce dépôt ne garde que ce qui lui est propre.
 
 ## Comment l'utiliser ? ⚙️
 
