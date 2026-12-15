@@ -26,3 +26,4 @@ export { AdsSkeleton, type AdsSkeletonShape } from "./components/skeleton/skelet
 export { AdsToast, type AdsToastPlacement } from "./components/toast/toast.js";
 export { AdsToastItem, type AdsToastItemVariant } from "./components/toast-item/toast-item.js";
 export { AdsTag, type AdsTagAppearance, type AdsTagSize, type AdsTagVariant } from "./components/tag/tag.js";
+export { AdsFieldError } from "./components/field-error/field-error.js";

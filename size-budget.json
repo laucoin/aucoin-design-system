@@ -8,6 +8,7 @@
 	"dist/components/copy-button/copy-button.js": 4096,
 	"dist/components/dialog/dialog.js": 5120,
 	"dist/components/drawer/drawer.js": 5120,
+	"dist/components/field-error/field-error.js": 2048,
 	"dist/components/icon-button/icon-button.js": 5120,
 	"dist/components/icon/icon.js": 1536,
 	"dist/components/menu-item/menu-item.js": 4096,
