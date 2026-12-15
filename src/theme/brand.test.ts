@@ -45,6 +45,8 @@ function addSample(parent: HTMLElement): HTMLElement {
 	const activeField = document.createElement("wa-switch");
 	activeField.setAttribute("checked", "");
 	const sample = addContainer(parent, {});
+	// La souris laissée là par un autre test survolerait le bouton et changerait sa couleur
+	sample.style.pointerEvents = "none";
 	sample.append(button, link, activeField);
 	return sample;
 }
