@@ -37,6 +37,7 @@ export interface WebAwesomeField extends LitElement {
 /** Ce qu'un champ `ads-*` reçoit du contrat commun (ADR-008). */
 export interface FormFieldElement extends WebAwesomeField {
 	error: string;
+	readonly hasLabel: boolean;
 	validationTerm(flags: ValidityStateFlags): string | undefined;
 }
 
@@ -76,9 +77,14 @@ export function formField(WebAwesomeBase: unknown): new () => FormFieldElement {
 			return this.error || (this.isErrorRevealed && !this.validity.valid ? this.validationMessage : "");
 		}
 
+		/** @internal */
+		get hasLabel(): boolean {
+			return Boolean(this.label) || this.hasSlotController.test("label");
+		}
+
 		protected override firstUpdated(changedProperties: PropertyValues<this>): void {
 			super.firstUpdated(changedProperties);
-			if (!this.label && !this.hasSlotController.test("label")) {
+			if (!this.hasLabel) {
 				console.warn(`${this.localName} : sans « label », le champ n'a pas de nom pour un lecteur d'écran.`, this);
 			}
 		}

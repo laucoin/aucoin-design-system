@@ -5,6 +5,7 @@
 	"dist/components/button-group/button-group.js": 2048,
 	"dist/components/button/button.js": 5120,
 	"dist/components/callout/callout.js": 2560,
+	"dist/components/checkbox/checkbox.js": 8192,
 	"dist/components/copy-button/copy-button.js": 4096,
 	"dist/components/dialog/dialog.js": 6144,
 	"dist/components/drawer/drawer.js": 6144,
