@@ -74,7 +74,15 @@ Instructions pour les agents IA, en anglais : [CLAUDE.md](CLAUDE.md).
 | `pnpm typecheck` | Types TypeScript, en mode strict                                |
 | `pnpm lint`      | ESLint : typescript-eslint strict, règles Lit et web components |
 
-La CI lance `pnpm format:check`, `pnpm typecheck` et `pnpm lint` sur chaque PR ; une erreur bloque la fusion.
+La CI lance `pnpm format:check`, `pnpm typecheck`, `pnpm lint` et `pnpm build-storybook` sur chaque PR ; une erreur
+bloque la fusion.
+
+### Storybook
+
+| Commande               | Fait                                                                 |
+| ---------------------- | -------------------------------------------------------------------- |
+| `pnpm storybook`       | Régénère le manifest et lance Storybook sur http://localhost:6006    |
+| `pnpm build-storybook` | Régénère le manifest et construit Storybook dans `storybook-static/` |
 
 ## Contribuer 💻
 
