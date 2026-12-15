@@ -19,6 +19,7 @@
 	"dist/components/skeleton/skeleton.js": 1536,
 	"dist/components/spinner/spinner.js": 3072,
 	"dist/components/tag/tag.js": 4096,
+	"dist/components/textarea/textarea.js": 8192,
 	"dist/components/toast-item/toast-item.js": 5120,
 	"dist/components/toast/toast.js": 7168,
 	"dist/components/tooltip/tooltip.js": 2048,
