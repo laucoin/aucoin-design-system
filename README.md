@@ -26,6 +26,24 @@ Instructions pour les agents IA, en anglais : [CLAUDE.md](CLAUDE.md).
 > **Note :** le package `@laucoin/aucoin-design-system` sera publié sur GitHub Packages, et sa documentation Storybook
 > sur GitHub Pages, dès le premier composant ([ADR-004](docs/adr/004-distribution-et-versions.md)).
 
+### Utiliser le package
+
+Ce qu'il exporte, à importer un par un :
+
+| Import                                               | Contenu                                                           |
+| ---------------------------------------------------- | ----------------------------------------------------------------- |
+| `@laucoin/aucoin-design-system`                      | Tous les composants, et `setIconBasePath`                         |
+| `@laucoin/aucoin-design-system/<nom>.js`             | Un composant seul                                                 |
+| `@laucoin/aucoin-design-system/theme/theme.css`      | Thème, avec `light.css` et `dark.css` ; CSS pur, sans JavaScript  |
+| `@laucoin/aucoin-design-system/icons/*`              | SVG `solid` et `regular` de Font Awesome Free, à servir par l'app |
+| `@laucoin/aucoin-design-system/i18n`                 | `registerTranslation`, type `AdsTranslation`                      |
+| `@laucoin/aucoin-design-system/jsx`, `…/vue`         | Types des `ads-*` pour React et Vue, sans code à l'exécution      |
+| `@laucoin/aucoin-design-system/custom-elements.json` | Manifest des composants                                           |
+
+Web Awesome est une dépendance pair, épinglée : l'application l'installe à la même version. Le mode se choisit avec
+`data-theme="dark"`, la langue avec `lang` sur `<html>` ; les pages Thème, Icônes et Langue de Storybook détaillent
+chaque réglage.
+
 ### Prérequis pour contribuer
 
 - [NVM](https://github.com/nvm-sh/nvm) pour Node (version dans [`.nvmrc`](.nvmrc)) et
@@ -68,14 +86,17 @@ Instructions pour les agents IA, en anglais : [CLAUDE.md](CLAUDE.md).
 
 ### Vérifier
 
-| Commande         | Vérifie                                                         |
-| ---------------- | --------------------------------------------------------------- |
-| `pnpm format`    | Formate tous les fichiers avec Prettier                         |
-| `pnpm typecheck` | Types TypeScript, en mode strict                                |
-| `pnpm lint`      | ESLint : typescript-eslint strict, règles Lit et web components |
+| Commande             | Vérifie                                                                                            |
+| -------------------- | -------------------------------------------------------------------------------------------------- |
+| `pnpm format`        | Formate tous les fichiers avec Prettier                                                            |
+| `pnpm typecheck`     | Types TypeScript, en mode strict                                                                   |
+| `pnpm lint`          | ESLint : typescript-eslint strict, règles Lit et web components                                    |
+| `pnpm check-theme`   | Chaque `--wa-*` du thème lit un jeton et existe dans Web Awesome ; contraste en clair et en sombre |
+| `pnpm build`         | Construit le package dans `dist/` : modules et types, thème, icônes, types JSX et Vue              |
+| `pnpm check-package` | Après `pnpm build` : publint, puis chaque entrée JS importée dans Node, sans DOM                   |
 
-La CI lance `pnpm format:check`, `pnpm typecheck`, `pnpm lint` et `pnpm build-storybook` sur chaque PR ; une erreur
-bloque la fusion.
+La CI lance `pnpm format:check`, `pnpm typecheck`, `pnpm lint`, `pnpm check-theme`, `pnpm build`, `pnpm check-package`
+et `pnpm build-storybook` sur chaque PR ; une erreur bloque la fusion.
 
 ### Storybook
 

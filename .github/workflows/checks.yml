@@ -30,4 +30,6 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm check-theme
+      - run: pnpm build
+      - run: pnpm check-package
       - run: pnpm build-storybook
