@@ -10,7 +10,6 @@ The target catalogue is ADR-003, delivered epic by epic. No component exists yet
 
 Not decided yet; never assume an answer. Each one is settled with the user, then recorded by `write-adr`.
 
-- How the tokens reach Web Awesome: one theme file mapping tokens to `--wa-*`, or tokens consumed directly.
 - Which Web Awesome edition and version are pinned.
 
 ## Languages
@@ -38,7 +37,8 @@ Not decided yet; never assume an answer. Each one is settled with the user, then
 - One component = one custom element `ads-<name>`, one folder, its story, its tests. Built on the closest Web Awesome
   element when one exists; a Lit element of its own only when Web Awesome has nothing close.
 - No colour, size, font, radius, shadow or duration written in a component: tokens through CSS custom properties only
-  (`--wa-*` fed by the tokens, `--ads-*` for what Web Awesome does not cover). Light and dark both handled.
+  (`--wa-*` fed by the tokens in the one theme file, ADR-006; `--ads-*` for what Web Awesome does not cover). Light and
+  dark both handled.
 - Public API, each item documented in French JSDoc for the custom elements manifest: attributes reflecting properties,
   events prefixed `ads-`, slots, CSS parts, custom properties. Removing or renaming any of them is a breaking change.
 - Accessibility: WCAG 2.2 AA in light and dark; the ARIA Authoring Practices pattern of the component; keyboard only;

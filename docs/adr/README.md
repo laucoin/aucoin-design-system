@@ -9,3 +9,4 @@ Une décision et son pourquoi par fichier. Une décision remplacée reste, avec 
 | [ADR-003](003-catalogue.md)                | Catalogue cible des composants                             |
 | [ADR-004](004-distribution-et-versions.md) | Distribution et versions                                   |
 | [ADR-005](005-fusion-en-squash.md)         | Fusion des PR en squash                                    |
+| [ADR-006](006-theme-web-awesome.md)        | Thème Web Awesome alimenté par les jetons                  |
