@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "components": {
+    "composants-ads-breadcrumb-item": {
+      "id": "composants-ads-breadcrumb-item",
+      "name": "ads-breadcrumb-item",
+      "description": "Niveau d'un `ads-breadcrumb`. Il ne s'utilise pas hors d'un fil d'Ariane.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-breadcrumb-item.json#/components/composants-ads-breadcrumb-item"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-breadcrumb-item.json#/components/composants-ads-breadcrumb-item"
+      }
+    },
+    "composants-ads-breadcrumb": {
+      "id": "composants-ads-breadcrumb",
+      "name": "ads-breadcrumb",
+      "description": "Chemin de la page dans l'application, du plus général au plus précis, pour se repérer et remonter. Ses niveaux sont des\n`ads-breadcrumb-item` ; le dernier, la page affichée, porte `current` et peut se passer de lien.\n\nUn seul fil d'Ariane par page, avant son titre. Trop long, il passe à la ligne.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-breadcrumb.json#/components/composants-ads-breadcrumb"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-breadcrumb.json#/components/composants-ads-breadcrumb"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "custom-elements-manifest",
+    "durationMs": 0
+  }
+}
