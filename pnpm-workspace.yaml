@@ -1,2 +1,7 @@
 minimumReleaseAgeExclude:
   - "@laucoin/*"
+
+# Scripts d'installation refusés : Storybook et Vite fonctionnent sans eux (binaires fournis par des paquets optionnels)
+allowBuilds:
+  esbuild: false
+  rs-module-lexer: false

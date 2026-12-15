@@ -6,20 +6,29 @@
 		"format": "prettier --write .",
 		"format:check": "prettier --check .",
 		"typecheck": "tsc",
-		"lint": "eslint ."
+		"lint": "eslint .",
+		"analyze": "custom-elements-manifest analyze",
+		"storybook": "pnpm analyze && storybook dev -p 6006",
+		"build-storybook": "pnpm analyze && storybook build"
 	},
 	"devDependencies": {
+		"@custom-elements-manifest/analyzer": "0.11.0",
 		"@eslint/js": "10.0.1",
+		"@storybook/addon-docs": "11.0.5",
+		"@storybook/web-components-vite": "11.0.5",
 		"eslint": "10.17.0",
 		"eslint-config-prettier": "10.2.0",
 		"eslint-plugin-lit": "2.4.0",
 		"eslint-plugin-wc": "3.1.1",
 		"jiti": "2.7.0",
 		"prettier": "3.10.3",
+		"storybook": "11.0.5",
 		"typescript": "6.0.3",
-		"typescript-eslint": "8.75.0"
+		"typescript-eslint": "8.75.0",
+		"vite": "8.4.2"
 	},
 	"dependencies": {
 		"@laucoin/aucoin-design-tokens": "1.0.0"
-	}
+	},
+	"customElements": "custom-elements.json"
 }

@@ -17,5 +17,5 @@
 		"skipLibCheck": true,
 		"noEmit": true
 	},
-	"include": ["src", "*.ts"]
+	"include": ["src", ".storybook/*.ts", "*.ts"]
 }
