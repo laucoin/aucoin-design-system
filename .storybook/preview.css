@@ -1,0 +1,7 @@
+/* L'aperçu des composants suit le mode choisi ; le texte des pages Docs garde le thème de Storybook */
+body,
+.docs-story {
+	background: var(--color-background-default);
+	color: var(--color-text-primary);
+	font: var(--text-body);
+}

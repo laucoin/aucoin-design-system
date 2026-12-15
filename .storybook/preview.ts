@@ -1,0 +1,66 @@
+import type { Preview } from "@storybook/web-components-vite";
+import { GLOBALS_UPDATED, SET_GLOBALS } from "storybook/internal/core-events";
+import { addons } from "storybook/preview-api";
+
+import "@laucoin/aucoin-design-tokens/css/tokens.css";
+import "@laucoin/aucoin-design-tokens/css/dark.css";
+import "./preview.css";
+
+interface ModeAndLanguage {
+	mode?: string;
+	locale?: string;
+}
+
+const initialGlobals = { mode: "light", locale: "fr" };
+
+// Comme une application : le mode et la langue sont posés sur <html>, aussi sur les pages sans story (Introduction)
+function applyModeAndLanguage(globals: ModeAndLanguage): void {
+	const root = document.documentElement;
+	root.dataset.theme = globals.mode ?? initialGlobals.mode;
+	root.lang = globals.locale ?? initialGlobals.locale;
+}
+
+applyModeAndLanguage(initialGlobals);
+const channel = addons.getChannel();
+for (const event of [SET_GLOBALS, GLOBALS_UPDATED]) {
+	channel.on(event, ({ globals }: { globals: ModeAndLanguage }) => {
+		applyModeAndLanguage(globals);
+	});
+}
+
+const preview: Preview = {
+	globalTypes: {
+		mode: {
+			description: "Mode clair ou sombre",
+			toolbar: {
+				title: "Mode",
+				icon: "circlehollow",
+				items: [
+					{ value: "light", title: "Clair", icon: "sun" },
+					{ value: "dark", title: "Sombre", icon: "moon" },
+				],
+				dynamicTitle: true,
+			},
+		},
+		locale: {
+			description: "Langue des libellés internes",
+			toolbar: {
+				title: "Langue",
+				icon: "globe",
+				items: [
+					{ value: "fr", title: "Français" },
+					{ value: "en", title: "English" },
+				],
+				dynamicTitle: true,
+			},
+		},
+	},
+	initialGlobals,
+	parameters: {
+		backgrounds: { disabled: true },
+		docs: { toc: true },
+	},
+	tags: ["autodocs"],
+};
+
+export default preview;

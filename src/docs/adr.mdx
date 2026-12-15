@@ -1,0 +1,13 @@
+import { Markdown, Meta } from "@storybook/addon-docs/blocks";
+
+import { withGitHubLinks } from "./github-links.ts";
+
+export const decisions = Object.entries(
+	import.meta.glob("../../docs/adr/[0-9]*.md", { query: "?raw", import: "default", eager: true }),
+)
+	.sort(([first], [second]) => first.localeCompare(second))
+	.map(([path, markdown]) => ({ path, markdown: withGitHubLinks(markdown, "docs/adr") }));
+
+<Meta title="Documentation/Décisions (ADR)" />
+
+{decisions.map(({ path, markdown }) => ( <Markdown key={path}>{markdown}</Markdown> ))}

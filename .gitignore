@@ -23,3 +23,7 @@ desktop.ini
 # Secrets
 .env
 .env.*
+
+# Générés
+custom-elements.json
+storybook-static/
