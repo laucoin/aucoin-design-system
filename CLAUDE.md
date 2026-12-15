@@ -37,8 +37,8 @@ Not decided yet; never assume an answer. Each one is settled with the user, then
 - One component = one custom element `ads-<name>`, one folder, its story, its tests. Built on the closest Web Awesome
   element when one exists; a Lit element of its own only when Web Awesome has nothing close.
 - No colour, size, font, radius, shadow or duration written in a component: tokens through CSS custom properties only
-  (`--wa-*` fed by the tokens in the one theme file, ADR-006; `--ads-*` for what Web Awesome does not cover). Light and
-  dark both handled.
+  (`--wa-*` fed by the tokens in `src/theme/`, ADR-006; `--ads-*` for what Web Awesome does not cover). Light and dark
+  both handled.
 - Public API, each item documented in French JSDoc for the custom elements manifest: attributes reflecting properties,
   events prefixed `ads-`, slots, CSS parts, custom properties. Removing or renaming any of them is a breaking change.
 - Accessibility: WCAG 2.2 AA in light and dark; the ARIA Authoring Practices pattern of the component; keyboard only;
@@ -69,9 +69,9 @@ Not decided yet; never assume an answer. Each one is settled with the user, then
 - Package `@laucoin/aucoin-design-system` on GitHub Packages; Storybook on GitHub Pages, from the `gh-pages` branch:
   `main` at the root, the 5 latest versions under `/X.Y.Z/`, one preview per PR under `/pr-preview/pr-N/` (removed when
   the PR closes). Both are published by CI only.
-- Tokens, Lit, Web Awesome, npm and GitHub Actions bumps come from Dependabot PRs; the user merges them by hand, never
-  an automatic merge. Dependabot PRs are exempt from the issue, branch and commit naming rules below. A tokens, Lit or
-  Web Awesome bump is a dedicated PR, never mixed with a component change.
+- Tokens, Lit, Web Awesome, npm and GitHub Actions bumps usually come from Dependabot PRs; the user merges them by hand,
+  never an automatic merge. Dependabot PRs are exempt from the issue, branch and commit naming rules below. A story that
+  needs a newer version bumps it itself; a tokens, Lit or Web Awesome bump is never mixed with a component change.
 - TypeScript stays on 6.0 while typescript-eslint does not support TypeScript 7; Dependabot ignores its majors.
 
 ## Way of working
@@ -120,7 +120,8 @@ Clean, dumb code: the simplest thing that works, readable by someone who did not
 ## Review before PR
 
 1. Automated checks, blocking: `pnpm format:check`, `pnpm typecheck` (TypeScript strict), `pnpm lint` (ESLint with
-   typescript-eslint strict, `lit` and `wc`), `pnpm build-storybook`.
+   typescript-eslint strict, `lit` and `wc`), `pnpm check-theme` (every `--wa-*` reads a token and exists in Web
+   Awesome, contrast in light and dark), `pnpm build-storybook`.
 2. Every touched component tried in Storybook, light and dark, keyboard only.
 3. Then one AI review of the diff (`review-code` skill). Each blocker cites its rule or ADR.
 4. Epic flagged "attack surface" (user content rendered, files, links, clipboard): `/security-review` on the diff.

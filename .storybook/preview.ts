@@ -5,8 +5,13 @@ import { addons } from "storybook/preview-api";
 import "../src/i18n.js";
 import { setIconBasePath } from "../src/icons.js";
 
+import "@awesome.me/webawesome/dist/styles/themes/default.css";
 import "@laucoin/aucoin-design-tokens/css/tokens.css";
 import "@laucoin/aucoin-design-tokens/css/dark.css";
+import "@laucoin/aucoin-design-tokens/fonts/fonts.css";
+import "../src/theme/theme.css";
+import "../src/theme/light.css";
+import "../src/theme/dark.css";
 import "./preview.css";
 
 interface ModeAndLanguage {

@@ -8,14 +8,24 @@ Web Awesome tire son apparence de ses variables CSS `--wa-*` : couleurs, espacem
 
 ## Décision
 
-Un seul fichier de thème du design system associe les jetons aux variables `--wa-*`, en clair et en sombre :
-`--wa-space-m: var(--space-…)`, et ainsi de suite. Les composants `ads-` lisent les `--wa-*` comme Web Awesome le
-prévoit, et ne lisent un jeton par son nom que pour ce que Web Awesome ne couvre pas, à travers une variable `--ads-*`.
+Le thème du design system associe les jetons aux variables `--wa-*`, en CSS pur, publié à part des composants et
+utilisable sans eux, par exemple par le thème Keycloak d'Aucoin. Il tient en trois fichiers, chargés après les jetons et
+le thème par défaut de Web Awesome :
+
+- `theme/theme.css` : ce qui ne dépend pas du mode, et les couleurs, qui suivent seules les jetons du mode ;
+- `theme/light.css` sur `:root`, `theme/dark.css` sur `[data-theme="dark"]`, page ou conteneur : le schéma de couleurs
+  et ce qui n'a pas le même jeton dans les deux modes.
+
+La couleur « marque » de Web Awesome est la couleur du logiciel (`color.role.*`), sarcelle par défaut ; la framboise
+reste une pointe. Les composants `ads-` lisent les `--wa-*` comme Web Awesome le prévoit, et ne lisent un jeton par son
+nom que pour ce que Web Awesome ne couvre pas, à travers une variable `--ads-*`.
 
 ## Conséquences
 
 - Les éléments Web Awesome, y compris leurs états et leur focus, prennent l'apparence d'Aucoin sans câblage par
-  composant.
+  composant ; les styles natifs de Web Awesome (`webawesome.css`) aussi, sans JavaScript.
 - La correspondance entre jetons et Web Awesome se lit et se corrige à un seul endroit.
-- Chaque montée de Web Awesome revérifie ce fichier : une variable `--wa-*` renommée ou retirée y casse le thème.
-- Le contenu exact du fichier dépend de l'édition et de la version de Web Awesome épinglées.
+- `pnpm check-theme` bloque la CI quand une couleur, une police, un arrondi, une ombre ou le focus garde la valeur de
+  Web Awesome, quand une `--wa-*` du thème n'existe plus dans la version installée, ou quand une paire texte/fond passe
+  sous 4,5:1 (3:1 pour une bordure ou le focus), en clair ou en sombre.
+- Les valeurs sans jeton (espacements de 2, 40, 64 et 80 px, police à chasse fixe) restent celles de Web Awesome.
