@@ -60,16 +60,17 @@ Not decided yet; never assume an answer. Each one is settled with the user, then
 ## Versions
 
 - PRs are squash-merged: the PR title becomes the one commit on `main`. semantic-release computes the version from those
-  commits, sets the tag `X.Y.Z` without a `v` prefix, writes the release notes and publishes the package. Nobody sets a
-  tag by hand (ADR-004, ADR-005). The repository allows squash only, with `PR_TITLE` as commit title and `PR_BODY` as
-  commit message: keep it so.
+  commits when the owner runs the Release workflow by hand (a merge alone publishes nothing), sets the tag `X.Y.Z`
+  without a `v` prefix, writes the release notes; the Publish workflow then publishes the package of that tag, and can
+  be re-run from the tag if it fails. Nobody sets a tag by hand (ADR-004, ADR-005). The repository allows squash only,
+  with `PR_TITLE` as commit title and `PR_BODY` as commit message: keep it so.
 - Major: `!` after the type in the PR title, and a `BREAKING CHANGE:` paragraph, last in the PR summary, saying what to
   change, for any public API removed or renamed. Minor: `feat`, a component or an option added. Patch: `fix`, `perf` or
   `revert`, a behaviour or a rendering fixed. `build`, `chore`, `ci`, `docs`, `refactor`, `style`, `test`: no release.
 - Every PR says which bump it calls for; the type of its title must match it.
-- Package `@laucoin/aucoin-design-system` on GitHub Packages; Storybook on GitHub Pages, from the `gh-pages` branch:
-  `main` at the root, the 5 latest versions under `/X.Y.Z/`, one preview per PR under `/pr-preview/pr-N/` (removed when
-  the PR closes). Both are published by CI only.
+- Package `@laucoin/aucoin-design-system` on GitHub Packages, its 5 latest versions kept; Storybook on GitHub Pages,
+  from the `gh-pages` branch: `main` at the root, the 5 latest versions under `/X.Y.Z/`, one preview per PR under
+  `/pr-preview/pr-N/` (removed when the PR closes). Both are published by CI only.
 - Tokens, Lit, Web Awesome, npm and GitHub Actions bumps usually come from Dependabot PRs; the user merges them by hand,
   never an automatic merge. Dependabot PRs are exempt from the issue, branch and commit naming rules below. A story that
   needs a newer version bumps it itself; a tokens, Lit or Web Awesome bump is never mixed with a component change.
@@ -167,7 +168,8 @@ Forbidden, unless the user asks explicitly in the conversation:
 
 ## Forbidden
 
-- Pushing to `main` outside a PR.
+- Pushing to `main` outside a PR, for Claude and the user alike. Only CI pushes to `main` directly: the Release workflow
+  commits `CHANGELOG.md` there (ADR-004).
 - Publishing the package or Storybook by hand.
 - Copying a component from another design system instead of writing it to these rules.
 - Settling an open decision without the user.

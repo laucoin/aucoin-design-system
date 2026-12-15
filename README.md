@@ -23,8 +23,9 @@ Instructions pour les agents IA, en anglais : [CLAUDE.md](CLAUDE.md).
 
 ## Comment l'utiliser ? ⚙️
 
-> **Note :** le package `@laucoin/aucoin-design-system` sera publié sur GitHub Packages, et sa documentation Storybook
-> sur GitHub Pages, dès le premier composant ([ADR-004](docs/adr/004-distribution-et-versions.md)).
+> **Note :** le package `@laucoin/aucoin-design-system` est publié sur GitHub Packages quand le propriétaire lance le
+> workflow « Release » à la main ; GitHub Packages en garde les 5 dernières versions
+> ([ADR-004](docs/adr/004-distribution-et-versions.md)). Les notes de version sont dans [CHANGELOG.md](CHANGELOG.md).
 
 ### Utiliser le package
 
