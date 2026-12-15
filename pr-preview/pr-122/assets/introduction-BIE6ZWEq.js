@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{M as t,b as n,j as r,o as i,s as a}from"./blocks-BCap4pMF.js";function o(e){let n={a:`a`,code:`code`,h1:`h1`,h2:`h2`,li:`li`,p:`p`,strong:`strong`,ul:`ul`,...t(),...e.components};return(0,c.jsxs)(c.Fragment,{children:[(0,c.jsx)(i,{title:`Introduction`}),`
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{M as t,b as n,j as r,o as i,s as a}from"./blocks-LYPb8DY1.js";function o(e){let n={a:`a`,code:`code`,h1:`h1`,h2:`h2`,li:`li`,p:`p`,strong:`strong`,ul:`ul`,...t(),...e.components};return(0,c.jsxs)(c.Fragment,{children:[(0,c.jsx)(i,{title:`Introduction`}),`
 `,(0,c.jsx)(n.h1,{id:`aucoin-design-system`,children:`Aucoin Design System`}),`
 `,(0,c.jsxs)(n.p,{children:[`Des web components préfixés `,(0,c.jsx)(n.code,{children:`ads-`}),`, écrits avec `,(0,c.jsx)(n.a,{href:`https://lit.dev`,rel:`nofollow`,children:`Lit`}),` sur `,(0,c.jsx)(n.a,{href:`https://webawesome.com`,rel:`nofollow`,children:`Web Awesome`}),`,
 utilisables avec n'importe quel framework ou sans framework. Toutes les valeurs visuelles viennent
