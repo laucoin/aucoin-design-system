@@ -40,27 +40,27 @@ export const formFieldStyles = css`
 
 /** Styles du cadre d'un champ de saisie : survol, lecture seule, désactivé et erreur. */
 export const fieldBoxStyles = css`
-	[part~="base"] {
+	:is([part~="base"], [part~="combobox"]) {
 		--wa-form-control-border-radius: var(--wa-border-radius-s);
 	}
 
 	@media (hover: hover) {
-		[part~="base"]:hover {
+		:is([part~="base"], [part~="combobox"]):hover {
 			--wa-form-control-border-color: var(--wa-color-text-normal);
 		}
 	}
 
-	:host([readonly]) [part~="base"] {
+	:host([readonly]) :is([part~="base"], [part~="combobox"]) {
 		--wa-form-control-background-color: var(--wa-color-surface-lowered);
 		--wa-form-control-border-style: dashed;
 	}
 
-	:host(:is(:state(user-invalid), [error]:not([error=""]))) [part~="base"] {
+	:host(:is(:state(user-invalid), [error]:not([error=""]))) :is([part~="base"], [part~="combobox"]) {
 		--wa-form-control-border-color: var(--wa-color-danger-fill-loud);
 		--wa-form-control-border-width: var(--wa-border-width-m);
 	}
 
-	:host(:disabled) [part~="base"]:has(:disabled) {
+	:host(:disabled) :is([part~="base"], [part~="combobox"]):has(:disabled) {
 		--wa-form-control-background-color: var(--ads-disabled-fill);
 		--wa-form-control-border-color: var(--ads-disabled-border);
 		--wa-form-control-value-color: var(--ads-disabled-content);
@@ -70,18 +70,18 @@ export const fieldBoxStyles = css`
 	}
 
 	/* Cible d'au moins 24 pixels, même dans un petit champ (WCAG 2.5.8) */
-	[part~="base"] button {
+	:is([part~="base"], [part~="combobox"]) button {
 		min-inline-size: var(--wa-space-l);
 		min-block-size: var(--wa-space-l);
 	}
 
 	/* Couleurs forcées : un contour transparent y devient visible, chaque champ semblerait avoir le focus */
 	@media (forced-colors: active) {
-		[part~="base"]:not(:focus-within) {
+		:is([part~="base"], [part~="combobox"]):not(:focus-within) {
 			outline: none;
 		}
 
-		:host(:disabled) [part~="base"]:has(:disabled) {
+		:host(:disabled) :is([part~="base"], [part~="combobox"]):has(:disabled) {
 			--wa-form-control-border-color: GrayText;
 			--wa-form-control-value-color: GrayText;
 		}
