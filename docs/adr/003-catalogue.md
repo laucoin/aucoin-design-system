@@ -23,9 +23,10 @@ Composites :
 `stat`, `step`, `stepper`, `switch`, `tab-group`, `table`, `tag`, `tag-input`, `textarea`, `time-picker`, `timeline`,
 `toast`, `toast-item`, `tree`, `tree-item`, `zoomable-frame`.
 
-Tous portent le préfixe `ads-`. `ads-icon` n'embarque aucune bibliothèque de pictogrammes propre à une marque.
-`ads-character` affiche les personnages Athéna, Héphaïstos, Hermès et Némésis, depuis les SVG des jetons, en clair et en
-sombre. Aucun composant n'a de variante de bord déchiré.
+Tous portent le préfixe `ads-`. `ads-icon` affiche les pictogrammes de Font Awesome Free, embarqués et servis par
+l'application, styles `solid` et `regular`, sans le jeu `brands` des logos de marques. `ads-character` affiche les
+personnages Athéna, Héphaïstos, Hermès et Némésis, depuis les SVG des jetons, en clair et en sombre. Aucun composant n'a
+de variante de bord déchiré.
 
 ## Conséquences
 
