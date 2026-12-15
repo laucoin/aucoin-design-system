@@ -41,3 +41,6 @@ export type { AdsFieldSize } from "./form-field.js";
 export { AdsBreadcrumb } from "./components/breadcrumb/breadcrumb.js";
 export { AdsBreadcrumbItem } from "./components/breadcrumb-item/breadcrumb-item.js";
 export { AdsPagination } from "./components/pagination/pagination.js";
+export { AdsTab } from "./components/tab/tab.js";
+export { AdsTabGroup } from "./components/tab-group/tab-group.js";
+export { AdsTabPanel } from "./components/tab-panel/tab-panel.js";

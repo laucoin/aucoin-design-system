@@ -35,6 +35,8 @@ interface AdsTerms {
 	breadcrumb: string;
 	pageNumber: (page: string) => string;
 	resultsSummary: (first: string, last: string, total: string) => string;
+	previousTabs: string;
+	nextTabs: string;
 }
 
 type TermParameters<Term> = Term extends (...parameters: infer Parameters) => string ? Parameters : [];
@@ -82,6 +84,8 @@ const adsFrench: AdsTerms & Partial<Translation> = {
 	breadcrumb: "Fil d'Ariane",
 	pageNumber: (page) => `Page ${page}`,
 	resultsSummary: (first, last, total) => `Résultats ${first} à ${last} sur ${total}`,
+	previousTabs: "Voir les onglets précédents",
+	nextTabs: "Voir les onglets suivants",
 };
 
 /** Termes propres aux `ads-*`, en anglais, ou qui remplacent celui de Web Awesome. */
@@ -119,6 +123,8 @@ const adsEnglish: AdsTerms & Partial<Translation> = {
 	breadcrumb: "Breadcrumb",
 	pageNumber: (page) => `Page ${page}`,
 	resultsSummary: (first, last, total) => `Results ${first} to ${last} of ${total}`,
+	previousTabs: "Show previous tabs",
+	nextTabs: "Show next tabs",
 };
 
 const frenchTranslation: AdsTranslation = { ...french, ...adsFrench };
