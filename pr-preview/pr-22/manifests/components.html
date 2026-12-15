@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">3 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -639,10 +639,91 @@
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Documentation/Décisions (ADR)</h2>
+      <div class="badges">
+        
+        <label for="doc-0-documentation-d-cisions-adr-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./src/docs/adr.mdx">documentation-décisions-adr--docs · ./src/docs/adr.mdx</div>
+    <div>export const decisions = Object.entries( import.meta.glob(&quot;../../docs/adr/[0-9]*.md&quot;, ), )...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-0-documentation-d-cisions-adr-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Markdown, Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+
+import { withGitHubLinks } from &quot;./github-links.ts&quot;;
+
+export const decisions = Object.entries(
+	import.meta.glob(&quot;../../docs/adr/[0-9]*.md&quot;, { query: &quot;?raw&quot;, import: &quot;default&quot;, eager: true }),
+)
+	.sort(([first], [second]) =&gt; first.localeCompare(second))
+	.map(([path, markdown]) =&gt; ({ path, markdown: withGitHubLinks(markdown, &quot;docs/adr&quot;) }));
+
+&lt;Meta title=&quot;Documentation/Décisions (ADR)&quot; /&gt;
+
+{decisions.map(({ path, markdown }) =&gt; ( &lt;Markdown key={path}&gt;{markdown}&lt;/Markdown&gt; ))}
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Documentation/README</h2>
+      <div class="badges">
+        
+        <label for="doc-1-documentation-readme-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./src/docs/readme.mdx">documentation-readme--docs · ./src/docs/readme.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-1-documentation-readme-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Markdown, Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+
+import readme from &quot;../../README.md?raw&quot;;
+import { withGitHubLinks } from &quot;./github-links.ts&quot;;
+
+&lt;Meta title=&quot;Documentation/README&quot; /&gt;
+
+&lt;Markdown&gt;{withGitHubLinks(readme, &quot;&quot;)}&lt;/Markdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> Introduction</h2>
       <div class="badges">
         
-        <label for="doc-0-introduction-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-2-introduction-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/introduction.mdx">introduction--docs · ./src/introduction.mdx</div>
@@ -651,7 +732,7 @@
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-0-introduction-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-2-introduction-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -684,10 +765,10 @@ application avec `data-theme` et `lang` sur `&lt;html&gt;`.
 Ce Storybook existe pour `main`, pour chacune des 5 dernières versions publiées et pour chaque pull request ouverte : la
 [liste des versions en ligne](https://laucoin.github.io/aucoin-design-system/versions/) mène à chacun.
 
-## Décisions
+## Documentation
 
-Les choix d&#39;architecture et leurs raisons sont dans les
-[ADR du dépôt](https://github.com/laucoin/aucoin-design-system/tree/main/docs/adr).
+Le **README** (installer, contribuer) et les **décisions d&#39;architecture (ADR)** sont dans la section « Documentation »
+de ce Storybook.
 </code></pre>
           </div>
         </div>
