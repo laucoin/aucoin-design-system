@@ -76,9 +76,11 @@ export const navItemStyles = css`
 	/* Le trait et le gras marquent la rubrique courante sans la couleur */
 	.item[aria-current]::before {
 		position: absolute;
-		inset-block: var(--wa-space-xs);
-		inset-inline-start: var(--wa-space-2xs);
-		border-inline-start: var(--wa-border-width-m) solid currentColor;
+		inset: var(--wa-space-2xs);
+		border: 0 solid currentColor;
+		border-inline-start-width: var(--ads-nav-side-mark, var(--wa-border-width-m));
+		border-block-end-width: var(--ads-nav-bottom-mark, 0);
+		pointer-events: none;
 		content: "";
 	}
 

@@ -42,6 +42,7 @@ export { AdsBreadcrumb } from "./components/breadcrumb/breadcrumb.js";
 export { AdsBreadcrumbItem } from "./components/breadcrumb-item/breadcrumb-item.js";
 export { AdsNavGroup } from "./components/nav-group/nav-group.js";
 export { AdsNavItem } from "./components/nav-item/nav-item.js";
+export { AdsNavbar } from "./components/navbar/navbar.js";
 export { AdsPagination } from "./components/pagination/pagination.js";
 export { AdsSidebar } from "./components/sidebar/sidebar.js";
 export { AdsTab } from "./components/tab/tab.js";

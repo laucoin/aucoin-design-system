@@ -136,6 +136,7 @@ function contrast(first: string, second: string): number {
 const surface = "--wa-color-surface-default";
 const textPairs: [string, string][] = [
 	["--wa-color-text-normal", surface],
+	["--wa-color-text-normal", "--wa-color-surface-lowered"],
 	["--wa-color-text-quiet", surface],
 	["--wa-color-text-quiet", "--wa-color-surface-lowered"],
 	["--wa-color-text-link", surface],
