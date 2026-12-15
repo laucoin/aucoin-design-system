@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{C as t,_ as n,u as r}from"./chunk.NX2QTWKA-nlOx-bTw.js";import{b as i,d as a,g as o,i as s,l as c,m as l,o as u,t as d,u as f,v as p,y as m}from"./chunk.GLCHG5AS-BklCnkIs.js";import{n as h,t as g}from"./chunk.GWSUX3V5-vJHu_zbp.js";import{a as _,c as v,i as y,n as b,o as x,r as S,s as C,t as w}from"./chunk.G5ZZIGWB-BCDc5G16.js";import{n as T,t as E}from"./chunk.QZIJJDLY-CNepc1Ly.js";import{n as D,t as O}from"./class-map-Cc-y_0Zs.js";import{a as k,i as A,n as j,t as M}from"./form-field-RG28-t6h.js";import{n as N,t as P}from"./chunk.KNJT7KBU-J-SWa1wW.js";var F;function I(){return(I=e((()=>{r(),F=t`
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{C as t,_ as n,u as r}from"./chunk.NX2QTWKA-nlOx-bTw.js";import{b as i,d as a,g as o,i as s,l as c,m as l,o as u,t as d,u as f,v as p,y as m}from"./chunk.GLCHG5AS-BklCnkIs.js";import{n as h,t as g}from"./chunk.GWSUX3V5-vJHu_zbp.js";import{a as _,c as v,i as y,n as b,o as x,r as S,s as C,t as w}from"./chunk.G5ZZIGWB-BCDc5G16.js";import{n as T,t as E}from"./chunk.QZIJJDLY-CNepc1Ly.js";import{n as D,t as O}from"./class-map-Cc-y_0Zs.js";import{a as k,i as A,n as j,t as M}from"./form-field-BOna9ZX7.js";import{n as N,t as P}from"./chunk.KNJT7KBU-J-SWa1wW.js";var F;function I(){return(I=e((()=>{r(),F=t`
   :host {
     --checked-icon-color: var(--wa-form-control-activated-color);
     --checked-icon-scale: 0.7;
@@ -285,10 +285,11 @@ import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{C as t,_ as n,u as r}f
 				}
 
 				:host([appearance="button"]:state(disabled):state(checked)) {
-					border-style: double;
+					background-color: GrayText;
+					color: Canvas;
 				}
 			}
-		`];connectedCallback(){super.connectedCallback(),this.updateGroup()}updated(e){super.updated(e),(e.has(`disabled`)||e.has(`value`))&&this.updateGroup()}updateGroup(){this.closest(`ads-radio-group`)?.syncRadioElements()}formDisabledCallback(){}handleSizeChange(){}},customElements.define(`ads-radio`,V)})))()}var U;function W(){return(W=e((()=>{r(),U=t`
+		`];connectedCallback(){super.connectedCallback(),this.updateGroup()}updated(e){super.updated(e),(e.has(`disabled`)||e.has(`value`))&&this.updateGroup()}updateGroup(){let e=this.closest(`ads-radio-group`);e?.matches(`:defined`)&&e.syncRadioElements()}formDisabledCallback(){}handleSizeChange(){}},customElements.define(`ads-radio`,V)})))()}var U;function W(){return(W=e((()=>{r(),U=t`
   .form-control {
     position: relative;
     border: none;

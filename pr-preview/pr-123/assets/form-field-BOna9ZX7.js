@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{i as t,r as n}from"./iframe-BFhit7DW.js";import{C as r,_ as i,p as a,u as o}from"./chunk.NX2QTWKA-nlOx-bTw.js";import{t as s}from"./field-error-CHwK498m.js";var c,l;function u(){return(u=e((()=>{o(),c=r`
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{i as t,r as n}from"./iframe-CBkQysOB.js";import{C as r,_ as i,p as a,u as o}from"./chunk.NX2QTWKA-nlOx-bTw.js";import{t as s}from"./field-error-BeRLaKrQ.js";var c,l;function u(){return(u=e((()=>{o(),c=r`
 	:host {
 		/* Un lecteur d'écran annonce déjà « obligatoire », sans lire « étoile » dans le libellé */
 		--wa-form-control-required-content: "*" / "";
