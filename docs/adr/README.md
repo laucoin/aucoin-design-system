@@ -12,3 +12,4 @@ Une décision et son pourquoi par fichier. Une décision remplacée reste, avec 
 | [ADR-006](006-theme-web-awesome.md)        | Thème Web Awesome alimenté par les jetons                   |
 | [ADR-007](007-edition-web-awesome.md)      | Édition gratuite de Web Awesome, épinglée en version exacte |
 | [ADR-008](008-contrat-des-champs.md)       | Contrat commun des champs de formulaire                     |
+| [ADR-009](009-navigation-et-routeur.md)    | Événement `ads-navigate`, pour laisser l'application router |
