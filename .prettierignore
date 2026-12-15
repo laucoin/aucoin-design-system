@@ -2,3 +2,4 @@ pnpm-lock.yaml
 custom-elements.json
 storybook-static/
 site/
+dist/
