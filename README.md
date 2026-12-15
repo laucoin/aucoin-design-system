@@ -13,13 +13,15 @@ visuelles viennent d'[aucoin-design-tokens](https://github.com/laucoin/aucoin-de
 Le catalogue cible est décrit dans l'[ADR-003](docs/adr/003-catalogue.md) et livré epic par epic. Aucun composant
 n'existe encore.
 
-| Dossier     | Contenu                                        |
-| ----------- | ---------------------------------------------- |
-| `docs/adr/` | [Décisions d'architecture](docs/adr/README.md) |
-| `.claude/`  | Agents, skills et permissions de l'IA          |
-| `.github/`  | Gabarits d'issues et de PR, CI, Dependabot     |
+| Dossier     | Contenu                                            |
+| ----------- | -------------------------------------------------- |
+| `docs/adr/` | [Décisions d'architecture](docs/adr/README.md)     |
+| `.claude/`  | Agents, grille de relecture et permissions de l'IA |
+| `.github/`  | Gabarits d'issues et de PR, CI, Dependabot         |
 
-Instructions pour les agents IA, en anglais : [CLAUDE.md](CLAUDE.md).
+Instructions pour les agents IA, en anglais : [CLAUDE.md](CLAUDE.md). Elles s'appuient en partie sur la configuration
+globale de [Ponos](https://github.com/laucoin/Ponos), dépôt privé : format de réponse, rédaction des issues et des ADR,
+livraison, relecture. Ce dépôt ne garde que ce qui lui est propre.
 
 ## Comment l'utiliser ? ⚙️
 
