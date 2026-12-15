@@ -1,7 +1,18 @@
 /* L'aperçu des composants suit le mode choisi ; le texte des pages Docs garde le thème de Storybook */
 body,
-.docs-story {
+.docs-story,
+.docs-example {
 	background: var(--color-background-default);
 	color: var(--color-text-primary);
 	font: var(--text-body);
+}
+
+/* Exemple vivant dans une page Documentation, hors des blocs Canvas */
+.docs-example {
+	display: flex;
+	gap: var(--space-4);
+	align-items: center;
+	padding: var(--space-4);
+	border: 1px solid var(--color-border-default);
+	border-radius: var(--radius-medium);
 }
