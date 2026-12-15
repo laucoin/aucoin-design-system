@@ -15,7 +15,7 @@ function stopEvent(event: Event): void {
  *
  * @element ads-icon
  *
- * @fires {Event} ads-error - L'icône est introuvable : rien n'est dessiné.
+ * @fires {undefined} ads-error - L'icône est introuvable : rien n'est dessiné.
  */
 export class AdsIcon extends LitElement {
 	static override properties = {
@@ -65,7 +65,7 @@ export class AdsIcon extends LitElement {
 
 	private readonly signalError = (event: Event): void => {
 		event.stopPropagation();
-		this.dispatchEvent(new Event("ads-error"));
+		this.dispatchEvent(new CustomEvent("ads-error"));
 	};
 }
 
