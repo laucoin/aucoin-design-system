@@ -70,6 +70,8 @@ const preview: Preview = {
 	parameters: {
 		backgrounds: { disabled: true },
 		docs: { toc: true },
+		// Toute violation axe fait échouer le test de la story
+		a11y: { test: "error" },
 	},
 	tags: ["autodocs"],
 };
