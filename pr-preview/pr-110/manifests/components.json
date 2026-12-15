@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "components": {
+    "composants-ads-badge": {
+      "id": "composants-ads-badge",
+      "name": "ads-badge",
+      "description": "Étiquette courte qui donne l'état ou le nombre d'un élément, sans action. Son texte dit l'état : la couleur ne fait que\nl'appuyer. Pour une étiquette à retirer, prenez `ads-tag`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-badge.json#/components/composants-ads-badge"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-badge.json#/components/composants-ads-badge"
+      }
+    },
+    "composants-ads-tag": {
+      "id": "composants-ads-tag",
+      "name": "ads-tag",
+      "description": "Étiquette qui range un élément dans une catégorie ou rappelle un choix. Avec `removable`, sa croix demande à\nl'application de la retirer : l'étiquette ne disparaît jamais seule, et l'application choisit où va alors le focus. Pour un état ou un nombre, prenez `ads-badge`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-tag.json#/components/composants-ads-tag"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-tag.json#/components/composants-ads-tag"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "custom-elements-manifest",
+    "durationMs": 0
+  }
+}
