@@ -14,3 +14,4 @@ export { AdsIconButton } from "./components/icon-button/icon-button.js";
 export { AdsIcon, type AdsIconVariant } from "./components/icon/icon.js";
 export { AdsSpinner } from "./components/spinner/spinner.js";
 export { AdsTooltip, type AdsTooltipPlacement } from "./components/tooltip/tooltip.js";
+export { AdsBadge, type AdsBadgeAppearance, type AdsBadgeVariant } from "./components/badge/badge.js";
