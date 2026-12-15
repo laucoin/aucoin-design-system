@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t}from"./iframe-D0AU63sZ.js";import{C as n,_ as r,d as i,u as a}from"./chunk.NX2QTWKA-nlOx-bTw.js";import{t as o}from"./icon-D7v4iX5E.js";function s(e){return c[e]??`circle-info`}var c;function l(){return(l=e((()=>{c={success:`circle-check`,warning:`triangle-exclamation`,danger:`circle-xmark`}})))()}var u;function d(){return(d=e((()=>{o(),a(),t(),l(),u=class extends i{static styles=n`
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t}from"./iframe-Doi5v_UA.js";import{C as n,_ as r,d as i,u as a}from"./chunk.NX2QTWKA-nlOx-bTw.js";import{t as o}from"./icon-D7v4iX5E.js";function s(e){return c[e]??`circle-info`}var c;function l(){return(l=e((()=>{c={success:`circle-check`,warning:`triangle-exclamation`,danger:`circle-xmark`}})))()}var u;function d(){return(d=e((()=>{o(),a(),t(),l(),u=class extends i{static styles=n`
 		:host {
 			display: block;
 			color: var(--wa-color-danger-on-quiet);
