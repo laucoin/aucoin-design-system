@@ -119,6 +119,13 @@ Planned blocking checks, each added by its own story: Vitest in a browser, axe i
 ## Setup
 
 - Node through NVM (`.nvmrc`), pnpm installed globally (it then follows `packageManager`).
+- `@laucoin/*` packages come from GitHub Packages: the repository `.npmrc` maps the scope, with no credential (pnpm
+  ignores credentials of a repository `.npmrc`). Authentication: `//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}`
+  in the user's `~/.npmrc`, then `NODE_AUTH_TOKEN=$(gh auth token) pnpm install` with a `read:packages` scope; in CI,
+  `setup-node` with the workflow's `GITHUB_TOKEN`. Dependabot reads them with the `DEPENDABOT_PACKAGES_TOKEN` Dependabot
+  secret, a classic PAT with `read:packages` set by the owner; without it, every npm update fails.
+- pnpm refuses any version published less than a day ago. Only `@laucoin/*`, published by our own CI, is exempt
+  (`pnpm-workspace.yaml`); never add another exemption, even one pnpm writes by itself: pin an older version instead.
 - Line length: 120 everywhere, set once in `.editorconfig` and mirrored by Prettier (`proseWrap: always` for Markdown);
   only tables may exceed it. Tabs, except YAML whose specification forbids them.
 - Formatted by Prettier: `pnpm format`; the `pre-commit` hook checks the staged content of each file.
