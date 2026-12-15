@@ -1,0 +1,20 @@
+{
+  "v": 1,
+  "components": {
+    "composants-ads-icon": {
+      "id": "composants-ads-icon",
+      "name": "ads-icon",
+      "description": "Pictogramme Font Awesome Free, servi par l'application. Il prend la couleur et la taille du texte qui l'entoure.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-icon.json#/components/composants-ads-icon"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-icon.json#/components/composants-ads-icon"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "custom-elements-manifest",
+    "durationMs": 0
+  }
+}
