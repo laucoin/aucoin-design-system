@@ -18,6 +18,7 @@ export { AdsBadge, type AdsBadgeAppearance, type AdsBadgeVariant } from "./compo
 export { AdsCallout, type AdsCalloutVariant } from "./components/callout/callout.js";
 export { AdsDialog, type AdsDialogCloseSource } from "./components/dialog/dialog.js";
 export { AdsDrawer, type AdsDrawerCloseSource, type AdsDrawerPlacement } from "./components/drawer/drawer.js";
+export { AdsPopover, type AdsPopoverPlacement } from "./components/popover/popover.js";
 export { AdsProgressBar, type AdsProgressBarVariant } from "./components/progress-bar/progress-bar.js";
 export { AdsSkeleton, type AdsSkeletonShape } from "./components/skeleton/skeleton.js";
 export { AdsToast, type AdsToastPlacement } from "./components/toast/toast.js";
