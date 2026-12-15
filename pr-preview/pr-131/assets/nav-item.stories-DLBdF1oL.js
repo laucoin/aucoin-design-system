@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{C as t,g as n,k as r,y as i}from"./chunk.NX2QTWKA-C_jTHK8c.js";import{a,b as o,d as s,i as c,n as l,p as u,y as d}from"./chunk.GLCHG5AS-DUxyHOYA.js";import{t as f}from"./icon-Bc-SAHtM.js";import{t as p}from"./nav-item-ChbPW49O.js";import{n as m,t as h}from"./chunk.XNTP7DEQ-DAdsZpCz.js";var g;function _(){return(_=e((()=>{n(),g=r`
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{C as t,g as n,k as r,y as i}from"./chunk.NX2QTWKA-C_jTHK8c.js";import{a,b as o,d as s,i as c,n as l,p as u,y as d}from"./chunk.GLCHG5AS-DUxyHOYA.js";import{t as f}from"./icon-Bc-SAHtM.js";import{t as p}from"./nav-item-CIGnZ8qb.js";import{n as m,t as h}from"./chunk.XNTP7DEQ-DAdsZpCz.js";var g;function _(){return(_=e((()=>{n(),g=r`
   :host {
     --pulse-color: var(--wa-color-fill-loud, var(--wa-color-brand-fill-loud));
 

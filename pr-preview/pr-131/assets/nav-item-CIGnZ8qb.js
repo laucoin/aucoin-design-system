@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t}from"./iframe-DZxXnaxB.js";import{C as n,_ as r,c as i,g as a,k as o,o as s,y as c}from"./chunk.NX2QTWKA-C_jTHK8c.js";import{i as l}from"./chunk.GLCHG5AS-DUxyHOYA.js";import{n as u,r as d,t as f}from"./link-BZJPt56N.js";import{i as p,n as m,r as h,t as g}from"./chunk.YCAMRFQL-CouYjh8Y.js";function _(){return(_=e((()=>{g(),p(),m(),h(),s(),i(),l()})))()}var v;function y(){return(y=e((()=>{a(),v=o`
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t}from"./iframe-CJusnXcB.js";import{C as n,_ as r,c as i,g as a,k as o,o as s,y as c}from"./chunk.NX2QTWKA-C_jTHK8c.js";import{i as l}from"./chunk.GLCHG5AS-DUxyHOYA.js";import{n as u,r as d,t as f}from"./link-CofLteQ3.js";import{i as p,n as m,r as h,t as g}from"./chunk.YCAMRFQL-CouYjh8Y.js";function _(){return(_=e((()=>{g(),p(),m(),h(),s(),i(),l()})))()}var v;function y(){return(y=e((()=>{a(),v=o`
 	:host {
 		display: block;
 		min-inline-size: 0;
