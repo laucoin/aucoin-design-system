@@ -1,0 +1,42 @@
+{
+  "v": 1,
+  "components": {
+    "composants-ads-breadcrumb-item": {
+      "id": "composants-ads-breadcrumb-item",
+      "name": "ads-breadcrumb-item",
+      "description": "Niveau d'un `ads-breadcrumb`. Il ne s'utilise pas hors d'un fil d'Ariane.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-breadcrumb-item.json#/components/composants-ads-breadcrumb-item"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-breadcrumb-item.json#/components/composants-ads-breadcrumb-item"
+      }
+    },
+    "composants-ads-breadcrumb": {
+      "id": "composants-ads-breadcrumb",
+      "name": "ads-breadcrumb",
+      "description": "Chemin de la page dans l'application, du plus général au plus précis, pour se repérer et remonter. Ses niveaux sont des\n`ads-breadcrumb-item` ; le dernier, la page affichée, porte `current` et peut se passer de lien.\n\nUn seul fil d'Ariane par page, avant son titre. Trop long, il passe à la ligne.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-breadcrumb.json#/components/composants-ads-breadcrumb"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-breadcrumb.json#/components/composants-ads-breadcrumb"
+      }
+    },
+    "composants-ads-pagination": {
+      "id": "composants-ads-pagination",
+      "name": "ads-pagination",
+      "description": "Pages d'une longue liste de résultats, que l'application charge une par une.\n\nLe composant change de page et l'annonce ; l'application charge les résultats quand `ads-page-change` est émis, et met\n`disabled` pendant la requête pour éviter un second clic. Sans résultat (`total=\"0\"`), rien ne s'affiche : c'est à\nl'application de le dire, avec `ads-empty-state` par exemple.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-pagination.json#/components/composants-ads-pagination"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-pagination.json#/components/composants-ads-pagination"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "custom-elements-manifest",
+    "durationMs": 0
+  }
+}
