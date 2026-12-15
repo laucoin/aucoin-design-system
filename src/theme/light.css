@@ -1,0 +1,10 @@
+/* Mode clair du thème Web Awesome d'Aucoin (ADR-006), avec css/tokens.css des jetons */
+:root {
+	color-scheme: light;
+	--wa-color-scheme: light;
+	--wa-color-shadow: var(--color-translucent-slate-900-12);
+
+	/* Survol et appui : formules de Web Awesome, redéclarées ici pour suivre la surface d'un conteneur */
+	--wa-color-mix-hover: oklch(from currentColor calc(1 - l) c h) 10%;
+	--wa-color-mix-active: var(--wa-color-surface-default) 10%;
+}

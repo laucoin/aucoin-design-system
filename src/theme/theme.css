@@ -1,0 +1,163 @@
+/*
+ * Thème Web Awesome d'Aucoin : chaque --wa-* lit un jeton de @laucoin/aucoin-design-tokens (ADR-006).
+ * À charger après css/tokens.css et css/dark.css des jetons, avec light.css et dark.css.
+ * Les couleurs sont déclarées aussi sur [data-theme] : un conteneur en sombre recalcule ses --wa-* à partir de ses
+ * propres jetons, au lieu d'hériter des valeurs claires déjà calculées sur :root.
+ */
+
+:root,
+[data-theme] {
+	/* Surfaces et texte */
+	--wa-color-surface-raised: var(--color-background-default);
+	--wa-color-surface-default: var(--color-background-default);
+	--wa-color-surface-lowered: var(--color-background-panel);
+	--wa-color-surface-border: var(--color-border-default);
+
+	--wa-color-text-normal: var(--color-text-primary);
+	--wa-color-text-quiet: var(--color-text-secondary);
+	--wa-color-text-link: var(--color-role-teal-on-surface);
+
+	--wa-color-overlay-modal: var(--color-translucent-black-50);
+	--wa-color-overlay-media: var(--color-translucent-black-60);
+	--wa-color-overlay-inline: var(--color-translucent-slate-900-12);
+
+	--wa-color-focus: var(--focus-ring-color);
+	--wa-focus-ring: var(--wa-focus-ring-style) var(--wa-focus-ring-width) var(--wa-color-focus);
+
+	/* Marque : la couleur du logiciel, sarcelle par défaut ; jamais la framboise, qui reste une pointe */
+	--wa-color-brand-fill-quiet: var(--color-role-teal-surface);
+	--wa-color-brand-fill-normal: var(--color-role-teal-surface);
+	--wa-color-brand-fill-loud: var(--color-role-teal-fill);
+	--wa-color-brand-border-quiet: var(--color-role-teal-border);
+	--wa-color-brand-border-normal: var(--color-role-teal-border);
+	--wa-color-brand-border-loud: var(--color-role-teal-border);
+	--wa-color-brand-on-quiet: var(--color-role-teal-on-surface);
+	--wa-color-brand-on-normal: var(--color-role-teal-on-surface);
+	--wa-color-brand-on-loud: var(--color-role-on-fill);
+
+	--wa-color-success-fill-quiet: var(--color-feedback-success-surface);
+	--wa-color-success-fill-normal: var(--color-feedback-success-surface);
+	--wa-color-success-fill-loud: var(--color-feedback-success);
+	--wa-color-success-border-quiet: var(--color-feedback-success-border);
+	--wa-color-success-border-normal: var(--color-feedback-success-border);
+	--wa-color-success-border-loud: var(--color-feedback-success-border);
+	--wa-color-success-on-quiet: var(--color-feedback-on-success-surface);
+	--wa-color-success-on-normal: var(--color-feedback-on-success-surface);
+	--wa-color-success-on-loud: var(--color-feedback-on-success);
+
+	--wa-color-warning-fill-quiet: var(--color-feedback-warning-surface);
+	--wa-color-warning-fill-normal: var(--color-feedback-warning-surface);
+	--wa-color-warning-fill-loud: var(--color-feedback-warning);
+	--wa-color-warning-border-quiet: var(--color-feedback-warning-border);
+	--wa-color-warning-border-normal: var(--color-feedback-warning-border);
+	--wa-color-warning-border-loud: var(--color-feedback-warning-border);
+	--wa-color-warning-on-quiet: var(--color-feedback-on-warning-surface);
+	--wa-color-warning-on-normal: var(--color-feedback-on-warning-surface);
+	--wa-color-warning-on-loud: var(--color-feedback-on-warning);
+
+	--wa-color-danger-fill-quiet: var(--color-feedback-error-surface);
+	--wa-color-danger-fill-normal: var(--color-feedback-error-surface);
+	--wa-color-danger-fill-loud: var(--color-feedback-error);
+	--wa-color-danger-border-quiet: var(--color-feedback-error-border);
+	--wa-color-danger-border-normal: var(--color-feedback-error-border);
+	--wa-color-danger-border-loud: var(--color-feedback-error-border);
+	--wa-color-danger-on-quiet: var(--color-feedback-on-error-surface);
+	--wa-color-danger-on-normal: var(--color-feedback-on-error-surface);
+	--wa-color-danger-on-loud: var(--color-feedback-on-error);
+
+	--wa-color-neutral-fill-quiet: var(--color-background-panel);
+	--wa-color-neutral-fill-normal: var(--color-background-panel);
+	--wa-color-neutral-fill-loud: var(--color-inverse-surface);
+	--wa-color-neutral-border-quiet: var(--color-border-default);
+	--wa-color-neutral-border-normal: var(--color-border-default);
+	--wa-color-neutral-border-loud: var(--color-border-step);
+	--wa-color-neutral-on-quiet: var(--color-text-primary);
+	--wa-color-neutral-on-normal: var(--color-text-primary);
+	--wa-color-neutral-on-loud: var(--color-inverse-text);
+
+	--wa-form-control-background-color: var(--color-background-default);
+	--wa-form-control-border-color: var(--color-border-step);
+	--wa-form-control-activated-color: var(--color-role-teal-fill);
+	--wa-form-control-label-color: var(--color-text-primary);
+	--wa-form-control-value-color: var(--color-text-primary);
+	--wa-form-control-hint-color: var(--color-text-secondary);
+	--wa-form-control-placeholder-color: var(--color-text-secondary);
+
+	--wa-tooltip-background-color: var(--color-inverse-surface);
+	--wa-tooltip-content-color: var(--color-inverse-text);
+
+	--wa-shadow-s: var(--shadow-small);
+	--wa-shadow-m: var(--shadow-medium);
+	--wa-shadow-l: var(--shadow-large);
+
+	color: var(--color-text-primary);
+}
+
+:root {
+	/* Polices */
+	--wa-font-family-body: var(--font-family-text);
+	--wa-font-family-heading: var(--font-family-display);
+	--wa-font-family-longform: var(--font-family-text);
+
+	/* La charte ne descend jamais sous x-small : les petites tailles de Web Awesome s'y arrêtent */
+	--wa-font-size-3xs: var(--font-size-x-small);
+	--wa-font-size-2xs: var(--font-size-x-small);
+	--wa-font-size-xs: var(--font-size-x-small);
+	--wa-font-size-s: var(--font-size-small);
+	--wa-font-size-m: var(--font-size-medium);
+	--wa-font-size-l: var(--font-size-large);
+	--wa-font-size-xl: var(--font-size-x-large);
+	--wa-font-size-2xl: var(--font-size-xx-large);
+	--wa-font-size-3xl: var(--font-size-xx-large);
+	--wa-font-size-4xl: var(--font-size-xx-large);
+	--wa-font-size-5xl: var(--font-size-xx-large);
+
+	/* Les polices d'Aucoin n'ont que le normal, le gras et l'extra-gras */
+	--wa-font-weight-light: var(--font-weight-regular);
+	--wa-font-weight-normal: var(--font-weight-regular);
+	--wa-font-weight-semibold: var(--font-weight-bold);
+	--wa-font-weight-bold: var(--font-weight-bold);
+
+	--wa-line-height-condensed: var(--font-line-height-tight);
+	--wa-line-height-normal: var(--font-line-height-normal);
+	--wa-line-height-expanded: var(--font-line-height-normal);
+
+	/* Espacements : seuls ceux qui ont un jeton */
+	--wa-space-2xs: var(--space-1);
+	--wa-space-xs: var(--space-2);
+	--wa-space-s: var(--space-3);
+	--wa-space-m: var(--space-4);
+	--wa-space-l: var(--space-6);
+	--wa-space-xl: var(--space-8);
+	--wa-space-3xl: var(--space-12);
+
+	/* Bordures et arrondis */
+	--wa-border-width-s: var(--border-width-default);
+	--wa-border-width-m: var(--border-width-strong);
+
+	--wa-border-radius-s: var(--radius-small);
+	--wa-border-radius-m: var(--radius-medium);
+	--wa-border-radius-l: var(--radius-large);
+	--wa-border-radius-pill: var(--radius-full);
+
+	/* Focus */
+	--wa-focus-ring-width: var(--focus-ring-width);
+	--wa-focus-ring-offset: var(--focus-ring-offset);
+
+	/* Durées */
+	--wa-transition-easing: var(--motion-easing-standard);
+	--wa-transition-fast: var(--motion-duration-quick);
+	--wa-transition-normal: var(--motion-duration-quick);
+	--wa-transition-slow: var(--motion-duration-moderate);
+
+	font-family: var(--font-family-text);
+}
+
+/* Mouvement réduit demandé : les éléments changent d'état sans transition (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--wa-transition-fast: 0s;
+		--wa-transition-normal: 0s;
+		--wa-transition-slow: 0s;
+	}
+}

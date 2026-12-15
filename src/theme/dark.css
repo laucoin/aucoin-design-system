@@ -1,0 +1,10 @@
+/* Mode sombre du thème Web Awesome d'Aucoin (ADR-006), avec css/dark.css des jetons, sur la page ou un conteneur */
+[data-theme="dark"] {
+	color-scheme: dark;
+	--wa-color-scheme: dark;
+	--wa-color-shadow: var(--color-translucent-black-40);
+
+	/* Survol et appui : formules de Web Awesome, redéclarées ici pour suivre la surface d'un conteneur */
+	--wa-color-mix-hover: oklch(from currentColor calc(1 - l) c h) 20%;
+	--wa-color-mix-active: var(--wa-color-surface-default) 20%;
+}
