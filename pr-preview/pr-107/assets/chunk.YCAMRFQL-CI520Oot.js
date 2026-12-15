@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{c as t,l as n}from"./iframe-Bc_amcg3.js";import{c as r,h as i,t as a}from"./lit-C-yi4tJF.js";import{a as o,c as s,f as c,i as l,m as u,p as d,r as f,t as p,u as m}from"./chunk.AOKMSJXD-eeYQWnWh.js";import{a as h}from"./chunk.GLCHG5AS-lTGiVn-q.js";import{n as g,t as _}from"./class-map-BKyJsXrQ.js";import{a as v,c as y,d as b,f as x,l as S,n as C,o as w,s as T,u as E}from"./chunk.JATN5J6W-CEhVNYMG.js";var ee;function D(){return(D=e((()=>{a(),ee=i`
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{c as t,l as n}from"./iframe-DnsvIx2C.js";import{c as r,h as i,t as a}from"./lit-C-yi4tJF.js";import{a as o,c as s,f as c,i as l,m as u,p as d,r as f,t as p,u as m}from"./chunk.AOKMSJXD-eeYQWnWh.js";import{a as h}from"./chunk.GLCHG5AS-Chk9fKnv.js";import{n as g,t as _}from"./class-map-BKyJsXrQ.js";import{a as v,c as y,d as b,f as x,l as S,n as C,o as w,s as T,u as E}from"./chunk.JATN5J6W-CEhVNYMG.js";var ee;function D(){return(D=e((()=>{a(),ee=i`
   :host {
     --max-width: 30ch;
 
