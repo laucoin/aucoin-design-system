@@ -3,15 +3,10 @@ import "@awesome.me/webawesome/dist/components/icon/icon.js";
 import { css, html, LitElement, nothing, type PropertyValues } from "lit";
 
 import "../../icons.js";
+import { variantIcon } from "../../variant-icons.js";
 
 /** Sens du message. */
 export type AdsCalloutVariant = "neutral" | "brand" | "success" | "warning" | "danger";
-
-const defaultIcons: Record<string, string> = {
-	success: "circle-check",
-	warning: "triangle-exclamation",
-	danger: "circle-xmark",
-};
 
 function stopEvent(event: Event): void {
 	event.stopPropagation();
@@ -130,7 +125,7 @@ export class AdsCallout extends LitElement {
 	}
 
 	private renderIcon() {
-		const name = this.icon || (defaultIcons[this.variant] ?? "circle-info");
+		const name = this.icon || variantIcon(this.variant);
 		return html`<slot name="icon" slot="icon"
 			><wa-icon
 				family="classic"

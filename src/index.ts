@@ -18,4 +18,5 @@ export { AdsBadge, type AdsBadgeAppearance, type AdsBadgeVariant } from "./compo
 export { AdsCallout, type AdsCalloutVariant } from "./components/callout/callout.js";
 export { AdsProgressBar, type AdsProgressBarVariant } from "./components/progress-bar/progress-bar.js";
 export { AdsSkeleton, type AdsSkeletonShape } from "./components/skeleton/skeleton.js";
+export { AdsToastItem, type AdsToastItemVariant } from "./components/toast-item/toast-item.js";
 export { AdsTag, type AdsTagAppearance, type AdsTagSize, type AdsTagVariant } from "./components/tag/tag.js";

@@ -68,4 +68,10 @@ export class AdsLocalizeController extends LocalizeController {
 	adsTerm(key: keyof AdsTerms): string {
 		return this.term(key as keyof Translation);
 	}
+
+	/** Langue d'un libellé : celui donné par l'application est dans la langue de la page, même non traduite. */
+	labelLang(ownLabel: string | undefined): string {
+		const pageLanguage = this.host.lang || document.documentElement.lang;
+		return ownLabel && pageLanguage ? pageLanguage : this.lang();
+	}
 }

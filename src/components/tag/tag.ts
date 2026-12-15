@@ -153,10 +153,7 @@ export class AdsTag extends LitElement {
 	private renderCross() {
 		const ownLabel = this.removeLabel ?? "";
 		const label = ownLabel || `${this.localize.term("remove")} ${this.textContent.trim()}`;
-		// Un nom donné par l'application est dans la langue de la page, même non traduite
-		const pageLanguage = this.lang || document.documentElement.lang;
-		const lang = (ownLabel && pageLanguage) || this.localize.lang();
-		return html`<wa-button appearance="plain" lang=${lang} @click=${this.emitRemove}
+		return html`<wa-button appearance="plain" lang=${this.localize.labelLang(ownLabel)} @click=${this.emitRemove}
 			><wa-icon library="system" name="xmark" label=${label} @wa-load=${stopEvent} @wa-error=${stopEvent}></wa-icon
 		></wa-button>`;
 	}
