@@ -818,7 +818,7 @@ export type AdsInputAttributes = {
   &#39;password-toggle&#39;?: boolean; // property: passwordToggle
   /**
    * Met la saisie en forme : `9` un chiffre, `a` une lettre, `*` une lettre ou un chiffre ; tout autre caractère est un
-   * séparateur, ajouté seul et envoyé avec la valeur, et ne peut pas être `9`, `a` ou `*`. Une valeur incomplète est invalide. Exemple : `99 99 99 99 99`.
+   * séparateur, ajouté seul et envoyé avec la valeur, et ne peut pas être `9`, `a` ou `*`. Un préfixe se tape en entier ou pas du tout. Une valeur incomplète est invalide. Exemple : `99 99 99 99 99`.
    */
   mask?: string = &quot;&quot;;
   /** Nombre minimal de caractères. */
