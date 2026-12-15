@@ -104,3 +104,5 @@ export { AdsDurationPicker } from "./components/duration-picker/duration-picker.
 export { AdsTimeline, type AdsTimelineRange, type AdsTimelineVariant } from "./components/timeline/timeline.js";
 export { AdsTree } from "./components/tree/tree.js";
 export { AdsTreeItem, type AdsTreeSelection } from "./components/tree-item/tree-item.js";
+export { AdsCarousel } from "./components/carousel/carousel.js";
+export { AdsCarouselItem } from "./components/carousel-item/carousel-item.js";
