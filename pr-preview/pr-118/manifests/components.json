@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "components": {
+    "composants-ads-field-error": {
+      "id": "composants-ads-field-error",
+      "name": "ads-field-error",
+      "description": "Message d'erreur d'un formulaire : une règle qui lie plusieurs champs, une liste incomplète. Un lecteur d'écran le lit\nquand il apparaît ; vide, il ne s'affiche pas.\n\nLe laisser dans la page et changer son texte, plutôt que l'ajouter avec l'erreur : l'annonce est alors sûre. L'erreur\nd'un seul champ se donne à ce champ, avec son attribut `error`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-field-error.json#/components/composants-ads-field-error"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-field-error.json#/components/composants-ads-field-error"
+      }
+    },
+    "composants-ads-input": {
+      "id": "composants-ads-input",
+      "name": "ads-input",
+      "description": "Champ pour une valeur courte, avec son libellé, son aide et son erreur. Il s'envoie, se vérifie et se remet à zéro avec\nson formulaire, comme un `<input>`.\n\nUne valeur invalide s'explique sous le champ une fois qu'il a été modifié puis quitté, ou quand le formulaire est\nenvoyé. `error` affiche l'erreur de l'application, refus du serveur par exemple : elle passe avant, n'empêche pas\nl'envoi, et reste jusqu'à ce que l'application la retire.\n\nEntrée envoie le formulaire par son bouton d'envoi : il en faut un.\n\nUn format demandé, par `mask` ou `pattern`, se décrit dans `hint` : l'utilisateur le lit avant de se tromper. Expliquer\nl'astérisque des champs obligatoires une fois par formulaire.\n\n`checkValidity()`, `reportValidity()` et `setCustomValidity()` s'utilisent comme sur un `<input>`. Seul le petit champ\nfait zoomer la page sur iPhone à la prise de focus : son texte est sous 16 pixels.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-input.json#/components/composants-ads-input"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-input.json#/components/composants-ads-input"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "custom-elements-manifest",
+    "durationMs": 0
+  }
+}
