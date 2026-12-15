@@ -111,3 +111,4 @@ export { AdsZoomableFrame } from "./components/zoomable-frame/zoomable-frame.js"
 export { AdsQrCode } from "./components/qr-code/qr-code.js";
 export { AdsScroller } from "./components/scroller/scroller.js";
 export { AdsSplitPanel } from "./components/split-panel/split-panel.js";
+export { AdsAnimation } from "./components/animation/animation.js";
