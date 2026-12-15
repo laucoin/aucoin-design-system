@@ -11,8 +11,17 @@ installer. Les jetons sont publiés sur GitHub Packages.
 - Il livre des web components seuls, avec leur manifest `custom-elements.json` et des typages JSX et Vue générés depuis
   ce manifest ; aucun wrapper par framework.
 - Storybook, en français, est publié sur GitHub Pages.
-- semantic-release calcule la version depuis les Conventional Commits fusionnés sur `main`, pose le tag `X.Y.Z` sans
-  préfixe `v`, écrit les notes de version et publie le package. Personne ne pose de tag à la main.
+- Une version sort quand le propriétaire lance le workflow « Release » à la main, depuis `main` ; une fusion seule ne
+  publie rien. Le workflow relance les contrôles, puis semantic-release calcule la version depuis les Conventional
+  Commits de `main`, pose le tag `X.Y.Z` sans préfixe `v`, écrit les notes de version et `CHANGELOG.md`. Personne ne
+  pose de tag à la main.
+- Le package se publie à partir du tag : le workflow « Publish », appelé par « Release », construit le tag, publie sa
+  version sur GitHub Packages et met Storybook en ligne à jour. S'il échoue, le tag reste et « Publish » se relance à la
+  main depuis ce tag, sans rien supprimer.
+- Seule la CI pousse directement sur `main` : la release y commite `CHANGELOG.md`. Claude et le propriétaire passent
+  toujours par une PR.
+- GitHub Packages garde les 5 dernières versions du package ; les plus anciennes sont supprimées après chaque
+  publication, comme Storybook en ligne garde les 5 dernières.
 
 ## Conséquences
 
