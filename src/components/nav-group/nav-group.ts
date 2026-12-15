@@ -56,6 +56,18 @@ export class AdsNavGroup extends LitElement {
 			text-align: start;
 		}
 
+		/* Une ligne sépare les groupes d'un menu réduit ; leur titre reste lu */
+		.title.reduced {
+			contain: inline-size;
+			block-size: 0;
+			min-block-size: 0;
+			margin-block: var(--wa-space-xs);
+			padding: 0;
+			overflow: hidden;
+			border-block-start: var(--wa-border-width-s) solid var(--ads-nav-text, var(--wa-color-surface-border));
+			border-radius: 0;
+		}
+
 		button.title {
 			cursor: pointer;
 		}
@@ -99,6 +111,8 @@ export class AdsNavGroup extends LitElement {
 	/** Rubriques visibles. Sans `collapsible`, elles le sont toujours. */
 	declare expanded: boolean;
 
+	private isReduced = false;
+
 	constructor() {
 		super();
 		this.title = "";
@@ -107,7 +121,23 @@ export class AdsNavGroup extends LitElement {
 	}
 
 	private get isOpen(): boolean {
-		return this.expanded || !this.collapsible;
+		return this.expanded || !this.collapsible || this.isReduced;
+	}
+
+	override disconnectedCallback(): void {
+		super.disconnectedCallback();
+		this.reduce(false);
+	}
+
+	/**
+	 * Suit le menu latéral réduit : le titre n'est plus que lu, et toutes les rubriques sont visibles.
+	 *
+	 * @internal
+	 */
+	reduce(isReduced: boolean): void {
+		if (isReduced === this.isReduced) return;
+		this.isReduced = isReduced;
+		this.requestUpdate();
 	}
 
 	// Le focus ne reste pas sur une rubrique qui disparaît
@@ -120,9 +150,13 @@ export class AdsNavGroup extends LitElement {
 	override render() {
 		// title="" sur le groupe : sans lui, le navigateur montrerait le titre en infobulle au survol
 		return html`<div title="">
-			${this.collapsible ? this.renderButton() : html`<div class="title" id="title">${this.renderTitle()}</div>`}
+			${this.collapsible && !this.isReduced ? this.renderButton() : this.renderPlainTitle()}
 			<div id="items" role="group" aria-labelledby="title" ?hidden=${!this.isOpen}><slot></slot></div>
 		</div>`;
+	}
+
+	private renderPlainTitle(): TemplateResult {
+		return html`<div class="title ${this.isReduced ? "reduced" : ""}" id="title">${this.renderTitle()}</div>`;
 	}
 
 	private renderButton(): TemplateResult {

@@ -62,6 +62,8 @@ export class AdsNavItem extends LitElement {
 	declare collapsed: boolean;
 
 	private name = "";
+	private isReducedBySidebar = false;
+	private wasReduced = false;
 
 	constructor() {
 		super();
@@ -71,6 +73,10 @@ export class AdsNavItem extends LitElement {
 		this.current = false;
 		this.disabled = false;
 		this.collapsed = false;
+	}
+
+	private get isReduced(): boolean {
+		return this.collapsed || this.isReducedBySidebar;
 	}
 
 	private get tooltip(): WaTooltip | null {
@@ -83,9 +89,27 @@ export class AdsNavItem extends LitElement {
 		void this.keepFullName();
 	}
 
+	override disconnectedCallback(): void {
+		super.disconnectedCallback();
+		this.reduce(false);
+	}
+
+	/**
+	 * Réduit la rubrique avec son menu latéral, sans toucher à `collapsed`, qui reste à l'application.
+	 *
+	 * @internal
+	 */
+	reduce(isReduced: boolean): void {
+		if (isReduced === this.isReducedBySidebar) return;
+		this.isReducedBySidebar = isReduced;
+		this.requestUpdate();
+	}
+
 	protected override updated(changedProperties: PropertyValues<this>): void {
 		super.updated(changedProperties);
-		if (!changedProperties.has("collapsed") || !this.collapsed) return;
+		const becameReduced = this.isReduced && !this.wasReduced;
+		this.wasReduced = this.isReduced;
+		if (!becameReduced) return;
 		void this.keepFullName();
 		if (!this.querySelector(':scope > [slot="icon"]')) {
 			console.warn("ads-nav-item : sans icône, une rubrique réduite est invisible.", this);
@@ -103,7 +127,7 @@ export class AdsNavItem extends LitElement {
 		const isLink = !this.disabled && (this.href ?? null) !== null;
 		return html`<a
 				id="item"
-				class="item ${this.collapsed ? "reduced" : ""}"
+				class="item ${this.isReduced ? "reduced" : ""}"
 				href=${isLink ? (this.href ?? nothing) : nothing}
 				target=${this.target ?? nothing}
 				rel=${protectedRel(this.rel ?? "", this.target ?? "") || nothing}
@@ -119,7 +143,7 @@ export class AdsNavItem extends LitElement {
 					<slot name="badge"></slot>
 				</span>
 			</a>
-			${this.collapsed ? this.renderTooltip() : ""}`;
+			${this.isReduced ? this.renderTooltip() : ""}`;
 	}
 
 	private renderTooltip(): TemplateResult {
