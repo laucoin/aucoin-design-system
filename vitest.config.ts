@@ -15,13 +15,13 @@ function chromium() {
 }
 
 export default defineConfig({
+	// Dépendances préparées avant les tests : Vite ne recharge pas une page en plein test
+	optimizeDeps: { entries: ["src/**/*.ts", ".storybook/preview.ts"] },
 	test: {
 		passWithNoTests: true,
 		projects: [
 			{
 				extends: true,
-				// Dépendances préparées avant les tests : Vite ne recharge pas une page en plein test
-				optimizeDeps: { entries: ["src/**/*.ts"] },
 				test: { name: "modules", include: ["src/**/*.test.ts"], browser: chromium() },
 			},
 			{
