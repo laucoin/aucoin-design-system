@@ -79,10 +79,15 @@ bloque la fusion.
 
 ### Storybook
 
-| Commande               | Fait                                                                 |
-| ---------------------- | -------------------------------------------------------------------- |
-| `pnpm storybook`       | Régénère le manifest et lance Storybook sur http://localhost:6006    |
-| `pnpm build-storybook` | Régénère le manifest et construit Storybook dans `storybook-static/` |
+En ligne sur [GitHub Pages](https://laucoin.github.io/aucoin-design-system/) : `main` à la racine, les 5 dernières
+versions sous `/X.Y.Z/` ([liste](https://laucoin.github.io/aucoin-design-system/versions/)), et une preview par pull
+request sous `/pr-preview/pr-N/`, dont le lien est commenté sur la PR.
+
+| Commande                   | Fait                                                                                                                                     |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm storybook`           | Régénère le manifest et lance Storybook sur http://localhost:6006                                                                        |
+| `pnpm build-storybook`     | Régénère le manifest et construit Storybook dans `storybook-static/`                                                                     |
+| `./scripts/build-pages.sh` | Construit le site Pages dans `site/` : `main`, les 5 derniers tags (installés dans un worktree, `NODE_AUTH_TOKEN` requis) et `versions/` |
 
 ## Contribuer 💻
 

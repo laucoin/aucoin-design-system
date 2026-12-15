@@ -59,7 +59,9 @@ Not decided yet; never assume an answer. Each one is settled with the user, then
   change, for any public API removed or renamed. Minor: `feat`, a component or an option added. Patch: `fix`, `perf` or
   `revert`, a behaviour or a rendering fixed. `build`, `chore`, `ci`, `docs`, `refactor`, `style`, `test`: no release.
 - Every PR says which bump it calls for; the type of its title must match it.
-- Package `@laucoin/aucoin-design-system` on GitHub Packages; Storybook on GitHub Pages. Both are published by CI only.
+- Package `@laucoin/aucoin-design-system` on GitHub Packages; Storybook on GitHub Pages, from the `gh-pages` branch:
+  `main` at the root, the 5 latest versions under `/X.Y.Z/`, one preview per PR under `/pr-preview/pr-N/` (removed when
+  the PR closes). Both are published by CI only.
 - Tokens, Lit, Web Awesome, npm and GitHub Actions bumps come from Dependabot PRs; the user merges them by hand, never
   an automatic merge. Dependabot PRs are exempt from the issue, branch and commit naming rules below. A tokens, Lit or
   Web Awesome bump is a dedicated PR, never mixed with a component change.
