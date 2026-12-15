@@ -48,6 +48,9 @@ export class AdsSpinner extends LitElement {
 	/** Texte lu par un lecteur d'écran. Vide : « Chargement », ou « Loading » en anglais. */
 	declare label: string;
 
+	/** Langue du libellé. Par défaut, celle de la page. */
+	declare lang: string;
+
 	private readonly localize = new AdsLocalizeController(this);
 
 	constructor() {

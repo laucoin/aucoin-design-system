@@ -33,7 +33,7 @@ const publishedPathsPlugin = {
 
 export default {
 	globs: ["src/**/*.ts"],
-	exclude: ["src/**/*.stories.ts", "src/**/*.test.ts", "src/docs/**"],
+	exclude: ["src/**/*.stories.ts", "src/**/*.test.ts", "src/docs/**", "src/testing/**"],
 	outdir: ".",
 	litelement: true,
 	plugins: [
