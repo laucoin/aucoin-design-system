@@ -7,7 +7,7 @@ body,
 	font: var(--text-body);
 }
 
-/* Exemple vivant dans une page Documentation, hors des blocs Canvas */
+/* Exemple vivant dans une page Documentation, hors des blocs Canvas ; sb-unstyled l'isole des styles de Storybook */
 .docs-example {
 	display: flex;
 	gap: var(--space-4);
@@ -15,4 +15,9 @@ body,
 	padding: var(--space-4);
 	border: 1px solid var(--color-border-default);
 	border-radius: var(--radius-medium);
+}
+
+/* Exemple qui empile des éléments de largeurs différentes */
+.theme-example {
+	flex-wrap: wrap;
 }
