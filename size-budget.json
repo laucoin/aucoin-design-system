@@ -1,5 +1,5 @@
 {
-	"dist/index.js": 17408,
+	"dist/index.js": 18432,
 	"dist/i18n.js": 2048,
 	"dist/components/badge/badge.js": 1536,
 	"dist/components/button-group/button-group.js": 2048,
@@ -9,6 +9,7 @@
 	"dist/components/callout/callout.js": 2560,
 	"dist/components/copy-button/copy-button.js": 4096,
 	"dist/components/dialog/dialog.js": 5120,
+	"dist/components/drawer/drawer.js": 5120,
 	"dist/components/icon-button/icon-button.js": 5120,
 	"dist/components/icon/icon.js": 1536,
 	"dist/components/progress-bar/progress-bar.js": 3072,
