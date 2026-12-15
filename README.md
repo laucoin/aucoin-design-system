@@ -47,6 +47,30 @@ Web Awesome est une dépendance pair, épinglée : l'application l'installe à l
 choisit avec `data-brand` (`teal` par défaut, `blue`, `indigo`, `terracotta`), le mode avec `data-theme="dark"`, la
 langue avec `lang` sur `<html>` ; les pages Thème, Icônes et Langue de Storybook détaillent chaque réglage.
 
+Un premier écran, une fois le package installé et les icônes servies sous `/icons` (page Icônes de Storybook) :
+
+```js
+import "@awesome.me/webawesome/dist/styles/themes/default.css";
+import "@laucoin/aucoin-design-tokens/css/tokens.css";
+import "@laucoin/aucoin-design-tokens/css/dark.css";
+import "@laucoin/aucoin-design-tokens/fonts/fonts.css";
+import "@laucoin/aucoin-design-system/theme/theme.css";
+import "@laucoin/aucoin-design-system/theme/light.css";
+import "@laucoin/aucoin-design-system/theme/dark.css";
+import "@laucoin/aucoin-design-system/button.js";
+import "@laucoin/aucoin-design-system/icon.js";
+```
+
+```html
+<form>
+	<input name="nom" required />
+	<ads-button type="submit" variant="brand">
+		<ads-icon slot="start" name="floppy-disk"></ads-icon>
+		Enregistrer
+	</ads-button>
+</form>
+```
+
 ### Prérequis pour contribuer
 
 - [NVM](https://github.com/nvm-sh/nvm) pour Node (version dans [`.nvmrc`](.nvmrc)) et
