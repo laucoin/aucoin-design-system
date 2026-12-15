@@ -26,5 +26,6 @@ desktop.ini
 
 # Générés
 custom-elements.json
+dist/
 storybook-static/
 site/
