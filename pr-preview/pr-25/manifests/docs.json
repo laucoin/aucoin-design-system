@@ -1,0 +1,49 @@
+{
+  "v": 1,
+  "docs": {
+    "documentation-décisions-adr--docs": {
+      "id": "documentation-décisions-adr--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/id-03020cf24dc12e39.json#/components/documentation-décisions-adr--docs/docs/documentation-décisions-adr--docs"
+      },
+      "title": "Documentation/Décisions (ADR)",
+      "summary": "export const decisions = Object.entries( import.meta.glob(\"../../docs/adr/[0-9]*.md\", ), )..."
+    },
+    "documentation-icônes--docs": {
+      "id": "documentation-icônes--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/id-1a5698b7f047b5d2.json#/components/documentation-icônes--docs/docs/documentation-icônes--docs"
+      },
+      "title": "Documentation/Icônes",
+      "summary": "setIconBasePath(\"/assets/icons\"); ``` Une icône est alors lue à l'adresse `//.svg`, par ex..."
+    },
+    "documentation-langue--docs": {
+      "id": "documentation-langue--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/documentation-langue--docs.json#/components/documentation-langue--docs/docs/documentation-langue--docs"
+      },
+      "title": "Documentation/Langue",
+      "summary": "registerTranslation(); ``` Le nom de chaque terme vient du type `AdsTranslation`, que l'éd..."
+    },
+    "documentation-readme--docs": {
+      "id": "documentation-readme--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/documentation-readme--docs.json#/components/documentation-readme--docs/docs/documentation-readme--docs"
+      },
+      "title": "Documentation/README"
+    },
+    "introduction--docs": {
+      "id": "introduction--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/introduction--docs.json#/components/introduction--docs/docs/introduction--docs"
+      },
+      "title": "Introduction",
+      "summary": "# Aucoin Design System Des web components préfixés `ads-`, écrits avec [Lit](https://lit.d..."
+    }
+  }
+}
