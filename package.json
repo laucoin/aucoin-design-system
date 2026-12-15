@@ -1,7 +1,6 @@
 {
 	"name": "@laucoin/aucoin-design-system",
 	"version": "0.0.0-development",
-	"private": true,
 	"type": "module",
 	"packageManager": "pnpm@12.29.0",
 	"scripts": {
@@ -22,6 +21,8 @@
 		"@awesome.me/webawesome": "3.16.0",
 		"@custom-elements-manifest/analyzer": "0.11.0",
 		"@eslint/js": "10.0.1",
+		"@semantic-release/changelog": "8.0.0",
+		"@semantic-release/git": "12.0.0",
 		"@storybook/addon-a11y": "11.0.5",
 		"@storybook/addon-docs": "11.0.5",
 		"@storybook/addon-vitest": "11.0.5",
@@ -29,6 +30,7 @@
 		"@types/node": "24.19.5",
 		"@vitest/browser": "5.1.2",
 		"@vitest/browser-playwright": "5.1.2",
+		"conventional-changelog-conventionalcommits": "10.4.1",
 		"custom-element-jsx-integration": "1.6.0",
 		"custom-element-vuejs-integration": "1.4.0",
 		"eslint": "10.17.0",
@@ -39,6 +41,7 @@
 		"playwright": "1.66.0",
 		"prettier": "3.10.3",
 		"publint": "0.3.25",
+		"semantic-release": "26.0.2",
 		"storybook": "11.0.5",
 		"typescript": "6.0.3",
 		"typescript-eslint": "8.75.0",
@@ -80,5 +83,12 @@
 		"dist",
 		"custom-elements.json"
 	],
-	"customElements": "custom-elements.json"
+	"publishConfig": {
+		"registry": "https://npm.pkg.github.com"
+	},
+	"customElements": "custom-elements.json",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/laucoin/aucoin-design-system.git"
+	}
 }

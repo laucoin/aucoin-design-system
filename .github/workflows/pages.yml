@@ -14,8 +14,10 @@ jobs:
       contents: read
       packages: read
     steps:
+      # main à jour, même appelé par la release : il contient alors le CHANGELOG qu'elle vient d'écrire
       - uses: actions/checkout@v7
         with:
+          ref: main
           fetch-depth: 0
           persist-credentials: false
       - uses: pnpm/action-setup@v6
