@@ -1,0 +1,10 @@
+import { Markdown, Meta } from "@storybook/addon-docs/blocks";
+
+import changelog from "../../CHANGELOG.md?raw";
+import { withGitHubLinks } from "./github-links.ts";
+
+<Meta title="Documentation/Notes de version" />
+
+Chaque version est publiée à la main par le propriétaire du dépôt, depuis `main`.
+
+<Markdown>{withGitHubLinks(changelog, "")}</Markdown>

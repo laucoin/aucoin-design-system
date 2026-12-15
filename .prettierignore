@@ -4,3 +4,4 @@ storybook-static/
 site/
 dist/
 .vitest/
+CHANGELOG.md
