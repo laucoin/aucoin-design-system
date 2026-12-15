@@ -110,3 +110,4 @@ export { AdsComparison } from "./components/comparison/comparison.js";
 export { AdsZoomableFrame } from "./components/zoomable-frame/zoomable-frame.js";
 export { AdsQrCode } from "./components/qr-code/qr-code.js";
 export { AdsScroller } from "./components/scroller/scroller.js";
+export { AdsSplitPanel } from "./components/split-panel/split-panel.js";

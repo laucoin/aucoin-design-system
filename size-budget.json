@@ -1,5 +1,5 @@
 {
-	"dist/index.js": 143360,
+	"dist/index.js": 148480,
 	"dist/i18n.js": 5120,
 	"dist/components/accordion-item/accordion-item.js": 5120,
 	"dist/components/accordion/accordion.js": 6144,
@@ -60,6 +60,7 @@
 	"dist/components/skeleton/skeleton.js": 1536,
 	"dist/components/slider/slider.js": 12288,
 	"dist/components/spinner/spinner.js": 6144,
+	"dist/components/split-panel/split-panel.js": 10240,
 	"dist/components/stat/stat.js": 8192,
 	"dist/components/step/step.js": 5120,
 	"dist/components/stepper/stepper.js": 10240,
