@@ -1,0 +1,2792 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Components Manifest</title>
+  <style>
+      :root {
+          --bg: #0b0c10;
+          --panel: #121318;
+          --muted: #9aa0a6;
+          --fg: #e8eaed;
+          --ok: #22c55e;
+          --info: #1e88e5;
+          --err: #c62828;
+          --ok-bg: #0c1a13;
+          --info-bg: #0c1624;
+          --err-bg: #1a0e0e;
+          --chip: #1f2330;
+          --border: #2b2f3a;
+          --link: #8ab4f8;
+          --active-ring: 1px; /* 1px active ring for pills and toggles */
+      }
+
+      * {
+          box-sizing: border-box;
+      }
+
+      html,
+      body {
+          margin: 0;
+          background: var(--bg);
+          color: var(--fg);
+          font: 14px/1.5 system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Ubuntu,
+          Cantarell,
+          'Helvetica Neue',
+          Arial,
+          'Noto Sans';
+      }
+
+      .wrap {
+          max-width: 1100px;
+          margin: 0 auto;
+          padding: 16px 20px;
+      }
+
+      header {
+          position: sticky;
+          top: 0;
+          backdrop-filter: blur(6px);
+          background: color-mix(in srgb, var(--bg) 84%, transparent);
+          border-bottom: 1px solid var(--border);
+          z-index: 10;
+      }
+
+      h1 {
+          font-size: 20px;
+          margin: 0 0 6px;
+      }
+
+      .summary {
+          display: flex;
+          gap: 12px;
+          flex-wrap: wrap;
+          align-items: center;
+      }
+
+      /* Top filter pills */
+      .filter-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 6px 12px;
+          border: 1px solid var(--border);
+          border-radius: 999px;
+          background: var(--panel);
+          text-decoration: none;
+          cursor: pointer;
+          user-select: none;
+          color: var(--fg);
+      }
+
+      .filter-pill.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: color-mix(in srgb, var(--ok) 18%, #000);
+      }
+
+      .filter-pill.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+      }
+
+      .filter-pill.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+      }
+
+      .filter-pill.all {
+          color: #d7dbe0;
+          border-color: var(--border);
+          background: var(--panel);
+      }
+
+      .filter-pill[aria-disabled='true'] {
+          cursor: default;
+          text-decoration: none;
+      }
+
+      .filter-pill:focus,
+      .filter-pill:active {
+          outline: none;
+          box-shadow: none;
+      }
+
+      /* Selected top pill ring via :target */
+      #filter-all:target ~ header .filter-pill[data-k='all'],
+      #filter-errors:target ~ header .filter-pill[data-k='errors'],
+      #filter-infos:target ~ header .filter-pill[data-k='infos'],
+      #filter-story-errors:target ~ header .filter-pill[data-k='story-errors'],
+      #filter-story-warnings:target ~ header .filter-pill[data-k='story-warnings'],
+      #filter-no-api:target ~ header .filter-pill[data-k='no-api'],
+      #filter-doc-errors:target ~ header .filter-pill[data-k='docs'],
+      #filter-docs:target ~ header .filter-pill[data-k='docs'] {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Hidden targets for filtering */
+      #filter-all,
+      #filter-errors,
+      #filter-infos,
+      #filter-story-errors,
+      #filter-story-warnings,
+      #filter-no-api,
+      #filter-doc-errors,
+      #filter-docs {
+          display: none;
+      }
+
+      main {
+          padding: 36px 0 40px;
+      }
+
+      .grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 18px;
+      }
+
+      /* one card per row */
+
+      .card {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          padding: 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          /* Keep a deep-linked card clear of the sticky header when scrolled into view */
+          scroll-margin-top: 110px;
+      }
+
+      /* Highlight the card deep-linked via components.html#<manifest-id> */
+      .card:target {
+          box-shadow: 0 0 0 2px var(--info);
+          border-color: var(--info);
+      }
+
+      .head {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+      }
+
+      .title {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+      }
+
+      .title h2 {
+          font-size: 16px;
+          margin: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .meta {
+          font-size: 12px;
+          color: var(--muted);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .kv {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+      }
+
+      .chip {
+          font-size: 12px;
+          padding: 4px 8px;
+          border-radius: 999px;
+          background: var(--chip);
+          border: 1px solid var(--border);
+      }
+
+      .hint {
+          color: var(--muted);
+          font-size: 12px;
+      }
+
+      .badges {
+          display: flex;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      /* Per-card badges: labels become toggles when clickable */
+      .badge {
+          font-size: 12px;
+          padding: 3px 8px;
+          border-radius: 999px;
+          border: 1px solid var(--border);
+          background: var(--chip);
+          color: #d7dbe0;
+      }
+
+      .badge.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+      }
+
+      .badge.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+      }
+
+      .badge.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .snippet-warning {
+          margin-top: 8px;
+          padding: 8px 10px;
+          border-radius: 8px;
+          border: 1px solid color-mix(in srgb, var(--info) 45%, var(--border));
+          background: var(--info-bg);
+          color: #b3d9ff;
+          font-size: 12px;
+      }
+
+      .as-toggle {
+          cursor: pointer;
+      }
+
+      /* 1px ring on active toggle */
+      .tg-err:checked + label.as-toggle,
+      .tg-info:checked + label.as-toggle,
+      .tg-stories:checked + label.as-toggle,
+      .tg-docs:checked + label.as-toggle,
+      .tg-subcomponents:checked + label.as-toggle,
+      .tg-content:checked + label.as-toggle,
+      .tg-props:checked + label.as-toggle {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Panels: hidden by default, shown when respective toggle checked */
+      .panels {
+          display: grid;
+          gap: 10px;
+      }
+
+      .panel {
+          display: none;
+      }
+
+      .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+
+      .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-props:checked ~ .panels .panel-props {
+          display: grid;
+      }
+
+      /* Colored notes for API error + info */
+      .note {
+          padding: 12px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+      }
+
+      .note.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+          color: #ffd1d4;
+      }
+
+      .note.info {
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+          color: #d6e8ff;
+      }
+
+      .note.ok {
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: var(--ok-bg);
+          color: var(--fg);
+      }
+
+      .note-title {
+          font-weight: 600;
+          margin-bottom: 6px;
+      }
+
+      .note-body {
+          white-space: normal;
+      }
+
+      /* Story error cards */
+      .ex {
+          padding: 10px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          background: #0f131b;
+      }
+
+      .ex.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .row {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      .status-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          display: inline-block;
+      }
+
+      .dot-ok {
+          background: var(--ok);
+      }
+
+      .dot-err {
+          background: var(--err);
+      }
+
+      .ex-name {
+          font-weight: 600;
+      }
+
+      /* Error groups (visible in errors filter) */
+      .error-groups {
+          display: none;
+          margin-bottom: 16px;
+      }
+
+      .group {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          overflow: hidden;
+      }
+
+      .group + .group {
+          margin-top: 12px;
+      }
+
+      .group-header {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 12px 14px;
+          cursor: pointer;
+          border-bottom: 1px solid var(--border);
+      }
+
+      .group-header:hover {
+          background: #141722;
+      }
+
+      .group-title {
+          font-weight: 600;
+          flex: 1;
+      }
+
+      .group-count {
+          font-size: 12px;
+          color: var(--muted);
+      }
+
+      .group-cards {
+          display: none;
+          padding: 12px;
+      }
+
+      .group .card {
+          margin: 12px 0;
+      }
+
+      .group .card:first-child {
+          margin-top: 0;
+      }
+
+      .group .card:last-child {
+          margin-bottom: 0;
+      }
+
+      /* caret rotation */
+      .group-tg:checked + label .caret {
+          transform: rotate(90deg);
+      }
+
+      .caret {
+          transition: transform 0.15s ease;
+      }
+
+      /* toggle body */
+      .group-tg:checked ~ .group-cards {
+          display: block;
+      }
+
+      /* CSS-only filtering of cards via top pills */
+      #filter-errors:target ~ main .card:not(.has-error):not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-infos:target ~ main .card:not(.has-info) {
+          display: none;
+      }
+
+      #filter-story-errors:target ~ main .card:not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-story-warnings:target ~ main .card:not(.has-story-warning) {
+          display: none;
+      }
+
+      #filter-no-api:target ~ main .card:not(.missing-api) {
+          display: none;
+      }
+
+      #filter-doc-errors:target ~ main .card:not(.has-doc-error) {
+          display: none;
+      }
+
+      #filter-docs:target ~ main .card:has(> .tg-docs),
+      #filter-docs:target ~ main .card.is-doc {
+          display: block;
+      }
+
+      #filter-docs:target ~ main .card:not(:has(> .tg-docs)):not(.is-doc) {
+          display: none;
+      }
+
+      #filter-all:target ~ main .card {
+          display: block;
+      }
+
+      /* In errors view, hide standalone component-error cards in the regular grid (they will appear in groups) */
+      #filter-errors:target ~ main .grid .card.has-error {
+          display: none;
+      }
+
+      /* Show grouped section only in errors view */
+      #filter-errors:target ~ main .error-groups {
+          display: block;
+      }
+
+      /* Section titles */
+      .section-title {
+          font-size: 16px;
+          font-weight: 600;
+          color: var(--muted);
+          margin: 24px 0 12px;
+          padding-bottom: 8px;
+          border-bottom: 1px solid var(--border);
+      }
+      .section-title:first-child {
+          margin-top: 0;
+      }
+
+      /* When a toggle is checked, show the corresponding panel */
+      .card > .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+      
+      .card > .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+      }
+      
+      .card > .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+      }
+
+      .card > .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+      }
+
+      .card > .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+      }
+
+      .card > .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+      }
+
+      /* Add vertical spacing around panels only when any panel is visible */
+      .card > .tg-err:checked ~ .panels,
+      .card > .tg-info:checked ~ .panels,
+      .card > .tg-stories:checked ~ .panels,
+      .card > .tg-docs:checked ~ .panels,
+      .card > .tg-subcomponents:checked ~ .panels,
+      .card > .tg-content:checked ~ .panels,
+      .card > .tg-props:checked ~ .panels {
+          margin: 10px 0;
+      }
+
+      /* Optional: a subtle 1px ring on the active badge, using :has() if available */
+      @supports selector(.card:has(.tg-err:checked)) {
+          .card:has(.tg-err:checked) label[for$='-err'],
+          .card:has(.tg-info:checked) label[for$='-info'],
+          .card:has(.tg-stories:checked) label[for$='-stories'],
+          .card:has(.tg-docs:checked) label[for$='-docs'],
+          .card:has(.tg-subcomponents:checked) label[for$='-subcomponents'],
+          .card:has(.tg-content:checked) label[for$='-content'],
+          .card:has(.tg-props:checked) label[for$='-props'] {
+              box-shadow: 0 0 0 1px currentColor;
+              border-color: currentColor;
+          }
+      }
+
+      /* Wrap long lines in code blocks at ~120 characters */
+      pre, code {
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+      pre {
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+          word-break: break-word;
+          overflow-x: auto; /* fallback for extremely long tokens */
+          margin: 8px 0 0;
+      }
+      pre > code {
+          display: block;
+          white-space: inherit;
+          overflow-wrap: inherit;
+          word-break: inherit;
+          inline-size: min(100%, 120ch);
+      }
+
+      /* MDX content container for docs */
+      .mdx-content {
+          background: #0f131b;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 12px;
+          max-height: 400px;
+          overflow-y: auto;
+          margin-top: 8px;
+      }
+  </style>
+</head>
+<body>
+<!-- Hidden targets for the top-level filters -->
+<span id="filter-all"></span>
+<span id="filter-errors"></span>
+<span id="filter-infos"></span>
+<span id="filter-story-errors"></span>
+<span id="filter-story-warnings"></span>
+<span id="filter-no-api"></span>
+<span id="filter-doc-errors"></span>
+<span id="filter-docs"></span>
+<header>
+  <div class="wrap">
+    <h1>Manifest Debugger</h1>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">11 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">11/11 infos</a><span class="filter-pill ok" aria-disabled="true">11 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">7 docs ok</a></div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="note ok" style="margin-bottom: 16px;">
+              Using <code>custom-elements-manifest</code>. Generation took <strong>0.0s</strong>.
+            </div>
+    <h2 class="section-title">Components</h2>
+    <div class="grid" role="list">
+      
+<article
+  id="composants-ads-checkbox"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-checkbox">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-checkbox</h2>
+      <div class="badges">
+        <label for="c-0-composants-ads-checkbox-props" class="badge ok as-toggle">API description</label>
+        <label for="c-0-composants-ads-checkbox-info" class="badge info as-toggle">1 info</label>
+        <label for="c-0-composants-ads-checkbox-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/checkbox/checkbox.stories.ts">composants-ads-checkbox · ./src/components/checkbox/checkbox.stories.ts</div>
+    
+    <div class="hint">Case à cocher avec son libellé : accepter une condition, retenir une option. Elle s&#39;envoie, se vérifie et se remet à
+zéro avec son formulaire, comme un `&lt;input type=&quot;checkbox&quot;&gt;` : voir `ads-input` pour les erreurs.
+
+Un réglage qui prend effet aussitôt se présente avec `ads-switch` ; plusieurs cases liées, avec `ads-checkbox-group`.
+Écrire le libellé à l&#39;affirmative : « Recevoir la lettre », pas « Ne pas recevoir ».</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-0-composants-ads-checkbox-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-0-composants-ads-checkbox-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-0-composants-ads-checkbox-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-checkbox } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsCheckboxAttributes = {
+  /** Case cochée. L&#39;attribut donne l&#39;état de départ, repris à la remise à zéro. */
+  checked?: boolean;
+  /** Valeur envoyée quand la case est cochée. */
+  value?: string;
+  /** État mixte, ni coché ni décoché : une partie seulement de ce que la case représente. Un clic y met fin. */
+  indeterminate?: boolean;
+  /** Nom de la valeur dans le formulaire envoyé. */
+  name?: string | null;
+  /** Case à cocher obligatoirement pour envoyer le formulaire. */
+  required?: boolean;
+  /** Case désactivée : ni modifiable, ni envoyée. */
+  disabled?: boolean;
+  /** Aide sous la case. */
+  hint?: string;
+  /** Erreur de l&#39;application, affichée à la place de celle de la validation. */
+  error?: string;
+  /** Taille de la case et de son libellé. */
+  size?: AdsFieldSize;
+  /** Langue des erreurs. Par défaut, celle de la page. */
+  lang?: string;
+}
+```
+
+## Events
+
+```
+export type AdsCheckboxEvents = {
+  /** La case est cochée ou décochée. */
+  input: Event;
+  /** La case est cochée ou décochée. */
+  change: Event;
+  /** La case prend le focus. */
+  focus: Event;
+  /** La case perd le focus. */
+  blur: Event;
+  /** La vérification de la case a échoué. */
+  invalid: Event;
+}
+```
+
+## Slots
+
+- default: Libellé. Un lien y reste utilisable : le suivre ne coche pas la case.
+- hint: Aide, à la place de l&#39;attribut `hint`.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-checkbox
+	?checked=${false}
+	?indeterminate=${false}
+	name=${&#39;conditions&#39; ?? nothing}
+	value=${&#39;oui&#39;}
+	?required=${true}
+	?disabled=${false}
+	hint=${&#39;&#39;}
+	error=${&#39;&#39;}
+	size=${&#39;medium&#39;}
+	lang=${&#39;&#39;}
+	&gt;${&#39;J\&#39;accepte les conditions d\&#39;utilisation&#39;}&lt;/ads-checkbox
+&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="composants-ads-checkbox-group"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-checkbox-group">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-checkbox-group</h2>
+      <div class="badges">
+        <label for="c-1-composants-ads-checkbox-group-props" class="badge ok as-toggle">API description</label>
+        <label for="c-1-composants-ads-checkbox-group-info" class="badge info as-toggle">1 info</label>
+        <label for="c-1-composants-ads-checkbox-group-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/checkbox-group/checkbox-group.stories.ts">composants-ads-checkbox-group · ./src/components/checkbox-group/checkbox-group.stories.ts</div>
+    
+    <div class="hint">Question à plusieurs réponses : des `ads-checkbox` sous un même libellé. Le groupe s&#39;envoie, se vérifie et se remet à
+zéro avec son formulaire ; il porte l&#39;erreur, une seule fois : voir `ads-input`.
+
+Chaque case donne sa valeur avec `value`, sans `name` : les valeurs cochées partent sous le nom du groupe. `disabled` et
+`size` s&#39;appliquent à toutes les cases. Placer les cases directement dans le groupe, sans élément autour.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-1-composants-ads-checkbox-group-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-1-composants-ads-checkbox-group-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-1-composants-ads-checkbox-group-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-checkbox-group } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsCheckboxGroupAttributes = {
+  /** Libellé du groupe : la question. */
+  label?: string;
+  /** Aide sous les cases. */
+  hint?: string;
+  /** Erreur de l&#39;application, affichée à la place de celle de la validation. */
+  error?: string;
+  /** Nom des valeurs dans le formulaire envoyé. */
+  name?: string | null = null;
+  /** Au moins une case est à cocher. */
+  required?: boolean = false;
+  /** Nombre minimal de cases à cocher. */
+  min?: number | undefined;
+  /** Nombre maximal de cases à cocher. */
+  max?: number | undefined;
+  /** Groupe désactivé : ni modifiable, ni envoyé. */
+  disabled?: boolean;
+  /** Sens dans lequel les cases se suivent. `horizontal` passe à la ligne sur un petit écran. */
+  orientation?: AdsCheckboxGroupOrientation;
+  /** Taille des cases et du libellé. */
+  size?: AdsFieldSize;
+  /** Langue des erreurs. Par défaut, celle de la page. */
+  lang?: string;
+}
+```
+
+## Properties
+
+```
+export type AdsCheckboxGroupProperties = {
+  /** Valeurs des cases cochées, dans l&#39;ordre des cases. Affectée avant que les cases existent, elle s&#39;applique à leur arrivée. */
+  value?: string[];
+}
+```
+
+## Events
+
+```
+export type AdsCheckboxGroupEvents = {
+  /** Une case est cochée ou décochée ; `value` est à jour. */
+  input: Event;
+  /** Une case est cochée ou décochée ; `value` est à jour. */
+  change: Event;
+  /** La vérification du groupe a échoué. */
+  invalid: Event;
+}
+```
+
+## Methods
+
+```
+export type AdsCheckboxGroupMethods = {
+  /** Place le focus sur la première case. */
+  focus(options?: FocusOptions): void;
+}
+```
+
+## Slots
+
+- default: Cases du groupe : des `ads-checkbox`.
+- label: Libellé, à la place de l&#39;attribut `label`.
+- hint: Aide, à la place de l&#39;attribut `hint`.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-checkbox-group
+	label=${&#39;Corps de métier&#39;}
+	hint=${&#39;Deux au plus&#39;}
+	error=${&#39;&#39;}
+	name=${&#39;metiers&#39; ?? nothing}
+	.value=${[]}
+	?required=${true}
+	min=${undefined ?? nothing}
+	max=${2 ?? nothing}
+	?disabled=${false}
+	orientation=${&#39;vertical&#39;}
+	size=${&#39;medium&#39;}
+	lang=${&#39;&#39;}
+&gt;
+	&lt;ads-checkbox value=&quot;charpente&quot;&gt;Charpente&lt;/ads-checkbox&gt;
+	&lt;ads-checkbox value=&quot;plomberie&quot;&gt;Plomberie&lt;/ads-checkbox&gt;
+	&lt;ads-checkbox value=&quot;electricite&quot;&gt;Électricité&lt;/ads-checkbox&gt;
+&lt;/ads-checkbox-group&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="composants-ads-field-error"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-field-error">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-field-error</h2>
+      <div class="badges">
+        <label for="c-2-composants-ads-field-error-props" class="badge ok as-toggle">API description</label>
+        <label for="c-2-composants-ads-field-error-info" class="badge info as-toggle">1 info</label>
+        <label for="c-2-composants-ads-field-error-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/field-error/field-error.stories.ts">composants-ads-field-error · ./src/components/field-error/field-error.stories.ts</div>
+    
+    <div class="hint">Message d&#39;erreur d&#39;un formulaire : une règle qui lie plusieurs champs, une liste incomplète. Un lecteur d&#39;écran le lit
+quand il apparaît ; vide, il ne s&#39;affiche pas.
+
+Le laisser dans la page et changer son texte, plutôt que l&#39;ajouter avec l&#39;erreur : l&#39;annonce est alors sûre. L&#39;erreur
+d&#39;un seul champ se donne à ce champ, avec son attribut `error`.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-2-composants-ads-field-error-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-2-composants-ads-field-error-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-2-composants-ads-field-error-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-field-error } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Slots
+
+- default: Message : ce qui ne va pas, et comment le corriger.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-field-error&gt;${&#39;La date de fin précède la date de début : changez l\&#39;une des deux.&#39;}&lt;/ads-field-error&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="composants-ads-input"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-input">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-input</h2>
+      <div class="badges">
+        <label for="c-3-composants-ads-input-props" class="badge ok as-toggle">API description</label>
+        <label for="c-3-composants-ads-input-info" class="badge info as-toggle">1 info</label>
+        <label for="c-3-composants-ads-input-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/input/input.stories.ts">composants-ads-input · ./src/components/input/input.stories.ts</div>
+    
+    <div class="hint">Champ pour une valeur courte, avec son libellé, son aide et son erreur. Il s&#39;envoie, se vérifie et se remet à zéro avec
+son formulaire, comme un `&lt;input&gt;`.
+
+Une valeur invalide s&#39;explique sous le champ une fois qu&#39;il a été modifié puis quitté, ou quand le formulaire est
+envoyé. `error` affiche l&#39;erreur de l&#39;application, refus du serveur par exemple : elle passe avant, n&#39;empêche pas
+l&#39;envoi, et reste jusqu&#39;à ce que l&#39;application la retire.
+
+Entrée envoie le formulaire par son bouton d&#39;envoi : il en faut un.
+
+Un format demandé, par `mask` ou `pattern`, se décrit dans `hint` : l&#39;utilisateur le lit avant de se tromper. Expliquer
+l&#39;astérisque des champs obligatoires une fois par formulaire.
+
+`checkValidity()`, `reportValidity()` et `setCustomValidity()` s&#39;utilisent comme sur un `&lt;input&gt;`. Seul le petit champ
+fait zoomer la page sur iPhone à la prise de focus : son texte est sous 16 pixels.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-3-composants-ads-input-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-3-composants-ads-input-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-3-composants-ads-input-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-input } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsInputAttributes = {
+  /** Valeur en cours. L&#39;attribut donne la valeur de départ, reprise à la remise à zéro. */
+  value?: string | null;
+  /** Le champ prend le focus à l&#39;affichage de la page. */
+  autofocus?: boolean;
+  /** Libellé du champ. */
+  label?: string;
+  /** Aide sous le champ : ce qui est attendu, dans quel format. */
+  hint?: string;
+  /** Erreur de l&#39;application, affichée à la place de celle de la validation. */
+  error?: string;
+  /** Nom de la valeur dans le formulaire envoyé. */
+  name?: string | null;
+  /** Valeur obligatoire. */
+  required?: boolean;
+  /** Champ désactivé : ni modifiable, ni envoyé. */
+  disabled?: boolean;
+  /** Valeur non modifiable, mais copiable et envoyée. */
+  readonly?: boolean;
+  /** Taille du champ. */
+  size?: AdsFieldSize;
+  /** Langue des libellés internes et des erreurs. Par défaut, celle de la page. */
+  lang?: string;
+  /** Genre de la valeur. */
+  type?: AdsInputType;
+  /** Exemple affiché dans le champ vide. Il ne remplace ni le libellé ni l&#39;aide. */
+  placeholder?: string;
+  /** Affiche un bouton pour effacer la valeur. */
+  &#39;with-clear&#39;?: boolean; // property: withClear
+  /** Affiche un bouton pour lire le mot de passe, avec `type=&quot;password&quot;`. */
+  &#39;password-toggle&#39;?: boolean; // property: passwordToggle
+  /**
+   * Met la saisie en forme : `9` un chiffre, `a` une lettre, `*` une lettre ou un chiffre ; tout autre caractère est un
+   * séparateur, ajouté seul et envoyé avec la valeur, et ne peut pas être `9`, `a` ou `*`. Un préfixe se tape en entier ou pas du tout. Une valeur incomplète est invalide. Exemple : `99 99 99 99 99`.
+   */
+  mask?: string = &quot;&quot;;
+  /** Nombre minimal de caractères. */
+  minlength?: number | undefined;
+  /** Nombre maximal de caractères : la saisie s&#39;y arrête. */
+  maxlength?: number | undefined;
+  /** Expression régulière que toute la valeur doit respecter. */
+  pattern?: string | undefined;
+  /** Donnée attendue, pour le remplissage automatique : `email`, `given-name`… */
+  autocomplete?: string | undefined;
+  /** Clavier à l&#39;écran d&#39;un téléphone : `numeric`, `decimal`… Par défaut, celui de `type`. */
+  inputmode?: string | undefined;
+  /** Masque le libellé à l&#39;écran ; un lecteur d&#39;écran le lit toujours. */
+  &#39;without-label&#39;?: boolean = false; // property: withoutLabel
+}
+```
+
+## Events
+
+```
+export type AdsInputEvents = {
+  /** La valeur change, à chaque frappe. */
+  input: Event;
+  /** La valeur a changé, une fois le champ quitté. */
+  change: Event;
+  /** Le champ prend le focus. */
+  focus: Event;
+  /** Le champ perd le focus. */
+  blur: Event;
+  /** La vérification du champ a échoué. */
+  invalid: Event;
+}
+```
+
+## Slots
+
+- label: Libellé, à la place de l&#39;attribut `label`.
+- hint: Aide, à la place de l&#39;attribut `hint`.
+- start: Icône ou texte court au début du champ.
+- end: Icône ou texte court à la fin du champ, une unité par exemple.
+
+## CSS Parts
+
+- input: Le champ natif.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-input
+	label=${&#39;Adresse e-mail&#39;}
+	hint=${&#39;Pour recevoir le devis&#39;}
+	error=${&#39;&#39;}
+	name=${&#39;email&#39; ?? nothing}
+	value=${&#39;&#39; ?? nothing}
+	?required=${true}
+	?disabled=${false}
+	?readonly=${false}
+	size=${&#39;medium&#39;}
+	type=${&#39;email&#39;}
+	placeholder=${&#39;&#39;}
+	?with-clear=${false}
+	?password-toggle=${false}
+	mask=${&#39;&#39;}
+	minlength=${undefined ?? nothing}
+	maxlength=${undefined ?? nothing}
+	pattern=${undefined ?? nothing}
+	autocomplete=${&#39;email&#39; ?? nothing}
+	inputmode=${undefined ?? nothing}
+	?autofocus=${false}
+	?without-label=${false}
+	lang=${&#39;&#39;}
+	&gt;${&#39;&#39; ? html`&lt;span slot=&quot;start&quot;&gt;${&#39;&#39;}&lt;/span&gt;` : nothing}${
+		&#39;&#39; ? html`&lt;span slot=&quot;end&quot;&gt;${&#39;&#39;}&lt;/span&gt;` : nothing
+	}&lt;/ads-input
+&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="composants-ads-number-input"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-number-input">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-number-input</h2>
+      <div class="badges">
+        <label for="c-4-composants-ads-number-input-props" class="badge ok as-toggle">API description</label>
+        <label for="c-4-composants-ads-number-input-info" class="badge info as-toggle">1 info</label>
+        <label for="c-4-composants-ads-number-input-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/number-input/number-input.stories.ts">composants-ads-number-input · ./src/components/number-input/number-input.stories.ts</div>
+    
+    <div class="hint">Champ pour une quantité, avec son libellé, son aide et son erreur : il se tape, ou s&#39;ajuste avec les boutons et les
+flèches haut et bas. Il s&#39;envoie, se vérifie et se remet à zéro avec son formulaire, comme un
+`&lt;input type=&quot;number&quot;&gt;` : voir `ads-input` pour les erreurs.
+
+Un nombre hors bornes est gardé et expliqué, jamais corrigé à la place de l&#39;utilisateur. Un code postal, un numéro de
+téléphone ou de carte n&#39;est pas une quantité : préférer `ads-input` avec `inputmode=&quot;numeric&quot;`.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-4-composants-ads-number-input-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-4-composants-ads-number-input-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-4-composants-ads-number-input-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-number-input } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsNumberInputAttributes = {
+  /** Valeur en cours, écrite avec un point : `1.5`. L&#39;attribut donne la valeur de départ, reprise à la remise à zéro. */
+  value?: string | null;
+  /** Libellé du champ. */
+  label?: string;
+  /** Aide sous le champ : ce qui est attendu, les bornes. */
+  hint?: string;
+  /** Erreur de l&#39;application, affichée à la place de celle de la validation. */
+  error?: string;
+  /** Nom de la valeur dans le formulaire envoyé. */
+  name?: string | null;
+  /** Valeur obligatoire. */
+  required?: boolean;
+  /** Champ désactivé : ni modifiable, ni envoyé. */
+  disabled?: boolean;
+  /** Valeur non modifiable, mais copiable et envoyée. */
+  readonly?: boolean;
+  /** Taille du champ. */
+  size?: AdsFieldSize;
+  /** Langue des libellés internes et des erreurs. Par défaut, celle de la page. */
+  lang?: string;
+  /** Plus petite valeur acceptée. Négative, elle donne au téléphone un clavier avec le signe moins. */
+  min?: number | undefined;
+  /** Plus grande valeur acceptée. */
+  max?: number | undefined;
+  /** Écart entre deux valeurs acceptées, compté depuis `min`. `any` accepte toutes les décimales. */
+  step?: number | &quot;any&quot;;
+  /** Exemple affiché dans le champ vide. Il ne remplace ni le libellé ni l&#39;aide. */
+  placeholder?: string;
+  /** Retire les boutons « Augmenter » et « Diminuer » ; les flèches du clavier restent. */
+  &#39;without-steppers&#39;?: boolean; // property: withoutSteppers
+  /** Masque le libellé à l&#39;écran ; un lecteur d&#39;écran le lit toujours. */
+  &#39;without-label&#39;?: boolean = false; // property: withoutLabel
+}
+```
+
+## Events
+
+```
+export type AdsNumberInputEvents = {
+  /** La valeur change, à chaque frappe ou à chaque pas. */
+  input: Event;
+  /** La valeur a changé : un pas, ou le champ quitté après une frappe. */
+  change: Event;
+  /** Le champ prend le focus. */
+  focus: Event;
+  /** Le champ perd le focus. */
+  blur: Event;
+  /** La vérification du champ a échoué. */
+  invalid: Event;
+}
+```
+
+## Methods
+
+```
+export type AdsNumberInputMethods = {
+  /** Augmente la valeur d&#39;un pas. */
+  stepUp(): void;
+  /** Diminue la valeur d&#39;un pas. */
+  stepDown(): void;
+}
+```
+
+## Slots
+
+- label: Libellé, à la place de l&#39;attribut `label`.
+- hint: Aide, à la place de l&#39;attribut `hint`.
+- start: Icône ou texte court avant le nombre.
+- end: Icône ou texte court après le nombre, une unité par exemple.
+
+## CSS Parts
+
+- input: Le champ natif.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-number-input
+	label=${&#39;Nombre de participants&#39;}
+	hint=${&#39;De 1 à 10&#39;}
+	error=${&#39;&#39;}
+	name=${&#39;participants&#39; ?? nothing}
+	value=${&#39;3&#39; ?? nothing}
+	?required=${false}
+	?disabled=${false}
+	?readonly=${false}
+	size=${&#39;medium&#39;}
+	placeholder=${&#39;&#39;}
+	min=${1 ?? nothing}
+	max=${10 ?? nothing}
+	step=${1}
+	?without-steppers=${false}
+	?without-label=${false}
+	lang=${&#39;&#39;}
+	&gt;${&#39;&#39; ? html`&lt;span slot=&quot;start&quot;&gt;${&#39;&#39;}&lt;/span&gt;` : nothing}${
+		&#39;pers.&#39; ? html`&lt;span slot=&quot;end&quot;&gt;${&#39;pers.&#39;}&lt;/span&gt;` : nothing
+	}&lt;/ads-number-input
+&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="composants-ads-option"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-option">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-option</h2>
+      <div class="badges">
+        <label for="c-5-composants-ads-option-props" class="badge ok as-toggle">API description</label>
+        <label for="c-5-composants-ads-option-info" class="badge info as-toggle">1 info</label>
+        <label for="c-5-composants-ads-option-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/option/option.stories.ts">composants-ads-option · ./src/components/option/option.stories.ts</div>
+    
+    <div class="hint">Option d&#39;un `ads-select`. Elle ne s&#39;utilise pas hors d&#39;une liste.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-5-composants-ads-option-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-5-composants-ads-option-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-5-composants-ads-option-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-option } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsOptionAttributes = {
+  /** Option choisie. L&#39;attribut la choisit au départ ; ensuite, passer par `value` de la liste. */
+  selected?: boolean;
+  /** Valeur de la liste quand l&#39;option est choisie. */
+  value?: string;
+  /** Option désactivée : visible et lue, mais pas disponible. */
+  disabled?: boolean;
+}
+```
+
+## Methods
+
+```
+export type AdsOptionMethods = {
+  closest(selectors: string): Element | null;
+}
+```
+
+## Slots
+
+- default: Texte de l&#39;option : c&#39;est lui qui s&#39;affiche dans le champ une fois l&#39;option choisie.
+- start: Icône ou texte court avant le texte.
+- end: Icône ou texte court après le texte.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-select label=&quot;Métier&quot; name=&quot;metier&quot; open&gt;
+	&lt;ads-option value=${&#39;charpente&#39;} ?disabled=${false} ?selected=${true}
+		&gt;${&#39;&#39; ? html`&lt;span slot=&quot;start&quot;&gt;${&#39;&#39;}&lt;/span&gt;` : nothing}${&#39;Charpente&#39;}${
+			&#39;&#39; ? html`&lt;span slot=&quot;end&quot;&gt;${&#39;&#39;}&lt;/span&gt;` : nothing
+		}&lt;/ads-option
+	&gt;
+	&lt;ads-option value=&quot;plomberie&quot;&gt;Plomberie&lt;/ads-option&gt;
+&lt;/ads-select&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="composants-ads-radio"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-radio">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-radio</h2>
+      <div class="badges">
+        <label for="c-6-composants-ads-radio-props" class="badge ok as-toggle">API description</label>
+        <label for="c-6-composants-ads-radio-info" class="badge info as-toggle">1 info</label>
+        <label for="c-6-composants-ads-radio-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/radio/radio.stories.ts">composants-ads-radio · ./src/components/radio/radio.stories.ts</div>
+    
+    <div class="hint">Option d&#39;un `ads-radio-group`, qui en retient une seule. Elle ne s&#39;utilise pas hors d&#39;un groupe.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-6-composants-ads-radio-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-6-composants-ads-radio-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-6-composants-ads-radio-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-radio } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsRadioAttributes = {
+  /** Valeur du groupe quand l&#39;option est choisie. */
+  value?: string;
+  /** Option désactivée : visible, mais pas disponible. Dire pourquoi dans l&#39;aide du groupe. */
+  disabled?: boolean;
+  /** Présentation : `button` pour quelques options courtes, la même pour toutes celles du groupe. */
+  appearance?: AdsRadioAppearance;
+}
+```
+
+## Slots
+
+- default: Libellé de l&#39;option.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-radio-group label=&quot;Livraison&quot; name=&quot;livraison&quot;&gt;
+	&lt;ads-radio value=${&#39;retrait&#39;} ?disabled=${false} appearance=${&#39;default&#39;}
+		&gt;${&#39;Retrait en agence&#39;}&lt;/ads-radio
+	&gt;
+	&lt;ads-radio value=&quot;domicile&quot; appearance=${&#39;default&#39;}&gt;À domicile&lt;/ads-radio&gt;
+&lt;/ads-radio-group&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="composants-ads-radio-group"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-radio-group">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-radio-group</h2>
+      <div class="badges">
+        <label for="c-7-composants-ads-radio-group-props" class="badge ok as-toggle">API description</label>
+        <label for="c-7-composants-ads-radio-group-info" class="badge info as-toggle">1 info</label>
+        <label for="c-7-composants-ads-radio-group-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/radio-group/radio-group.stories.ts">composants-ads-radio-group · ./src/components/radio-group/radio-group.stories.ts</div>
+    
+    <div class="hint">Question à une seule réponse, dont toutes les options restent visibles : des `ads-radio` sous un même libellé. Le groupe
+s&#39;envoie, se vérifie et se remet à zéro avec son formulaire : voir `ads-input` pour les erreurs.
+
+Au clavier, Tab arrive sur l&#39;option choisie et les flèches choisissent une autre option. Au-delà de six options,
+préférer `ads-select`. Une option choisie ne se retire pas : ajouter « Aucune » quand c&#39;est une réponse possible.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-7-composants-ads-radio-group-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-7-composants-ads-radio-group-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-7-composants-ads-radio-group-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-radio-group } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsRadioGroupAttributes = {
+  /** Valeur de l&#39;option choisie. L&#39;attribut donne l&#39;option de départ, reprise à la remise à zéro. */
+  value?: string | null;
+  /** Libellé du groupe : la question. */
+  label?: string;
+  /** Aide sous les options. */
+  hint?: string;
+  /** Erreur de l&#39;application, affichée à la place de celle de la validation. */
+  error?: string;
+  /** Nom de la valeur dans le formulaire envoyé. */
+  name?: string | null;
+  /** Choix obligatoire. */
+  required?: boolean;
+  /** Groupe désactivé : ni modifiable, ni envoyé. */
+  disabled?: boolean;
+  /** Choix non modifiable, mais envoyé. */
+  readonly?: boolean = false;
+  /** Taille des options et du libellé. */
+  size?: AdsFieldSize;
+  /** Sens dans lequel les options se suivent. `horizontal` passe à la ligne sur un petit écran. */
+  orientation?: AdsRadioGroupOrientation;
+  /** Langue des erreurs. Par défaut, celle de la page. */
+  lang?: string;
+}
+```
+
+## Events
+
+```
+export type AdsRadioGroupEvents = {
+  /** Une autre option est choisie ; `value` est à jour. */
+  input: Event;
+  /** Une autre option est choisie ; `value` est à jour. */
+  change: Event;
+  /** La vérification du groupe a échoué. */
+  invalid: Event;
+}
+```
+
+## Slots
+
+- default: Options du groupe : des `ads-radio`.
+- label: Libellé, à la place de l&#39;attribut `label`.
+- hint: Aide, à la place de l&#39;attribut `hint`.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-radio-group
+	label=${&#39;Livraison&#39;}
+	hint=${&#39;Gratuite en agence&#39;}
+	error=${&#39;&#39;}
+	name=${&#39;livraison&#39; ?? nothing}
+	value=${null ?? nothing}
+	?required=${true}
+	?disabled=${false}
+	?readonly=${false}
+	size=${&#39;medium&#39;}
+	orientation=${&#39;vertical&#39;}
+	lang=${&#39;&#39;}
+&gt;
+	&lt;ads-radio value=&quot;agence&quot;&gt;En agence&lt;/ads-radio&gt;
+	&lt;ads-radio value=&quot;domicile&quot;&gt;À domicile&lt;/ads-radio&gt;
+	&lt;ads-radio value=&quot;relais&quot;&gt;En point relais&lt;/ads-radio&gt;
+&lt;/ads-radio-group&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="composants-ads-select"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-select">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-select</h2>
+      <div class="badges">
+        <label for="c-8-composants-ads-select-props" class="badge ok as-toggle">API description</label>
+        <label for="c-8-composants-ads-select-info" class="badge info as-toggle">1 info</label>
+        <label for="c-8-composants-ads-select-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/select/select.stories.ts">composants-ads-select · ./src/components/select/select.stories.ts</div>
+    
+    <div class="hint">Liste déroulante à un ou plusieurs choix, dont les options sont des `ads-option`. Elle s&#39;envoie, se vérifie et se remet à
+zéro avec son formulaire : voir `ads-input` pour les erreurs.
+
+Au clavier, la flèche bas ou Entrée ouvre la liste, les flèches et la première lettre avancent, Entrée choisit, Échap
+ferme sans rien changer. Jusqu&#39;à six options à choix unique, préférer `ads-radio-group`, qui les montre toutes.
+
+Les options peuvent arriver après la valeur : elle s&#39;affiche dès que la sienne est là.
+
+`with-search` ajoute un champ qui filtre les options, sans tenir compte des accents ni des majuscules. Pour une liste
+trop longue à charger, `without-filter` laisse l&#39;application chercher : elle écoute `ads-search`, attend une pause dans
+la frappe, met `loading` pendant la requête, puis remplace les options. Elle garde parmi elles celles déjà choisies,
+sinon leur choix n&#39;est plus envoyé.
+
+```js
+let pause;
+select.addEventListener(&quot;ads-search&quot;, ({ detail }) =&gt; {
+	clearTimeout(pause);
+	pause = setTimeout(() =&gt; loadOptions(detail.query), 300);
+});
+```</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-8-composants-ads-select-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-8-composants-ads-select-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-8-composants-ads-select-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-select } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsSelectAttributes = {
+  /**
+   * Valeur de l&#39;option choisie, ou tableau de valeurs avec `multiple` ; `null` efface le choix. L&#39;attribut donne l&#39;option
+   * de départ, reprise à la remise à zéro ; pour plusieurs, donner `selected` aux options. Une option désactivée ne
+   * compte pas.
+   */
+  value?: string | string[] | null;
+  /** Libellé du champ. */
+  label?: string;
+  /** Aide sous le champ. */
+  hint?: string;
+  /** Erreur de l&#39;application, affichée à la place de celle de la validation. */
+  error?: string;
+  /** Nom de la valeur dans le formulaire envoyé, répété pour chaque choix. */
+  name?: string | null;
+  /** Choix obligatoire. */
+  required?: boolean;
+  /** Champ désactivé : ni modifiable, ni envoyé. */
+  disabled?: boolean;
+  /** Choix non modifiable, mais envoyé : la liste ne s&#39;ouvre pas. */
+  readonly?: boolean = false;
+  /** Taille du champ. */
+  size?: AdsFieldSize;
+  /** Langue des libellés internes et des erreurs. Par défaut, celle de la page. */
+  lang?: string;
+  /** Plusieurs choix possibles : la liste reste ouverte, chaque choix est une étiquette. */
+  multiple?: boolean;
+  /** Nombre d&#39;étiquettes affichées avant « +3 » ; `0` les affiche toutes. */
+  &#39;max-options-visible&#39;?: number; // property: maxOptionsVisible
+  /** Texte affiché tant que rien n&#39;est choisi. Il ne remplace ni le libellé ni l&#39;aide. */
+  placeholder?: string;
+  /** Affiche un bouton pour effacer le choix. */
+  &#39;with-clear&#39;?: boolean; // property: withClear
+  /** Liste ouverte. */
+  open?: boolean;
+  /** Ajoute un champ de recherche en tête de la liste. */
+  &#39;with-search&#39;?: boolean = false; // property: withSearch
+  /** Nom du champ de recherche. Par défaut, « Rechercher dans la liste ». */
+  &#39;search-label&#39;?: string = &quot;&quot;; // property: searchLabel
+  /** Laisse l&#39;application filtrer les options : le composant ne fait qu&#39;émettre `ads-search`. */
+  &#39;without-filter&#39;?: boolean = false; // property: withoutFilter
+  /** Options en cours de chargement : une attente les remplace. */
+  loading?: boolean = false;
+  /** Échec du chargement, expliqué à la place des options avec un bouton pour réessayer. */
+  &#39;load-error&#39;?: string = &quot;&quot;; // property: loadError
+  /** Masque le libellé à l&#39;écran ; un lecteur d&#39;écran le lit toujours. */
+  &#39;without-label&#39;?: boolean = false; // property: withoutLabel
+}
+```
+
+## Properties
+
+```
+export type AdsSelectProperties = {
+  handleDocumentKeyDown?: unknown;
+}
+```
+
+## Events
+
+```
+export type AdsSelectEvents = {
+  /** Le texte cherché change ; il est vidé après un choix et à la fermeture. */
+  &#39;ads-search&#39;: { query: string };
+  /** Un choix change ; `value` est à jour. */
+  input: Event;
+  /** Un choix change ; `value` est à jour. */
+  change: Event;
+  /** Le champ prend le focus. */
+  focus: Event;
+  /** Le champ et sa liste perdent le focus. */
+  blur: Event;
+  /** La vérification du champ a échoué. */
+  invalid: Event;
+  /** La liste s&#39;ouvre. */
+  &#39;ads-show&#39;: undefined;
+  /** La liste est ouverte. */
+  &#39;ads-after-show&#39;: undefined;
+  /** La liste va se fermer. Annulable, sauf en lecture seule : elle reste alors ouverte. */
+  &#39;ads-hide&#39;: undefined;
+  /** La liste est fermée. */
+  &#39;ads-after-hide&#39;: undefined;
+  /** L&#39;utilisateur demande de charger à nouveau les options. */
+  &#39;ads-retry&#39;: undefined;
+}
+```
+
+## Slots
+
+- default: Options de la liste : des `ads-option`.
+- label: Libellé, à la place de l&#39;attribut `label`.
+- hint: Aide, à la place de l&#39;attribut `hint`.
+- start: Icône ou texte court au début du champ.
+- end: Icône ou texte court à la fin du champ.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-select
+	label=${&#39;Métier&#39;}
+	hint=${&#39;Celui de votre activité principale&#39;}
+	error=${&#39;&#39;}
+	name=${&#39;metier&#39; ?? nothing}
+	value=${null ?? nothing}
+	?required=${true}
+	?disabled=${false}
+	?readonly=${false}
+	size=${&#39;medium&#39;}
+	?multiple=${false}
+	max-options-visible=${3}
+	placeholder=${&#39;Choisir un métier&#39;}
+	?with-clear=${false}
+	?open=${false}
+	?without-label=${false}
+	?with-search=${false}
+	search-label=${&#39;&#39;}
+	?without-filter=${false}
+	?loading=${false}
+	load-error=${&#39;&#39;}
+	lang=${&#39;&#39;}
+&gt;
+	${&#39;&#39; ? html`&lt;span slot=&quot;start&quot;&gt;${&#39;&#39;}&lt;/span&gt;` : nothing}
+	${&#39;&#39; ? html`&lt;span slot=&quot;end&quot;&gt;${&#39;&#39;}&lt;/span&gt;` : nothing}
+	&lt;ads-option value=&quot;charpente&quot;&gt;Charpente&lt;/ads-option&gt;
+	&lt;ads-option value=&quot;electricite&quot;&gt;Électricité&lt;/ads-option&gt;
+	&lt;ads-option value=&quot;maconnerie&quot;&gt;Maçonnerie&lt;/ads-option&gt;
+	&lt;ads-option value=&quot;plomberie&quot;&gt;Plomberie&lt;/ads-option&gt;
+	&lt;ads-option value=&quot;ramonage&quot; disabled&gt;Ramonage&lt;/ads-option&gt;
+&lt;/ads-select&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="composants-ads-switch"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-switch">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-switch</h2>
+      <div class="badges">
+        <label for="c-9-composants-ads-switch-props" class="badge ok as-toggle">API description</label>
+        <label for="c-9-composants-ads-switch-info" class="badge info as-toggle">1 info</label>
+        <label for="c-9-composants-ads-switch-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/switch/switch.stories.ts">composants-ads-switch · ./src/components/switch/switch.stories.ts</div>
+    
+    <div class="hint">Interrupteur avec son libellé : un réglage qui prend effet aussitôt. Il s&#39;envoie, se vérifie et se remet à zéro avec son
+formulaire, comme un `&lt;input type=&quot;checkbox&quot;&gt;` : voir `ads-input` pour les erreurs.
+
+Un choix validé avec le formulaire se présente avec `ads-checkbox`. Le libellé nomme le réglage, sans changer avec son
+état. Si l&#39;enregistrement échoue, remettre `checked` à son ancienne valeur et l&#39;expliquer avec `error`.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-9-composants-ads-switch-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-9-composants-ads-switch-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-9-composants-ads-switch-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-switch } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsSwitchAttributes = {
+  /** Réglage activé. L&#39;attribut donne l&#39;état de départ, repris à la remise à zéro. */
+  checked?: boolean;
+  /** Valeur envoyée quand le réglage est activé. */
+  value?: string;
+  /** Nom de la valeur dans le formulaire envoyé. */
+  name?: string | null;
+  /** Réglage à activer obligatoirement pour envoyer le formulaire. */
+  required?: boolean;
+  /** Interrupteur désactivé : ni modifiable, ni envoyé. */
+  disabled?: boolean;
+  /** Aide sous l&#39;interrupteur : ce que le réglage change. */
+  hint?: string;
+  /** Erreur de l&#39;application, affichée à la place de celle de la validation. */
+  error?: string;
+  /** Taille de l&#39;interrupteur et de son libellé. */
+  size?: AdsFieldSize;
+  /** Langue des erreurs. Par défaut, celle de la page. */
+  lang?: string;
+}
+```
+
+## Events
+
+```
+export type AdsSwitchEvents = {
+  /** Le réglage est activé ou coupé. */
+  input: Event;
+  /** Le réglage est activé ou coupé. */
+  change: Event;
+  /** L&#39;interrupteur prend le focus. */
+  focus: Event;
+  /** L&#39;interrupteur perd le focus. */
+  blur: Event;
+  /** La vérification de l&#39;interrupteur a échoué. */
+  invalid: Event;
+}
+```
+
+## Slots
+
+- default: Libellé.
+- hint: Aide, à la place de l&#39;attribut `hint`.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-switch
+	?checked=${false}
+	name=${&#39;alertes&#39; ?? nothing}
+	value=${&#39;oui&#39;}
+	?required=${false}
+	?disabled=${false}
+	hint=${&#39;Par e-mail, une fois par jour au plus&#39;}
+	error=${&#39;&#39;}
+	size=${&#39;medium&#39;}
+	lang=${&#39;&#39;}
+	&gt;${&#39;Recevoir les alertes&#39;}&lt;/ads-switch
+&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="composants-ads-textarea"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-textarea">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-textarea</h2>
+      <div class="badges">
+        <label for="c-10-composants-ads-textarea-props" class="badge ok as-toggle">API description</label>
+        <label for="c-10-composants-ads-textarea-info" class="badge info as-toggle">1 info</label>
+        <label for="c-10-composants-ads-textarea-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/textarea/textarea.stories.ts">composants-ads-textarea · ./src/components/textarea/textarea.stories.ts</div>
+    
+    <div class="hint">Champ pour un texte de plusieurs lignes, avec son libellé, son aide et son erreur. Il s&#39;envoie, se vérifie et se remet à
+zéro avec son formulaire, comme un `&lt;textarea&gt;` : voir `ads-input` pour les erreurs.
+
+Il grandit avec le texte, pour se relire sans défiler. Avec `maxlength`, ajouter `with-count` : la saisie s&#39;arrête à la
+limite, l&#39;utilisateur doit la voir venir.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-10-composants-ads-textarea-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-10-composants-ads-textarea-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-10-composants-ads-textarea-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-textarea } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsTextareaAttributes = {
+  /** Valeur en cours. L&#39;attribut donne la valeur de départ, reprise à la remise à zéro. */
+  value?: string | null;
+  /** Libellé du champ. */
+  label?: string;
+  /** Aide sous le champ : ce qui est attendu. */
+  hint?: string;
+  /** Erreur de l&#39;application, affichée à la place de celle de la validation. */
+  error?: string;
+  /** Nom de la valeur dans le formulaire envoyé. */
+  name?: string | null;
+  /** Valeur obligatoire. */
+  required?: boolean;
+  /** Champ désactivé : ni modifiable, ni envoyé. */
+  disabled?: boolean;
+  /** Valeur non modifiable, mais copiable et envoyée. */
+  readonly?: boolean;
+  /** Taille du champ. */
+  size?: AdsFieldSize;
+  /** Langue des libellés internes et des erreurs. Par défaut, celle de la page. */
+  lang?: string;
+  /** Exemple affiché dans le champ vide. Il ne remplace ni le libellé ni l&#39;aide. */
+  placeholder?: string;
+  /** Nombre de lignes visibles quand le champ est vide. */
+  rows?: number = 3;
+  /** Façon dont la hauteur change : `auto` avec le texte, `vertical` à la main, `none` jamais. */
+  resize?: AdsTextareaResize = &quot;auto&quot;;
+  /** Nombre minimal de caractères. */
+  minlength?: number | undefined;
+  /** Nombre maximal de caractères : la saisie s&#39;y arrête. */
+  maxlength?: number | undefined;
+  /** Affiche le nombre de caractères, ou ceux qui restent avec `maxlength`. */
+  &#39;with-count&#39;?: boolean; // property: withCount
+  /** Masque le libellé à l&#39;écran ; un lecteur d&#39;écran le lit toujours. */
+  &#39;without-label&#39;?: boolean = false; // property: withoutLabel
+}
+```
+
+## Events
+
+```
+export type AdsTextareaEvents = {
+  /** La valeur change, à chaque frappe. */
+  input: Event;
+  /** La valeur a changé, une fois le champ quitté. */
+  change: Event;
+  /** Le champ prend le focus. */
+  focus: Event;
+  /** Le champ perd le focus. */
+  blur: Event;
+  /** La vérification du champ a échoué. */
+  invalid: Event;
+}
+```
+
+## Slots
+
+- label: Libellé, à la place de l&#39;attribut `label`.
+- hint: Aide, à la place de l&#39;attribut `hint`.
+
+## CSS Parts
+
+- textarea: Le champ natif.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-textarea
+	label=${&#39;Votre demande&#39;}
+	hint=${&#39;Lieu, dates et nombre de personnes&#39;}
+	error=${&#39;&#39;}
+	name=${&#39;demande&#39; ?? nothing}
+	value=${&#39;&#39; ?? nothing}
+	?required=${false}
+	?disabled=${false}
+	?readonly=${false}
+	size=${&#39;medium&#39;}
+	placeholder=${&#39;&#39;}
+	rows=${3}
+	resize=${&#39;auto&#39;}
+	minlength=${undefined ?? nothing}
+	maxlength=${200 ?? nothing}
+	?with-count=${true}
+	?without-label=${false}
+	lang=${&#39;&#39;}
+&gt;&lt;/ads-textarea&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+    </div>
+    
+    <h2 class="section-title">Unattached Docs</h2>
+    <div class="grid" role="list">
+      
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Documentation/Décisions (ADR)</h2>
+      <div class="badges">
+        
+        <label for="doc-0-documentation-d-cisions-adr-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./src/docs/adr.mdx">documentation-décisions-adr--docs · ./src/docs/adr.mdx</div>
+    <div>export const decisions = Object.entries( import.meta.glob(&quot;../../docs/adr/[0-9]*.md&quot;, ), )...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-0-documentation-d-cisions-adr-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Markdown, Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+
+import { withGitHubLinks } from &quot;./github-links.ts&quot;;
+
+export const decisions = Object.entries(
+	import.meta.glob(&quot;../../docs/adr/[0-9]*.md&quot;, { query: &quot;?raw&quot;, import: &quot;default&quot;, eager: true }),
+)
+	.sort(([first], [second]) =&gt; first.localeCompare(second))
+	.map(([path, markdown]) =&gt; ({ path, markdown: withGitHubLinks(markdown, &quot;docs/adr&quot;) }));
+
+&lt;Meta title=&quot;Documentation/Décisions (ADR)&quot; /&gt;
+
+{decisions.map(({ path, markdown }) =&gt; ( &lt;Markdown key={path}&gt;{markdown}&lt;/Markdown&gt; ))}
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Documentation/Icônes</h2>
+      <div class="badges">
+        
+        <label for="doc-1-documentation-ic-nes-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./src/docs/icons.mdx">documentation-icônes--docs · ./src/docs/icons.mdx</div>
+    <div>setIconBasePath(&quot;/assets/icons&quot;); ``` Une icône est alors lue à l&#39;adresse `//.svg`, par ex...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-1-documentation-ic-nes-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+
+import &quot;@awesome.me/webawesome/dist/components/details/details.js&quot;;
+import &quot;@awesome.me/webawesome/dist/components/icon/icon.js&quot;;
+
+&lt;Meta title=&quot;Documentation/Icônes&quot; /&gt;
+
+# Icônes
+
+Les icônes sont les SVG de [Font Awesome Free](https://fontawesome.com), styles `solid` et `regular`. L&#39;application les
+sert elle-même : aucune icône ne vient d&#39;un CDN, les composants marchent hors ligne et aucune requête ne part vers un
+tiers. Le jeu `brands`, les logos de marques, n&#39;est pas livré.
+
+## Servir les icônes
+
+1. Copier les dossiers `solid/` et `regular/` de `node_modules/@fortawesome/fontawesome-free/svgs/` dans les fichiers
+   statiques de l&#39;application, par exemple sous `public/icons/`. Pas le dossier `brands/`.
+2. Si ce dossier n&#39;est pas servi à l&#39;adresse `/icons`, le dire avant d&#39;afficher la première icône (l&#39;import depuis le
+   package arrive avec son point d&#39;entrée, #16) :
+
+```js
+import { setIconBasePath } from &quot;@laucoin/aucoin-design-system&quot;;
+
+setIconBasePath(&quot;/assets/icons&quot;);
+```
+
+Une icône est alors lue à l&#39;adresse `&lt;chemin&gt;/&lt;style&gt;/&lt;nom&gt;.svg`, par exemple `/assets/icons/solid/house.svg`.
+
+**Aucune icône ne s&#39;affiche ?** Le chemin est mal réglé : ouvrir l&#39;adresse ci-dessus dans le navigateur doit afficher le
+SVG.
+
+## Choisir une icône
+
+Le nom vient de la [recherche Font Awesome, filtrée sur les icônes gratuites](https://fontawesome.com/search?ic=free).
+Le style `solid` est celui par défaut ; `variant=&quot;regular&quot;` prend le style au trait, quand l&#39;icône l&#39;a en version
+gratuite.
+
+**Rien ne s&#39;affiche à la place de l&#39;icône ?** Le nom n&#39;existe pas, ou pas dans ce style en version gratuite : vérifier
+le nom sur la recherche. L&#39;élément émet alors l&#39;événement `wa-error`, sans bloquer la page.
+
+&lt;div className=&quot;sb-unstyled docs-example&quot;&gt;
+	&lt;wa-icon name=&quot;house&quot; label=&quot;Maison&quot;&gt;&lt;/wa-icon&gt;
+	&lt;wa-icon name=&quot;star&quot; variant=&quot;regular&quot; label=&quot;Favori&quot;&gt;&lt;/wa-icon&gt;
+	&lt;wa-icon name=&quot;bell&quot; label=&quot;Notifications&quot;&gt;&lt;/wa-icon&gt;
+&lt;/div&gt;
+
+## Icônes des éléments
+
+La plupart des icônes internes des éléments de Web Awesome (fermer, chevron, coche) sont des SVG intégrés à leur code :
+aucune requête ne part pour elles. Quelques éléments lisent pourtant les leurs dans le dossier des icônes, comme le zoom
+de `wa-zoomable-frame` : ce dossier reste donc à servir.
+
+&lt;div className=&quot;sb-unstyled docs-example&quot;&gt;
+	&lt;wa-details summary=&quot;Un élément avec un chevron interne&quot;&gt;Son chevron ne demande aucun fichier.&lt;/wa-details&gt;
+&lt;/div&gt;
+
+## Couleur
+
+Une icône prend la couleur du texte qui l&#39;entoure (`currentColor`) : elle suit le mode clair ou sombre sans réglage. Sa
+taille suit celle du texte.
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Documentation/Langue</h2>
+      <div class="badges">
+        
+        <label for="doc-2-documentation-langue-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./src/docs/language.mdx">documentation-langue--docs · ./src/docs/language.mdx</div>
+    <div>registerTranslation(); ``` Le nom de chaque terme vient du type `AdsTranslation`, que l&#39;éd...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-2-documentation-langue-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+
+import &quot;@awesome.me/webawesome/dist/components/copy-button/copy-button.js&quot;;
+
+&lt;Meta title=&quot;Documentation/Langue&quot; /&gt;
+
+# Langue
+
+Les libellés internes des composants (fermer, copier, page précédente…) existent en français et en anglais. Le français
+est la langue par défaut.
+
+## Choisir la langue
+
+Un `ads-*` prend, dans l&#39;ordre :
+
+1. son propre attribut `lang` ;
+2. sinon l&#39;attribut `lang` de `&lt;html&gt;` ;
+3. sinon le français, jamais la langue du navigateur.
+
+Changer `&lt;html lang&gt;` sans recharger la page change aussitôt tous les libellés. La barre d&#39;outils de ce Storybook fait
+la même chose avec « Langue ».
+
+```html
+&lt;html lang=&quot;en&quot;&gt;
+	…
+	&lt;ads-example lang=&quot;fr&quot;&gt;&lt;/ads-example&gt;
+&lt;/html&gt;
+```
+
+Un élément Web Awesome utilisé seul, hors d&#39;un `ads-*`, garde le comportement de Web Awesome : sans `lang` sur la page,
+il prend la langue du navigateur, puis l&#39;anglais. Mettre `lang` sur `&lt;html&gt;` évite cet écart.
+
+&lt;div className=&quot;sb-unstyled docs-example&quot;&gt;
+	&lt;wa-copy-button value=&quot;Aucoin&quot;&gt;&lt;/wa-copy-button&gt;
+	Le bouton de copie dit « Copier » ou « Copy » selon la langue, au survol ou au focus.
+&lt;/div&gt;
+
+## Remplacer un terme
+
+`registerTranslation` complète la traduction d&#39;une langue déjà là, terme par terme :
+
+```js
+import { registerTranslation } from &quot;@laucoin/aucoin-design-system/i18n&quot;;
+
+registerTranslation({ $code: &quot;fr&quot;, $name: &quot;Français&quot;, $dir: &quot;ltr&quot;, close: &quot;Fermer la fenêtre&quot; });
+```
+
+Le nom de chaque terme vient du type `AdsTranslation`, que l&#39;éditeur propose. L&#39;import depuis le package arrive avec son
+point d&#39;entrée (#16).
+
+## Ajouter une langue
+
+Une page dans une langue sans traduction, `lang=&quot;de&quot;` par exemple, affiche les libellés en français. Pour l&#39;allemand,
+enregistrer une traduction `de` avec les termes du type `AdsTranslation` :
+
+```ts
+import { registerTranslation, type AdsTranslation } from &quot;@laucoin/aucoin-design-system/i18n&quot;;
+
+const german: Partial&lt;AdsTranslation&gt; = { close: &quot;Schließen&quot;, copy: &quot;Kopieren&quot; };
+
+registerTranslation({ $code: &quot;de&quot;, $name: &quot;Deutsch&quot;, $dir: &quot;ltr&quot;, ...german });
+```
+
+Un terme absent de la première traduction enregistrée pour une langue s&#39;affiche en français, jamais par son nom brut,
+dans les `ads-*` comme dans les éléments Web Awesome. Un lecteur d&#39;écran le lit alors avec la voix de la page : préférer
+une traduction complète. Web Awesome en fournit une pour ses termes, à passer par `registerTranslation` pour que les
+remplacements suivants la gardent :
+
+```ts
+import german from &quot;@awesome.me/webawesome/dist/translations/de.js&quot;;
+import { registerTranslation } from &quot;@laucoin/aucoin-design-system/i18n&quot;;
+
+registerTranslation(german);
+```
+
+Une variante régionale, `en-GB` par exemple, prend ses termes absents de sa langue, `en`.
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Documentation/README</h2>
+      <div class="badges">
+        
+        <label for="doc-3-documentation-readme-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./src/docs/readme.mdx">documentation-readme--docs · ./src/docs/readme.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-3-documentation-readme-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Markdown, Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+
+import readme from &quot;../../README.md?raw&quot;;
+import { withGitHubLinks } from &quot;./github-links.ts&quot;;
+
+&lt;Meta title=&quot;Documentation/README&quot; /&gt;
+
+&lt;Markdown&gt;{withGitHubLinks(readme, &quot;&quot;)}&lt;/Markdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Documentation/Notes de version</h2>
+      <div class="badges">
+        
+        <label for="doc-4-documentation-notes-de-version-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./src/docs/release-notes.mdx">documentation-notes-de-version--docs · ./src/docs/release-notes.mdx</div>
+    <div>Chaque version est publiée à la main par le propriétaire du dépôt, depuis `main`.</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-4-documentation-notes-de-version-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Markdown, Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+
+import changelog from &quot;../../CHANGELOG.md?raw&quot;;
+import { withGitHubLinks } from &quot;./github-links.ts&quot;;
+
+&lt;Meta title=&quot;Documentation/Notes de version&quot; /&gt;
+
+Chaque version est publiée à la main par le propriétaire du dépôt, depuis `main`.
+
+&lt;Markdown&gt;{withGitHubLinks(changelog, &quot;&quot;)}&lt;/Markdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Documentation/Thème</h2>
+      <div class="badges">
+        
+        <label for="doc-5-documentation-th-me-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./src/docs/theme.mdx">documentation-thème--docs · ./src/docs/theme.mdx</div>
+    <div>export const Sample = () =&gt; ( &lt;&gt; Enregistrer Annuler Supprimer Notifications Modifications...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-5-documentation-th-me-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+
+import &quot;@awesome.me/webawesome/dist/components/button/button.js&quot;;
+import &quot;@awesome.me/webawesome/dist/components/callout/callout.js&quot;;
+import &quot;@awesome.me/webawesome/dist/components/input/input.js&quot;;
+import &quot;@awesome.me/webawesome/dist/components/switch/switch.js&quot;;
+
+&lt;Meta title=&quot;Documentation/Thème&quot; /&gt;
+
+export const Sample = () =&gt; (
+	&lt;&gt;
+		&lt;wa-button variant=&quot;brand&quot;&gt;Enregistrer&lt;/wa-button&gt;
+		&lt;wa-button variant=&quot;neutral&quot; appearance=&quot;outlined&quot;&gt;
+			Annuler
+		&lt;/wa-button&gt;
+		&lt;wa-button variant=&quot;danger&quot;&gt;Supprimer&lt;/wa-button&gt;
+		&lt;wa-input label=&quot;Nom&quot; placeholder=&quot;Athéna&quot; hint=&quot;Visible par l&#39;équipe&quot;&gt;&lt;/wa-input&gt;
+		&lt;wa-switch&gt;Notifications&lt;/wa-switch&gt;
+		&lt;wa-callout variant=&quot;success&quot;&gt;Modifications enregistrées.&lt;/wa-callout&gt;
+		&lt;wa-callout variant=&quot;warning&quot;&gt;La session expire bientôt.&lt;/wa-callout&gt;
+	&lt;/&gt;
+);
+
+# Thème
+
+Le thème donne à chaque élément Web Awesome, donc à chaque `ads-*`, l&#39;apparence d&#39;Aucoin, en clair et en sombre. Il est
+en CSS pur : une page sans aucun composant, comme le thème Keycloak d&#39;Aucoin, peut le charger seul.
+
+## Charger le thème
+
+Dans cet ordre, une fois pour toute l&#39;application :
+
+```js
+import &quot;@awesome.me/webawesome/dist/styles/webawesome.css&quot;;
+import &quot;@laucoin/aucoin-design-tokens/css/tokens.css&quot;;
+import &quot;@laucoin/aucoin-design-tokens/css/dark.css&quot;;
+import &quot;@laucoin/aucoin-design-tokens/fonts/fonts.css&quot;;
+import &quot;@laucoin/aucoin-design-system/theme/theme.css&quot;;
+import &quot;@laucoin/aucoin-design-system/theme/light.css&quot;;
+import &quot;@laucoin/aucoin-design-system/theme/dark.css&quot;;
+```
+
+`webawesome.css` apporte les valeurs que les jetons n&#39;ont pas et les styles natifs de Web Awesome (boutons, champs) ;
+`themes/default.css` suffit quand seuls les éléments sont utilisés. Les polices viennent des jetons, sans CDN. Les
+chemins `@laucoin/aucoin-design-system/theme/…` arrivent avec le point d&#39;entrée du package (#16).
+
+## Clair et sombre
+
+Le sombre s&#39;applique avec `data-theme=&quot;dark&quot;`, sur `&lt;html&gt;` ou sur n&#39;importe quel conteneur : ce qui est dedans prend
+les couleurs sombres, le reste de la page garde les siennes.
+
+&lt;div className=&quot;sb-unstyled docs-example theme-example&quot;&gt;
+	&lt;Sample /&gt;
+&lt;/div&gt;
+
+&lt;div className=&quot;sb-unstyled docs-example theme-example&quot; data-theme=&quot;dark&quot;&gt;
+	&lt;Sample /&gt;
+&lt;/div&gt;
+
+## Couleurs
+
+- **Marque** de Web Awesome (`variant=&quot;brand&quot;`) : la couleur du logiciel, sarcelle par défaut. La framboise reste une
+  pointe : le focus.
+- **Succès**, **avertissement**, **danger** : les couleurs de retour des jetons.
+- **Neutre** : les gris des jetons.
+
+Un logiciel d&#39;une autre couleur redéclare sa marque, après le thème, avec ses jetons `color.role.*` (bleu, indigo,
+terracotta) :
+
+```css
+:root,
+[data-theme] {
+	--wa-color-brand-fill-quiet: var(--color-role-blue-surface);
+	--wa-color-brand-fill-normal: var(--color-role-blue-surface);
+	--wa-color-brand-fill-loud: var(--color-role-blue-fill);
+	--wa-color-brand-border-quiet: var(--color-role-blue-border);
+	--wa-color-brand-border-normal: var(--color-role-blue-border);
+	--wa-color-brand-border-loud: var(--color-role-blue-border);
+	--wa-color-brand-on-quiet: var(--color-role-blue-on-surface);
+	--wa-color-brand-on-normal: var(--color-role-blue-on-surface);
+	--wa-color-text-link: var(--color-role-blue-on-surface);
+	--wa-form-control-activated-color: var(--color-role-blue-fill);
+}
+```
+
+Chaque paire texte/fond atteint 4,5:1, chaque bordure de contrôle et le focus 3:1, en clair et en sombre :
+`pnpm check-theme` le vérifie en CI, comme le lien de chaque `--wa-*` de couleur, police, arrondi, ombre et focus vers
+un jeton.
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Introduction</h2>
+      <div class="badges">
+        
+        <label for="doc-6-introduction-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./src/introduction.mdx">introduction--docs · ./src/introduction.mdx</div>
+    <div># Aucoin Design System Des web components préfixés `ads-`, écrits avec [Lit](https://lit.d...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-6-introduction-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+
+&lt;Meta title=&quot;Introduction&quot; /&gt;
+
+# Aucoin Design System
+
+Des web components préfixés `ads-`, écrits avec [Lit](https://lit.dev) sur [Web Awesome](https://webawesome.com),
+utilisables avec n&#39;importe quel framework ou sans framework. Toutes les valeurs visuelles viennent
+d&#39;[aucoin-design-tokens](https://github.com/laucoin/aucoin-design-tokens).
+
+## Lire chaque composant
+
+Chaque composant a deux entrées :
+
+- **Docs** : ce qu&#39;il fait, ses attributs, ses événements, ses slots, ses parts et ses variables CSS, tirés de sa
+  documentation.
+- **Playground** : le composant, avec un contrôle pour chacune de ses options.
+
+La barre d&#39;outils passe l&#39;aperçu en **clair** ou **sombre**, et en **français** ou **anglais**, comme le ferait une
+application avec `data-theme` et `lang` sur `&lt;html&gt;`.
+
+## Versions
+
+Ce Storybook existe pour `main`, pour chacune des 5 dernières versions publiées et pour chaque pull request ouverte : la
+[liste des versions en ligne](https://laucoin.github.io/aucoin-design-system/versions/) mène à chacun.
+
+## Documentation
+
+Le **README** (installer, contribuer) et les **décisions d&#39;architecture (ADR)** sont dans la section « Documentation »
+de ce Storybook.
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+    </div>
+    
+  </div>
+</main>
+</body>
+</html>  
