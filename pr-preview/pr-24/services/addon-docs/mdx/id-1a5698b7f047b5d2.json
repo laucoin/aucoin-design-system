@@ -1,0 +1,18 @@
+{
+  "components": {
+    "documentation-icônes--docs": {
+      "id": "documentation-icônes--docs",
+      "name": "documentation-icônes--docs",
+      "docs": {
+        "documentation-icônes--docs": {
+          "id": "documentation-icônes--docs",
+          "name": "Docs",
+          "path": "./src/docs/icons.mdx",
+          "title": "Documentation/Icônes",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\nimport \"@awesome.me/webawesome/dist/components/details/details.js\";\nimport \"@awesome.me/webawesome/dist/components/icon/icon.js\";\n\n<Meta title=\"Documentation/Icônes\" />\n\n# Icônes\n\nLes icônes sont les SVG de [Font Awesome Free](https://fontawesome.com), styles `solid` et `regular`. L'application les\nsert elle-même : aucune icône ne vient d'un CDN, les composants marchent hors ligne et aucune requête ne part vers un\ntiers. Le jeu `brands`, les logos de marques, n'est pas livré.\n\n## Servir les icônes\n\n1. Copier les dossiers `solid/` et `regular/` de `node_modules/@fortawesome/fontawesome-free/svgs/` dans les fichiers\n   statiques de l'application, par exemple sous `public/icons/`. Pas le dossier `brands/`.\n2. Si ce dossier n'est pas servi à l'adresse `/icons`, le dire avant d'afficher la première icône (l'import depuis le\n   package arrive avec son point d'entrée, #16) :\n\n```js\nimport { setIconBasePath } from \"@laucoin/aucoin-design-system\";\n\nsetIconBasePath(\"/assets/icons\");\n```\n\nUne icône est alors lue à l'adresse `<chemin>/<style>/<nom>.svg`, par exemple `/assets/icons/solid/house.svg`.\n\n**Aucune icône ne s'affiche ?** Le chemin est mal réglé : ouvrir l'adresse ci-dessus dans le navigateur doit afficher le\nSVG.\n\n## Choisir une icône\n\nLe nom vient de la [recherche Font Awesome, filtrée sur les icônes gratuites](https://fontawesome.com/search?ic=free).\nLe style `solid` est celui par défaut ; `variant=\"regular\"` prend le style au trait, quand l'icône l'a en version\ngratuite.\n\n**Rien ne s'affiche à la place de l'icône ?** Le nom n'existe pas, ou pas dans ce style en version gratuite : vérifier\nle nom sur la recherche. L'élément émet alors l'événement `wa-error`, sans bloquer la page.\n\n<div className=\"docs-example\">\n\t<wa-icon name=\"house\" label=\"Maison\"></wa-icon>\n\t<wa-icon name=\"star\" variant=\"regular\" label=\"Favori\"></wa-icon>\n\t<wa-icon name=\"bell\" label=\"Notifications\"></wa-icon>\n</div>\n\n## Icônes des éléments\n\nLa plupart des icônes internes des éléments de Web Awesome (fermer, chevron, coche) sont des SVG intégrés à leur code :\naucune requête ne part pour elles. Quelques éléments lisent pourtant les leurs dans le dossier des icônes, comme le zoom\nde `wa-zoomable-frame` : ce dossier reste donc à servir.\n\n<div className=\"docs-example\">\n\t<wa-details summary=\"Un élément avec un chevron interne\">Son chevron ne demande aucun fichier.</wa-details>\n</div>\n\n## Couleur\n\nUne icône prend la couleur du texte qui l'entoure (`currentColor`) : elle suit le mode clair ou sombre sans réglage. Sa\ntaille suit celle du texte.\n",
+          "summary": "setIconBasePath(\"/assets/icons\"); ``` Une icône est alors lue à l'adresse `//.svg`, par ex..."
+        }
+      }
+    }
+  }
+}
