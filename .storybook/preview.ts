@@ -2,6 +2,7 @@ import type { Preview } from "@storybook/web-components-vite";
 import { GLOBALS_UPDATED, SET_GLOBALS } from "storybook/internal/core-events";
 import { addons } from "storybook/preview-api";
 
+import "../src/i18n.js";
 import { setIconBasePath } from "../src/icons.js";
 
 import "@laucoin/aucoin-design-tokens/css/tokens.css";
