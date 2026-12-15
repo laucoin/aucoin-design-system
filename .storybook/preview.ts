@@ -2,6 +2,8 @@ import type { Preview } from "@storybook/web-components-vite";
 import { GLOBALS_UPDATED, SET_GLOBALS } from "storybook/internal/core-events";
 import { addons } from "storybook/preview-api";
 
+import { setIconBasePath } from "../src/icons.js";
+
 import "@laucoin/aucoin-design-tokens/css/tokens.css";
 import "@laucoin/aucoin-design-tokens/css/dark.css";
 import "./preview.css";
@@ -12,6 +14,9 @@ interface ModeAndLanguage {
 }
 
 const initialGlobals = { mode: "light", locale: "fr" };
+
+// Relatif à la page : le Storybook en ligne vit aussi sous /X.Y.Z/ et /pr-preview/pr-N/
+setIconBasePath("icons");
 
 // Comme une application : le mode et la langue sont posés sur <html>, aussi sur les pages sans story (Introduction)
 function applyModeAndLanguage(globals: ModeAndLanguage): void {
