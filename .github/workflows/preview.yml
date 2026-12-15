@@ -1,0 +1,63 @@
+name: Preview
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+permissions: {}
+
+jobs:
+  # Exécute le code de la PR : lecture seule
+  build:
+    if:
+      github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          registry-url: https://npm.pkg.github.com
+          scope: "@laucoin"
+      - run: pnpm install --frozen-lockfile
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: pnpm build-storybook
+      - uses: actions/upload-artifact@v7
+        with:
+          name: storybook
+          path: storybook-static
+
+  # N'exécute aucun code du dépôt : seul job autorisé à écrire
+  deploy:
+    needs: build
+    if:
+      always() && github.event.pull_request.head.repo.full_name == github.repository && github.actor !=
+      'dependabot[bot]' && (needs.build.result == 'success' || github.event.action == 'closed')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        if: github.event.action != 'closed'
+        with:
+          name: storybook
+          path: storybook-static
+      - uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: storybook-static
