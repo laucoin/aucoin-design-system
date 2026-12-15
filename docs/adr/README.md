@@ -11,3 +11,4 @@ Une décision et son pourquoi par fichier. Une décision remplacée reste, avec 
 | [ADR-005](005-fusion-en-squash.md)         | Fusion des PR en squash                                     |
 | [ADR-006](006-theme-web-awesome.md)        | Thème Web Awesome alimenté par les jetons                   |
 | [ADR-007](007-edition-web-awesome.md)      | Édition gratuite de Web Awesome, épinglée en version exacte |
+| [ADR-008](008-contrat-des-champs.md)       | Contrat commun des champs de formulaire                     |
