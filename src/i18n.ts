@@ -17,8 +17,8 @@ interface AdsTerms {
  */
 export type AdsTranslation = Translation & AdsTerms;
 
-/** Termes propres aux `ads-*`, en français. */
-const adsFrench: AdsTerms = { copyFailed: "Échec de la copie" };
+/** Termes propres aux `ads-*`, en français, ou qui remplacent celui de Web Awesome. */
+const adsFrench: AdsTerms & Partial<Translation> = { copyFailed: "Échec de la copie", progress: "Progression" };
 
 /** Termes propres aux `ads-*`, en anglais. */
 const adsEnglish: AdsTerms = { copyFailed: "Copy failed" };
