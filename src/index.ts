@@ -9,6 +9,7 @@ export {
 	type AdsButtonVariant,
 } from "./components/button/button.js";
 export { AdsButtonGroup, type AdsButtonGroupOrientation } from "./components/button-group/button-group.js";
+export { AdsCopyButton } from "./components/copy-button/copy-button.js";
 export { AdsIconButton } from "./components/icon-button/icon-button.js";
 export { AdsIcon, type AdsIconVariant } from "./components/icon/icon.js";
 export { AdsSpinner } from "./components/spinner/spinner.js";
