@@ -12,6 +12,7 @@ interface AdsTerms {
 	valueMissing: string;
 	tooLong: (maximum: number) => string;
 	checkboxRequired: string;
+	choiceRequired: string;
 	invalidEmail: string;
 	invalidUrl: string;
 	patternMismatch: string;
@@ -41,6 +42,7 @@ const adsFrench: AdsTerms & Partial<Translation> = {
 	valueMissing: "Ce champ est obligatoire",
 	tooLong: (maximum) => `Saisissez au plus ${String(maximum)} ${maximum > 1 ? "caractères" : "caractère"}`,
 	checkboxRequired: "Cochez cette case pour continuer",
+	choiceRequired: "Choisissez une option",
 	invalidEmail: "Saisissez une adresse e-mail complète, par exemple nom@exemple.fr",
 	invalidUrl: "Saisissez une adresse web complète, par exemple https://exemple.fr",
 	patternMismatch: "Respectez le format demandé",
@@ -68,6 +70,7 @@ const adsEnglish: AdsTerms & Partial<Translation> = {
 	valueMissing: "This field is required",
 	tooLong: (maximum) => `Enter at most ${String(maximum)} ${maximum > 1 ? "characters" : "character"}`,
 	checkboxRequired: "Check this box to continue",
+	choiceRequired: "Choose an option",
 	invalidEmail: "Enter a full email address, for example name@example.com",
 	invalidUrl: "Enter a full web address, for example https://example.com",
 	patternMismatch: "Match the requested format",
