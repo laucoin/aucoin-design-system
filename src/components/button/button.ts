@@ -1,6 +1,8 @@
-import { html, type TemplateResult } from "lit";
+import { css, html, type TemplateResult } from "lit";
 
 import { AdsButtonElement } from "./button-element.js";
+
+export type { AdsButtonAppearance, AdsButtonSize, AdsButtonType, AdsButtonVariant } from "./button-element.js";
 
 /**
  * Bouton qui déclenche une action, envoie ou remet à zéro un formulaire, ou ouvre un lien avec `href`. En chargement ou
@@ -18,6 +20,27 @@ import { AdsButtonElement } from "./button-element.js";
  * @csspart button - Le bouton ou le lien natif.
  */
 export class AdsButton extends AdsButtonElement {
+	static override properties = {
+		block: { type: Boolean, reflect: true },
+	};
+
+	static override styles = [
+		AdsButtonElement.styles,
+		css`
+			:host([block]:not([hidden])) {
+				display: flex;
+			}
+		`,
+	];
+
+	/** Le bouton prend toute la largeur de son conteneur. */
+	declare block: boolean;
+
+	constructor() {
+		super();
+		this.block = false;
+	}
+
 	protected override renderContent(): TemplateResult {
 		return html`<slot name="start" slot="start"></slot><slot></slot><slot name="end" slot="end"></slot>`;
 	}

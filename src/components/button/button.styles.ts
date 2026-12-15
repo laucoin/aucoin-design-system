@@ -9,10 +9,6 @@ export const buttonStyles = css`
 		vertical-align: middle;
 	}
 
-	:host([block]) {
-		display: flex;
-	}
-
 	:host([hidden]) {
 		display: none;
 	}

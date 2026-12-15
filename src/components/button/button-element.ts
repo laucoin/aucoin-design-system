@@ -55,7 +55,6 @@ export abstract class AdsButtonElement extends LitElement {
 		type: { reflect: true },
 		disabled: { type: Boolean, reflect: true },
 		loading: { type: Boolean, reflect: true },
-		block: { type: Boolean, reflect: true },
 		name: { reflect: true },
 		value: { reflect: true },
 		href: { reflect: true },
@@ -85,9 +84,6 @@ export abstract class AdsButtonElement extends LitElement {
 	/** Attente en cours : le spinner remplace le contenu, sans changer la largeur, et l'attente est annoncée. */
 	declare loading: boolean;
 
-	/** Le bouton prend toute la largeur de son conteneur. */
-	declare block: boolean;
-
 	/** Nom envoyé avec le formulaire, seulement si ce bouton l'envoie. */
 	declare name: string;
 
@@ -106,8 +102,6 @@ export abstract class AdsButtonElement extends LitElement {
 	/** Le lien télécharge le fichier, sous ce nom. */
 	declare download: string | undefined;
 
-	declare private disabledByForm: boolean;
-
 	/** Langue des libellés du bouton. Par défaut, celle de la page. */
 	declare lang: string;
 
@@ -123,7 +117,6 @@ export abstract class AdsButtonElement extends LitElement {
 		this.type = "button";
 		this.disabled = false;
 		this.loading = false;
-		this.block = false;
 		this.name = "";
 		this.value = "";
 		this.href = "";
