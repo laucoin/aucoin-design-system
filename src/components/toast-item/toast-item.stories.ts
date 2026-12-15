@@ -2,7 +2,9 @@ import "@awesome.me/webawesome/dist/components/icon/icon.js";
 import type { Meta, StoryObj } from "@storybook/web-components-vite";
 import { html } from "lit";
 import { ifDefined } from "lit/directives/if-defined.js";
+import { keyed } from "lit/directives/keyed.js";
 
+import "../toast/toast.js";
 import "./toast-item.js";
 import type { AdsToastItem } from "./toast-item.js";
 
@@ -41,20 +43,31 @@ const meta: Meta<ToastItemArguments> = {
 		"close-label": { table: { disable: true } },
 		lang: { control: "inline-radio", options: ["fr", "en"] },
 	} as Meta<ToastItemArguments>["argTypes"] & object,
+	// Une notification fermée ne se réaffiche pas : chaque réglage en ajoute une autre
 	render: (args) =>
-		html`<ads-toast-item
-			variant=${args.variant}
-			title=${args.title}
-			duration=${args.duration}
-			?without-icon=${args.withoutIcon}
-			close-label=${ifDefined(args.closeLabel)}
-			lang=${ifDefined(args.lang)}
-			>${args.titleSlot ? html`<span slot="title">${args.titleSlot}</span>` : ""}${
-				args.iconSlot ? html`<wa-icon slot="icon" name=${args.iconSlot}></wa-icon>` : ""
-			}${args.message}</ads-toast-item
-		>`,
+		html`${keyed(
+			{},
+			html`<ads-toast
+				><ads-toast-item
+					variant=${args.variant}
+					title=${args.title}
+					duration=${args.duration}
+					?without-icon=${args.withoutIcon}
+					close-label=${ifDefined(args.closeLabel)}
+					lang=${ifDefined(args.lang)}
+					>${args.titleSlot ? html`<span slot="title">${args.titleSlot}</span>` : ""}${
+						args.iconSlot ? html`<wa-icon slot="icon" name=${args.iconSlot}></wa-icon>` : ""
+					}${args.message}</ads-toast-item
+				></ads-toast
+			>`,
+		)}`,
 };
 
 export default meta;
 
-export const Playground: StoryObj<ToastItemArguments> = {};
+export const Playground: StoryObj<ToastItemArguments> = {
+	// axe mesure le contraste une fois l'apparition finie
+	play: async () => {
+		await Promise.all(document.getAnimations().map((animation) => animation.finished));
+	},
+};
