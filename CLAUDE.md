@@ -4,7 +4,7 @@ Aucoin design system of Luc Aucoin: web components prefixed `ads-`, built with L
 `@awesome.me/webawesome` (ADR-002, ADR-007). Every visual value comes from `@laucoin/aucoin-design-tokens`, pinned on an
 exact version. Plain web components, usable from any framework or none; no wrapper per framework (ADR-004).
 
-The target catalogue is ADR-003, delivered epic by epic. No component exists yet.
+The target catalogue is ADR-003, delivered epic by epic. `src/components/` holds those delivered.
 
 ## Open decisions
 
