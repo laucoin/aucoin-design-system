@@ -37,6 +37,14 @@ interface AdsTerms {
 	resultsSummary: (first: string, last: string, total: string) => string;
 	previousTabs: string;
 	nextTabs: string;
+	stepDone: string;
+	stepCurrent: string;
+	stepUpcoming: string;
+	stepLoading: string;
+	stepFailed: string;
+	stepLocked: string;
+	stepDisabled: string;
+	stepReached: (position: number, count: number, name: string) => string;
 }
 
 type TermParameters<Term> = Term extends (...parameters: infer Parameters) => string ? Parameters : [];
@@ -86,6 +94,14 @@ const adsFrench: AdsTerms & Partial<Translation> = {
 	resultsSummary: (first, last, total) => `Résultats ${first} à ${last} sur ${total}`,
 	previousTabs: "Voir les onglets précédents",
 	nextTabs: "Voir les onglets suivants",
+	stepDone: "faite",
+	stepCurrent: "en cours",
+	stepUpcoming: "à venir",
+	stepLoading: "en chargement",
+	stepFailed: "en erreur",
+	stepLocked: "verrouillée",
+	stepDisabled: "désactivée",
+	stepReached: (position, count, name) => `Étape ${String(position)} sur ${String(count)} : ${name}`,
 };
 
 /** Termes propres aux `ads-*`, en anglais, ou qui remplacent celui de Web Awesome. */
@@ -125,6 +141,14 @@ const adsEnglish: AdsTerms & Partial<Translation> = {
 	resultsSummary: (first, last, total) => `Results ${first} to ${last} of ${total}`,
 	previousTabs: "Show previous tabs",
 	nextTabs: "Show next tabs",
+	stepDone: "done",
+	stepCurrent: "in progress",
+	stepUpcoming: "upcoming",
+	stepLoading: "loading",
+	stepFailed: "in error",
+	stepLocked: "locked",
+	stepDisabled: "disabled",
+	stepReached: (position, count, name) => `Step ${String(position)} of ${String(count)}: ${name}`,
 };
 
 const frenchTranslation: AdsTranslation = { ...french, ...adsFrench };
@@ -164,8 +188,17 @@ export function registerTranslation(
  */
 export class AdsLocalizeController extends LocalizeController {
 	override lang(): string {
-		const language = (this.host.lang || document.documentElement.lang || defaultLanguage).toLowerCase();
+		const language = this.contentLang;
 		return this.exists("$code", { lang: language }) ? language : defaultLanguage;
+	}
+
+	/** Langue d'un libellé affiché : celle du contenu s'il vient de l'application, sinon celle des termes internes. */
+	langOf(customLabel: string): string {
+		return customLabel ? this.contentLang : this.lang();
+	}
+
+	private get contentLang(): string {
+		return (this.host.lang || document.documentElement.lang || defaultLanguage).toLowerCase();
 	}
 
 	// Le sens peut venir d'un parent, et pas seulement du composant ou de la page
