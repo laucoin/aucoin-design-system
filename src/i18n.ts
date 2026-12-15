@@ -6,17 +6,22 @@ import {
 	type Translation,
 } from "@awesome.me/webawesome/dist/utilities/localize.js";
 
+/** Termes des `ads-*` sans équivalent Web Awesome. */
+interface AdsTerms {
+	copyFailed: string;
+}
+
 /**
  * Termes d'une langue pour tout le design system : ceux de Web Awesome, puis ceux des `ads-*` sans équivalent Web
  * Awesome. Chaque composant qui affiche un libellé à lui y ajoute son terme, en français et en anglais.
  */
-export type AdsTranslation = Translation;
+export type AdsTranslation = Translation & AdsTerms;
 
 /** Termes propres aux `ads-*`, en français. */
-const adsFrench: Partial<AdsTranslation> = {};
+const adsFrench: AdsTerms = { copyFailed: "Échec de la copie" };
 
 /** Termes propres aux `ads-*`, en anglais. */
-const adsEnglish: Partial<AdsTranslation> = {};
+const adsEnglish: AdsTerms = { copyFailed: "Copy failed" };
 
 const frenchTranslation: AdsTranslation = { ...french, ...adsFrench };
 
@@ -57,5 +62,10 @@ export class AdsLocalizeController extends LocalizeController {
 	override lang(): string {
 		const language = (this.host.lang || document.documentElement.lang || defaultLanguage).toLowerCase();
 		return this.exists("$code", { lang: language }) ? language : defaultLanguage;
+	}
+
+	/** Terme propre aux `ads-*`, absent du type de Web Awesome. */
+	adsTerm(key: keyof AdsTerms): string {
+		return this.term(key as keyof Translation);
 	}
 }

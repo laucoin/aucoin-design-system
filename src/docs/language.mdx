@@ -1,6 +1,6 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 
-import "@awesome.me/webawesome/dist/components/copy-button/copy-button.js";
+import "../components/copy-button/copy-button.js";
 
 <Meta title="Documentation/Langue" />
 
@@ -20,6 +20,11 @@ Un `ads-*` prend, dans l'ordre :
 Changer `<html lang>` sans recharger la page change aussitôt tous les libellés. La barre d'outils de ce Storybook fait
 la même chose avec « Langue ».
 
+<div className="sb-unstyled docs-example">
+	<ads-copy-button value="Aucoin"></ads-copy-button>
+	Le bouton de copie dit « Copier » ou « Copy » selon la langue, au survol ou au focus.
+</div>
+
 ```html
 <html lang="en">
 	…
@@ -29,11 +34,6 @@ la même chose avec « Langue ».
 
 Un élément Web Awesome utilisé seul, hors d'un `ads-*`, garde le comportement de Web Awesome : sans `lang` sur la page,
 il prend la langue du navigateur, puis l'anglais. Mettre `lang` sur `<html>` évite cet écart.
-
-<div className="sb-unstyled docs-example">
-	<wa-copy-button value="Aucoin"></wa-copy-button>
-	Le bouton de copie dit « Copier » ou « Copy » selon la langue, au survol ou au focus.
-</div>
 
 ## Remplacer un terme
 
