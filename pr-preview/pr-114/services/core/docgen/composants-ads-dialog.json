@@ -1,0 +1,515 @@
+{
+  "components": {
+    "composants-ads-dialog": {
+      "id": "composants-ads-dialog",
+      "name": "ads-dialog",
+      "path": "./src/components/dialog/dialog.stories.ts",
+      "description": "Fenêtre qui demande une réponse, par-dessus la page : le focus y reste, la page derrière ne défile plus, Échap la\nferme et le focus revient où il était. Un contenu avec `autofocus` reçoit le focus à l'ouverture.\n\nLe titre nomme la fenêtre : sans lui, un avertissement s'affiche dans la console. Si l'action échoue, l'application\nl'affiche dans la fenêtre avec un `ads-callout`.",
+      "jsDocTags": {},
+      "argTypes": {
+        "ads-after-hide-event": {
+          "name": "ads-after-hide",
+          "description": "La fenêtre est fermée et le focus rendu : l'application peut le placer ailleurs.",
+          "type": {
+            "name": "other",
+            "value": "undefined"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "undefined"
+            },
+            "category": "events"
+          }
+        },
+        "ads-show-event": {
+          "name": "ads-show",
+          "description": "La fenêtre s'ouvre.",
+          "type": {
+            "name": "other",
+            "value": "undefined"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "undefined"
+            },
+            "category": "events"
+          }
+        },
+        "ads-after-show-event": {
+          "name": "ads-after-show",
+          "description": "La fenêtre est ouverte.",
+          "type": {
+            "name": "other",
+            "value": "undefined"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "undefined"
+            },
+            "category": "events"
+          }
+        },
+        "ads-hide-event": {
+          "name": "ads-hide",
+          "description": "La fenêtre va se fermer. Annulable : elle reste alors ouverte.",
+          "type": {
+            "name": "other",
+            "value": "{ source: \"close-button\" | \"escape\" | \"outside\" | \"application\" }"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "{ source: \"close-button\" | \"escape\" | \"outside\" | \"application\" }"
+            },
+            "category": "events"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "Contenu. Trop haut pour l'écran, il défile seul.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "title-slot": {
+          "name": "title",
+          "description": "Titre, à la place de l'attribut `title`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "header-actions-slot": {
+          "name": "header-actions",
+          "description": "Actions de l'en-tête, avant la croix.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "footer-slot": {
+          "name": "footer",
+          "description": "Boutons de réponse.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "--ads-dialog-width": {
+          "name": "--ads-dialog-width",
+          "description": "Largeur de la fenêtre, réduite si l'écran est plus étroit.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {
+              "summary": "31rem"
+            },
+            "category": "css custom properties"
+          }
+        },
+        "lightDismiss": {
+          "name": "lightDismiss",
+          "description": "Un clic à l'extérieur ferme la fenêtre.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "closeLabel": {
+          "name": "closeLabel",
+          "description": "Nom de la croix, « Fermer » par défaut.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Fenêtre ouverte. Pour la rouvrir aussitôt fermée, attendre `ads-after-hide`.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Titre de la fenêtre, annoncé à l'ouverture.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "light-dismiss": {
+          "name": "light-dismiss",
+          "description": "Un clic à l'extérieur ferme la fenêtre.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "close-label": {
+          "name": "close-label",
+          "description": "Nom de la croix, « Fermer » par défaut.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "lang": {
+          "name": "lang",
+          "description": "Langue du libellé interne. Par défaut, celle de la page.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsDialogAttributes = {\n  /** Fenêtre ouverte. Pour la rouvrir aussitôt fermée, attendre `ads-after-hide`. */\n  open?: boolean;\n  /** Titre de la fenêtre, annoncé à l'ouverture. */\n  title?: string = \"\";\n  /** Un clic à l'extérieur ferme la fenêtre. */\n  'light-dismiss'?: boolean; // property: lightDismiss\n  /** Nom de la croix, « Fermer » par défaut. */\n  'close-label'?: string | undefined; // property: closeLabel\n  /** Langue du libellé interne. Par défaut, celle de la page. */\n  lang?: string;\n}\n```\n\n## Events\n\n```\nexport type AdsDialogEvents = {\n  /** La fenêtre est fermée et le focus rendu : l'application peut le placer ailleurs. */\n  'ads-after-hide': undefined;\n  /** La fenêtre s'ouvre. */\n  'ads-show': undefined;\n  /** La fenêtre est ouverte. */\n  'ads-after-show': undefined;\n  /** La fenêtre va se fermer. Annulable : elle reste alors ouverte. */\n  'ads-hide': { source: \"close-button\" | \"escape\" | \"outside\" | \"application\" };\n}\n```\n\n## Slots\n\n- default: Contenu. Trop haut pour l'écran, il défile seul.\n- title: Titre, à la place de l'attribut `title`.\n- header-actions: Actions de l'en-tête, avant la croix.\n- footer: Boutons de réponse.\n\n## CSS Custom Properties\n\n- --ads-dialog-width: Largeur de la fenêtre, réduite si l'écran est plus étroit. Default: 31rem.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Fenêtre qui demande une réponse, par-dessus la page : le focus y reste, la page derrière ne défile plus, Échap la\nferme et le focus revient où il était. Un contenu avec `autofocus` reçoit le focus à l'ouverture.\n\nLe titre nomme la fenêtre : sans lui, un avertissement s'affiche dans la console. Si l'action échoue, l'application\nl'affiche dans la fenêtre avec un `ads-callout`.",
+          "name": "AdsDialog",
+          "cssProperties": [
+            {
+              "description": "Largeur de la fenêtre, réduite si l'écran est plus étroit.",
+              "name": "--ads-dialog-width",
+              "default": "31rem"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Contenu. Trop haut pour l'écran, il défile seul.",
+              "name": ""
+            },
+            {
+              "description": "Titre, à la place de l'attribut `title`.",
+              "name": "title"
+            },
+            {
+              "description": "Actions de l'en-tête, avant la croix.",
+              "name": "header-actions"
+            },
+            {
+              "description": "Boutons de réponse.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Fenêtre ouverte. Pour la rouvrir aussitôt fermée, attendre `ads-after-hide`.",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "title",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Titre de la fenêtre, annoncé à l'ouverture.",
+              "default": "\"\"",
+              "attribute": "title",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lightDismiss",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Un clic à l'extérieur ferme la fenêtre.",
+              "attribute": "light-dismiss",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "closeLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Nom de la croix, « Fermer » par défaut.",
+              "attribute": "close-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lang",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue du libellé interne. Par défaut, celle de la page.",
+              "attribute": "lang",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new AdsLocalizeController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "closeSource",
+              "type": {
+                "text": "AdsDialogCloseSource"
+              },
+              "privacy": "private",
+              "default": "\"escape\""
+            },
+            {
+              "kind": "field",
+              "name": "isClosing",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "pathToTrigger",
+              "type": {
+                "text": "HTMLElement[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "method",
+              "name": "closeFrom",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "source",
+                  "type": {
+                    "text": "AdsDialogCloseSource"
+                  }
+                },
+                {
+                  "name": "close",
+                  "type": {
+                    "text": "() => void"
+                  }
+                }
+              ],
+              "description": "Web Awesome demande la fermeture pendant `close` ; hors d'ici, seule la touche Échap la demande."
+            },
+            {
+              "kind": "method",
+              "name": "renderCloseButton",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "finishClosing",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleCloseClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleCancel",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handlePointerDown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleShow",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleAfterShow",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleHide",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleAfterHide",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "name": "ads-after-hide",
+              "type": {
+                "text": "undefined"
+              },
+              "description": "La fenêtre est fermée et le focus rendu : l'application peut le placer ailleurs."
+            },
+            {
+              "type": {
+                "text": "undefined"
+              },
+              "description": "La fenêtre s'ouvre.",
+              "name": "ads-show"
+            },
+            {
+              "type": {
+                "text": "undefined"
+              },
+              "description": "La fenêtre est ouverte.",
+              "name": "ads-after-show"
+            },
+            {
+              "type": {
+                "text": "{ source: \"close-button\" | \"escape\" | \"outside\" | \"application\" }"
+              },
+              "description": "La fenêtre va se fermer. Annulable : elle reste alors ouverte.",
+              "name": "ads-hide"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Fenêtre ouverte. Pour la rouvrir aussitôt fermée, attendre `ads-after-hide`.",
+              "fieldName": "open"
+            },
+            {
+              "name": "title",
+              "type": {
+                "text": "string"
+              },
+              "description": "Titre de la fenêtre, annoncé à l'ouverture.",
+              "default": "\"\"",
+              "fieldName": "title"
+            },
+            {
+              "name": "light-dismiss",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Un clic à l'extérieur ferme la fenêtre.",
+              "fieldName": "lightDismiss"
+            },
+            {
+              "name": "close-label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Nom de la croix, « Fermer » par défaut.",
+              "fieldName": "closeLabel"
+            },
+            {
+              "name": "lang",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue du libellé interne. Par défaut, celle de la page.",
+              "fieldName": "lang"
+            }
+          ],
+          "superclass": {
+            "name": "DialogBase",
+            "module": "src/components/dialog/dialog.ts"
+          },
+          "tagName": "ads-dialog",
+          "customElement": true
+        }
+      }
+    }
+  }
+}
