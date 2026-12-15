@@ -38,6 +38,9 @@ export interface WebAwesomeField extends LitElement {
 export interface FormFieldElement extends WebAwesomeField {
 	error: string;
 	readonly hasLabel: boolean;
+	parentGroup(): { disabled: boolean } | null;
+	refreshDisabled(): void;
+	readonly describedControl: HTMLElement | null;
 	validationTerm(flags: ValidityStateFlags): string | undefined;
 }
 
@@ -57,7 +60,7 @@ export function formField(WebAwesomeBase: unknown): new () => FormFieldElement {
 		private isErrorRevealed = false;
 		private isSilentCheck = false;
 		private isOwnDisabled = false;
-		private isReadingFieldset = false;
+		private isDisabledInherited = false;
 
 		constructor() {
 			super();
@@ -110,15 +113,39 @@ export function formField(WebAwesomeBase: unknown): new () => FormFieldElement {
 		 * @internal
 		 */
 		override requestUpdate(name?: PropertyKey, oldValue?: unknown, options?: PropertyDeclaration): void {
-			if (name === "disabled" && !this.isReadingFieldset) this.isOwnDisabled = this.disabled;
+			if (name === "disabled" && !this.isDisabledInherited) this.isOwnDisabled = this.disabled;
 			super.requestUpdate(name, oldValue, options);
 		}
 
+		/**
+		 * Groupe qui contient le champ, et le désactive avec lui.
+		 *
+		 * @internal
+		 */
+		parentGroup(): { disabled: boolean } | null {
+			return null;
+		}
+
+		/** @internal */
+		refreshDisabled(): void {
+			this.inheritDisabled(() => {
+				this.requestUpdate("disabled");
+			});
+		}
+
+		// Un changement peut en entraîner un autre : seul le premier rend la main à l'application
+		private inheritDisabled(change: () => void): void {
+			const wasInherited = this.isDisabledInherited;
+			this.isDisabledInherited = true;
+			change();
+			this.isDisabledInherited = wasInherited;
+		}
+
 		private combineDisabled(): void {
-			this.toggleAttribute("disabled", this.isOwnDisabled);
-			this.isReadingFieldset = true;
-			this.disabled = this.matches(":disabled");
-			this.isReadingFieldset = false;
+			this.inheritDisabled(() => {
+				this.toggleAttribute("disabled", this.isOwnDisabled || this.parentGroup()?.disabled === true);
+				this.disabled = this.matches(":disabled");
+			});
 		}
 
 		protected override updated(changedProperties: PropertyValues<this>): void {
@@ -128,10 +155,22 @@ export function formField(WebAwesomeBase: unknown): new () => FormFieldElement {
 			if (!isOnlyValidity) this.updateValidity();
 			// Une fois corrigé, le champ attend de nouveau sa sortie pour montrer une erreur
 			if (this.validity.valid) this.isErrorRevealed = false;
-			this.input?.setAttribute("aria-describedby", "hint error");
-			if (this.errorMessage) this.input?.setAttribute("aria-invalid", "true");
-			else this.input?.removeAttribute("aria-invalid");
+			this.describe();
 			for (const button of this.shadowRoot?.querySelectorAll("button") ?? []) button.lang = this.localize.lang();
+		}
+
+		/** @internal */
+		get describedControl(): HTMLElement | null {
+			return this.input;
+		}
+
+		private describe(): void {
+			const { describedControl } = this;
+			// L'aria n'accepte ni « obligatoire » ni « invalide » sur un groupe
+			const isGroup = describedControl?.role === "group";
+			describedControl?.setAttribute("aria-describedby", isGroup ? "required hint error" : "hint error");
+			if (this.errorMessage && !isGroup) describedControl?.setAttribute("aria-invalid", "true");
+			else describedControl?.removeAttribute("aria-invalid");
 		}
 
 		override render() {
@@ -201,9 +240,9 @@ export function formField(WebAwesomeBase: unknown): new () => FormFieldElement {
 
 		/** @internal */
 		override formDisabledCallback(isDisabled: boolean): void {
-			this.isReadingFieldset = true;
-			super.formDisabledCallback(isDisabled);
-			this.isReadingFieldset = false;
+			this.inheritDisabled(() => {
+				super.formDisabledCallback(isDisabled);
+			});
 		}
 
 		/**
@@ -235,6 +274,7 @@ export function formField(WebAwesomeBase: unknown): new () => FormFieldElement {
 
 		override connectedCallback(): void {
 			super.connectedCallback();
+			this.refreshDisabled();
 			this.shadowRoot?.addEventListener("wa-load", this.stopInnerEvent);
 			this.shadowRoot?.addEventListener("wa-error", this.stopInnerEvent);
 		}

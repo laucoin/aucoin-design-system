@@ -20,7 +20,7 @@ interface FieldContract {
 	isLabelledByContent?: boolean;
 	/** Contenu d'un champ vide : les options d'une liste. */
 	content?: string;
-	/** Élément désactivé avec le champ. */
+	/** Élément désactivé avec le champ, en lui ou dans son contenu. */
 	control: string;
 	requiredMessage: { fr: string; en: string };
 	/** Textes dont le contraste est mesuré, dans le champ. */
@@ -44,7 +44,9 @@ export function testFieldContract(contract: FieldContract): void {
 		create({ ...initial.attributes, ...attributes }, initial.content);
 	const named = () => page.getByRole(role, { name: "Adresse", exact: true });
 	const isDisabled = (field: HTMLElement) =>
-		field.shadowRoot?.querySelector(control)?.matches(":disabled, [aria-disabled='true']");
+		(field.shadowRoot?.querySelector(control) ?? field.querySelector(control))?.matches(
+			":disabled, [aria-disabled='true']",
+		);
 
 	describe("respecte le contrat des champs", () => {
 		beforeEach(async () => {

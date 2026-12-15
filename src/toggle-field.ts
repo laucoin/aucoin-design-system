@@ -34,9 +34,13 @@ export function toggleField(WebAwesomeBase: unknown): new () => ToggleFieldEleme
 			this.internals.setFormValue(this.checked ? this.value : null, state);
 		}
 
-		/** @internal */
+		/**
+		 * Un groupe rend lui-même l'état de ses cases : sans nom, le navigateur les confondrait entre elles.
+		 *
+		 * @internal
+		 */
 		override formStateRestoreCallback(state: string): void {
-			this.checked = state === checkedState;
+			if (!this.parentGroup()) this.checked = state === checkedState;
 		}
 	};
 }

@@ -85,6 +85,11 @@ export class AdsCheckbox extends CheckboxBase {
 	}
 
 	/** @internal */
+	override parentGroup(): { disabled: boolean } | null {
+		return this.closest("ads-checkbox-group");
+	}
+
+	/** @internal */
 	override validationTerm(flags: ValidityStateFlags): string | undefined {
 		return flags.valueMissing ? this.localize.adsTerm("checkboxRequired") : super.validationTerm(flags);
 	}
