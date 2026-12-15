@@ -9,7 +9,16 @@ import {
 /** Termes des `ads-*` sans équivalent Web Awesome. */
 interface AdsTerms {
 	copyFailed: string;
+	valueMissing: string;
+	tooLong: (maximum: number) => string;
+	invalidEmail: string;
+	invalidUrl: string;
+	patternMismatch: string;
+	incompleteMask: (example: string) => string;
+	tooShort: (minimum: number) => string;
 }
+
+type TermParameters<Term> = Term extends (...parameters: infer Parameters) => string ? Parameters : [];
 
 /**
  * Termes d'une langue pour tout le design system : ceux de Web Awesome, puis ceux des `ads-*` sans équivalent Web
@@ -18,10 +27,32 @@ interface AdsTerms {
 export type AdsTranslation = Translation & AdsTerms;
 
 /** Termes propres aux `ads-*`, en français, ou qui remplacent celui de Web Awesome. */
-const adsFrench: AdsTerms & Partial<Translation> = { copyFailed: "Échec de la copie", progress: "Progression" };
+const adsFrench: AdsTerms & Partial<Translation> = {
+	copyFailed: "Échec de la copie",
+	progress: "Progression",
+	valueMissing: "Ce champ est obligatoire",
+	tooLong: (maximum) => `Saisissez au plus ${String(maximum)} ${maximum > 1 ? "caractères" : "caractère"}`,
+	invalidEmail: "Saisissez une adresse e-mail complète, par exemple nom@exemple.fr",
+	invalidUrl: "Saisissez une adresse web complète, par exemple https://exemple.fr",
+	patternMismatch: "Respectez le format demandé",
+	incompleteMask: (example) => `Complétez la valeur, au format ${example}`,
+	tooShort: (minimum) => `Saisissez au moins ${String(minimum)} ${minimum > 1 ? "caractères" : "caractère"}`,
+	clearEntry: "Effacer",
+	showPassword: "Afficher le mot de passe",
+};
 
-/** Termes propres aux `ads-*`, en anglais. */
-const adsEnglish: AdsTerms = { copyFailed: "Copy failed" };
+/** Termes propres aux `ads-*`, en anglais, ou qui remplacent celui de Web Awesome. */
+const adsEnglish: AdsTerms & Partial<Translation> = {
+	copyFailed: "Copy failed",
+	valueMissing: "This field is required",
+	tooLong: (maximum) => `Enter at most ${String(maximum)} ${maximum > 1 ? "characters" : "character"}`,
+	invalidEmail: "Enter a full email address, for example name@example.com",
+	invalidUrl: "Enter a full web address, for example https://example.com",
+	patternMismatch: "Match the requested format",
+	incompleteMask: (example) => `Complete the value, in the format ${example}`,
+	tooShort: (minimum) => `Enter at least ${String(minimum)} ${minimum > 1 ? "characters" : "character"}`,
+	clearEntry: "Clear",
+};
 
 const frenchTranslation: AdsTranslation = { ...french, ...adsFrench };
 
@@ -65,8 +96,8 @@ export class AdsLocalizeController extends LocalizeController {
 	}
 
 	/** Terme propre aux `ads-*`, absent du type de Web Awesome. */
-	adsTerm(key: keyof AdsTerms): string {
-		return this.term(key as keyof Translation);
+	adsTerm<Key extends keyof AdsTerms>(key: Key, ...parameters: TermParameters<AdsTerms[Key]>): string {
+		return this.term(key as keyof Translation, ...(parameters as []));
 	}
 
 	/** Langue d'un libellé : celui donné par l'application est dans la langue de la page, même non traduite. */

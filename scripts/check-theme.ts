@@ -150,6 +150,9 @@ const textPairs: [string, string][] = [
 const borderPairs: [string, string][] = [
 	["--wa-color-focus", surface],
 	["--wa-color-focus", "--wa-color-surface-lowered"],
+	["--wa-form-control-border-color", surface],
+	["--wa-form-control-border-color", "--wa-color-surface-lowered"],
+	["--wa-color-danger-fill-loud", surface],
 	["--wa-form-control-activated-color", surface],
 	["--wa-form-control-border-color", "--wa-form-control-background-color"],
 ];
