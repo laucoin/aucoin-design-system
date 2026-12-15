@@ -79,6 +79,40 @@ import "@laucoin/aucoin-design-system/icon.js";
 | Résultat d'une action, que l'utilisateur peut ignorer | `ads-toast`   | Devis envoyé                           |
 | Réponse indispensable avant de continuer              | `ads-dialog`  | Confirmer une suppression              |
 
+### Construire un formulaire
+
+Les champs se placent dans un `<form>` natif : il les vérifie, les envoie et les remet à zéro sans JavaScript.
+
+```html
+<form action="/devis" method="post">
+	<p>Les champs marqués d'un astérisque (*) sont obligatoires.</p>
+	<ads-input label="Nom" name="nom" autocomplete="name" required></ads-input>
+	<ads-input label="E-mail" name="email" type="email" autocomplete="email" required></ads-input>
+	<ads-select label="Métier" name="metier" with-search required>
+		<ads-option value="charpente">Charpente</ads-option>
+		<ads-option value="plomberie">Plomberie</ads-option>
+	</ads-select>
+	<ads-number-input label="Nombre de pièces" name="pieces" min="1" value="1"></ads-number-input>
+	<ads-radio-group label="Type de travaux" name="travaux" required>
+		<ads-radio value="neuf">Neuf</ads-radio>
+		<ads-radio value="renovation">Rénovation</ads-radio>
+	</ads-radio-group>
+	<ads-textarea label="Votre projet" name="projet" maxlength="500"></ads-textarea>
+	<ads-checkbox name="conditions" required>J'accepte les conditions d'utilisation</ads-checkbox>
+	<button>Demander un devis</button>
+</form>
+```
+
+Un refus du serveur s'affiche avec `error`, que l'application retire quand la valeur change :
+
+```js
+const email = document.querySelector("ads-input[name=email]");
+email.error = "Cette adresse a déjà un devis en cours";
+email.addEventListener("input", () => (email.error = ""), { once: true });
+```
+
+Les règles communes à tous les champs sont dans l'[ADR-008](docs/adr/008-contrat-des-champs.md).
+
 ### Prérequis pour contribuer
 
 - [NVM](https://github.com/nvm-sh/nvm) pour Node (version dans [`.nvmrc`](.nvmrc)) et
