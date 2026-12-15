@@ -13,6 +13,7 @@
 	"dist/components/dialog/dialog.js": 7168,
 	"dist/components/drawer/drawer.js": 7168,
 	"dist/components/field-error/field-error.js": 2048,
+	"dist/components/footer/footer.js": 2048,
 	"dist/components/icon-button/icon-button.js": 7168,
 	"dist/components/icon/icon.js": 1536,
 	"dist/components/input/input.js": 11264,
