@@ -15,6 +15,10 @@ interface AdsTerms {
 	choiceRequired: string;
 	switchRequired: string;
 	noOptions: string;
+	noResults: string;
+	numResults: (count: number) => string;
+	searchOptions: string;
+	retry: string;
 	removeOption: (option: string) => string;
 	invalidEmail: string;
 	invalidUrl: string;
@@ -48,6 +52,10 @@ const adsFrench: AdsTerms & Partial<Translation> = {
 	choiceRequired: "Choisissez une option",
 	switchRequired: "Activez ce réglage pour continuer",
 	noOptions: "Aucune option",
+	noResults: "Aucun résultat",
+	numResults: (count) => `${String(count)} ${count > 1 ? "résultats" : "résultat"}`,
+	searchOptions: "Rechercher dans la liste",
+	retry: "Réessayer",
 	removeOption: (option) => `Retirer ${option}`,
 	invalidEmail: "Saisissez une adresse e-mail complète, par exemple nom@exemple.fr",
 	invalidUrl: "Saisissez une adresse web complète, par exemple https://exemple.fr",
@@ -79,6 +87,10 @@ const adsEnglish: AdsTerms & Partial<Translation> = {
 	choiceRequired: "Choose an option",
 	switchRequired: "Turn on this setting to continue",
 	noOptions: "No options",
+	noResults: "No results",
+	numResults: (count) => `${String(count)} ${count > 1 ? "results" : "result"}`,
+	searchOptions: "Search the list",
+	retry: "Try again",
 	removeOption: (option) => `Remove ${option}`,
 	invalidEmail: "Enter a full email address, for example name@example.com",
 	invalidUrl: "Enter a full web address, for example https://example.com",

@@ -1,12 +1,16 @@
+import WaButton from "@awesome.me/webawesome/dist/components/button/button.js";
 import type WaPopup from "@awesome.me/webawesome/dist/components/popup/popup.js";
 import WaSelect from "@awesome.me/webawesome/dist/components/select/select.js";
-import { html, type PropertyValues, render, type TemplateResult } from "lit";
+import "@awesome.me/webawesome/dist/components/spinner/spinner.js";
+import { html, nothing, type PropertyValues, render, type TemplateResult } from "lit";
+import { live } from "lit/directives/live.js";
 
 import { type AdsFieldSize, formField, type FormFieldElement } from "../../form-field.js";
 import { fieldBoxStyles, formFieldStyles } from "../../form-field-styles.js";
 import { type FieldValidator, withRequiredChoice } from "../../required-choice.js";
 import type { AdsOption } from "../option/option.js";
 import "../option/option.js";
+import { containsText } from "../../search-text.js";
 import { selectStyles } from "../../select-styles.js";
 import { rememberDefaults } from "../../default-options.js";
 
@@ -20,9 +24,10 @@ interface SelectBehaviour extends FormFieldElement {
 	customStates: { set(name: string, isActive: boolean): void };
 	displayInput: HTMLInputElement;
 	popup: WaPopup;
+	listbox: HTMLElement;
 	selectedOptions: AdsOption[];
-	handleDocumentKeyDown: (event: KeyboardEvent) => void;
 	readonly tags: TemplateResult[];
+	handleDocumentKeyDown: (event: KeyboardEvent) => void;
 	getAllOptions(): AdsOption[];
 	getFirstOption(): AdsOption | null;
 	setCurrentOption(option: AdsOption | null | undefined): void;
@@ -47,6 +52,19 @@ const SelectBase = formField(WaSelect) as unknown as (new () => SelectBehaviour)
  *
  * Les options peuvent arriver après la valeur : elle s'affiche dès que la sienne est là.
  *
+ * `with-search` ajoute un champ qui filtre les options, sans tenir compte des accents ni des majuscules. Pour une liste
+ * trop longue à charger, `without-filter` laisse l'application chercher : elle écoute `ads-search`, attend une pause dans
+ * la frappe, met `loading` pendant la requête, puis remplace les options. Elle garde parmi elles celles déjà choisies,
+ * sinon leur choix n'est plus envoyé.
+ *
+ * ```js
+ * let pause;
+ * select.addEventListener("ads-search", ({ detail }) => {
+ * 	clearTimeout(pause);
+ * 	pause = setTimeout(() => loadOptions(detail.query), 300);
+ * });
+ * ```
+ *
  * @element ads-select
  *
  * @slot - Options de la liste : des `ads-option`.
@@ -64,6 +82,8 @@ const SelectBase = formField(WaSelect) as unknown as (new () => SelectBehaviour)
  * @fires {undefined} ads-after-show - La liste est ouverte.
  * @fires {undefined} ads-hide - La liste va se fermer. Annulable, sauf en lecture seule : elle reste alors ouverte.
  * @fires {undefined} ads-after-hide - La liste est fermée.
+ * @fires {{ query: string }} ads-search - Le texte cherché change ; il est vidé après un choix et à la fermeture.
+ * @fires {undefined} ads-retry - L'utilisateur demande de charger à nouveau les options.
  */
 export class AdsSelect extends SelectBase {
 	static properties = {
@@ -81,6 +101,11 @@ export class AdsSelect extends SelectBase {
 		placeholder: { reflect: true },
 		withClear: { type: Boolean, attribute: "with-clear", reflect: true },
 		open: { type: Boolean, reflect: true },
+		withSearch: { type: Boolean, attribute: "with-search", reflect: true },
+		searchLabel: { attribute: "search-label", reflect: true },
+		withoutFilter: { type: Boolean, attribute: "without-filter", reflect: true },
+		loading: { type: Boolean, reflect: true },
+		loadError: { attribute: "load-error", reflect: true },
 		withoutLabel: { type: Boolean, attribute: "without-label", reflect: true },
 	};
 
@@ -137,11 +162,32 @@ export class AdsSelect extends SelectBase {
 	/** Masque le libellé à l'écran ; un lecteur d'écran le lit toujours. */
 	declare withoutLabel: boolean;
 
+	/** Ajoute un champ de recherche en tête de la liste. */
+	declare withSearch: boolean;
+
+	/** Nom du champ de recherche. Par défaut, « Rechercher dans la liste ». */
+	declare searchLabel: string;
+
+	/** Laisse l'application filtrer les options : le composant ne fait qu'émettre `ads-search`. */
+	declare withoutFilter: boolean;
+
+	/** Options en cours de chargement : une attente les remplace. */
+	declare loading: boolean;
+
+	/** Échec du chargement, expliqué à la place des options avec un bouton pour réessayer. */
+	declare loadError: string;
+
 	private isResetting = false;
 	private valueBeforeChoice: string | undefined;
+	private isMoving = false;
+	private isFiltered = false;
+	private searchText = "";
+	private isAwaitingResults = false;
+	private isPressInSearch = false;
 
 	// Une option retirée, ou dont le texte change, ne prévient pas toujours sa liste
 	private readonly optionsObserver = new MutationObserver(() => {
+		this.isAwaitingResults = false;
 		this.replaceRemovedOption();
 		this.requestUpdate();
 	});
@@ -150,12 +196,20 @@ export class AdsSelect extends SelectBase {
 		super();
 		this.readonly = false;
 		this.withoutLabel = false;
+		this.withSearch = false;
+		this.searchLabel = "";
+		this.withoutFilter = false;
+		this.loading = false;
+		this.loadError = "";
 		const handleKeyDown = this.handleDocumentKeyDown;
 		this.handleDocumentKeyDown = (event) => {
+			if (this.isSearchKey(event)) return;
 			this.choose(() => {
-				handleKeyDown(event);
+				this.moveWith(event, handleKeyDown);
 			});
 		};
+		this.addEventListener("input", this.clearSearch);
+		this.addEventListener("mousedown", this.notePress, { capture: true });
 		this.addEventListener("focus", this.keepInnerFocus);
 		this.addEventListener("blur", this.keepInnerFocus);
 		this.addEventListener("focusout", this.handleOptionBlur);
@@ -200,6 +254,7 @@ export class AdsSelect extends SelectBase {
 	override disconnectedCallback(): void {
 		super.disconnectedCallback();
 		this.optionsObserver.disconnect();
+		this.searchText = "";
 	}
 
 	protected override willUpdate(changedProperties: PropertyValues<this>): void {
@@ -219,8 +274,29 @@ export class AdsSelect extends SelectBase {
 		this.displayInput.ariaReadOnly = String(this.readonly);
 		const clearButton = this.shadowRoot?.querySelector<HTMLElement>('[part~="clear-button"]');
 		if (clearButton) clearButton.tabIndex = 0;
-		this.customStates.set("empty", this.isEmpty);
-		render(this.isEmpty ? html`<p class="message">${this.status}</p>` : "", this.popup);
+		this.filterOptions();
+		this.renderPanel();
+		if (changedProperties.get("loading") === true) this.isAwaitingResults = false;
+		const status = this.shadowRoot?.querySelector(".status");
+		if (status && status.textContent !== this.announcement) status.textContent = this.announcement;
+	}
+
+	// Les options filtrées restent choisies : seul leur affichage change
+	private filterOptions(): void {
+		const isFiltering = this.withSearch && !this.withoutFilter && this.query !== "";
+		if (!isFiltering && !this.isFiltered) return;
+		this.isFiltered = isFiltering;
+		for (const option of this.getAllOptions()) {
+			option.hidden = isFiltering && !containsText(option.label, this.query);
+		}
+	}
+
+	private renderPanel(): void {
+		const { message } = this;
+		if (message) this.leaveOptions();
+		this.customStates.set("without-list", message !== "");
+		render(this.withSearch ? this.renderSearch() : "", this.popup, { renderBefore: this.listbox });
+		render(message ? this.renderMessage(message) : "", this.popup);
 	}
 
 	/** @internal */
@@ -241,18 +317,73 @@ export class AdsSelect extends SelectBase {
 		return length > 0 ? this.localize.term("numOptionsSelected", length) : "";
 	}
 
-	private get isEmpty(): boolean {
-		return this.getAllOptions().length === 0;
+	// Un message remplace les options : aucune ne reste active, ni n'emporte le focus
+	private leaveOptions(): void {
+		const hadFocus = this.currentOption?.matches(":focus");
+		this.clearCurrentOption();
+		if (hadFocus) (this.searchInput ?? this.displayInput).focus({ preventScroll: true });
 	}
 
-	private get status(): string {
-		return this.isEmpty ? this.localize.adsTerm("noOptions") : "";
+	private get query(): string {
+		return this.searchText.trim();
+	}
+
+	private get visibleOptions(): AdsOption[] {
+		return this.getAllOptions().filter((option) => !option.hidden);
+	}
+
+	// Ce qui remplace les options, quand il n'y en a pas à montrer
+	private get message(): string {
+		if (this.loading) return this.localize.term("loading");
+		if (this.loadError) return this.loadError;
+		if (this.visibleOptions.length > 0) return "";
+		return this.localize.adsTerm(this.query ? "noResults" : "noOptions");
+	}
+
+	private get announcement(): string {
+		if (!this.open) return "";
+		const isCountKnown = this.query !== "" && !this.isAwaitingResults;
+		const count = isCountKnown ? this.localize.adsTerm("numResults", this.visibleOptions.length) : "";
+		return this.message || count;
 	}
 
 	// La zone annoncée existe avant son texte et reste hors de la liste, sinon un lecteur d'écran ne la lirait pas
 	override render() {
 		return html`${super.render()}
-			<div class="status" role="status" lang=${this.localize.lang()}>${this.open ? this.status : ""}</div>`;
+			<div class="status" role="status" lang=${this.localize.lang()}></div>`;
+	}
+
+	private renderSearch(): TemplateResult {
+		const label = this.searchLabel || this.localize.adsTerm("searchOptions");
+		return html`<input
+			class="search"
+			type="search"
+			autocomplete="off"
+			spellcheck="false"
+			aria-controls="listbox"
+			aria-label=${label}
+			placeholder=${label}
+			lang=${this.searchLabel ? nothing : this.localize.lang()}
+			.value=${live(this.searchText)}
+			@focus=${this.clearCurrentOption}
+			@input=${this.handleSearch}
+			@change=${stopPropagation}
+		/>`;
+	}
+
+	private renderMessage(message: string): TemplateResult {
+		const isFailure = !this.loading && this.loadError !== "";
+		return html`<div class="message" @mousedown=${keepFocus} lang=${isFailure ? nothing : this.localize.lang()}>
+			${this.loading ? html`<wa-spinner aria-hidden="true"></wa-spinner>` : ""}
+			<span>${message}</span>
+			${isFailure ? this.renderRetry() : ""}
+		</div>`;
+	}
+
+	private renderRetry(): TemplateResult {
+		return html`<wa-button size="s" appearance="outlined" lang=${this.localize.lang()} @click=${this.handleRetry}
+			>${this.localize.adsTerm("retry")}</wa-button
+		>`;
 	}
 
 	/** @internal */
@@ -295,7 +426,7 @@ export class AdsSelect extends SelectBase {
 	/** @internal */
 	override getAllOptions(): AdsOption[] {
 		this.cachedOptions ??= Array.from(this.querySelectorAll("ads-option"));
-		return this.cachedOptions;
+		return this.isMoving ? this.cachedOptions.filter((option) => !option.hidden) : this.cachedOptions;
 	}
 
 	/** @internal */
@@ -304,15 +435,25 @@ export class AdsSelect extends SelectBase {
 	}
 
 	/**
-	 * Web Awesome garderait comme option active une option retirée de la liste.
+	 * Web Awesome garderait comme option active une option retirée ou filtrée. Avec la recherche, le focus va d'abord à son
+	 * champ : les flèches seules rendent une option active.
 	 *
 	 * @internal
 	 */
 	override setCurrentOption(option: AdsOption | null | undefined): void {
-		const isListed = option?.closest("ads-select") === this;
+		if (this.currentOption) this.currentOption.current = false;
 		this.currentOption = undefined;
-		super.setCurrentOption(isListed ? option : undefined);
+		const isSearching = this.withSearch && !this.isMoving;
+		const isListed = option?.closest("ads-select") === this && this.message === "";
+		super.setCurrentOption(isListed && !isSearching ? option : undefined);
+		if (isSearching) this.searchInput?.focus({ preventScroll: true });
 	}
+
+	// Depuis la recherche, Entrée ne choisit pas l'option active auparavant, peut-être masquée depuis
+	private readonly clearCurrentOption = (): void => {
+		if (this.currentOption) this.currentOption.current = false;
+		this.currentOption = undefined;
+	};
 
 	/**
 	 * Le choix affiché est celui qui s'envoie, sans les options désactivées depuis.
@@ -370,6 +511,63 @@ export class AdsSelect extends SelectBase {
 		});
 	}
 
+	private get searchInput(): HTMLInputElement | null {
+		return this.shadowRoot?.querySelector<HTMLInputElement>(".search") ?? null;
+	}
+
+	// Une touche de frappe va au champ de recherche, où qu'elle soit tapée ; le bouton « Réessayer » garde les siennes
+	private isSearchKey(event: KeyboardEvent): boolean {
+		const path = event.composedPath();
+		const isInSearch = path[0] === this.searchInput;
+		if (event.key === "Escape") return false;
+		if (path.some((element) => element instanceof WaButton)) return true;
+		if (isInSearch) return event.isComposing || !["ArrowDown", "ArrowUp", "Enter"].includes(event.key);
+		const isShortcut = event.altKey || event.ctrlKey || event.metaKey;
+		const isTyped = (event.key.length === 1 && event.key !== " ") || event.key === "Backspace";
+		const isLocked = this.disabled || this.readonly || (!this.open && event.key === "Backspace");
+		if (!this.withSearch || !isTyped || isShortcut || isLocked) return false;
+		event.preventDefault();
+		this.setSearchText(event.key === "Backspace" ? this.searchText.slice(0, -1) : this.searchText + event.key);
+		if (this.open) this.searchInput?.focus();
+		else this.open = true;
+		return true;
+	}
+
+	private moveWith(event: KeyboardEvent, handleKeyDown: (event: KeyboardEvent) => void): void {
+		this.isMoving = ["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key);
+		handleKeyDown(event);
+		this.isMoving = false;
+	}
+
+	private setSearchText(searchText: string): void {
+		const previousQuery = this.query;
+		this.searchText = searchText;
+		const { query } = this;
+		if (query === previousQuery) return;
+		this.isAwaitingResults = this.withoutFilter;
+		this.requestUpdate();
+		this.dispatchEvent(new CustomEvent("ads-search", { detail: { query } }));
+	}
+
+	private readonly handleSearch = (event: InputEvent): void => {
+		// L'application ne doit y voir ni un choix ni une modification du champ
+		event.stopPropagation();
+		this.setSearchText((event.target as HTMLInputElement).value);
+	};
+
+	private readonly clearSearch = (): void => {
+		this.setSearchText("");
+	};
+
+	private readonly notePress = (event: MouseEvent): void => {
+		this.isPressInSearch = event.composedPath()[0] === this.searchInput;
+	};
+
+	private readonly handleRetry = (): void => {
+		(this.searchInput ?? this.displayInput).focus();
+		this.dispatchEvent(new CustomEvent("ads-retry"));
+	};
+
 	/** @internal */
 	override async handleOpenChange(): Promise<void> {
 		if (this.readonly) this.open = false;
@@ -384,7 +582,8 @@ export class AdsSelect extends SelectBase {
 	override handleOptionClick(event: MouseEvent): void {
 		const option = (event.target as Element).closest("ads-option");
 		const target = { closest: () => option } as unknown as EventTarget;
-		if (event.button !== 0 || this.readonly) return;
+		// Sélectionner le texte cherché peut finir au-dessus d'une option
+		if (event.button !== 0 || this.readonly || this.isPressInSearch) return;
 		this.choose(() => {
 			super.handleOptionClick({ target, button: event.button });
 		});
@@ -433,10 +632,19 @@ export class AdsSelect extends SelectBase {
 		if (event.target !== this) return;
 		event.stopImmediatePropagation();
 		if (event.type === "wa-reposition") return;
+		if (event.type === "wa-after-hide") this.clearSearch();
 		const cancelable = event.type === "wa-hide" && !this.readonly;
 		const renamed = new CustomEvent(event.type.replace("wa-", "ads-"), { cancelable });
 		if (!this.dispatchEvent(renamed)) event.preventDefault();
 	};
+}
+
+function keepFocus(event: Event): void {
+	event.preventDefault();
+}
+
+function stopPropagation(event: Event): void {
+	event.stopPropagation();
 }
 
 // Un appui sur le champ ouvrirait la liste
