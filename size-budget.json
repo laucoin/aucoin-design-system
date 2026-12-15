@@ -1,5 +1,5 @@
 {
-	"dist/index.js": 9216,
+	"dist/index.js": 10240,
 	"dist/i18n.js": 2048,
 	"dist/components/badge/badge.js": 1536,
 	"dist/components/button-group/button-group.js": 2048,
@@ -10,6 +10,7 @@
 	"dist/components/icon-button/icon-button.js": 5120,
 	"dist/components/icon/icon.js": 1536,
 	"dist/components/spinner/spinner.js": 2048,
+	"dist/components/tag/tag.js": 3072,
 	"dist/components/tooltip/tooltip.js": 2048,
 	"dist/theme/theme.css": 3072,
 	"dist/theme/light.css": 512,
