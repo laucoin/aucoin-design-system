@@ -33,6 +33,8 @@ interface AdsTerms {
 	tooFewChoices: (minimum: number) => string;
 	tooManyChoices: (maximum: number) => string;
 	breadcrumb: string;
+	pageNumber: (page: string) => string;
+	resultsSummary: (first: string, last: string, total: string) => string;
 }
 
 type TermParameters<Term> = Term extends (...parameters: infer Parameters) => string ? Parameters : [];
@@ -78,6 +80,8 @@ const adsFrench: AdsTerms & Partial<Translation> = {
 	tooFewChoices: (minimum) => `Cochez au moins ${minimum > 1 ? `${String(minimum)} options` : "une option"}`,
 	tooManyChoices: (maximum) => `Cochez au plus ${maximum > 1 ? `${String(maximum)} options` : "une option"}`,
 	breadcrumb: "Fil d'Ariane",
+	pageNumber: (page) => `Page ${page}`,
+	resultsSummary: (first, last, total) => `Résultats ${first} à ${last} sur ${total}`,
 };
 
 /** Termes propres aux `ads-*`, en anglais, ou qui remplacent celui de Web Awesome. */
@@ -113,6 +117,8 @@ const adsEnglish: AdsTerms & Partial<Translation> = {
 	tooFewChoices: (minimum) => `Check at least ${minimum > 1 ? `${String(minimum)} options` : "one option"}`,
 	tooManyChoices: (maximum) => `Check at most ${maximum > 1 ? `${String(maximum)} options` : "one option"}`,
 	breadcrumb: "Breadcrumb",
+	pageNumber: (page) => `Page ${page}`,
+	resultsSummary: (first, last, total) => `Results ${first} to ${last} of ${total}`,
 };
 
 const frenchTranslation: AdsTranslation = { ...french, ...adsFrench };
@@ -154,6 +160,11 @@ export class AdsLocalizeController extends LocalizeController {
 	override lang(): string {
 		const language = (this.host.lang || document.documentElement.lang || defaultLanguage).toLowerCase();
 		return this.exists("$code", { lang: language }) ? language : defaultLanguage;
+	}
+
+	// Le sens peut venir d'un parent, et pas seulement du composant ou de la page
+	override dir(): string {
+		return this.host.matches(":dir(rtl)") ? "rtl" : "ltr";
 	}
 
 	/** Terme propre aux `ads-*`, absent du type de Web Awesome. */
