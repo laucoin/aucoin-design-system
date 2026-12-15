@@ -26,11 +26,11 @@ Not decided yet; never assume an answer. Each one is settled with the user, then
 
 ## Structure
 
-| Path        | Content                                           |
-| ----------- | ------------------------------------------------- |
-| `docs/adr/` | One decision per file, `NNN-title.md`, in French  |
-| `.claude/`  | Agents, skills and permissions of this repository |
-| `.github/`  | Issue and PR templates, workflows, Dependabot     |
+| Path        | Content                                                     |
+| ----------- | ----------------------------------------------------------- |
+| `docs/adr/` | One decision per file, `NNN-title.md`, in French            |
+| `.claude/`  | Agents, review checklist and permissions of this repository |
+| `.github/`  | Issue and PR templates, workflows, Dependabot               |
 
 ## Component rules
 
@@ -81,8 +81,9 @@ Not decided yet; never assume an answer. Each one is settled with the user, then
 Entries: a raw need → `refine-need`; an existing issue → `check-issue`; then `deliver-issue`.
 
 - Epic = one group of related components (forms, navigation, feedback…) or one cross-component change; story = one
-  component or one tool, 200 to 400 lines excluding generated files; task = one commit, a checkbox in its story. A small
-  fix is a single issue.
+  component or one tool, usable in Storybook on its own, 200 to 400 lines excluding generated files; task = one commit,
+  a checkbox in its story. A small fix is a single issue, from `story.yml` without its epic.
+- Acceptance criteria are testable in Storybook and cover light and dark, keyboard only, French and English labels.
 - The AI proposes the epic, then each story; the user validates each one before any code.
 - One issue = one branch `<owner>/<type>/<issue number>` (`feat`, `fix`, `refactor`, `docs`, `chore`…): owner `claude`
   for the AI (`claude/feat/4`), the user's git login for the user (`laucoin/feat/4`), no slug, based on `main`, and one
@@ -103,7 +104,9 @@ Entries: a raw need → `refine-need`; an existing issue → `check-issue`; then
 | `web-components` | Challenges the public API, the Web Awesome reuse and the cost in size           |
 | `reviewer`       | Fresh-context review of a diff, from `review-code`                              |
 
-Skills: `refine-need`, `write-epic`, `write-stories`, `check-issue`, `deliver-issue`, `review-code`, `write-adr`.
+The skills `refine-need`, `write-epic`, `write-stories`, `check-issue`, `deliver-issue`, `review-code` and `write-adr`
+come from the user's global configuration (`dotfiles/ai/` of `laucoin/Ponos`), not from this repository. The checklist
+of `review-code` is `.claude/skills/review-code/checklist.md`.
 
 ## Expected code
 
