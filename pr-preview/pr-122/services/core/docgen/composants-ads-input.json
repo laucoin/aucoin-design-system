@@ -1,0 +1,1034 @@
+{
+  "components": {
+    "composants-ads-input": {
+      "id": "composants-ads-input",
+      "name": "ads-input",
+      "path": "./src/components/input/input.stories.ts",
+      "description": "Champ pour une valeur courte, avec son libellé, son aide et son erreur. Il s'envoie, se vérifie et se remet à zéro avec\nson formulaire, comme un `<input>`.\n\nUne valeur invalide s'explique sous le champ une fois qu'il a été modifié puis quitté, ou quand le formulaire est\nenvoyé. `error` affiche l'erreur de l'application, refus du serveur par exemple : elle passe avant, n'empêche pas\nl'envoi, et reste jusqu'à ce que l'application la retire.\n\nEntrée envoie le formulaire par son bouton d'envoi : il en faut un.\n\nUn format demandé, par `mask` ou `pattern`, se décrit dans `hint` : l'utilisateur le lit avant de se tromper. Expliquer\nl'astérisque des champs obligatoires une fois par formulaire.\n\n`checkValidity()`, `reportValidity()` et `setCustomValidity()` s'utilisent comme sur un `<input>`. Seul le petit champ\nfait zoomer la page sur iPhone à la prise de focus : son texte est sous 16 pixels.",
+      "jsDocTags": {},
+      "argTypes": {
+        "input-event": {
+          "name": "input",
+          "description": "La valeur change, à chaque frappe.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "change-event": {
+          "name": "change",
+          "description": "La valeur a changé, une fois le champ quitté.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "focus-event": {
+          "name": "focus",
+          "description": "Le champ prend le focus.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "blur-event": {
+          "name": "blur",
+          "description": "Le champ perd le focus.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "invalid-event": {
+          "name": "invalid",
+          "description": "La vérification du champ a échoué.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "label-slot": {
+          "name": "label",
+          "description": "Libellé, à la place de l'attribut `label`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "hint-slot": {
+          "name": "hint",
+          "description": "Aide, à la place de l'attribut `hint`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "start-slot": {
+          "name": "start",
+          "description": "Icône ou texte court au début du champ.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "end-slot": {
+          "name": "end",
+          "description": "Icône ou texte court à la fin du champ, une unité par exemple.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "input-part": {
+          "name": "input",
+          "description": "Le champ natif.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "withClear": {
+          "name": "withClear",
+          "description": "Affiche un bouton pour effacer la valeur.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "passwordToggle": {
+          "name": "passwordToggle",
+          "description": "Affiche un bouton pour lire le mot de passe, avec `type=\"password\"`.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "withoutLabel": {
+          "name": "withoutLabel",
+          "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Valeur en cours. L'attribut donne la valeur de départ, reprise à la remise à zéro.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "autofocus": {
+          "name": "autofocus",
+          "description": "Le champ prend le focus à l'affichage de la page.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Libellé du champ.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "Aide sous le champ : ce qui est attendu, dans quel format.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Erreur de l'application, affichée à la place de celle de la validation.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Nom de la valeur dans le formulaire envoyé.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Valeur obligatoire.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Champ désactivé : ni modifiable, ni envoyé.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "readonly": {
+          "name": "readonly",
+          "description": "Valeur non modifiable, mais copiable et envoyée.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Taille du champ.",
+          "type": {
+            "name": "other",
+            "value": "AdsFieldSize"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "AdsFieldSize"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "lang": {
+          "name": "lang",
+          "description": "Langue des libellés internes et des erreurs. Par défaut, celle de la page.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "type": {
+          "name": "type",
+          "description": "Genre de la valeur.",
+          "type": {
+            "name": "other",
+            "value": "AdsInputType"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "AdsInputType"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Exemple affiché dans le champ vide. Il ne remplace ni le libellé ni l'aide.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "with-clear": {
+          "name": "with-clear",
+          "description": "Affiche un bouton pour effacer la valeur.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "password-toggle": {
+          "name": "password-toggle",
+          "description": "Affiche un bouton pour lire le mot de passe, avec `type=\"password\"`.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "mask": {
+          "name": "mask",
+          "description": "Met la saisie en forme : `9` un chiffre, `a` une lettre, `*` une lettre ou un chiffre ; tout autre caractère est un\nséparateur, ajouté seul et envoyé avec la valeur, et ne peut pas être `9`, `a` ou `*`. Un préfixe se tape en entier ou pas du tout. Une valeur incomplète est invalide. Exemple : `99 99 99 99 99`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "minlength": {
+          "name": "minlength",
+          "description": "Nombre minimal de caractères.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "maxlength": {
+          "name": "maxlength",
+          "description": "Nombre maximal de caractères : la saisie s'y arrête.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "pattern": {
+          "name": "pattern",
+          "description": "Expression régulière que toute la valeur doit respecter.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "autocomplete": {
+          "name": "autocomplete",
+          "description": "Donnée attendue, pour le remplissage automatique : `email`, `given-name`…",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "inputmode": {
+          "name": "inputmode",
+          "description": "Clavier à l'écran d'un téléphone : `numeric`, `decimal`… Par défaut, celui de `type`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "without-label": {
+          "name": "without-label",
+          "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsInputAttributes = {\n  /** Valeur en cours. L'attribut donne la valeur de départ, reprise à la remise à zéro. */\n  value?: string | null;\n  /** Le champ prend le focus à l'affichage de la page. */\n  autofocus?: boolean;\n  /** Libellé du champ. */\n  label?: string;\n  /** Aide sous le champ : ce qui est attendu, dans quel format. */\n  hint?: string;\n  /** Erreur de l'application, affichée à la place de celle de la validation. */\n  error?: string;\n  /** Nom de la valeur dans le formulaire envoyé. */\n  name?: string | null;\n  /** Valeur obligatoire. */\n  required?: boolean;\n  /** Champ désactivé : ni modifiable, ni envoyé. */\n  disabled?: boolean;\n  /** Valeur non modifiable, mais copiable et envoyée. */\n  readonly?: boolean;\n  /** Taille du champ. */\n  size?: AdsFieldSize;\n  /** Langue des libellés internes et des erreurs. Par défaut, celle de la page. */\n  lang?: string;\n  /** Genre de la valeur. */\n  type?: AdsInputType;\n  /** Exemple affiché dans le champ vide. Il ne remplace ni le libellé ni l'aide. */\n  placeholder?: string;\n  /** Affiche un bouton pour effacer la valeur. */\n  'with-clear'?: boolean; // property: withClear\n  /** Affiche un bouton pour lire le mot de passe, avec `type=\"password\"`. */\n  'password-toggle'?: boolean; // property: passwordToggle\n  /**\n   * Met la saisie en forme : `9` un chiffre, `a` une lettre, `*` une lettre ou un chiffre ; tout autre caractère est un\n   * séparateur, ajouté seul et envoyé avec la valeur, et ne peut pas être `9`, `a` ou `*`. Un préfixe se tape en entier ou pas du tout. Une valeur incomplète est invalide. Exemple : `99 99 99 99 99`.\n   */\n  mask?: string = \"\";\n  /** Nombre minimal de caractères. */\n  minlength?: number | undefined;\n  /** Nombre maximal de caractères : la saisie s'y arrête. */\n  maxlength?: number | undefined;\n  /** Expression régulière que toute la valeur doit respecter. */\n  pattern?: string | undefined;\n  /** Donnée attendue, pour le remplissage automatique : `email`, `given-name`… */\n  autocomplete?: string | undefined;\n  /** Clavier à l'écran d'un téléphone : `numeric`, `decimal`… Par défaut, celui de `type`. */\n  inputmode?: string | undefined;\n  /** Masque le libellé à l'écran ; un lecteur d'écran le lit toujours. */\n  'without-label'?: boolean = false; // property: withoutLabel\n}\n```\n\n## Events\n\n```\nexport type AdsInputEvents = {\n  /** La valeur change, à chaque frappe. */\n  input: Event;\n  /** La valeur a changé, une fois le champ quitté. */\n  change: Event;\n  /** Le champ prend le focus. */\n  focus: Event;\n  /** Le champ perd le focus. */\n  blur: Event;\n  /** La vérification du champ a échoué. */\n  invalid: Event;\n}\n```\n\n## Slots\n\n- label: Libellé, à la place de l'attribut `label`.\n- hint: Aide, à la place de l'attribut `hint`.\n- start: Icône ou texte court au début du champ.\n- end: Icône ou texte court à la fin du champ, une unité par exemple.\n\n## CSS Parts\n\n- input: Le champ natif.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Champ pour une valeur courte, avec son libellé, son aide et son erreur. Il s'envoie, se vérifie et se remet à zéro avec\nson formulaire, comme un `<input>`.\n\nUne valeur invalide s'explique sous le champ une fois qu'il a été modifié puis quitté, ou quand le formulaire est\nenvoyé. `error` affiche l'erreur de l'application, refus du serveur par exemple : elle passe avant, n'empêche pas\nl'envoi, et reste jusqu'à ce que l'application la retire.\n\nEntrée envoie le formulaire par son bouton d'envoi : il en faut un.\n\nUn format demandé, par `mask` ou `pattern`, se décrit dans `hint` : l'utilisateur le lit avant de se tromper. Expliquer\nl'astérisque des champs obligatoires une fois par formulaire.\n\n`checkValidity()`, `reportValidity()` et `setCustomValidity()` s'utilisent comme sur un `<input>`. Seul le petit champ\nfait zoomer la page sur iPhone à la prise de focus : son texte est sous 16 pixels.",
+          "name": "AdsInput",
+          "cssParts": [
+            {
+              "description": "Le champ natif.",
+              "name": "input"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Libellé, à la place de l'attribut `label`.",
+              "name": "label"
+            },
+            {
+              "description": "Aide, à la place de l'attribut `hint`.",
+              "name": "hint"
+            },
+            {
+              "description": "Icône ou texte court au début du champ.",
+              "name": "start"
+            },
+            {
+              "description": "Icône ou texte court à la fin du champ, une unité par exemple.",
+              "name": "end"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Valeur en cours. L'attribut donne la valeur de départ, reprise à la remise à zéro.",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "autofocus",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Le champ prend le focus à l'affichage de la page.",
+              "attribute": "autofocus"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Libellé du champ.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hint",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Aide sous le champ : ce qui est attendu, dans quel format.",
+              "attribute": "hint",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Erreur de l'application, affichée à la place de celle de la validation.",
+              "attribute": "error",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Nom de la valeur dans le formulaire envoyé.",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Valeur obligatoire.",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Champ désactivé : ni modifiable, ni envoyé.",
+              "attribute": "disabled"
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Valeur non modifiable, mais copiable et envoyée.",
+              "attribute": "readonly",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "AdsFieldSize"
+              },
+              "description": "Taille du champ.",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lang",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue des libellés internes et des erreurs. Par défaut, celle de la page.",
+              "attribute": "lang",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "AdsInputType"
+              },
+              "description": "Genre de la valeur.",
+              "attribute": "type",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Exemple affiché dans le champ vide. Il ne remplace ni le libellé ni l'aide.",
+              "attribute": "placeholder",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "withClear",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Affiche un bouton pour effacer la valeur.",
+              "attribute": "with-clear",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "passwordToggle",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Affiche un bouton pour lire le mot de passe, avec `type=\"password\"`.",
+              "attribute": "password-toggle",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "mask",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Met la saisie en forme : `9` un chiffre, `a` une lettre, `*` une lettre ou un chiffre ; tout autre caractère est un\nséparateur, ajouté seul et envoyé avec la valeur, et ne peut pas être `9`, `a` ou `*`. Un préfixe se tape en entier ou pas du tout. Une valeur incomplète est invalide. Exemple : `99 99 99 99 99`.",
+              "default": "\"\"",
+              "attribute": "mask",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "minlength",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Nombre minimal de caractères.",
+              "attribute": "minlength",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "maxlength",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Nombre maximal de caractères : la saisie s'y arrête.",
+              "attribute": "maxlength",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "pattern",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Expression régulière que toute la valeur doit respecter.",
+              "attribute": "pattern",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "autocomplete",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Donnée attendue, pour le remplissage automatique : `email`, `given-name`…",
+              "attribute": "autocomplete",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "inputmode",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Clavier à l'écran d'un téléphone : `numeric`, `decimal`… Par défaut, celui de `type`.",
+              "attribute": "inputmode",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "withoutLabel",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+              "default": "false",
+              "attribute": "without-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "isComposing",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "formatValue",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "updateNativePattern",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleCompositionEnd",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "applyMaskToInput",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "isForwardDeletion",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "description": "La valeur change, à chaque frappe.",
+              "name": "input"
+            },
+            {
+              "description": "La valeur a changé, une fois le champ quitté.",
+              "name": "change"
+            },
+            {
+              "description": "Le champ prend le focus.",
+              "name": "focus"
+            },
+            {
+              "description": "Le champ perd le focus.",
+              "name": "blur"
+            },
+            {
+              "description": "La vérification du champ a échoué.",
+              "name": "invalid"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Valeur en cours. L'attribut donne la valeur de départ, reprise à la remise à zéro.",
+              "fieldName": "value"
+            },
+            {
+              "name": "autofocus",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Le champ prend le focus à l'affichage de la page.",
+              "fieldName": "autofocus"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Libellé du champ.",
+              "fieldName": "label"
+            },
+            {
+              "name": "hint",
+              "type": {
+                "text": "string"
+              },
+              "description": "Aide sous le champ : ce qui est attendu, dans quel format.",
+              "fieldName": "hint"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Erreur de l'application, affichée à la place de celle de la validation.",
+              "fieldName": "error"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Nom de la valeur dans le formulaire envoyé.",
+              "fieldName": "name"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Valeur obligatoire.",
+              "fieldName": "required"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Champ désactivé : ni modifiable, ni envoyé.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Valeur non modifiable, mais copiable et envoyée.",
+              "fieldName": "readonly"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "AdsFieldSize"
+              },
+              "description": "Taille du champ.",
+              "fieldName": "size"
+            },
+            {
+              "name": "lang",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue des libellés internes et des erreurs. Par défaut, celle de la page.",
+              "fieldName": "lang"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "AdsInputType"
+              },
+              "description": "Genre de la valeur.",
+              "fieldName": "type"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "description": "Exemple affiché dans le champ vide. Il ne remplace ni le libellé ni l'aide.",
+              "fieldName": "placeholder"
+            },
+            {
+              "name": "with-clear",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Affiche un bouton pour effacer la valeur.",
+              "fieldName": "withClear"
+            },
+            {
+              "name": "password-toggle",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Affiche un bouton pour lire le mot de passe, avec `type=\"password\"`.",
+              "fieldName": "passwordToggle"
+            },
+            {
+              "name": "mask",
+              "type": {
+                "text": "string"
+              },
+              "description": "Met la saisie en forme : `9` un chiffre, `a` une lettre, `*` une lettre ou un chiffre ; tout autre caractère est un\nséparateur, ajouté seul et envoyé avec la valeur, et ne peut pas être `9`, `a` ou `*`. Un préfixe se tape en entier ou pas du tout. Une valeur incomplète est invalide. Exemple : `99 99 99 99 99`.",
+              "default": "\"\"",
+              "fieldName": "mask"
+            },
+            {
+              "name": "minlength",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Nombre minimal de caractères.",
+              "fieldName": "minlength"
+            },
+            {
+              "name": "maxlength",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Nombre maximal de caractères : la saisie s'y arrête.",
+              "fieldName": "maxlength"
+            },
+            {
+              "name": "pattern",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Expression régulière que toute la valeur doit respecter.",
+              "fieldName": "pattern"
+            },
+            {
+              "name": "autocomplete",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Donnée attendue, pour le remplissage automatique : `email`, `given-name`…",
+              "fieldName": "autocomplete"
+            },
+            {
+              "name": "inputmode",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Clavier à l'écran d'un téléphone : `numeric`, `decimal`… Par défaut, celui de `type`.",
+              "fieldName": "inputmode"
+            },
+            {
+              "name": "without-label",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+              "default": "false",
+              "fieldName": "withoutLabel"
+            }
+          ],
+          "superclass": {
+            "name": "InputBase",
+            "module": "src/components/input/input.ts"
+          },
+          "tagName": "ads-input",
+          "customElement": true
+        }
+      }
+    }
+  }
+}
