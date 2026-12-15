@@ -107,6 +107,8 @@ interface AdsTerms {
 	slide: string;
 	chooseSlide: string;
 	compareImages: string;
+	previewZoom: string;
+	previewFailed: string;
 }
 
 type TermParameters<Term> = Term extends (...parameters: infer Parameters) => string ? Parameters : [];
@@ -230,9 +232,13 @@ const adsFrench: AdsTerms & Partial<Translation> = {
 	slide: "vue",
 	chooseSlide: "Choisir une vue",
 	compareImages: "Comparer avant et après",
+	previewZoom: "Zoom de l'aperçu",
+	previewFailed: "Impossible de charger l'aperçu",
 	previousSlide: "Vue précédente",
 	nextSlide: "Vue suivante",
 	goToSlide: (slide, count) => `Aller à la vue ${String(slide)} sur ${String(count)}`,
+	zoomIn: "Agrandir",
+	zoomOut: "Réduire",
 };
 
 /** Termes propres aux `ads-*`, en anglais, ou qui remplacent celui de Web Awesome. */
@@ -346,6 +352,8 @@ const adsEnglish: AdsTerms & Partial<Translation> = {
 	slide: "slide",
 	chooseSlide: "Choose a slide",
 	compareImages: "Compare before and after",
+	previewZoom: "Preview zoom",
+	previewFailed: "The preview could not be loaded",
 };
 
 const frenchTranslation: AdsTranslation = { ...french, ...adsFrench };

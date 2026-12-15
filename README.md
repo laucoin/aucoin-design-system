@@ -71,6 +71,22 @@ import "@laucoin/aucoin-design-system/icon.js";
 </form>
 ```
 
+#### Isoler une page embarquée
+
+`ads-zoomable-frame` montre une page que l'application ne contrôle pas. Par défaut, cette page n'exécute aucun script et
+ne lit rien de l'application. Chaque droit s'ouvre un par un, avec `sandbox` :
+
+```html
+<ads-zoomable-frame src="https://exemple.fr/plan" label="Plan du chantier" sandbox="allow-scripts"></ads-zoomable-frame>
+<a href="https://exemple.fr/plan">Ouvrir le plan</a>
+```
+
+- N'ouvrir jamais `allow-scripts` et `allow-same-origin` ensemble pour `srcdoc`, une adresse `blob:` ou une page du même
+  site : la page embarquée aurait tous les droits de l'application, et pourrait retirer son isolation.
+- Avec `allow-scripts`, ne mettre aucun jeton dans l'adresse de l'application : une page donnée par `srcdoc` la lit.
+- Ajouter un lien vers la page : certains sites refusent d'être embarqués, et le navigateur ne le signale pas.
+- Donner un lien vers un PDF plutôt que son aperçu : le navigateur ne l'affiche pas dans un cadre isolé.
+
 ### Prévenir l'utilisateur
 
 | Besoin                                                | Composant     | Exemple                                |
