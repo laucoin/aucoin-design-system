@@ -10,8 +10,8 @@ Design system d'Aucoin : des web components préfixés `ads-`, écrits avec [Lit
 visuelles viennent d'[aucoin-design-tokens](https://github.com/laucoin/aucoin-design-tokens)
 ([ADR-002](docs/adr/002-lit-web-awesome-jetons.md)).
 
-Le catalogue cible est décrit dans l'[ADR-003](docs/adr/003-catalogue.md) et livré epic par epic. Aucun composant
-n'existe encore.
+Le catalogue cible est décrit dans l'[ADR-003](docs/adr/003-catalogue.md) et livré epic par epic. Les composants déjà
+livrés sont dans la section « Composants » de [Storybook](https://laucoin.github.io/aucoin-design-system/).
 
 | Dossier     | Contenu                                            |
 | ----------- | -------------------------------------------------- |

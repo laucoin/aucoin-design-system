@@ -20,6 +20,8 @@ export default defineConfig({
 		projects: [
 			{
 				extends: true,
+				// Dépendances préparées avant les tests : Vite ne recharge pas une page en plein test
+				optimizeDeps: { entries: ["src/**/*.ts"] },
 				test: { name: "modules", include: ["src/**/*.test.ts"], browser: chromium() },
 			},
 			{

@@ -1,7 +1,8 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 
 import "@awesome.me/webawesome/dist/components/details/details.js";
-import "@awesome.me/webawesome/dist/components/icon/icon.js";
+
+import "../components/icon/icon.js";
 
 <Meta title="Documentation/Icônes" />
 
@@ -35,13 +36,19 @@ Le nom vient de la [recherche Font Awesome, filtrée sur les icônes gratuites](
 Le style `solid` est celui par défaut ; `variant="regular"` prend le style au trait, quand l'icône l'a en version
 gratuite.
 
+```html
+<ads-icon name="star" variant="regular" label="Favori"></ads-icon>
+```
+
+Sans `label`, l'icône est décorative et un lecteur d'écran l'ignore. Avec `label`, il l'annonce comme une image.
+
 **Rien ne s'affiche à la place de l'icône ?** Le nom n'existe pas, ou pas dans ce style en version gratuite : vérifier
-le nom sur la recherche. L'élément émet alors l'événement `wa-error`, sans bloquer la page.
+le nom sur la recherche. L'élément émet alors l'événement `ads-error`, sans bloquer la page.
 
 <div className="sb-unstyled docs-example">
-	<wa-icon name="house" label="Maison"></wa-icon>
-	<wa-icon name="star" variant="regular" label="Favori"></wa-icon>
-	<wa-icon name="bell" label="Notifications"></wa-icon>
+	<ads-icon name="house" label="Maison"></ads-icon>
+	<ads-icon name="star" variant="regular" label="Favori"></ads-icon>
+	<ads-icon name="bell" label="Notifications"></ads-icon>
 </div>
 
 ## Icônes des éléments
