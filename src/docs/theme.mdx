@@ -21,6 +21,16 @@ export const Sample = () => (
 	</>
 );
 
+export const BrandSample = () => (
+	<>
+		<wa-button variant="brand">Enregistrer</wa-button>
+		<wa-button variant="brand" appearance="outlined">
+			Modifier
+		</wa-button>
+		<wa-switch checked>Notifications</wa-switch>
+	</>
+);
+
 # Thème
 
 Le thème donne à chaque élément Web Awesome, donc à chaque `ads-*`, l'apparence d'Aucoin, en clair et en sombre. Il est
@@ -59,30 +69,40 @@ les couleurs sombres, le reste de la page garde les siennes.
 
 ## Couleurs
 
-- **Marque** de Web Awesome (`variant="brand"`) : la couleur du logiciel, sarcelle par défaut. La framboise reste une
+- **Marque** de Web Awesome (`variant="brand"`) : la couleur du logiciel, choisie ci-dessous. La framboise reste une
   pointe : le focus.
-- **Succès**, **avertissement**, **danger** : les couleurs de retour des jetons.
+- **Succès**, **avertissement**, **danger** : les couleurs de retour des jetons, identiques pour tous les logiciels.
 - **Neutre** : les gris des jetons.
 
-Un logiciel d'une autre couleur redéclare sa marque, après le thème, avec ses jetons `color.role.*` (bleu, indigo,
-terracotta) :
+## Couleur du logiciel
 
-```css
-:root,
-[data-theme] {
-	--wa-color-brand-fill-quiet: var(--color-role-blue-surface);
-	--wa-color-brand-fill-normal: var(--color-role-blue-surface);
-	--wa-color-brand-fill-loud: var(--color-role-blue-fill);
-	--wa-color-brand-border-quiet: var(--color-role-blue-border);
-	--wa-color-brand-border-normal: var(--color-role-blue-border);
-	--wa-color-brand-border-loud: var(--color-role-blue-border);
-	--wa-color-brand-on-quiet: var(--color-role-blue-on-surface);
-	--wa-color-brand-on-normal: var(--color-role-blue-on-surface);
-	--wa-color-text-link: var(--color-role-blue-on-surface);
-	--wa-form-control-activated-color: var(--color-role-blue-fill);
-}
+`data-brand`, sur `<html>` ou sur n'importe quel conteneur, donne sa couleur au logiciel : boutons de marque, liens et
+champs actifs. Elle se choisit parmi celles des jetons, jamais une couleur libre, et se combine avec `data-theme`.
+
+```html
+<html lang="fr" data-brand="blue" data-theme="dark"></html>
 ```
 
-Chaque paire texte/fond atteint 4,5:1, chaque bordure de contrôle et le focus 3:1, en clair et en sombre :
-`pnpm check-theme` le vérifie en CI, comme le lien de chaque `--wa-*` de couleur, police, arrondi, ombre et focus vers
-un jeton.
+- `teal` : sarcelle, Aucoin Travaux
+- `blue` : bleu, Aucoin Pro
+- `indigo` : indigo, Aucoin Scénarios
+- `terracotta` : terre cuite, Aucoin Gestion
+
+Sans `data-brand`, ou avec une valeur inconnue, la couleur est la sarcelle. Un navigateur sans `@scope` (Firefox avant
+la version 146) reste aussi en sarcelle.
+
+<div className="sb-unstyled docs-example theme-example" data-brand="blue">
+	<BrandSample />
+</div>
+
+<div className="sb-unstyled docs-example theme-example" data-brand="indigo">
+	<BrandSample />
+</div>
+
+<div className="sb-unstyled docs-example theme-example" data-brand="terracotta">
+	<BrandSample />
+</div>
+
+Chaque paire texte/fond atteint 4,5:1, chaque bordure de contrôle et le focus 3:1, pour chaque couleur de logiciel, en
+clair et en sombre : `pnpm check-theme` le vérifie en CI, comme le lien de chaque `--wa-*` de couleur, police, arrondi,
+ombre et focus vers un jeton.

@@ -43,9 +43,9 @@ Ce qu'il exporte, à importer un par un :
 | `@laucoin/aucoin-design-system/jsx`, `…/vue`         | Types des `ads-*` pour React et Vue, sans code à l'exécution      |
 | `@laucoin/aucoin-design-system/custom-elements.json` | Manifest des composants                                           |
 
-Web Awesome est une dépendance pair, épinglée : l'application l'installe à la même version. Le mode se choisit avec
-`data-theme="dark"`, la langue avec `lang` sur `<html>` ; les pages Thème, Icônes et Langue de Storybook détaillent
-chaque réglage.
+Web Awesome est une dépendance pair, épinglée : l'application l'installe à la même version. La couleur du logiciel se
+choisit avec `data-brand` (`teal` par défaut, `blue`, `indigo`, `terracotta`), le mode avec `data-theme="dark"`, la
+langue avec `lang` sur `<html>` ; les pages Thème, Icônes et Langue de Storybook détaillent chaque réglage.
 
 ### Prérequis pour contribuer
 
@@ -89,16 +89,16 @@ chaque réglage.
 
 ### Vérifier
 
-| Commande             | Vérifie                                                                                            |
-| -------------------- | -------------------------------------------------------------------------------------------------- |
-| `pnpm format`        | Formate tous les fichiers avec Prettier                                                            |
-| `pnpm typecheck`     | Types TypeScript, en mode strict                                                                   |
-| `pnpm lint`          | ESLint : typescript-eslint strict, règles Lit et web components                                    |
-| `pnpm check-theme`   | Chaque `--wa-*` du thème lit un jeton et existe dans Web Awesome ; contraste en clair et en sombre |
-| `pnpm build`         | Construit le package dans `dist/` : modules et types, thème, icônes, types JSX et Vue              |
-| `pnpm check-package` | Après `pnpm build` : publint, puis chaque entrée JS importée dans Node, sans DOM                   |
-| `pnpm check-size`    | Après `pnpm build` : taille gzip de chaque entrée face à son budget, dans `size-budget.json`       |
-| `pnpm test`          | Vitest dans Chromium : tests des modules, et chaque story Storybook contrôlée par axe              |
+| Commande             | Vérifie                                                                                              |
+| -------------------- | ---------------------------------------------------------------------------------------------------- |
+| `pnpm format`        | Formate tous les fichiers avec Prettier                                                              |
+| `pnpm typecheck`     | Types TypeScript, en mode strict                                                                     |
+| `pnpm lint`          | ESLint : typescript-eslint strict, règles Lit et web components                                      |
+| `pnpm check-theme`   | Chaque `--wa-*` du thème lit un jeton et existe dans Web Awesome ; contraste par couleur et par mode |
+| `pnpm build`         | Construit le package dans `dist/` : modules et types, thème, icônes, types JSX et Vue                |
+| `pnpm check-package` | Après `pnpm build` : publint, puis chaque entrée JS importée dans Node, sans DOM                     |
+| `pnpm check-size`    | Après `pnpm build` : taille gzip de chaque entrée face à son budget, dans `size-budget.json`         |
+| `pnpm test`          | Vitest dans Chromium : tests des modules, et chaque story Storybook contrôlée par axe                |
 
 La CI lance `pnpm format:check`, `pnpm typecheck`, `pnpm lint`, `pnpm check-theme`, `pnpm build`, `pnpm check-package`,
 `pnpm check-size`, `pnpm test` et `pnpm build-storybook` sur chaque PR ; une erreur bloque la fusion.
