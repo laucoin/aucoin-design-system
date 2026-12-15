@@ -70,6 +70,11 @@
 	--wa-form-control-hint-color: var(--color-text-secondary);
 	--wa-form-control-placeholder-color: var(--color-text-secondary);
 
+	/* Désactivé : Web Awesome n'a qu'une opacité, les jetons ont leurs couleurs */
+	--ads-disabled-fill: var(--color-disabled-fill);
+	--ads-disabled-border: var(--color-disabled-border);
+	--ads-disabled-content: var(--color-disabled-content);
+
 	--wa-tooltip-background-color: var(--color-inverse-surface);
 	--wa-tooltip-content-color: var(--color-inverse-text);
 

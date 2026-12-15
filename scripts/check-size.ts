@@ -1,5 +1,5 @@
 import { globSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { gzipSync } from "node:zlib";
 
 // Taille gzip de chaque entrée du package construit, avec les modules du package qu'elle importe,
@@ -28,7 +28,11 @@ const entries = Object.values(packageJson.exports)
 	.map((target) => (typeof target === "object" ? target.default : undefined))
 	.filter((path): path is string => path !== undefined && !path.includes("*"))
 	.map((path) => path.replace(/^\.\//, ""));
-for (const entry of [...entries, ...globSync("dist/components/*/*.js")]) {
+// L'entrée d'un composant porte le nom de son dossier ; ses autres modules comptent dans le sien
+const components = globSync("dist/components/*/*.js").filter(
+	(path) => basename(path, ".js") === basename(dirname(path)),
+);
+for (const entry of [...entries, ...components]) {
 	if (!(entry in budgets)) errors.push(`${entry} : aucun budget dans size-budget.json`);
 }
 for (const [entry, budget] of Object.entries(budgets)) {
