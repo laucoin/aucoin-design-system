@@ -139,7 +139,7 @@ export class AdsToast extends ToastStackBase {
 		const next = others.find(isAfter) ?? others.at(-1);
 		if (next) next.focus();
 		else
-			restoreFocus(
+			void restoreFocus(
 				this.pathToOrigin.filter((step): step is HTMLElement => step instanceof HTMLElement && step !== document.body),
 			);
 	};

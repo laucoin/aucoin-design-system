@@ -1,3 +1,19 @@
+function parentOf(element: Element): Element | null {
+	const root = element.getRootNode();
+	return element.parentElement ?? (root instanceof ShadowRoot ? root.host : null);
+}
+
+/** Élément qui a le focus, jusque dans les shadow DOM, puis chacun de ses ancêtres jusqu'à `<body>` exclu. */
+export function focusedPath(): HTMLElement[] {
+	let focused = document.activeElement;
+	while (focused?.shadowRoot?.activeElement) focused = focused.shadowRoot.activeElement;
+	const path = [];
+	for (let element = focused; element && element !== document.body; element = parentOf(element)) {
+		if (element instanceof HTMLElement) path.push(element);
+	}
+	return path;
+}
+
 /** Le navigateur ne retire qu'à l'affichage suivant le focus d'un élément qui vient d'être masqué. */
 function isFocusLost(): boolean {
 	const focused = document.activeElement;
@@ -24,12 +40,11 @@ function focusContainer(container: HTMLElement): void {
  *
  * @param path - L'élément qui avait le focus, puis ses ancêtres, du plus proche au plus lointain.
  */
-export function restoreFocus([origin, ...ancestors]: HTMLElement[]): void {
+export async function restoreFocus([origin, ...ancestors]: HTMLElement[]): Promise<void> {
 	// Après Web Awesome, qui ne rend le focus qu'à l'hôte d'un shadow DOM
-	setTimeout(() => {
-		origin?.focus();
-		if (!isFocusLost()) return;
-		const closest = ancestors.find((element) => element.isConnected && element.checkVisibility());
-		if (closest) focusContainer(closest);
-	});
+	await new Promise((resolve) => setTimeout(resolve));
+	origin?.focus();
+	if (!isFocusLost()) return;
+	const closest = ancestors.find((element) => element.isConnected && element.checkVisibility());
+	if (closest) focusContainer(closest);
 }

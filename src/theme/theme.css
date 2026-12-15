@@ -213,3 +213,12 @@
 		--wa-transition-slow: 0s;
 	}
 }
+
+/* Fenêtre ouverte : la page derrière ne défile plus. Web Awesome pose la classe, mais laisse sa règle à part */
+.wa-scroll-lock {
+	scrollbar-gutter: var(--wa-scroll-lock-gutter);
+}
+
+.wa-scroll-lock body {
+	overflow: hidden;
+}
