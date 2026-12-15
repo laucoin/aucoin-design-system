@@ -75,6 +75,10 @@
 	--ads-disabled-border: var(--color-disabled-border);
 	--ads-disabled-content: var(--color-disabled-content);
 
+	/* Foncé sur clair dans les deux modes : des téléphones ne lisent pas un QR code clair sur foncé */
+	--ads-qr-code-fill: var(--color-slate-900);
+	--ads-qr-code-background: var(--color-white);
+
 	--wa-tooltip-background-color: var(--color-inverse-surface);
 	--wa-tooltip-content-color: var(--color-inverse-text);
 
