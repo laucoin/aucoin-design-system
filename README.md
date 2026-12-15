@@ -94,9 +94,11 @@ chaque réglage.
 | `pnpm check-theme`   | Chaque `--wa-*` du thème lit un jeton et existe dans Web Awesome ; contraste en clair et en sombre |
 | `pnpm build`         | Construit le package dans `dist/` : modules et types, thème, icônes, types JSX et Vue              |
 | `pnpm check-package` | Après `pnpm build` : publint, puis chaque entrée JS importée dans Node, sans DOM                   |
+| `pnpm check-size`    | Après `pnpm build` : taille gzip de chaque entrée face à son budget, dans `size-budget.json`       |
+| `pnpm test`          | Vitest dans Chromium : tests des modules, et chaque story Storybook contrôlée par axe              |
 
-La CI lance `pnpm format:check`, `pnpm typecheck`, `pnpm lint`, `pnpm check-theme`, `pnpm build`, `pnpm check-package`
-et `pnpm build-storybook` sur chaque PR ; une erreur bloque la fusion.
+La CI lance `pnpm format:check`, `pnpm typecheck`, `pnpm lint`, `pnpm check-theme`, `pnpm build`, `pnpm check-package`,
+`pnpm check-size`, `pnpm test` et `pnpm build-storybook` sur chaque PR ; une erreur bloque la fusion.
 
 ### Storybook
 
