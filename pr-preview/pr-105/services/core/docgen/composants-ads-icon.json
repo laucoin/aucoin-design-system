@@ -12,12 +12,12 @@
           "description": "L'icône est introuvable : rien n'est dessiné.",
           "type": {
             "name": "other",
-            "value": "Event"
+            "value": "undefined"
           },
           "control": false,
           "table": {
             "type": {
-              "summary": "Event"
+              "summary": "undefined"
             },
             "category": "events"
           }
@@ -73,7 +73,7 @@
           }
         }
       },
-      "apiDescription": "## Attributes\n\n```\nexport type AdsIconAttributes = {\n  /** Nom de l'icône dans Font Awesome Free. */\n  name?: string = \"\";\n  /** Style : plein (`solid`) ou au trait (`regular`). Une autre valeur donne `solid`. */\n  variant?: AdsIconVariant = \"solid\";\n  /** Texte lu par un lecteur d'écran. Vide, l'icône est décorative et ignorée. */\n  label?: string = \"\";\n}\n```\n\n## Events\n\n```\nexport type AdsIconEvents = {\n  /** L'icône est introuvable : rien n'est dessiné. */\n  'ads-error': Event;\n}\n```",
+      "apiDescription": "## Attributes\n\n```\nexport type AdsIconAttributes = {\n  /** Nom de l'icône dans Font Awesome Free. */\n  name?: string = \"\";\n  /** Style : plein (`solid`) ou au trait (`regular`). Une autre valeur donne `solid`. */\n  variant?: AdsIconVariant = \"solid\";\n  /** Texte lu par un lecteur d'écran. Vide, l'icône est décorative et ignorée. */\n  label?: string = \"\";\n}\n```\n\n## Events\n\n```\nexport type AdsIconEvents = {\n  /** L'icône est introuvable : rien n'est dessiné. */\n  'ads-error': undefined;\n}\n```",
       "renderer": "web-components",
       "customElementsManifest": {
         "manifestPath": "custom-elements.json",
@@ -128,7 +128,7 @@
           "events": [
             {
               "type": {
-                "text": "Event"
+                "text": "undefined"
               },
               "description": "L'icône est introuvable : rien n'est dessiné.",
               "name": "ads-error"
