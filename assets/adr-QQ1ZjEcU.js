@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{M as t,a as n,b as r,j as i,o as a,s as o}from"./blocks-BriZY75s.js";import{n as s,t as c}from"./github-links-Bh34lSt8.js";var l;function u(){return(u=e((()=>{l=`# ADR-001 : Instructions des agents IA dans CLAUDE.md
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{M as t,a as n,b as r,j as i,o as a,s as o}from"./blocks-DfeYw-ap.js";import{n as s,t as c}from"./github-links-Bh34lSt8.js";var l;function u(){return(u=e((()=>{l=`# ADR-001 : Instructions des agents IA dans CLAUDE.md
 
 ## Contexte
 
@@ -6,12 +6,15 @@ Un seul fournisseur d'IA est utilisé ; un fichier de renvoi en plus n'apporte r
 
 ## Décision
 
-Un seul fichier \`CLAUDE.md\` à la racine porte commandes, structure, règles et interdits (moins de 200 lignes) ; agents
-et skills vivent dans \`.claude/\`.
+Un seul fichier \`CLAUDE.md\` à la racine porte commandes, structure, règles et interdits (moins de 200 lignes) ; agents,
+grille de relecture et skills propres au projet vivent dans \`.claude/\`. Les skills communs à tous les dépôts sont
+définis une seule fois, dans la configuration globale de [Ponos](https://github.com/laucoin/Ponos).
 
 ## Conséquences
 
-Un autre agent demanderait de renommer le fichier en \`AGENTS.md\`.
+- Une correction d'un skill commun vaut pour tous les dépôts ; rien à recopier.
+- Sans la configuration de Ponos, dépôt privé, l'IA n'a pas ces skills : les règles de \`CLAUDE.md\` restent valables.
+- Un autre agent demanderait de renommer le fichier en \`AGENTS.md\`.
 `})))()}var d;function f(){return(f=e((()=>{d=`# ADR-002 : Lit sur Web Awesome, valeurs issues d'aucoin-design-tokens
 
 ## Contexte
