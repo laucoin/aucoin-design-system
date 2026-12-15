@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 // Contrôle du thème (ADR-006) : chaque --wa-* de couleur, police, arrondi, ombre et focus lit un jeton, chaque --wa-*
-// du thème existe encore dans Web Awesome, et chaque paire texte/fond atteint son contraste en clair et en sombre.
+// du thème existe encore dans Web Awesome, et chaque paire texte/fond atteint son contraste pour chaque couleur de
+// logiciel, en clair et en sombre.
 
 type Declarations = Map<string, string>;
 
@@ -26,8 +27,13 @@ function referencesOf(value: string): string[] {
 }
 
 const webAwesomeTheme = declarationsOf(read("@awesome.me/webawesome/dist/styles/themes/default.css"));
+const themeCss = read("../src/theme/theme.css");
+const brandScope = /@scope \(\[data-brand="(\w+)"\]\)[^{]*\{[^{]*\{([^}]*)\}\s*\}/g;
+const defaultBrand = "teal";
+const brands = new Map<string, Declarations>([[defaultBrand, new Map()]]);
+for (const [, brand = "", css = ""] of themeCss.matchAll(brandScope)) brands.set(brand, declarationsOf(css));
 const theme = new Map([
-	...declarationsOf(read("../src/theme/theme.css")),
+	...declarationsOf(themeCss.replaceAll(brandScope, "")),
 	...declarationsOf(read("../src/theme/light.css")),
 	...declarationsOf(read("../src/theme/dark.css")),
 ]);
@@ -51,8 +57,23 @@ const keptFromWebAwesome = new Set([
 ]);
 const themedFamily = /^--wa-(color|font|line-height|border-radius|shadow-[sml]$|focus)/;
 
+// Chaque couleur de logiciel des jetons a son bloc, complet et fait de ses seuls jetons
+const brandVariable = "--ads-brand-";
+for (const token of lightTokens.keys()) {
+	const brand = /^--color-role-(?!on-)(\w+)-fill$/.exec(token)?.[1];
+	if (brand === undefined) continue;
+	const declarations = brand === defaultBrand ? theme : brands.get(brand);
+	for (const name of theme.keys()) {
+		if (!name.startsWith(brandVariable)) continue;
+		const expected = `var(--color-role-${brand}-${name.slice(brandVariable.length)})`;
+		if (declarations?.get(name) !== expected) errors.push(`${name}, en ${brand}, doit valoir ${expected}`);
+	}
+}
+
+const isThemeVariable = /^--(wa|ads)-/;
+
 // Un --wa-* lit un jeton si sa valeur, dans le thème ou sinon dans Web Awesome, ne lit que des jetons existants ou de
-// tels --wa-* ; une valeur écrite en dur dans le thème ne passe pas
+// telles variables du thème ; une valeur écrite en dur dans le thème ne passe pas
 function readsToken(name: string): boolean {
 	const value = theme.get(name) ?? webAwesomeTheme.get(name);
 	const references = value === undefined ? [] : referencesOf(value);
@@ -61,7 +82,7 @@ function readsToken(name: string): boolean {
 		references.every(
 			(reference) =>
 				keptFromWebAwesome.has(reference) ||
-				(reference.startsWith("--wa-") ? readsToken(reference) : lightTokens.has(reference)),
+				(isThemeVariable.test(reference) ? readsToken(reference) : lightTokens.has(reference)),
 		)
 	);
 }
@@ -80,10 +101,10 @@ for (const name of theme.keys()) {
 	}
 }
 
-function resolve(name: string, tokens: Declarations): string {
-	const value = theme.get(name) ?? tokens.get(name) ?? "";
+function resolve(name: string, brand: Declarations, tokens: Declarations): string {
+	const value = brand.get(name) ?? theme.get(name) ?? tokens.get(name) ?? "";
 	const [reference] = referencesOf(value);
-	return reference === undefined ? value : resolve(reference, tokens);
+	return reference === undefined ? value : resolve(reference, brand, tokens);
 }
 
 // Luminance relative et contraste, selon la définition de WCAG 2.2
@@ -141,26 +162,33 @@ for (const variant of ["brand", "success", "warning", "danger", "neutral"]) {
 	borderPairs.push([`--wa-color-${variant}-border-loud`, surface]);
 }
 
-for (const [mode, tokens] of [
-	["clair", lightTokens],
-	["sombre", darkTokens],
-] as const) {
-	for (const [pairs, minimum] of [
-		[textPairs, minimumTextContrast],
-		[borderPairs, minimumBorderContrast],
-	] as const) {
-		for (const [foreground, background] of pairs) {
-			const foregroundColor = resolve(foreground, tokens);
-			const backgroundColor = resolve(background, tokens);
-			if (![foregroundColor, backgroundColor].every((color) => /^#[0-9a-f]{6}$/i.test(color))) {
-				errors.push(`${foreground} sur ${background}, en ${mode} : couleur introuvable ou non opaque`);
-				continue;
-			}
-			const ratio = contrast(foregroundColor, backgroundColor);
-			if (ratio < minimum) {
-				errors.push(`${foreground} sur ${background}, en ${mode} : ${ratio.toFixed(2)}:1, sous ${String(minimum)}:1`);
-			}
+interface Palette {
+	label: string;
+	brand: Declarations;
+	tokens: Declarations;
+}
+
+function checkContrasts(pairs: [string, string][], minimum: number, { label, brand, tokens }: Palette): void {
+	for (const [foreground, background] of pairs) {
+		const pair = `${foreground} sur ${background}, en ${label}`;
+		const foregroundColor = resolve(foreground, brand, tokens);
+		const backgroundColor = resolve(background, brand, tokens);
+		if (![foregroundColor, backgroundColor].every((color) => /^#[0-9a-f]{6}$/i.test(color))) {
+			errors.push(`${pair} : couleur introuvable ou non opaque`);
+			continue;
 		}
+		const ratio = contrast(foregroundColor, backgroundColor);
+		if (ratio < minimum) errors.push(`${pair} : ${ratio.toFixed(2)}:1, sous ${String(minimum)}:1`);
+	}
+}
+
+for (const [name, brand] of brands) {
+	for (const palette of [
+		{ label: `${name} clair`, brand, tokens: lightTokens },
+		{ label: `${name} sombre`, brand, tokens: darkTokens },
+	]) {
+		checkContrasts(textPairs, minimumTextContrast, palette);
+		checkContrasts(borderPairs, minimumBorderContrast, palette);
 	}
 }
 
@@ -168,4 +196,6 @@ if (errors.length > 0) {
 	console.error(errors.join("\n"));
 	process.exit(1);
 }
-console.log("Thème : chaque --wa-* lit un jeton, existe dans Web Awesome et chaque paire atteint son contraste");
+console.log(
+	"Thème : chaque --wa-* lit un jeton, existe dans Web Awesome et chaque paire atteint son contraste dans chaque couleur",
+);

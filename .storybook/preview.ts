@@ -14,33 +14,50 @@ import "../src/theme/light.css";
 import "../src/theme/dark.css";
 import "./preview.css";
 
-interface ModeAndLanguage {
+interface PageSettings {
+	brand?: string;
 	mode?: string;
 	locale?: string;
 }
 
-const initialGlobals = { mode: "light", locale: "fr" };
+const initialGlobals = { brand: "teal", mode: "light", locale: "fr" };
 
 // Relatif à la page : le Storybook en ligne vit aussi sous /X.Y.Z/ et /pr-preview/pr-N/
 setIconBasePath("icons");
 
-// Comme une application : le mode et la langue sont posés sur <html>, aussi sur les pages sans story (Introduction)
-function applyModeAndLanguage(globals: ModeAndLanguage): void {
+// Comme une application : la couleur du logiciel, le mode et la langue sont posés sur <html>, aussi sur les pages sans
+// story (Introduction)
+function applyPageSettings(globals: PageSettings): void {
 	const root = document.documentElement;
+	root.dataset.brand = globals.brand ?? initialGlobals.brand;
 	root.dataset.theme = globals.mode ?? initialGlobals.mode;
 	root.lang = globals.locale ?? initialGlobals.locale;
 }
 
-applyModeAndLanguage(initialGlobals);
+applyPageSettings(initialGlobals);
 const channel = addons.getChannel();
 for (const event of [SET_GLOBALS, GLOBALS_UPDATED]) {
-	channel.on(event, ({ globals }: { globals: ModeAndLanguage }) => {
-		applyModeAndLanguage(globals);
+	channel.on(event, ({ globals }: { globals: PageSettings }) => {
+		applyPageSettings(globals);
 	});
 }
 
 const preview: Preview = {
 	globalTypes: {
+		brand: {
+			description: "Couleur du logiciel",
+			toolbar: {
+				title: "Couleur",
+				icon: "paintbrush",
+				items: [
+					{ value: "teal", title: "Sarcelle" },
+					{ value: "blue", title: "Bleu" },
+					{ value: "indigo", title: "Indigo" },
+					{ value: "terracotta", title: "Terre cuite" },
+				],
+				dynamicTitle: true,
+			},
+		},
 		mode: {
 			description: "Mode clair ou sombre",
 			toolbar: {

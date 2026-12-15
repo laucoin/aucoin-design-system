@@ -15,7 +15,6 @@
 
 	--wa-color-text-normal: var(--color-text-primary);
 	--wa-color-text-quiet: var(--color-text-secondary);
-	--wa-color-text-link: var(--color-role-teal-on-surface);
 
 	--wa-color-overlay-modal: var(--color-translucent-black-50);
 	--wa-color-overlay-media: var(--color-translucent-black-60);
@@ -23,17 +22,6 @@
 
 	--wa-color-focus: var(--focus-ring-color);
 	--wa-focus-ring: var(--wa-focus-ring-style) var(--wa-focus-ring-width) var(--wa-color-focus);
-
-	/* Marque : la couleur du logiciel, sarcelle par défaut ; jamais la framboise, qui reste une pointe */
-	--wa-color-brand-fill-quiet: var(--color-role-teal-surface);
-	--wa-color-brand-fill-normal: var(--color-role-teal-surface);
-	--wa-color-brand-fill-loud: var(--color-role-teal-fill);
-	--wa-color-brand-border-quiet: var(--color-role-teal-border);
-	--wa-color-brand-border-normal: var(--color-role-teal-border);
-	--wa-color-brand-border-loud: var(--color-role-teal-border);
-	--wa-color-brand-on-quiet: var(--color-role-teal-on-surface);
-	--wa-color-brand-on-normal: var(--color-role-teal-on-surface);
-	--wa-color-brand-on-loud: var(--color-role-on-fill);
 
 	--wa-color-success-fill-quiet: var(--color-feedback-success-surface);
 	--wa-color-success-fill-normal: var(--color-feedback-success-surface);
@@ -77,7 +65,6 @@
 
 	--wa-form-control-background-color: var(--color-background-default);
 	--wa-form-control-border-color: var(--color-border-step);
-	--wa-form-control-activated-color: var(--color-role-teal-fill);
 	--wa-form-control-label-color: var(--color-text-primary);
 	--wa-form-control-value-color: var(--color-text-primary);
 	--wa-form-control-hint-color: var(--color-text-secondary);
@@ -91,6 +78,66 @@
 	--wa-shadow-l: var(--shadow-large);
 
 	color: var(--color-text-primary);
+}
+
+/*
+ * Couleur du logiciel, choisie par data-brand sur la page ou un conteneur : sarcelle par défaut et pour une valeur
+ * inconnue ; jamais la framboise, qui reste une pointe. Les --ads-brand-* sont internes au thème.
+ */
+:root,
+[data-theme],
+[data-brand] {
+	--ads-brand-fill: var(--color-role-teal-fill);
+	--ads-brand-surface: var(--color-role-teal-surface);
+	--ads-brand-border: var(--color-role-teal-border);
+	--ads-brand-on-surface: var(--color-role-teal-on-surface);
+
+	--wa-color-brand-fill-quiet: var(--ads-brand-surface);
+	--wa-color-brand-fill-normal: var(--ads-brand-surface);
+	--wa-color-brand-fill-loud: var(--ads-brand-fill);
+	--wa-color-brand-border-quiet: var(--ads-brand-border);
+	--wa-color-brand-border-normal: var(--ads-brand-border);
+	--wa-color-brand-border-loud: var(--ads-brand-border);
+	--wa-color-brand-on-quiet: var(--ads-brand-on-surface);
+	--wa-color-brand-on-normal: var(--ads-brand-on-surface);
+	--wa-color-brand-on-loud: var(--color-role-on-fill);
+
+	--wa-color-text-link: var(--ads-brand-on-surface);
+	--wa-form-control-activated-color: var(--ads-brand-fill);
+}
+
+/*
+ * Chaque portée s'arrête au prochain data-brand : un conteneur en sombre garde la couleur la plus proche, pas celle
+ * d'un ancêtre plus lointain.
+ */
+@scope ([data-brand="blue"]) to (:scope [data-brand]) {
+	:scope,
+	[data-theme] {
+		--ads-brand-fill: var(--color-role-blue-fill);
+		--ads-brand-surface: var(--color-role-blue-surface);
+		--ads-brand-border: var(--color-role-blue-border);
+		--ads-brand-on-surface: var(--color-role-blue-on-surface);
+	}
+}
+
+@scope ([data-brand="indigo"]) to (:scope [data-brand]) {
+	:scope,
+	[data-theme] {
+		--ads-brand-fill: var(--color-role-indigo-fill);
+		--ads-brand-surface: var(--color-role-indigo-surface);
+		--ads-brand-border: var(--color-role-indigo-border);
+		--ads-brand-on-surface: var(--color-role-indigo-on-surface);
+	}
+}
+
+@scope ([data-brand="terracotta"]) to (:scope [data-brand]) {
+	:scope,
+	[data-theme] {
+		--ads-brand-fill: var(--color-role-terracotta-fill);
+		--ads-brand-surface: var(--color-role-terracotta-surface);
+		--ads-brand-border: var(--color-role-terracotta-border);
+		--ads-brand-on-surface: var(--color-role-terracotta-on-surface);
+	}
 }
 
 :root {
