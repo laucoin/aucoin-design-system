@@ -1,0 +1,614 @@
+{
+  "components": {
+    "composants-ads-rating": {
+      "id": "composants-ads-rating",
+      "name": "ads-rating",
+      "path": "./src/components/rating/rating.stories.ts",
+      "description": "Note en étoiles, à donner ou, avec `readonly`, à lire. Elle se donne au clic et au clavier : flèches, Début et Fin.\nCliquer de nouveau sur la note donnée l'annule.\n\nElle s'envoie, se vérifie et se remet à zéro avec son formulaire : voir `ads-input`. Une note annulée ou jamais donnée vaut\n0 et part ainsi ; avec `required`, elle bloque l'envoi.\n\n`precision=\"0.5\"` permet les demi-étoiles. Une moyenne se lit avec `readonly` : 3,7 s'affiche et se lit tel quel.",
+      "jsDocTags": {},
+      "argTypes": {
+        "input-event": {
+          "name": "input",
+          "description": "La note change ; `value` est à jour.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "change-event": {
+          "name": "change",
+          "description": "La note change ; `value` est à jour.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "invalid-event": {
+          "name": "invalid",
+          "description": "La vérification du champ a échoué.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "focus-method": {
+          "name": "focus",
+          "description": "Place le focus sur les étoiles.",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(options?: FocusOptions) => void"
+            },
+            "category": "methods"
+          }
+        },
+        "hint-slot": {
+          "name": "hint",
+          "description": "Aide, à la place de l'attribut `hint`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Ce qui est noté.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "Aide sous les étoiles.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Erreur de l'application, affichée à la place de celle de la validation.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Nom de la note dans le formulaire envoyé.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Note, 0 quand elle n'est pas donnée. L'attribut donne la note de départ, reprise à la remise à zéro.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "attributes"
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "Nombre d'étoiles.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "5"
+            },
+            "category": "attributes"
+          }
+        },
+        "precision": {
+          "name": "precision",
+          "description": "Écart entre deux notes : `0.5` pour les demi-étoiles.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            },
+            "category": "attributes"
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Note obligatoire.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Champ désactivé : ni modifiable, ni envoyé.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "readonly": {
+          "name": "readonly",
+          "description": "Note à lire : elle ne se modifie pas et se lit comme une image, mais s'envoie.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Taille des étoiles et du libellé.",
+          "type": {
+            "name": "other",
+            "value": "AdsFieldSize"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "AdsFieldSize"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "lang": {
+          "name": "lang",
+          "description": "Langue de la note lue et des erreurs. Par défaut, celle de la page.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsRatingAttributes = {\n  /** Ce qui est noté. */\n  label?: string = \"\";\n  /** Aide sous les étoiles. */\n  hint?: string = \"\";\n  /** Erreur de l'application, affichée à la place de celle de la validation. */\n  error?: string;\n  /** Nom de la note dans le formulaire envoyé. */\n  name?: string | null = null;\n  /** Note, 0 quand elle n'est pas donnée. L'attribut donne la note de départ, reprise à la remise à zéro. */\n  value?: number = 0;\n  /** Nombre d'étoiles. */\n  max?: number = 5;\n  /** Écart entre deux notes : `0.5` pour les demi-étoiles. */\n  precision?: number = 1;\n  /** Note obligatoire. */\n  required?: boolean = false;\n  /** Champ désactivé : ni modifiable, ni envoyé. */\n  disabled?: boolean;\n  /** Note à lire : elle ne se modifie pas et se lit comme une image, mais s'envoie. */\n  readonly?: boolean = false;\n  /** Taille des étoiles et du libellé. */\n  size?: AdsFieldSize;\n  /** Langue de la note lue et des erreurs. Par défaut, celle de la page. */\n  lang?: string;\n}\n```\n\n## Events\n\n```\nexport type AdsRatingEvents = {\n  /** La note change ; `value` est à jour. */\n  input: Event;\n  /** La note change ; `value` est à jour. */\n  change: Event;\n  /** La vérification du champ a échoué. */\n  invalid: Event;\n}\n```\n\n## Methods\n\n```\nexport type AdsRatingMethods = {\n  /** Place le focus sur les étoiles. */\n  focus(options?: FocusOptions): void;\n}\n```\n\n## Slots\n\n- hint: Aide, à la place de l'attribut `hint`.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Note en étoiles, à donner ou, avec `readonly`, à lire. Elle se donne au clic et au clavier : flèches, Début et Fin.\nCliquer de nouveau sur la note donnée l'annule.\n\nElle s'envoie, se vérifie et se remet à zéro avec son formulaire : voir `ads-input`. Une note annulée ou jamais donnée vaut\n0 et part ainsi ; avec `required`, elle bloque l'envoi.\n\n`precision=\"0.5\"` permet les demi-étoiles. Une moyenne se lit avec `readonly` : 3,7 s'affiche et se lit tel quel.",
+          "name": "AdsRating",
+          "slots": [
+            {
+              "description": "Aide, à la place de l'attribut `hint`.",
+              "name": "hint"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Ce qui est noté.",
+              "default": "\"\"",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hint",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Aide sous les étoiles.",
+              "default": "\"\"",
+              "attribute": "hint",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Erreur de l'application, affichée à la place de celle de la validation.",
+              "attribute": "error",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Nom de la note dans le formulaire envoyé.",
+              "default": "null",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Note, 0 quand elle n'est pas donnée. L'attribut donne la note de départ, reprise à la remise à zéro.",
+              "default": "0",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Nombre d'étoiles.",
+              "default": "5",
+              "attribute": "max",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "precision",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Écart entre deux notes : `0.5` pour les demi-étoiles.",
+              "default": "1",
+              "attribute": "precision",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Note obligatoire.",
+              "default": "false",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Champ désactivé : ni modifiable, ni envoyé.",
+              "attribute": "disabled"
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Note à lire : elle ne se modifie pas et se lit comme une image, mais s'envoie.",
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "AdsFieldSize"
+              },
+              "description": "Taille des étoiles et du libellé.",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lang",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue de la note lue et des erreurs. Par défaut, celle de la page.",
+              "attribute": "lang",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "rating",
+              "type": {
+                "text": "WaRating | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Place le focus sur les étoiles."
+            },
+            {
+              "kind": "field",
+              "name": "readValue",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "renderStars",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "isReading",
+                  "default": "false"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderReading",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "handleLabelClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleChange",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "La note change ; `value` est à jour.",
+              "name": "input"
+            },
+            {
+              "description": "La note change ; `value` est à jour.",
+              "name": "change"
+            },
+            {
+              "description": "La vérification du champ a échoué.",
+              "name": "invalid"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Ce qui est noté.",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "name": "hint",
+              "type": {
+                "text": "string"
+              },
+              "description": "Aide sous les étoiles.",
+              "default": "\"\"",
+              "fieldName": "hint"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Erreur de l'application, affichée à la place de celle de la validation.",
+              "fieldName": "error"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Nom de la note dans le formulaire envoyé.",
+              "default": "null",
+              "fieldName": "name"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              },
+              "description": "Note, 0 quand elle n'est pas donnée. L'attribut donne la note de départ, reprise à la remise à zéro.",
+              "default": "0",
+              "fieldName": "value"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "description": "Nombre d'étoiles.",
+              "default": "5",
+              "fieldName": "max"
+            },
+            {
+              "name": "precision",
+              "type": {
+                "text": "number"
+              },
+              "description": "Écart entre deux notes : `0.5` pour les demi-étoiles.",
+              "default": "1",
+              "fieldName": "precision"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Note obligatoire.",
+              "default": "false",
+              "fieldName": "required"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Champ désactivé : ni modifiable, ni envoyé.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Note à lire : elle ne se modifie pas et se lit comme une image, mais s'envoie.",
+              "default": "false",
+              "fieldName": "readonly"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "AdsFieldSize"
+              },
+              "description": "Taille des étoiles et du libellé.",
+              "fieldName": "size"
+            },
+            {
+              "name": "lang",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue de la note lue et des erreurs. Par défaut, celle de la page.",
+              "fieldName": "lang"
+            }
+          ],
+          "superclass": {
+            "name": "OwnField",
+            "module": "/src/own-field.js"
+          },
+          "tagName": "ads-rating",
+          "customElement": true
+        }
+      }
+    }
+  }
+}
