@@ -106,6 +106,7 @@ interface AdsTerms {
 	notAvailable: string;
 	slide: string;
 	chooseSlide: string;
+	compareImages: string;
 }
 
 type TermParameters<Term> = Term extends (...parameters: infer Parameters) => string ? Parameters : [];
@@ -228,6 +229,7 @@ const adsFrench: AdsTerms & Partial<Translation> = {
 	notAvailable: "Non disponible",
 	slide: "vue",
 	chooseSlide: "Choisir une vue",
+	compareImages: "Comparer avant et après",
 	previousSlide: "Vue précédente",
 	nextSlide: "Vue suivante",
 	goToSlide: (slide, count) => `Aller à la vue ${String(slide)} sur ${String(count)}`,
@@ -343,6 +345,7 @@ const adsEnglish: AdsTerms & Partial<Translation> = {
 	notAvailable: "Not available",
 	slide: "slide",
 	chooseSlide: "Choose a slide",
+	compareImages: "Compare before and after",
 };
 
 const frenchTranslation: AdsTranslation = { ...french, ...adsFrench };

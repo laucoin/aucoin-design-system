@@ -106,3 +106,4 @@ export { AdsTree } from "./components/tree/tree.js";
 export { AdsTreeItem, type AdsTreeSelection } from "./components/tree-item/tree-item.js";
 export { AdsCarousel } from "./components/carousel/carousel.js";
 export { AdsCarouselItem } from "./components/carousel-item/carousel-item.js";
+export { AdsComparison } from "./components/comparison/comparison.js";
