@@ -1606,7 +1606,8 @@ export type AdsInputAttributes = {
   &#39;password-toggle&#39;?: boolean; // property: passwordToggle
   /**
    * Met la saisie en forme : `9` un chiffre, `a` une lettre, `*` une lettre ou un chiffre ; tout autre caractère est un
-   * séparateur, ajouté seul et envoyé avec la valeur, et ne peut pas être `9`, `a` ou `*`. Un préfixe se tape en entier ou pas du tout. Une valeur incomplète est invalide. Exemple : `99 99 99 99 99`.
+   * séparateur, ajouté seul et envoyé avec la valeur, et ne peut pas être `9`, `a` ou `*`. Un préfixe se tape en entier
+   * ou pas du tout. Une valeur incomplète est invalide. Exemple : `99 99 99 99 99`.
    */
   mask?: string = &quot;&quot;;
   /** Nombre minimal de caractères. */
@@ -1691,7 +1692,9 @@ export type AdsInputEvents = {
 	?autofocus=${false}
 	?without-label=${false}
 	lang=${&#39;&#39;}
-	&gt;${&#39;&#39; ? html`&lt;span slot=&quot;start&quot;&gt;${&#39;&#39;}&lt;/span&gt;` : nothing}${
+	&gt;${&#39;&#39; ? html`&lt;span slot=&quot;label&quot;&gt;${&#39;&#39;}&lt;/span&gt;` : nothing}${
+		&#39;&#39; ? html`&lt;span slot=&quot;hint&quot;&gt;${&#39;&#39;}&lt;/span&gt;` : nothing
+	}${&#39;&#39; ? html`&lt;span slot=&quot;start&quot;&gt;${&#39;&#39;}&lt;/span&gt;` : nothing}${
 		&#39;&#39; ? html`&lt;span slot=&quot;end&quot;&gt;${&#39;&#39;}&lt;/span&gt;` : nothing
 	}&lt;/ads-input
 &gt;`</code></pre>
