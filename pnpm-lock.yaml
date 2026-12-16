@@ -189,8 +189,8 @@ importers:
         specifier: 7.3.1
         version: 7.3.1
       '@laucoin/aucoin-design-tokens':
-        specifier: 1.1.0
-        version: 1.1.0
+        specifier: 1.2.0
+        version: 1.2.0
       lit:
         specifier: 3.3.3
         version: 3.3.3
@@ -617,8 +617,8 @@ packages:
   '@konnorr/qr-creator@1.1.0':
     resolution: {integrity: sha512-6Ae3AfG45MOqF9Qde+1YxIxKf/GUsRmcriV7iCb/HaR+Mk1YDFYP3RINDRMI8z8YMWW3BnSthOujX9RoOex/Kw==}
 
-  '@laucoin/aucoin-design-tokens@1.1.0':
-    resolution: {integrity: sha512-8kNjQSrnQr8O2iK94sUs/uaqJd+CRGCnNti+9oWHkfqTpx2aPuTn47k65MMrvBZtXfdXWoScORhoto52kmZ82Q==, tarball: https://npm.pkg.github.com/download/@laucoin/aucoin-design-tokens/1.1.0/a5208d5f5ed25398647f3c632fc556793d26933f}
+  '@laucoin/aucoin-design-tokens@1.2.0':
+    resolution: {integrity: sha512-UbzU4YN8JSo5FBQPesjheOZOAjgR+dBTAnz4Znjkqf0B13L/aBqRK+4OeeAsSOilXc9w4rd+RDbq8H8Ii10BDg==, tarball: https://npm.pkg.github.com/download/@laucoin/aucoin-design-tokens/1.2.0/b7e719c14ef8be966491ddd385d729b33f06f0c4}
 
   '@lit-labs/ssr-client@1.1.8':
     resolution: {integrity: sha512-PjGh81oKsoI64m3IDjTqqjhC7dr2uC/o0jrllUb5gRAyp/RlAHxapgJrjq9kWz97faCHLQ8jUlTi6tGm+8fgyA==}
@@ -3614,7 +3614,7 @@ snapshots:
 
   '@konnorr/qr-creator@1.1.0': {}
 
-  '@laucoin/aucoin-design-tokens@1.1.0': {}
+  '@laucoin/aucoin-design-tokens@1.2.0': {}
 
   '@lit-labs/ssr-client@1.1.8':
     dependencies:
