@@ -1,0 +1,68 @@
+{
+  "components": {
+    "composants-ads-avatar": {
+      "id": "composants-ads-avatar",
+      "name": "ads-avatar",
+      "path": "./src/components/avatar/avatar.stories.ts",
+      "stories": {
+        "composants-ads-avatar--playground": {
+          "id": "composants-ads-avatar--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-avatar\n\timage=${''}\n\tinitials=${'CM'}\n\tlabel=${'Camille Martin'}\n\tshape=${'circle'}\n\tsize=${'medium'}\n\tloading=${'eager'}\n\t>${'' ? html`<ads-icon slot=\"icon\" name=${''}></ads-icon>` : \"\"}</ads-avatar\n>`",
+          "template": [
+            "html`<ads-avatar\n\timage=${",
+            {
+              "kind": "code",
+              "arg": "image",
+              "text": "''"
+            },
+            "}\n\tinitials=${",
+            {
+              "kind": "code",
+              "arg": "initials",
+              "text": "'CM'"
+            },
+            "}\n\tlabel=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Camille Martin'"
+            },
+            "}\n\tshape=${",
+            {
+              "kind": "code",
+              "arg": "shape",
+              "text": "'circle'"
+            },
+            "}\n\tsize=${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'medium'"
+            },
+            "}\n\tloading=${",
+            {
+              "kind": "code",
+              "arg": "loading",
+              "text": "'eager'"
+            },
+            "}\n\t>${",
+            {
+              "kind": "code",
+              "arg": "icon",
+              "text": "''"
+            },
+            " ? html`<ads-icon slot=\"icon\" name=${",
+            {
+              "kind": "code",
+              "arg": "icon",
+              "text": "''"
+            },
+            "}></ads-icon>` : \"\"}</ads-avatar\n>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
