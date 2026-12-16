@@ -89,6 +89,17 @@
         "$ref": "../services/core/story-docs/composants-ads-button.json#/components/composants-ads-button"
       }
     },
+    "composants-ads-calendar": {
+      "id": "composants-ads-calendar",
+      "name": "ads-calendar",
+      "description": "Mois où choisir un jour, à la souris, au doigt ou au clavier. Seul, ou dans un champ : pour saisir une date dans un\nformulaire, prendre `ads-date-time-picker`.\n\nAu clavier, Tab entre dans le mois par un seul jour. Les flèches changent de jour et de semaine, Début et Fin vont\naux bornes de la semaine, Page précédente et Page suivante changent de mois, ou d'année avec Maj. Entrée ou Espace\nchoisit.\n\nUn jour interdit reste atteint au clavier et se dit indisponible : l'application explique pourquoi à côté.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-calendar.json#/components/composants-ads-calendar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-calendar.json#/components/composants-ads-calendar"
+      }
+    },
     "composants-ads-callout": {
       "id": "composants-ads-callout",
       "name": "ads-callout",
@@ -133,6 +144,17 @@
         "$ref": "../services/core/story-docs/composants-ads-checkbox.json#/components/composants-ads-checkbox"
       }
     },
+    "composants-ads-color-picker": {
+      "id": "composants-ads-color-picker",
+      "name": "ads-color-picker",
+      "description": "Champ pour choisir une couleur : à vue dans son panneau, par son code, ou parmi celles de `swatches`. Tout se règle aussi\nau clavier ; Échap ferme le panneau. La couleur choisie se lit à côté du bouton.\n\nIl s'envoie, se vérifie et se remet à zéro avec son formulaire : voir `ads-input`. La valeur suit `format` : changer de\nformat dans le panneau change aussi le texte envoyé. Avec `without-format-toggle`, l'application reçoit toujours le même.\n\nUn code refusé ne remplace pas la couleur en cours. La couleur est une donnée de l'utilisateur : elle ne change pas celles du\ndesign system.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-color-picker.json#/components/composants-ads-color-picker"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-color-picker.json#/components/composants-ads-color-picker"
+      }
+    },
     "composants-ads-copy-button": {
       "id": "composants-ads-copy-button",
       "name": "ads-copy-button",
@@ -142,6 +164,28 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/composants-ads-copy-button.json#/components/composants-ads-copy-button"
+      }
+    },
+    "composants-ads-date-time-picker": {
+      "id": "composants-ads-date-time-picker",
+      "name": "ads-date-time-picker",
+      "description": "Champ pour une date, avec une heure si besoin, sans fuseau horaire. La date se tape dans l'ordre de la langue\n(`31/10/2026`, ou `31102026` d'un trait) ou se choisit dans un calendrier.\n\n`value` vaut `AAAA-MM-JJ`, ou `AAAA-MM-JJTHH:mm` avec une heure. Une date sans heure reste une date : elle ne vaut\njamais minuit. Elle est vide tant que la date manque.\n\nAu clavier, la flèche bas ouvre le calendrier, Échap le ferme. Il s'envoie, se vérifie et se remet à zéro avec son\nformulaire : voir `ads-input` pour les erreurs. Pour une heure seule, prendre `ads-time-picker`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-date-time-picker.json#/components/composants-ads-date-time-picker"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-date-time-picker.json#/components/composants-ads-date-time-picker"
+      }
+    },
+    "composants-ads-date-time-range-picker": {
+      "id": "composants-ads-date-time-range-picker",
+      "name": "ads-date-time-range-picker",
+      "description": "Champ pour une période, du premier au dernier jour inclus, avec des heures si besoin. Les deux dates se tapent dans\nl'ordre de la langue, ou se choisissent en deux clics dans un calendrier : le début, puis la fin.\n\n`value` vaut `AAAA-MM-JJ/AAAA-MM-JJ`, fin incluse. Elle est vide tant que la période est incomplète, et une période\ncommencée doit être finie pour s'envoyer, même dans un champ facultatif. Un jour refusé au milieu de la période ne la\nbloque pas : seuls le début et la fin sont vérifiés.\n\nAvec `with-time`, chaque borne peut avoir une heure : `2026-10-12T09:00/2026-10-12T17:00`. Une heure absente n'est\njamais minuit : la borne reste un jour entier.\n\nIl s'envoie, se vérifie et se remet à zéro avec son formulaire : voir `ads-input` pour les erreurs. Pour une seule\ndate, prendre `ads-date-time-picker`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-date-time-range-picker.json#/components/composants-ads-date-time-range-picker"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-date-time-range-picker.json#/components/composants-ads-date-time-range-picker"
       }
     },
     "composants-ads-dialog": {
@@ -177,6 +221,17 @@
         "$ref": "../services/core/story-docs/composants-ads-drawer.json#/components/composants-ads-drawer"
       }
     },
+    "composants-ads-duration-picker": {
+      "id": "composants-ads-duration-picker",
+      "name": "ads-duration-picker",
+      "description": "Champ pour une durée, une case par unité. `value` est au format ISO 8601 : `P2DT3H30M`.\n\nUne unité n'est jamais convertie dans une autre : 90 minutes valent `PT90M`. Seules les semaines, `P2W`, se lisent en\njours. Un champ vide n'a pas de valeur ; une durée nulle se tape avec un 0. Une unité présente dans la valeur mais\nabsente de `units` y reste.\n\nAu clavier, les flèches haut et bas ajoutent et retirent 1. Il s'envoie, se vérifie et se remet à zéro avec son\nformulaire : voir `ads-input` pour les erreurs.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-duration-picker.json#/components/composants-ads-duration-picker"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-duration-picker.json#/components/composants-ads-duration-picker"
+      }
+    },
     "composants-ads-field-error": {
       "id": "composants-ads-field-error",
       "name": "ads-field-error",
@@ -186,6 +241,17 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/composants-ads-field-error.json#/components/composants-ads-field-error"
+      }
+    },
+    "composants-ads-file-upload": {
+      "id": "composants-ads-file-upload",
+      "name": "ads-file-upload",
+      "description": "Champ pour joindre des fichiers, choisis dans la fenêtre du système ou déposés. Les fichiers refusés sont nommés, avec la\nraison. Sans `multiple`, un nouveau fichier remplace le précédent.\n\nIl s'envoie, se vérifie et se remet à zéro avec son formulaire, en `multipart/form-data` : voir `ads-input`.\n\nLe champ n'envoie rien lui-même : seuls les fichiers du navigateur partent, avec le formulaire. Une application qui envoie\nelle-même un fichier le remplace dans `files` par un objet `{ name, size, file, status, progress }`, et le met à jour ; ceux\ndéjà sur le serveur s'y ajoutent avec `{ name, size, href }`. Ces objets ne partent pas avec le formulaire, et restent à la\nremise à zéro, sauf avec `status: \"pending\"` : leur `file` part alors comme un fichier du navigateur.\n\n`accept`, `max-size` et `max-files` aident l'utilisateur, sans rien garantir : le type vient du nom du fichier, et une\nrequête peut se faire sans cette page. Le serveur contrôle le type, la taille et le nombre, lui aussi.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-file-upload.json#/components/composants-ads-file-upload"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-file-upload.json#/components/composants-ads-file-upload"
       }
     },
     "composants-ads-footer": {
@@ -208,6 +274,28 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/composants-ads-format-bytes.json#/components/composants-ads-format-bytes"
+      }
+    },
+    "composants-ads-format-date": {
+      "id": "composants-ads-format-date",
+      "name": "ads-format-date",
+      "description": "Date écrite dans la langue de la page. Un jour (`2026-10-31`) reste le même jour partout ; seul un instant\n(`2026-10-31T13:30:00Z`) dépend du fuseau horaire.\n\nLes options disent ce qui est écrit, dans l'ordre de la langue. Sans aucune : « 31 octobre 2026 ».\n\n```html\n<ads-format-date date=\"2026-10-31\"></ads-format-date> <ads-format-date date=\"2026-10-31T13:30:00Z\"\ntime-zone=\"Europe/Paris\" hour=\"numeric\" minute=\"2-digit\"></ads-format-date>\n```",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-format-date.json#/components/composants-ads-format-date"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-format-date.json#/components/composants-ads-format-date"
+      }
+    },
+    "composants-ads-format-duration": {
+      "id": "composants-ads-format-duration",
+      "name": "ads-format-duration",
+      "description": "Durée écrite dans la langue de la page : « 1 heure et 30 minutes ». Elle vient de `value`, ou se calcule entre deux\ndates. Sans heure au début et à la fin, elle se compte en jours, le dernier inclus : du 12 au 15 octobre, « 4 jours\n».\n\n`value` ne change pas d'unité : `PT90M` s'écrit « 90 minutes ». Seules les semaines se lisent en jours, sauf avec\n`with-weeks`.\n\n```html\n<ads-format-duration value=\"PT1H30M\"></ads-format-duration>\n<ads-format-duration start=\"2026-10-12\" end=\"2026-10-15\"></ads-format-duration>\n```",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-format-duration.json#/components/composants-ads-format-duration"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-format-duration.json#/components/composants-ads-format-duration"
       }
     },
     "composants-ads-format-number": {
@@ -331,6 +419,17 @@
         "$ref": "../services/core/story-docs/composants-ads-option.json#/components/composants-ads-option"
       }
     },
+    "composants-ads-otp-input": {
+      "id": "composants-ads-otp-input",
+      "name": "ads-otp-input",
+      "description": "Champ pour un code reçu par message, une case par caractère. La saisie avance seule, un code collé ou proposé par le\ntéléphone remplit toutes les cases. Un lecteur d'écran y trouve un seul champ, pas une suite de cases.\n\nIl s'envoie, se vérifie et se remet à zéro avec son formulaire : voir `ads-input` pour les erreurs. Un code refusé par le\nserveur s'explique avec `error` : le code reste, et se corrige.\n\n`hint` dit où le code a été envoyé. Avec `autosubmit`, y annoncer aussi l'envoi automatique : le formulaire part sans\nautre action.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-otp-input.json#/components/composants-ads-otp-input"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-otp-input.json#/components/composants-ads-otp-input"
+      }
+    },
     "composants-ads-page-title": {
       "id": "composants-ads-page-title",
       "name": "ads-page-title",
@@ -397,6 +496,28 @@
         "$ref": "../services/core/story-docs/composants-ads-radio.json#/components/composants-ads-radio"
       }
     },
+    "composants-ads-rating": {
+      "id": "composants-ads-rating",
+      "name": "ads-rating",
+      "description": "Note en étoiles, à donner ou, avec `readonly`, à lire. Elle se donne au clic et au clavier : flèches, Début et Fin.\nCliquer de nouveau sur la note donnée l'annule.\n\nElle s'envoie, se vérifie et se remet à zéro avec son formulaire : voir `ads-input`. Une note annulée ou jamais donnée vaut\n0 et part ainsi ; avec `required`, elle bloque l'envoi.\n\n`precision=\"0.5\"` permet les demi-étoiles. Une moyenne se lit avec `readonly` : 3,7 s'affiche et se lit tel quel.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-rating.json#/components/composants-ads-rating"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-rating.json#/components/composants-ads-rating"
+      }
+    },
+    "composants-ads-relative-time": {
+      "id": "composants-ads-relative-time",
+      "name": "ads-relative-time",
+      "description": "Temps écoulé ou restant, dans la langue de la page : « il y a 3 jours », « dans 2 heures ». Pour un jour précis,\nprendre `ads-format-date`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-relative-time.json#/components/composants-ads-relative-time"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-relative-time.json#/components/composants-ads-relative-time"
+      }
+    },
     "composants-ads-select": {
       "id": "composants-ads-select",
       "name": "ads-select",
@@ -428,6 +549,17 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/composants-ads-skeleton.json#/components/composants-ads-skeleton"
+      }
+    },
+    "composants-ads-slider": {
+      "id": "composants-ads-slider",
+      "name": "ads-slider",
+      "description": "Curseur pour régler une valeur à vue, ou un intervalle avec `range`. Il se déplace au glisser, au clic sur l'échelle et au\nclavier : flèches, Début, Fin, Page précédente et Page suivante.\n\nIl a toujours une valeur : `required` n'a pas d'effet sur l'envoi. Un intervalle s'envoie en deux valeurs sous le même nom,\nle minimum puis le maximum. Pour une valeur précise, préférer `ads-number-input`.\n\nLa valeur ne s'affiche que dans l'infobulle de `with-tooltip` ; l'application l'écrit aussi dans la page quand elle\ncompte. `with-markers` dessine un repère par pas : le garder pour les échelles de quelques pas.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-slider.json#/components/composants-ads-slider"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-slider.json#/components/composants-ads-slider"
       }
     },
     "composants-ads-spinner": {
@@ -551,6 +683,17 @@
         "$ref": "../services/core/story-docs/composants-ads-table.json#/components/composants-ads-table"
       }
     },
+    "composants-ads-tag-input": {
+      "id": "composants-ads-tag-input",
+      "name": "ads-tag-input",
+      "description": "Champ pour une liste de mots-clés libres. Entrée, le séparateur ou la sortie du champ ajoutent le mot saisi ; un texte\ncollé avec des séparateurs en ajoute plusieurs. Retour arrière, dans une saisie vide, retire le dernier ; les flèches\natteignent les autres, à retirer avec Suppr. Pour choisir dans une liste connue, préférer `ads-select` avec `multiple`.\n\nIl s'envoie, se vérifie et se remet à zéro avec son formulaire, une valeur par mot-clé : voir `ads-input`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-tag-input.json#/components/composants-ads-tag-input"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-tag-input.json#/components/composants-ads-tag-input"
+      }
+    },
     "composants-ads-tag": {
       "id": "composants-ads-tag",
       "name": "ads-tag",
@@ -582,6 +725,28 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/composants-ads-tile.json#/components/composants-ads-tile"
+      }
+    },
+    "composants-ads-time-picker": {
+      "id": "composants-ads-time-picker",
+      "name": "ads-time-picker",
+      "description": "Champ pour une heure, sans date ni fuseau horaire. Elle se tape (`9h30`, `09:30`, `930`) ou se choisit dans une\nliste. Elle s'affiche sur 24 heures en français, selon la région en anglais ; `value` est toujours `HH:mm`.\n\nAu clavier, les flèches ouvrent la liste et la parcourent, Entrée choisit, Échap ferme. La liste est une aide : une\nheure entre deux créneaux se tape.\n\nIl s'envoie, se vérifie et se remet à zéro avec son formulaire : voir `ads-input` pour les erreurs. Pour une date et\nune heure, prendre `ads-date-time-picker`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-time-picker.json#/components/composants-ads-time-picker"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-time-picker.json#/components/composants-ads-time-picker"
+      }
+    },
+    "composants-ads-timeline": {
+      "id": "composants-ads-timeline",
+      "name": "ads-timeline",
+      "description": "Périodes placées entre deux dates, pour voir des disponibilités et des chevauchements. Deux périodes qui se croisent\nvont sur deux rangées, et deux périodes trop courtes pour se voir côte à côte aussi.\n\nUne date sans heure compte le jour entier, le dernier inclus. Une période qui dépasse est coupée au cadre, mais ses\nvraies dates restent écrites. Une période entièrement en dehors n'est dite que par la légende : sans `with-legend`,\nl'application le signale.\n\nSans légende, chaque période prend le focus, et son infobulle donne son nom et ses dates. Avec la légende, le dessin est\ndécoratif : la liste dit tout. Sans période, la frise reste vide : l'application dit pourquoi.\n\n```js\nfrise.ranges = [{ start: \"2026-10-10\", end: \"2026-10-20\", label: \"Camp d'automne\", variant: \"success\" }];\n```",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-timeline.json#/components/composants-ads-timeline"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-timeline.json#/components/composants-ads-timeline"
       }
     },
     "composants-ads-toast-item": {
