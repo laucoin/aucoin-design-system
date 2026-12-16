@@ -19,6 +19,7 @@ export {
 export { AdsButtonGroup, type AdsButtonGroupOrientation } from "./components/button-group/button-group.js";
 export { AdsColorPicker, type AdsColorFormat, type AdsColorSwatch } from "./components/color-picker/color-picker.js";
 export { AdsCard, type AdsCardAppearance, type AdsCardOrientation } from "./components/card/card.js";
+export { AdsCharacter, type AdsCharacterName } from "./components/character/character.js";
 export { AdsCopyButton } from "./components/copy-button/copy-button.js";
 export {
 	AdsFileUpload,
