@@ -1,0 +1,86 @@
+{
+  "components": {
+    "composants-ads-card": {
+      "id": "composants-ads-card",
+      "name": "ads-card",
+      "path": "./src/components/card/card.stories.ts",
+      "stories": {
+        "composants-ads-card--playground": {
+          "id": "composants-ads-card--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-card appearance=${'outlined'} orientation=${'vertical'} style=\"max-width: 40rem\">\n\t${true ? html`<img slot=\"media\" src=${drawing} alt=\"Maison aux murs rouges\" />` : \"\"}\n\t${'Chantier du port' ? html`<h3 slot=\"header\">${'Chantier du port'}</h3>` : \"\"}\n\t${\n\t\ttrue\n\t\t\t? html`<ads-icon-button slot=\"header-actions\" icon=\"pen\" label=\"Modifier le chantier\"></ads-icon-button>`\n\t\t\t: \"\"\n\t}\n\t${'Trois pièces à peindre, deux fenêtres à changer. Début des travaux en mars.'} ${'Modifié hier' ? html`<span slot=\"footer\">${'Modifié hier'}</span>` : \"\"}\n\t${\n\t\t'Ouvrir le devis'\n\t\t\t? html`<ads-button slot=\"footer-actions\" variant=\"brand\">${'Ouvrir le devis'}</ads-button>`\n\t\t\t: \"\"\n\t}\n</ads-card>`",
+          "template": [
+            "html`<ads-card appearance=${",
+            {
+              "kind": "code",
+              "arg": "appearance",
+              "text": "'outlined'"
+            },
+            "} orientation=${",
+            {
+              "kind": "code",
+              "arg": "orientation",
+              "text": "'vertical'"
+            },
+            "} style=\"max-width: 40rem\">\n\t${",
+            {
+              "kind": "code",
+              "arg": "media",
+              "text": "true"
+            },
+            " ? html`<img slot=\"media\" src=${drawing} alt=\"Maison aux murs rouges\" />` : \"\"}\n\t${",
+            {
+              "kind": "code",
+              "arg": "header",
+              "text": "'Chantier du port'"
+            },
+            " ? html`<h3 slot=\"header\">${",
+            {
+              "kind": "code",
+              "arg": "header",
+              "text": "'Chantier du port'"
+            },
+            "}</h3>` : \"\"}\n\t${\n\t\t",
+            {
+              "kind": "code",
+              "arg": "headerActions",
+              "text": "true"
+            },
+            "\n\t\t\t? html`<ads-icon-button slot=\"header-actions\" icon=\"pen\" label=\"Modifier le chantier\"></ads-icon-button>`\n\t\t\t: \"\"\n\t}\n\t${",
+            {
+              "kind": "code",
+              "arg": "text",
+              "text": "'Trois pièces à peindre, deux fenêtres à changer. Début des travaux en mars.'"
+            },
+            "} ${",
+            {
+              "kind": "code",
+              "arg": "footer",
+              "text": "'Modifié hier'"
+            },
+            " ? html`<span slot=\"footer\">${",
+            {
+              "kind": "code",
+              "arg": "footer",
+              "text": "'Modifié hier'"
+            },
+            "}</span>` : \"\"}\n\t${\n\t\t",
+            {
+              "kind": "code",
+              "arg": "footerActions",
+              "text": "'Ouvrir le devis'"
+            },
+            "\n\t\t\t? html`<ads-button slot=\"footer-actions\" variant=\"brand\">${",
+            {
+              "kind": "code",
+              "arg": "footerActions",
+              "text": "'Ouvrir le devis'"
+            },
+            "}</ads-button>`\n\t\t\t: \"\"\n\t}\n</ads-card>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
