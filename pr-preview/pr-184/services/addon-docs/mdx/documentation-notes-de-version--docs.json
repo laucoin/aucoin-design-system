@@ -1,0 +1,18 @@
+{
+  "components": {
+    "documentation-notes-de-version--docs": {
+      "id": "documentation-notes-de-version--docs",
+      "name": "documentation-notes-de-version--docs",
+      "docs": {
+        "documentation-notes-de-version--docs": {
+          "id": "documentation-notes-de-version--docs",
+          "name": "Docs",
+          "path": "./src/docs/release-notes.mdx",
+          "title": "Documentation/Notes de version",
+          "content": "import { Markdown, Meta } from \"@storybook/addon-docs/blocks\";\n\nimport changelog from \"../../CHANGELOG.md?raw\";\nimport { withGitHubLinks } from \"./github-links.ts\";\n\n<Meta title=\"Documentation/Notes de version\" />\n\nChaque version est publiée à la main par le propriétaire du dépôt, depuis `main`.\n\n<Markdown>{withGitHubLinks(changelog, \"\")}</Markdown>\n",
+          "summary": "Chaque version est publiée à la main par le propriétaire du dépôt, depuis `main`."
+        }
+      }
+    }
+  }
+}
