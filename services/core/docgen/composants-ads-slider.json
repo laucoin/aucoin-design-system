@@ -112,6 +112,22 @@
             "category": "slots"
           }
         },
+        "withoutLabel": {
+          "name": "withoutLabel",
+          "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
         "minValue": {
           "name": "minValue",
           "description": "Début de l'intervalle. L'attribut donne la valeur de départ. Par défaut, `min`.",
@@ -356,6 +372,22 @@
             "category": "attributes"
           }
         },
+        "without-label": {
+          "name": "without-label",
+          "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
         "min": {
           "name": "min",
           "description": "Plus petite valeur de l'échelle.",
@@ -501,7 +533,7 @@
           }
         }
       },
-      "apiDescription": "## Attributes\n\n```\nexport type AdsSliderAttributes = {\n  /** Valeur en cours. L'attribut donne la valeur de départ, reprise à la remise à zéro. Par défaut, `min`. */\n  value?: number;\n  /** Libellé du champ. */\n  label?: string;\n  /** Aide sous le champ. */\n  hint?: string;\n  /** Erreur de l'application. */\n  error?: string;\n  /** Nom de la valeur dans le formulaire envoyé. */\n  name?: string | null;\n  /** Présent pour le contrat commun des champs : un curseur a toujours une valeur. */\n  required?: boolean;\n  /** Champ désactivé : ni modifiable, ni envoyé. */\n  disabled?: boolean;\n  /** Valeur non modifiable, mais envoyée. */\n  readonly?: boolean;\n  /** Taille du champ. */\n  size?: AdsFieldSize;\n  /** Langue des libellés internes et des nombres. Par défaut, celle de la page. */\n  lang?: string;\n  /** Plus petite valeur de l'échelle. */\n  min?: number;\n  /** Plus grande valeur de l'échelle. */\n  max?: number;\n  /** Écart entre deux valeurs possibles. */\n  step?: number;\n  /** Règle un intervalle, avec deux curseurs : `min-value` et `max-value` remplacent `value`. */\n  range?: boolean;\n  /** Début de l'intervalle. L'attribut donne la valeur de départ. Par défaut, `min`. */\n  'min-value'?: number; // property: minValue\n  /** Fin de l'intervalle. L'attribut donne la valeur de départ. Par défaut, `max` au premier affichage. */\n  'max-value'?: number; // property: maxValue\n  /** Ce que règle le premier curseur, lu après le libellé. Par défaut, « minimum ». */\n  'min-label'?: string = \"\"; // property: minLabel\n  /** Ce que règle le second curseur, lu après le libellé. Par défaut, « maximum ». */\n  'max-label'?: string = \"\"; // property: maxLabel\n  /** Dessine un repère à chaque pas. */\n  'with-markers'?: boolean; // property: withMarkers\n  /** Affiche la valeur au-dessus du curseur pendant le geste et au focus. */\n  'with-tooltip'?: boolean; // property: withTooltip\n}\n```\n\n## Properties\n\n```\nexport type AdsSliderProperties = {\n  /** Écrit une valeur pour l'infobulle et le lecteur d'écran : « 12 km ». */\n  valueFormatter?: ((value: number) => string) | undefined;\n}\n```\n\n## Events\n\n```\nexport type AdsSliderEvents = {\n  /** La valeur change, pendant le geste. */\n  input: Event;\n  /** La valeur a changé, à la fin du geste ou à chaque touche. */\n  change: Event;\n  /** Le curseur prend le focus. */\n  focus: Event;\n  /** Le curseur perd le focus. */\n  blur: Event;\n  /** La vérification du champ a échoué. */\n  invalid: Event;\n}\n```\n\n## Slots\n\n- label: Libellé, à la place de l'attribut `label`.\n- hint: Aide, à la place de l'attribut `hint`.\n- reference: Repères écrits sous l'échelle, du minimum au maximum. Un lecteur d'écran ne les lit pas.",
+      "apiDescription": "## Attributes\n\n```\nexport type AdsSliderAttributes = {\n  /** Valeur en cours. L'attribut donne la valeur de départ, reprise à la remise à zéro. Par défaut, `min`. */\n  value?: number;\n  /** Libellé du champ. */\n  label?: string;\n  /** Aide sous le champ. */\n  hint?: string;\n  /** Erreur de l'application. */\n  error?: string;\n  /** Nom de la valeur dans le formulaire envoyé. */\n  name?: string | null;\n  /** Présent pour le contrat commun des champs : un curseur a toujours une valeur. */\n  required?: boolean;\n  /** Champ désactivé : ni modifiable, ni envoyé. */\n  disabled?: boolean;\n  /** Valeur non modifiable, mais envoyée. */\n  readonly?: boolean;\n  /** Taille du champ. */\n  size?: AdsFieldSize;\n  /** Langue des libellés internes et des nombres. Par défaut, celle de la page. */\n  lang?: string;\n  /** Masque le libellé à l'écran ; un lecteur d'écran le lit toujours. */\n  'without-label'?: boolean = false; // property: withoutLabel\n  /** Plus petite valeur de l'échelle. */\n  min?: number;\n  /** Plus grande valeur de l'échelle. */\n  max?: number;\n  /** Écart entre deux valeurs possibles. */\n  step?: number;\n  /** Règle un intervalle, avec deux curseurs : `min-value` et `max-value` remplacent `value`. */\n  range?: boolean;\n  /** Début de l'intervalle. L'attribut donne la valeur de départ. Par défaut, `min`. */\n  'min-value'?: number; // property: minValue\n  /** Fin de l'intervalle. L'attribut donne la valeur de départ. Par défaut, `max` au premier affichage. */\n  'max-value'?: number; // property: maxValue\n  /** Ce que règle le premier curseur, lu après le libellé. Par défaut, « minimum ». */\n  'min-label'?: string = \"\"; // property: minLabel\n  /** Ce que règle le second curseur, lu après le libellé. Par défaut, « maximum ». */\n  'max-label'?: string = \"\"; // property: maxLabel\n  /** Dessine un repère à chaque pas. */\n  'with-markers'?: boolean; // property: withMarkers\n  /** Affiche la valeur au-dessus du curseur pendant le geste et au focus. */\n  'with-tooltip'?: boolean; // property: withTooltip\n}\n```\n\n## Properties\n\n```\nexport type AdsSliderProperties = {\n  /** Écrit une valeur pour l'infobulle et le lecteur d'écran : « 12 km ». */\n  valueFormatter?: ((value: number) => string) | undefined;\n}\n```\n\n## Events\n\n```\nexport type AdsSliderEvents = {\n  /** La valeur change, pendant le geste. */\n  input: Event;\n  /** La valeur a changé, à la fin du geste ou à chaque touche. */\n  change: Event;\n  /** Le curseur prend le focus. */\n  focus: Event;\n  /** Le curseur perd le focus. */\n  blur: Event;\n  /** La vérification du champ a échoué. */\n  invalid: Event;\n}\n```\n\n## Slots\n\n- label: Libellé, à la place de l'attribut `label`.\n- hint: Aide, à la place de l'attribut `hint`.\n- reference: Repères écrits sous l'échelle, du minimum au maximum. Un lecteur d'écran ne les lit pas.",
       "renderer": "web-components",
       "customElementsManifest": {
         "manifestPath": "custom-elements.json",
@@ -629,6 +661,18 @@
               },
               "description": "Langue des libellés internes et des nombres. Par défaut, celle de la page.",
               "attribute": "lang",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "withoutLabel",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+              "default": "false",
+              "attribute": "without-label",
               "reflects": true
             },
             {
@@ -898,6 +942,15 @@
               },
               "description": "Langue des libellés internes et des nombres. Par défaut, celle de la page.",
               "fieldName": "lang"
+            },
+            {
+              "name": "without-label",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+              "default": "false",
+              "fieldName": "withoutLabel"
             },
             {
               "name": "min",

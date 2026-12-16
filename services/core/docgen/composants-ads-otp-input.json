@@ -87,6 +87,22 @@
             "category": "slots"
           }
         },
+        "withoutLabel": {
+          "name": "withoutLabel",
+          "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
         "value": {
           "name": "value",
           "description": "Code en cours, sans espace. L'attribut donne la valeur de départ, reprise à la remise à zéro.",
@@ -229,6 +245,22 @@
             "category": "attributes"
           }
         },
+        "without-label": {
+          "name": "without-label",
+          "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
         "length": {
           "name": "length",
           "description": "Nombre de caractères du code.",
@@ -274,7 +306,7 @@
           }
         }
       },
-      "apiDescription": "## Attributes\n\n```\nexport type AdsOtpInputAttributes = {\n  /** Code en cours, sans espace. L'attribut donne la valeur de départ, reprise à la remise à zéro. */\n  value?: string;\n  /** Libellé du champ. */\n  label?: string;\n  /** Aide sous le champ : où le code a été envoyé, par exemple. */\n  hint?: string;\n  /** Erreur de l'application, affichée à la place de celle de la validation. */\n  error?: string;\n  /** Nom de la valeur dans le formulaire envoyé. */\n  name?: string | null;\n  /** Valeur obligatoire. */\n  required?: boolean;\n  /** Champ désactivé : ni modifiable, ni envoyé. */\n  disabled?: boolean;\n  /** Valeur non modifiable, mais envoyée. */\n  readonly?: boolean;\n  /** Taille du champ. */\n  size?: AdsFieldSize;\n  /** Langue des erreurs. Par défaut, celle de la page. */\n  lang?: string;\n  /** Nombre de caractères du code. */\n  length?: number;\n  /** Caractères acceptés ; les autres sont ignorés. */\n  type?: AdsOtpInputType;\n  /** Envoie le formulaire dès que le code est complet. */\n  autosubmit?: boolean;\n}\n```\n\n## Events\n\n```\nexport type AdsOtpInputEvents = {\n  /** Le code change, à chaque frappe. */\n  input: Event;\n  /** Le code a changé, une fois le champ quitté. */\n  change: Event;\n  /** La vérification du champ a échoué. */\n  invalid: Event;\n  /** Le dernier caractère vient d'être saisi. Annulable : `autosubmit` n'envoie alors pas le formulaire. */\n  'ads-complete': { value: string };\n}\n```\n\n## Slots\n\n- label: Libellé, à la place de l'attribut `label`.\n- hint: Aide, à la place de l'attribut `hint`.",
+      "apiDescription": "## Attributes\n\n```\nexport type AdsOtpInputAttributes = {\n  /** Code en cours, sans espace. L'attribut donne la valeur de départ, reprise à la remise à zéro. */\n  value?: string;\n  /** Libellé du champ. */\n  label?: string;\n  /** Aide sous le champ : où le code a été envoyé, par exemple. */\n  hint?: string;\n  /** Erreur de l'application, affichée à la place de celle de la validation. */\n  error?: string;\n  /** Nom de la valeur dans le formulaire envoyé. */\n  name?: string | null;\n  /** Valeur obligatoire. */\n  required?: boolean;\n  /** Champ désactivé : ni modifiable, ni envoyé. */\n  disabled?: boolean;\n  /** Valeur non modifiable, mais envoyée. */\n  readonly?: boolean;\n  /** Taille du champ. */\n  size?: AdsFieldSize;\n  /** Langue des erreurs. Par défaut, celle de la page. */\n  lang?: string;\n  /** Masque le libellé à l'écran ; un lecteur d'écran le lit toujours. */\n  'without-label'?: boolean = false; // property: withoutLabel\n  /** Nombre de caractères du code. */\n  length?: number;\n  /** Caractères acceptés ; les autres sont ignorés. */\n  type?: AdsOtpInputType;\n  /** Envoie le formulaire dès que le code est complet. */\n  autosubmit?: boolean;\n}\n```\n\n## Events\n\n```\nexport type AdsOtpInputEvents = {\n  /** Le code change, à chaque frappe. */\n  input: Event;\n  /** Le code a changé, une fois le champ quitté. */\n  change: Event;\n  /** La vérification du champ a échoué. */\n  invalid: Event;\n  /** Le dernier caractère vient d'être saisi. Annulable : `autosubmit` n'envoie alors pas le formulaire. */\n  'ads-complete': { value: string };\n}\n```\n\n## Slots\n\n- label: Libellé, à la place de l'attribut `label`.\n- hint: Aide, à la place de l'attribut `hint`.",
       "renderer": "web-components",
       "customElementsManifest": {
         "manifestPath": "custom-elements.json",
@@ -398,6 +430,18 @@
               },
               "description": "Langue des erreurs. Par défaut, celle de la page.",
               "attribute": "lang",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "withoutLabel",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+              "default": "false",
+              "attribute": "without-label",
               "reflects": true
             },
             {
@@ -560,6 +604,15 @@
               },
               "description": "Langue des erreurs. Par défaut, celle de la page.",
               "fieldName": "lang"
+            },
+            {
+              "name": "without-label",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+              "default": "false",
+              "fieldName": "withoutLabel"
             },
             {
               "name": "length",

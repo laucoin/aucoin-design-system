@@ -8,7 +8,7 @@
         "composants-ads-rating--playground": {
           "id": "composants-ads-rating--playground",
           "name": "Playground",
-          "snippet": "html`<ads-rating\n\tlabel=${'Qualité de l\\'accueil'}\n\thint=${'De 1 à 5 étoiles'}\n\terror=${''}\n\tname=${'accueil' ?? nothing}\n\tvalue=${3.5}\n\tmax=${5}\n\tprecision=${0.5}\n\t?required=${false}\n\t?disabled=${false}\n\t?readonly=${false}\n\tsize=${'medium'}\n\tlang=${''}\n\t>${'' ? html`<span slot=\"hint\">${''}</span>` : nothing}</ads-rating\n>`",
+          "snippet": "html`<ads-rating\n\tlabel=${'Qualité de l\\'accueil'}\n\thint=${'De 1 à 5 étoiles'}\n\terror=${''}\n\tname=${'accueil' ?? nothing}\n\tvalue=${3.5}\n\tmax=${5}\n\tprecision=${0.5}\n\t?required=${false}\n\t?disabled=${false}\n\t?readonly=${false}\n\tsize=${'medium'}\n\t?without-label=${false}\n\tlang=${''}\n\t>${'' ? html`<span slot=\"hint\">${''}</span>` : nothing}</ads-rating\n>`",
           "template": [
             "html`<ads-rating\n\tlabel=${",
             {
@@ -75,6 +75,12 @@
               "kind": "code",
               "arg": "size",
               "text": "'medium'"
+            },
+            "}\n\t?without-label=${",
+            {
+              "kind": "code",
+              "arg": "withoutLabel",
+              "text": "false"
             },
             "}\n\tlang=${",
             {

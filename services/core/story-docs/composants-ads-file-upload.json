@@ -8,7 +8,7 @@
         "composants-ads-file-upload--playground": {
           "id": "composants-ads-file-upload--playground",
           "name": "Playground",
-          "snippet": "html`<ads-file-upload\n\tlabel=${'Plans du chantier'}\n\thint=${'PDF ou images, 5 Mo au plus par fichier'}\n\terror=${''}\n\tname=${'plans' ?? nothing}\n\t?required=${false}\n\t?disabled=${false}\n\t?multiple=${true}\n\taccept=${'.pdf, image/*'}\n\tmax-size=${5 * 1024 * 1024}\n\tmax-files=${5}\n\tlang=${''}\n\t.files=${[\n\tnew File([\"Plan\"], \"plan-masse.pdf\", { type: \"application/pdf\" }),\n\t{ name: \"facade.jpg\", size: 2_400_000, status: \"uploading\", progress: 40 },\n\t{ name: \"devis.pdf\", size: 180_000, href: \"./devis.pdf\" },\n\t{ name: \"coupe.pdf\", size: 900_000, status: \"failed\", error: \"Connexion perdue pendant l'envoi\" },\n]}\n\t>${'' ? html`<span slot=\"label\">${''}</span>` : nothing}${\n\t\t'' ? html`<span slot=\"hint\">${''}</span>` : nothing\n\t}</ads-file-upload\n>`",
+          "snippet": "html`<ads-file-upload\n\tlabel=${'Plans du chantier'}\n\thint=${'PDF ou images, 5 Mo au plus par fichier'}\n\terror=${''}\n\tname=${'plans' ?? nothing}\n\t?required=${false}\n\t?disabled=${false}\n\t?multiple=${true}\n\taccept=${'.pdf, image/*'}\n\tmax-size=${5 * 1024 * 1024}\n\tmax-files=${5}\n\t?without-label=${false}\n\tlang=${''}\n\t.files=${[\n\tnew File([\"Plan\"], \"plan-masse.pdf\", { type: \"application/pdf\" }),\n\t{ name: \"facade.jpg\", size: 2_400_000, status: \"uploading\", progress: 40 },\n\t{ name: \"devis.pdf\", size: 180_000, href: \"./devis.pdf\" },\n\t{ name: \"coupe.pdf\", size: 900_000, status: \"failed\", error: \"Connexion perdue pendant l'envoi\" },\n]}\n\t>${'' ? html`<span slot=\"label\">${''}</span>` : nothing}${\n\t\t'' ? html`<span slot=\"hint\">${''}</span>` : nothing\n\t}</ads-file-upload\n>`",
           "template": [
             "html`<ads-file-upload\n\tlabel=${",
             {
@@ -69,6 +69,12 @@
               "kind": "code",
               "arg": "maxFiles",
               "text": "5"
+            },
+            "}\n\t?without-label=${",
+            {
+              "kind": "code",
+              "arg": "withoutLabel",
+              "text": "false"
             },
             "}\n\tlang=${",
             {

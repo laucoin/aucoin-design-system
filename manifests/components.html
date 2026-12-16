@@ -1402,7 +1402,10 @@ export type AdsBreadcrumbEvents = {
 
 ```
 export type AdsBreadcrumbItemAttributes = {
-  /** Adresse du niveau. Sans elle, le nom s&#39;affiche sans lien. */
+  /**
+   * Adresse du niveau. Sans elle, le nom s&#39;affiche sans lien.
+   * Vérifier celle qui vient d&#39;un utilisateur : comme sur un `&lt;a&gt;`, `javascript:` s&#39;exécute.
+   */
   href?: string | null = null;
   /** Où ouvrir le lien : `_blank` pour un nouvel onglet, alors protégé par `rel`. */
   target?: string | null = null;
@@ -1542,7 +1545,10 @@ export type AdsButtonAttributes = {
   name?: string = &quot;&quot;;
   /** Valeur envoyée avec le formulaire, seulement si ce bouton l&#39;envoie. */
   value?: string = &quot;&quot;;
-  /** Adresse : le bouton devient un lien. */
+  /**
+   * Adresse : le bouton devient un lien.
+   * Vérifier celle qui vient d&#39;un utilisateur : comme sur un `&lt;a&gt;`, `javascript:` s&#39;exécute.
+   */
   href?: string = &quot;&quot;;
   /** Où ouvrir le lien. Pour un nouvel onglet, `rel` contient toujours `noopener` et `noreferrer`. */
   target?: string = &quot;&quot;;
@@ -2654,6 +2660,8 @@ export type AdsCheckboxGroupAttributes = {
   size?: AdsFieldSize;
   /** Langue des erreurs. Par défaut, celle de la page. */
   lang?: string;
+  /** Masque le libellé à l&#39;écran ; un lecteur d&#39;écran le lit toujours. */
+  &#39;without-label&#39;?: boolean = false; // property: withoutLabel
 }
 ```
 
@@ -2722,6 +2730,7 @@ export type AdsCheckboxGroupMethods = {
 	?disabled=${false}
 	orientation=${&#39;vertical&#39;}
 	size=${&#39;medium&#39;}
+	?without-label=${false}
 	lang=${&#39;&#39;}
 &gt;
 	&lt;ads-checkbox value=&quot;charpente&quot;&gt;Charpente&lt;/ads-checkbox&gt;
@@ -2819,6 +2828,8 @@ export type AdsColorPickerAttributes = {
   size?: AdsFieldSize;
   /** Langue des libellés internes et des erreurs. Par défaut, celle de la page. */
   lang?: string;
+  /** Masque le libellé à l&#39;écran ; un lecteur d&#39;écran le lit toujours. */
+  &#39;without-label&#39;?: boolean = false; // property: withoutLabel
   /** Écriture de la couleur, affichée et envoyée. */
   format?: AdsColorFormat;
   /** Permet une couleur en partie transparente. */
@@ -2901,6 +2912,7 @@ export type AdsColorPickerMethods = {
 	?disabled=${false}
 	?readonly=${false}
 	size=${&#39;medium&#39;}
+	?without-label=${false}
 	lang=${&#39;&#39;}
 	format=${&#39;hex&#39;}
 	?opacity=${false}
@@ -4331,6 +4343,8 @@ export type AdsFileUploadAttributes = {
   &#39;max-files&#39;?: number = 0; // property: maxFiles
   /** Langue des libellés internes et des erreurs. Par défaut, celle de la page. */
   lang?: string;
+  /** Masque le libellé à l&#39;écran ; un lecteur d&#39;écran le lit toujours. */
+  &#39;without-label&#39;?: boolean = false; // property: withoutLabel
 }
 ```
 
@@ -4408,6 +4422,7 @@ export type AdsFileUploadMethods = {
 	accept=${&#39;.pdf, image/*&#39;}
 	max-size=${5 * 1024 * 1024}
 	max-files=${5}
+	?without-label=${false}
 	lang=${&#39;&#39;}
 	.files=${[
 	new File([&quot;Plan&quot;], &quot;plan-masse.pdf&quot;, { type: &quot;application/pdf&quot; }),
@@ -5178,7 +5193,10 @@ export type AdsIconButtonAttributes = {
   name?: string = &quot;&quot;;
   /** Valeur envoyée avec le formulaire, seulement si ce bouton l&#39;envoie. */
   value?: string = &quot;&quot;;
-  /** Adresse : le bouton devient un lien. */
+  /**
+   * Adresse : le bouton devient un lien.
+   * Vérifier celle qui vient d&#39;un utilisateur : comme sur un `&lt;a&gt;`, `javascript:` s&#39;exécute.
+   */
   href?: string = &quot;&quot;;
   /** Où ouvrir le lien. Pour un nouvel onglet, `rel` contient toujours `noopener` et `noreferrer`. */
   target?: string = &quot;&quot;;
@@ -5647,7 +5665,10 @@ Un lecteur d&#39;écran lit le titre comme un lien, puis la description et l&#39
 
 ```
 export type AdsListItemAttributes = {
-  /** Adresse de l&#39;élément. Sans elle, la ligne ne se clique pas. */
+  /**
+   * Adresse de l&#39;élément. Sans elle, la ligne ne se clique pas.
+   * Vérifier celle qui vient d&#39;un utilisateur : comme sur un `&lt;a&gt;`, `javascript:` s&#39;exécute.
+   */
   href?: string | null = null;
   /** Où ouvrir le lien : `_blank` pour un nouvel onglet, alors protégé par `rel`. */
   target?: string | null = null;
@@ -5927,7 +5948,10 @@ export type AdsMenuItemAttributes = {
   checked?: boolean;
   /** Action affichée mais impossible à choisir. */
   disabled?: boolean;
-  /** Adresse à ouvrir : l&#39;action devient un lien. */
+  /**
+   * Adresse à ouvrir : l&#39;action devient un lien.
+   * Vérifier celle qui vient d&#39;un utilisateur : comme sur un `&lt;a&gt;`, `javascript:` s&#39;exécute.
+   */
   href?: string | undefined;
   /** Où ouvrir le lien. Pour un nouvel onglet, `rel` contient toujours `noopener` et `noreferrer`. */
   target?: string | undefined;
@@ -6157,7 +6181,10 @@ exemple « 3 devis à relire ».
 
 ```
 export type AdsNavItemAttributes = {
-  /** Adresse de la rubrique. Sans elle, le nom s&#39;affiche sans lien. */
+  /**
+   * Adresse de la rubrique. Sans elle, le nom s&#39;affiche sans lien.
+   * Vérifier celle qui vient d&#39;un utilisateur : comme sur un `&lt;a&gt;`, `javascript:` s&#39;exécute.
+   */
   href?: string | null = null;
   /** Où ouvrir le lien : `_blank` pour un nouvel onglet, alors protégé par `rel`. */
   target?: string | null = null;
@@ -6747,6 +6774,8 @@ export type AdsOtpInputAttributes = {
   size?: AdsFieldSize;
   /** Langue des erreurs. Par défaut, celle de la page. */
   lang?: string;
+  /** Masque le libellé à l&#39;écran ; un lecteur d&#39;écran le lit toujours. */
+  &#39;without-label&#39;?: boolean = false; // property: withoutLabel
   /** Nombre de caractères du code. */
   length?: number;
   /** Caractères acceptés ; les autres sont ignorés. */
@@ -6805,6 +6834,7 @@ export type AdsOtpInputEvents = {
 	length=${6}
 	type=${&#39;numeric&#39;}
 	?autosubmit=${false}
+	?without-label=${false}
 	lang=${&#39;&#39;}
 	&gt;${&#39;&#39; ? html`&lt;span slot=&quot;label&quot;&gt;${&#39;&#39;}&lt;/span&gt;` : nothing}${
 		&#39;&#39; ? html`&lt;span slot=&quot;hint&quot;&gt;${&#39;&#39;}&lt;/span&gt;` : nothing
@@ -6982,7 +7012,7 @@ export type AdsPageTitleEvents = {
 
 Le composant change de page et l&#39;annonce ; l&#39;application charge les résultats quand `ads-page-change` est émis, et met
 `disabled` pendant la requête pour éviter un second clic. Sans résultat (`total=&quot;0&quot;`), rien ne s&#39;affiche : c&#39;est à
-l&#39;application de le dire, avec `ads-empty-state` par exemple.</div>
+l&#39;application de le dire.</div>
     
   </div>
 
@@ -7611,6 +7641,8 @@ export type AdsRadioGroupAttributes = {
   orientation?: AdsRadioGroupOrientation;
   /** Langue des erreurs. Par défaut, celle de la page. */
   lang?: string;
+  /** Masque le libellé à l&#39;écran ; un lecteur d&#39;écran le lit toujours. */
+  &#39;without-label&#39;?: boolean = false; // property: withoutLabel
 }
 ```
 
@@ -7660,6 +7692,7 @@ export type AdsRadioGroupEvents = {
 	?readonly=${false}
 	size=${&#39;medium&#39;}
 	orientation=${&#39;vertical&#39;}
+	?without-label=${false}
 	lang=${&#39;&#39;}
 &gt;
 	&lt;ads-radio value=&quot;agence&quot;&gt;En agence&lt;/ads-radio&gt;
@@ -7760,6 +7793,8 @@ export type AdsRatingAttributes = {
   size?: AdsFieldSize;
   /** Langue de la note lue et des erreurs. Par défaut, celle de la page. */
   lang?: string;
+  /** Masque le libellé à l&#39;écran ; un lecteur d&#39;écran le lit toujours. */
+  &#39;without-label&#39;?: boolean = false; // property: withoutLabel
 }
 ```
 
@@ -7817,6 +7852,7 @@ export type AdsRatingMethods = {
 	?disabled=${false}
 	?readonly=${false}
 	size=${&#39;medium&#39;}
+	?without-label=${false}
 	lang=${&#39;&#39;}
 	&gt;${&#39;&#39; ? html`&lt;span slot=&quot;hint&quot;&gt;${&#39;&#39;}&lt;/span&gt;` : nothing}&lt;/ads-rating
 &gt;`</code></pre>
@@ -8605,6 +8641,8 @@ export type AdsSliderAttributes = {
   size?: AdsFieldSize;
   /** Langue des libellés internes et des nombres. Par défaut, celle de la page. */
   lang?: string;
+  /** Masque le libellé à l&#39;écran ; un lecteur d&#39;écran le lit toujours. */
+  &#39;without-label&#39;?: boolean = false; // property: withoutLabel
   /** Plus petite valeur de l&#39;échelle. */
   min?: number;
   /** Plus grande valeur de l&#39;échelle. */
@@ -8696,6 +8734,7 @@ export type AdsSliderEvents = {
 	max-label=${&#39;&#39;}
 	?with-markers=${true}
 	?with-tooltip=${true}
+	?without-label=${false}
 	lang=${&#39;&#39;}
 	.valueFormatter=${&#39;km&#39; ? (value: number) =&gt; `${value.toLocaleString(&quot;fr&quot;)} ${&#39;km&#39;}` : undefined}
 	&gt;${&#39;&#39; ? html`&lt;span slot=&quot;label&quot;&gt;${&#39;&#39;}&lt;/span&gt;` : nothing}${
@@ -10309,6 +10348,8 @@ export type AdsTagInputAttributes = {
   size?: AdsFieldSize;
   /** Langue des libellés internes et des erreurs. Par défaut, celle de la page. */
   lang?: string;
+  /** Masque le libellé à l&#39;écran ; un lecteur d&#39;écran le lit toujours. */
+  &#39;without-label&#39;?: boolean = false; // property: withoutLabel
   /** Exemple affiché dans le champ vide. Il ne remplace ni le libellé ni l&#39;aide. */
   placeholder?: string;
   /** Caractères qui séparent deux mots-clés, à la saisie et au collage. Vide, seule Entrée les sépare. */
@@ -10372,6 +10413,7 @@ export type AdsTagInputEvents = {
 	?disabled=${false}
 	?readonly=${false}
 	size=${&#39;medium&#39;}
+	?without-label=${false}
 	lang=${&#39;&#39;}
 	placeholder=${&#39;Ajouter un mot-clé&#39;}
 	delimiter=${&#39;,&#39;}
@@ -10626,7 +10668,10 @@ ses propres actions est une `ads-card`.
 export type AdsTileAttributes = {
   /** Titre de la tuile. */
   title?: string = &quot;&quot;;
-  /** Adresse de la rubrique. Sans elle, la tuile est un bouton. */
+  /**
+   * Adresse de la rubrique. Sans elle, la tuile est un bouton.
+   * Vérifier celle qui vient d&#39;un utilisateur : comme sur un `&lt;a&gt;`, `javascript:` s&#39;exécute.
+   */
   href?: string | null = null;
   /** Où ouvrir le lien : `_blank` pour un nouvel onglet, alors protégé par `rel`. */
   target?: string | null = null;

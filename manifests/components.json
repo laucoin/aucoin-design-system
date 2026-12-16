@@ -521,7 +521,7 @@
     "composants-ads-pagination": {
       "id": "composants-ads-pagination",
       "name": "ads-pagination",
-      "description": "Pages d'une longue liste de résultats, que l'application charge une par une.\n\nLe composant change de page et l'annonce ; l'application charge les résultats quand `ads-page-change` est émis, et met\n`disabled` pendant la requête pour éviter un second clic. Sans résultat (`total=\"0\"`), rien ne s'affiche : c'est à\nl'application de le dire, avec `ads-empty-state` par exemple.",
+      "description": "Pages d'une longue liste de résultats, que l'application charge une par une.\n\nLe composant change de page et l'annonce ; l'application charge les résultats quand `ads-page-change` est émis, et met\n`disabled` pendant la requête pour éviter un second clic. Sans résultat (`total=\"0\"`), rien ne s'affiche : c'est à\nl'application de le dire.",
       "docgen": {
         "$ref": "../services/core/docgen/composants-ads-pagination.json#/components/composants-ads-pagination"
       },

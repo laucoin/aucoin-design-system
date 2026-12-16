@@ -8,7 +8,7 @@
         "composants-ads-radio-group--playground": {
           "id": "composants-ads-radio-group--playground",
           "name": "Playground",
-          "snippet": "html`<ads-radio-group\n\tlabel=${'Livraison'}\n\thint=${'Gratuite en agence'}\n\terror=${''}\n\tname=${'livraison' ?? nothing}\n\tvalue=${null ?? nothing}\n\t?required=${true}\n\t?disabled=${false}\n\t?readonly=${false}\n\tsize=${'medium'}\n\torientation=${'vertical'}\n\tlang=${''}\n>\n\t<ads-radio value=\"agence\">En agence</ads-radio>\n\t<ads-radio value=\"domicile\">À domicile</ads-radio>\n\t<ads-radio value=\"relais\">En point relais</ads-radio>\n</ads-radio-group>`",
+          "snippet": "html`<ads-radio-group\n\tlabel=${'Livraison'}\n\thint=${'Gratuite en agence'}\n\terror=${''}\n\tname=${'livraison' ?? nothing}\n\tvalue=${null ?? nothing}\n\t?required=${true}\n\t?disabled=${false}\n\t?readonly=${false}\n\tsize=${'medium'}\n\torientation=${'vertical'}\n\t?without-label=${false}\n\tlang=${''}\n>\n\t<ads-radio value=\"agence\">En agence</ads-radio>\n\t<ads-radio value=\"domicile\">À domicile</ads-radio>\n\t<ads-radio value=\"relais\">En point relais</ads-radio>\n</ads-radio-group>`",
           "template": [
             "html`<ads-radio-group\n\tlabel=${",
             {
@@ -69,6 +69,12 @@
               "kind": "code",
               "arg": "orientation",
               "text": "'vertical'"
+            },
+            "}\n\t?without-label=${",
+            {
+              "kind": "code",
+              "arg": "withoutLabel",
+              "text": "false"
             },
             "}\n\tlang=${",
             {

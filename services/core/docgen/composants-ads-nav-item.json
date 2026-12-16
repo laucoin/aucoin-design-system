@@ -54,7 +54,7 @@
         },
         "href": {
           "name": "href",
-          "description": "Adresse de la rubrique. Sans elle, le nom s'affiche sans lien.",
+          "description": "Adresse de la rubrique. Sans elle, le nom s'affiche sans lien.\nVérifier celle qui vient d'un utilisateur : comme sur un `<a>`, `javascript:` s'exécute.",
           "type": {
             "name": "string"
           },
@@ -149,7 +149,7 @@
           }
         }
       },
-      "apiDescription": "## Attributes\n\n```\nexport type AdsNavItemAttributes = {\n  /** Adresse de la rubrique. Sans elle, le nom s'affiche sans lien. */\n  href?: string | null = null;\n  /** Où ouvrir le lien : `_blank` pour un nouvel onglet, alors protégé par `rel`. */\n  target?: string | null = null;\n  /** Relation avec la page liée, comme sur un `<a>`. */\n  rel?: string | null = null;\n  /** Rubrique de la page affichée. Un lecteur d'écran l'annonce comme la page courante. */\n  current?: boolean = false;\n  /** Rubrique désactivée : visible et atteinte au clavier, mais sans effet. */\n  disabled?: boolean = false;\n  /** N'affiche que l'icône ; le nom vient dans une infobulle et reste lu par un lecteur d'écran. */\n  collapsed?: boolean = false;\n}\n```\n\n## Events\n\n```\nexport type AdsNavItemEvents = {\n  /** Le lien va être suivi dans la page. Annulable : l'application route alors elle-même. */\n  'ads-navigate': { href: string };\n}\n```\n\n## Slots\n\n- default: Nom de la rubrique.\n- icon: Icône avant le nom, indispensable avec `collapsed`.\n- badge: Compteur ou état court après le nom.",
+      "apiDescription": "## Attributes\n\n```\nexport type AdsNavItemAttributes = {\n  /**\n   * Adresse de la rubrique. Sans elle, le nom s'affiche sans lien.\n   * Vérifier celle qui vient d'un utilisateur : comme sur un `<a>`, `javascript:` s'exécute.\n   */\n  href?: string | null = null;\n  /** Où ouvrir le lien : `_blank` pour un nouvel onglet, alors protégé par `rel`. */\n  target?: string | null = null;\n  /** Relation avec la page liée, comme sur un `<a>`. */\n  rel?: string | null = null;\n  /** Rubrique de la page affichée. Un lecteur d'écran l'annonce comme la page courante. */\n  current?: boolean = false;\n  /** Rubrique désactivée : visible et atteinte au clavier, mais sans effet. */\n  disabled?: boolean = false;\n  /** N'affiche que l'icône ; le nom vient dans une infobulle et reste lu par un lecteur d'écran. */\n  collapsed?: boolean = false;\n}\n```\n\n## Events\n\n```\nexport type AdsNavItemEvents = {\n  /** Le lien va être suivi dans la page. Annulable : l'application route alors elle-même. */\n  'ads-navigate': { href: string };\n}\n```\n\n## Slots\n\n- default: Nom de la rubrique.\n- icon: Icône avant le nom, indispensable avec `collapsed`.\n- badge: Compteur ou état court après le nom.",
       "renderer": "web-components",
       "customElementsManifest": {
         "manifestPath": "custom-elements.json",
@@ -179,7 +179,7 @@
               "type": {
                 "text": "string | null"
               },
-              "description": "Adresse de la rubrique. Sans elle, le nom s'affiche sans lien.",
+              "description": "Adresse de la rubrique. Sans elle, le nom s'affiche sans lien.\nVérifier celle qui vient d'un utilisateur : comme sur un `<a>`, `javascript:` s'exécute.",
               "default": "null",
               "attribute": "href",
               "reflects": true
@@ -337,7 +337,7 @@
               "type": {
                 "text": "string | null"
               },
-              "description": "Adresse de la rubrique. Sans elle, le nom s'affiche sans lien.",
+              "description": "Adresse de la rubrique. Sans elle, le nom s'affiche sans lien.\nVérifier celle qui vient d'un utilisateur : comme sur un `<a>`, `javascript:` s'exécute.",
               "default": "null",
               "fieldName": "href"
             },

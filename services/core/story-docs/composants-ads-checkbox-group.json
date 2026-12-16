@@ -8,7 +8,7 @@
         "composants-ads-checkbox-group--playground": {
           "id": "composants-ads-checkbox-group--playground",
           "name": "Playground",
-          "snippet": "html`<ads-checkbox-group\n\tlabel=${'Corps de métier'}\n\thint=${'Deux au plus'}\n\terror=${''}\n\tname=${'metiers' ?? nothing}\n\t.value=${[]}\n\t?required=${true}\n\tmin=${undefined ?? nothing}\n\tmax=${2 ?? nothing}\n\t?disabled=${false}\n\torientation=${'vertical'}\n\tsize=${'medium'}\n\tlang=${''}\n>\n\t<ads-checkbox value=\"charpente\">Charpente</ads-checkbox>\n\t<ads-checkbox value=\"plomberie\">Plomberie</ads-checkbox>\n\t<ads-checkbox value=\"electricite\">Électricité</ads-checkbox>\n</ads-checkbox-group>`",
+          "snippet": "html`<ads-checkbox-group\n\tlabel=${'Corps de métier'}\n\thint=${'Deux au plus'}\n\terror=${''}\n\tname=${'metiers' ?? nothing}\n\t.value=${[]}\n\t?required=${true}\n\tmin=${undefined ?? nothing}\n\tmax=${2 ?? nothing}\n\t?disabled=${false}\n\torientation=${'vertical'}\n\tsize=${'medium'}\n\t?without-label=${false}\n\tlang=${''}\n>\n\t<ads-checkbox value=\"charpente\">Charpente</ads-checkbox>\n\t<ads-checkbox value=\"plomberie\">Plomberie</ads-checkbox>\n\t<ads-checkbox value=\"electricite\">Électricité</ads-checkbox>\n</ads-checkbox-group>`",
           "template": [
             "html`<ads-checkbox-group\n\tlabel=${",
             {
@@ -75,6 +75,12 @@
               "kind": "code",
               "arg": "size",
               "text": "'medium'"
+            },
+            "}\n\t?without-label=${",
+            {
+              "kind": "code",
+              "arg": "withoutLabel",
+              "text": "false"
             },
             "}\n\tlang=${",
             {

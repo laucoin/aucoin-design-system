@@ -8,7 +8,7 @@
         "composants-ads-slider--playground": {
           "id": "composants-ads-slider--playground",
           "name": "Playground",
-          "snippet": "html`<ads-slider\n\tlabel=${'Distance maximale'}\n\thint=${'Autour du chantier'}\n\terror=${''}\n\tname=${'distance' ?? nothing}\n\tvalue=${20}\n\t?required=${false}\n\t?disabled=${false}\n\t?readonly=${false}\n\tsize=${'medium'}\n\tmin=${0}\n\tmax=${100}\n\tstep=${10}\n\t?range=${false}\n\tmin-value=${20}\n\tmax-value=${60}\n\tmin-label=${''}\n\tmax-label=${''}\n\t?with-markers=${true}\n\t?with-tooltip=${true}\n\tlang=${''}\n\t.valueFormatter=${'km' ? (value: number) => `${value.toLocaleString(\"fr\")} ${'km'}` : undefined}\n\t>${'' ? html`<span slot=\"label\">${''}</span>` : nothing}${\n\t\t'' ? html`<span slot=\"hint\">${''}</span>` : nothing\n\t}${('0 km, 50 km, 100 km')\n\t\t.split(\",\")\n\t\t.filter(Boolean)\n\t\t.map((text) => html`<span slot=\"reference\">${text.trim()}</span>`)}</ads-slider\n>`",
+          "snippet": "html`<ads-slider\n\tlabel=${'Distance maximale'}\n\thint=${'Autour du chantier'}\n\terror=${''}\n\tname=${'distance' ?? nothing}\n\tvalue=${20}\n\t?required=${false}\n\t?disabled=${false}\n\t?readonly=${false}\n\tsize=${'medium'}\n\tmin=${0}\n\tmax=${100}\n\tstep=${10}\n\t?range=${false}\n\tmin-value=${20}\n\tmax-value=${60}\n\tmin-label=${''}\n\tmax-label=${''}\n\t?with-markers=${true}\n\t?with-tooltip=${true}\n\t?without-label=${false}\n\tlang=${''}\n\t.valueFormatter=${'km' ? (value: number) => `${value.toLocaleString(\"fr\")} ${'km'}` : undefined}\n\t>${'' ? html`<span slot=\"label\">${''}</span>` : nothing}${\n\t\t'' ? html`<span slot=\"hint\">${''}</span>` : nothing\n\t}${('0 km, 50 km, 100 km')\n\t\t.split(\",\")\n\t\t.filter(Boolean)\n\t\t.map((text) => html`<span slot=\"reference\">${text.trim()}</span>`)}</ads-slider\n>`",
           "template": [
             "html`<ads-slider\n\tlabel=${",
             {
@@ -123,6 +123,12 @@
               "kind": "code",
               "arg": "withTooltip",
               "text": "true"
+            },
+            "}\n\t?without-label=${",
+            {
+              "kind": "code",
+              "arg": "withoutLabel",
+              "text": "false"
             },
             "}\n\tlang=${",
             {

@@ -107,6 +107,22 @@
             "category": "slots"
           }
         },
+        "withoutLabel": {
+          "name": "withoutLabel",
+          "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
         "maxTags": {
           "name": "maxTags",
           "description": "Nombre maximal de mots-clés.",
@@ -308,6 +324,22 @@
             "category": "attributes"
           }
         },
+        "without-label": {
+          "name": "without-label",
+          "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
         "placeholder": {
           "name": "placeholder",
           "description": "Exemple affiché dans le champ vide. Il ne remplace ni le libellé ni l'aide.",
@@ -393,7 +425,7 @@
           }
         }
       },
-      "apiDescription": "## Attributes\n\n```\nexport type AdsTagInputAttributes = {\n  /** Mots-clés en cours. L'attribut donne ceux de départ, séparés par `delimiter`, repris à la remise à zéro. */\n  value?: string[];\n  /** Libellé du champ. */\n  label?: string;\n  /** Aide sous le champ. */\n  hint?: string;\n  /** Erreur de l'application, affichée à la place de celle de la validation. */\n  error?: string;\n  /** Nom des valeurs dans le formulaire envoyé. */\n  name?: string | null;\n  /** Au moins un mot-clé est à saisir. */\n  required?: boolean;\n  /** Champ désactivé : ni modifiable, ni envoyé. */\n  disabled?: boolean;\n  /** Mots-clés non modifiables, mais envoyés. */\n  readonly?: boolean;\n  /** Taille du champ. */\n  size?: AdsFieldSize;\n  /** Langue des libellés internes et des erreurs. Par défaut, celle de la page. */\n  lang?: string;\n  /** Exemple affiché dans le champ vide. Il ne remplace ni le libellé ni l'aide. */\n  placeholder?: string;\n  /** Caractères qui séparent deux mots-clés, à la saisie et au collage. Vide, seule Entrée les sépare. */\n  delimiter?: string;\n  /** Nombre maximal de mots-clés. */\n  'max-tags'?: number | undefined; // property: maxTags\n  /** Nombre minimal de mots-clés, dès qu'il y en a un. */\n  'min-tags'?: number | undefined; // property: minTags\n  /** Accepte deux fois le même mot-clé. */\n  'allow-duplicates'?: boolean; // property: allowDuplicates\n  /** Affiche un bouton pour retirer tous les mots-clés. */\n  'with-clear'?: boolean; // property: withClear\n}\n```\n\n## Events\n\n```\nexport type AdsTagInputEvents = {\n  /** Un mot-clé est ajouté ou retiré, ou la saisie change. */\n  input: Event;\n  /** Un mot-clé est ajouté ou retiré. */\n  change: Event;\n  /** La vérification du champ a échoué. */\n  invalid: Event;\n  /** Un mot-clé va être ajouté. Annulable : il reste alors dans la saisie. */\n  'ads-create': { value: string };\n}\n```\n\n## Slots\n\n- label: Libellé, à la place de l'attribut `label`.\n- hint: Aide, à la place de l'attribut `hint`.\n- start: Icône au début du champ.\n- end: Icône à la fin du champ.",
+      "apiDescription": "## Attributes\n\n```\nexport type AdsTagInputAttributes = {\n  /** Mots-clés en cours. L'attribut donne ceux de départ, séparés par `delimiter`, repris à la remise à zéro. */\n  value?: string[];\n  /** Libellé du champ. */\n  label?: string;\n  /** Aide sous le champ. */\n  hint?: string;\n  /** Erreur de l'application, affichée à la place de celle de la validation. */\n  error?: string;\n  /** Nom des valeurs dans le formulaire envoyé. */\n  name?: string | null;\n  /** Au moins un mot-clé est à saisir. */\n  required?: boolean;\n  /** Champ désactivé : ni modifiable, ni envoyé. */\n  disabled?: boolean;\n  /** Mots-clés non modifiables, mais envoyés. */\n  readonly?: boolean;\n  /** Taille du champ. */\n  size?: AdsFieldSize;\n  /** Langue des libellés internes et des erreurs. Par défaut, celle de la page. */\n  lang?: string;\n  /** Masque le libellé à l'écran ; un lecteur d'écran le lit toujours. */\n  'without-label'?: boolean = false; // property: withoutLabel\n  /** Exemple affiché dans le champ vide. Il ne remplace ni le libellé ni l'aide. */\n  placeholder?: string;\n  /** Caractères qui séparent deux mots-clés, à la saisie et au collage. Vide, seule Entrée les sépare. */\n  delimiter?: string;\n  /** Nombre maximal de mots-clés. */\n  'max-tags'?: number | undefined; // property: maxTags\n  /** Nombre minimal de mots-clés, dès qu'il y en a un. */\n  'min-tags'?: number | undefined; // property: minTags\n  /** Accepte deux fois le même mot-clé. */\n  'allow-duplicates'?: boolean; // property: allowDuplicates\n  /** Affiche un bouton pour retirer tous les mots-clés. */\n  'with-clear'?: boolean; // property: withClear\n}\n```\n\n## Events\n\n```\nexport type AdsTagInputEvents = {\n  /** Un mot-clé est ajouté ou retiré, ou la saisie change. */\n  input: Event;\n  /** Un mot-clé est ajouté ou retiré. */\n  change: Event;\n  /** La vérification du champ a échoué. */\n  invalid: Event;\n  /** Un mot-clé va être ajouté. Annulable : il reste alors dans la saisie. */\n  'ads-create': { value: string };\n}\n```\n\n## Slots\n\n- label: Libellé, à la place de l'attribut `label`.\n- hint: Aide, à la place de l'attribut `hint`.\n- start: Icône au début du champ.\n- end: Icône à la fin du champ.",
       "renderer": "web-components",
       "customElementsManifest": {
         "manifestPath": "custom-elements.json",
@@ -525,6 +557,18 @@
               },
               "description": "Langue des libellés internes et des erreurs. Par défaut, celle de la page.",
               "attribute": "lang",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "withoutLabel",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+              "default": "false",
+              "attribute": "without-label",
               "reflects": true
             },
             {
@@ -741,6 +785,15 @@
               },
               "description": "Langue des libellés internes et des erreurs. Par défaut, celle de la page.",
               "fieldName": "lang"
+            },
+            {
+              "name": "without-label",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+              "default": "false",
+              "fieldName": "withoutLabel"
             },
             {
               "name": "placeholder",

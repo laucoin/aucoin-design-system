@@ -159,6 +159,22 @@
             "category": "slots"
           }
         },
+        "withoutLabel": {
+          "name": "withoutLabel",
+          "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
         "withoutFormatToggle": {
           "name": "withoutFormatToggle",
           "description": "Retire le bouton qui change le format.",
@@ -337,6 +353,22 @@
             "category": "attributes"
           }
         },
+        "without-label": {
+          "name": "without-label",
+          "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
         "format": {
           "name": "format",
           "description": "Écriture de la couleur, affichée et envoyée.",
@@ -396,7 +428,7 @@
           }
         }
       },
-      "apiDescription": "## Attributes\n\n```\nexport type AdsColorPickerAttributes = {\n  /** Couleur en cours, écrite dans `format`. L'attribut donne la couleur de départ, reprise à la remise à zéro. */\n  value?: string | null;\n  /** Libellé du champ. */\n  label?: string;\n  /** Aide sous le champ. */\n  hint?: string;\n  /** Erreur de l'application, affichée à la place de celle de la validation. */\n  error?: string;\n  /** Nom de la valeur dans le formulaire envoyé. */\n  name?: string | null;\n  /** Couleur obligatoire. */\n  required?: boolean;\n  /** Champ désactivé : ni modifiable, ni envoyé. */\n  disabled?: boolean;\n  /** Couleur non modifiable, mais envoyée : le panneau ne s'ouvre pas. */\n  readonly?: boolean = false;\n  /** Taille du champ. */\n  size?: AdsFieldSize;\n  /** Langue des libellés internes et des erreurs. Par défaut, celle de la page. */\n  lang?: string;\n  /** Écriture de la couleur, affichée et envoyée. */\n  format?: AdsColorFormat;\n  /** Permet une couleur en partie transparente. */\n  opacity?: boolean;\n  /** Panneau ouvert. */\n  open?: boolean;\n  /** Retire le bouton qui change le format. */\n  'without-format-toggle'?: boolean; // property: withoutFormatToggle\n}\n```\n\n## Properties\n\n```\nexport type AdsColorPickerProperties = {\n  /** Couleurs proposées sous le panneau. Donner un nom à chacune : sans lui, un lecteur d'écran lit son code. */\n  swatches?: AdsColorSwatch[] = [];\n}\n```\n\n## Events\n\n```\nexport type AdsColorPickerEvents = {\n  name: Event;\n  /** La couleur change, pendant le geste. */\n  input: Event;\n  /** La couleur a changé, à la fin du geste. */\n  change: Event;\n  /** Le champ prend le focus. */\n  focus: Event;\n  /** Le champ perd le focus. */\n  blur: Event;\n  /** La vérification du champ a échoué. */\n  invalid: Event;\n  /** Le panneau s'ouvre. */\n  'ads-show': undefined;\n  /** Le panneau se ferme. */\n  'ads-hide': undefined;\n}\n```\n\n## Methods\n\n```\nexport type AdsColorPickerMethods = {\n  /** Ouvre le panneau. */\n  show(): Promise<void>;\n}\n```\n\n## Slots\n\n- label: Libellé, à la place de l'attribut `label`.\n- hint: Aide, à la place de l'attribut `hint`.",
+      "apiDescription": "## Attributes\n\n```\nexport type AdsColorPickerAttributes = {\n  /** Couleur en cours, écrite dans `format`. L'attribut donne la couleur de départ, reprise à la remise à zéro. */\n  value?: string | null;\n  /** Libellé du champ. */\n  label?: string;\n  /** Aide sous le champ. */\n  hint?: string;\n  /** Erreur de l'application, affichée à la place de celle de la validation. */\n  error?: string;\n  /** Nom de la valeur dans le formulaire envoyé. */\n  name?: string | null;\n  /** Couleur obligatoire. */\n  required?: boolean;\n  /** Champ désactivé : ni modifiable, ni envoyé. */\n  disabled?: boolean;\n  /** Couleur non modifiable, mais envoyée : le panneau ne s'ouvre pas. */\n  readonly?: boolean = false;\n  /** Taille du champ. */\n  size?: AdsFieldSize;\n  /** Langue des libellés internes et des erreurs. Par défaut, celle de la page. */\n  lang?: string;\n  /** Masque le libellé à l'écran ; un lecteur d'écran le lit toujours. */\n  'without-label'?: boolean = false; // property: withoutLabel\n  /** Écriture de la couleur, affichée et envoyée. */\n  format?: AdsColorFormat;\n  /** Permet une couleur en partie transparente. */\n  opacity?: boolean;\n  /** Panneau ouvert. */\n  open?: boolean;\n  /** Retire le bouton qui change le format. */\n  'without-format-toggle'?: boolean; // property: withoutFormatToggle\n}\n```\n\n## Properties\n\n```\nexport type AdsColorPickerProperties = {\n  /** Couleurs proposées sous le panneau. Donner un nom à chacune : sans lui, un lecteur d'écran lit son code. */\n  swatches?: AdsColorSwatch[] = [];\n}\n```\n\n## Events\n\n```\nexport type AdsColorPickerEvents = {\n  name: Event;\n  /** La couleur change, pendant le geste. */\n  input: Event;\n  /** La couleur a changé, à la fin du geste. */\n  change: Event;\n  /** Le champ prend le focus. */\n  focus: Event;\n  /** Le champ perd le focus. */\n  blur: Event;\n  /** La vérification du champ a échoué. */\n  invalid: Event;\n  /** Le panneau s'ouvre. */\n  'ads-show': undefined;\n  /** Le panneau se ferme. */\n  'ads-hide': undefined;\n}\n```\n\n## Methods\n\n```\nexport type AdsColorPickerMethods = {\n  /** Ouvre le panneau. */\n  show(): Promise<void>;\n}\n```\n\n## Slots\n\n- label: Libellé, à la place de l'attribut `label`.\n- hint: Aide, à la place de l'attribut `hint`.",
       "renderer": "web-components",
       "customElementsManifest": {
         "manifestPath": "custom-elements.json",
@@ -521,6 +553,18 @@
               },
               "description": "Langue des libellés internes et des erreurs. Par défaut, celle de la page.",
               "attribute": "lang",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "withoutLabel",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+              "default": "false",
+              "attribute": "without-label",
               "reflects": true
             },
             {
@@ -782,6 +826,15 @@
               },
               "description": "Langue des libellés internes et des erreurs. Par défaut, celle de la page.",
               "fieldName": "lang"
+            },
+            {
+              "name": "without-label",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+              "default": "false",
+              "fieldName": "withoutLabel"
             },
             {
               "name": "format",

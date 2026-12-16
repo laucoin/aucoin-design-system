@@ -82,6 +82,22 @@
             "category": "slots"
           }
         },
+        "withoutLabel": {
+          "name": "withoutLabel",
+          "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
         "value": {
           "name": "value",
           "description": "Valeur de l'option choisie. L'attribut donne l'option de départ, reprise à la remise à zéro.",
@@ -241,9 +257,25 @@
             "defaultValue": {},
             "category": "attributes"
           }
+        },
+        "without-label": {
+          "name": "without-label",
+          "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
         }
       },
-      "apiDescription": "## Attributes\n\n```\nexport type AdsRadioGroupAttributes = {\n  /** Valeur de l'option choisie. L'attribut donne l'option de départ, reprise à la remise à zéro. */\n  value?: string | null;\n  /** Libellé du groupe : la question. */\n  label?: string;\n  /** Aide sous les options. */\n  hint?: string;\n  /** Erreur de l'application, affichée à la place de celle de la validation. */\n  error?: string;\n  /** Nom de la valeur dans le formulaire envoyé. */\n  name?: string | null;\n  /** Choix obligatoire. */\n  required?: boolean;\n  /** Groupe désactivé : ni modifiable, ni envoyé. */\n  disabled?: boolean;\n  /** Choix non modifiable, mais envoyé. */\n  readonly?: boolean = false;\n  /** Taille des options et du libellé. */\n  size?: AdsFieldSize;\n  /** Sens dans lequel les options se suivent. `horizontal` passe à la ligne sur un petit écran. */\n  orientation?: AdsRadioGroupOrientation;\n  /** Langue des erreurs. Par défaut, celle de la page. */\n  lang?: string;\n}\n```\n\n## Events\n\n```\nexport type AdsRadioGroupEvents = {\n  /** Une autre option est choisie ; `value` est à jour. */\n  input: Event;\n  /** Une autre option est choisie ; `value` est à jour. */\n  change: Event;\n  /** La vérification du groupe a échoué. */\n  invalid: Event;\n}\n```\n\n## Slots\n\n- default: Options du groupe : des `ads-radio`.\n- label: Libellé, à la place de l'attribut `label`.\n- hint: Aide, à la place de l'attribut `hint`.",
+      "apiDescription": "## Attributes\n\n```\nexport type AdsRadioGroupAttributes = {\n  /** Valeur de l'option choisie. L'attribut donne l'option de départ, reprise à la remise à zéro. */\n  value?: string | null;\n  /** Libellé du groupe : la question. */\n  label?: string;\n  /** Aide sous les options. */\n  hint?: string;\n  /** Erreur de l'application, affichée à la place de celle de la validation. */\n  error?: string;\n  /** Nom de la valeur dans le formulaire envoyé. */\n  name?: string | null;\n  /** Choix obligatoire. */\n  required?: boolean;\n  /** Groupe désactivé : ni modifiable, ni envoyé. */\n  disabled?: boolean;\n  /** Choix non modifiable, mais envoyé. */\n  readonly?: boolean = false;\n  /** Taille des options et du libellé. */\n  size?: AdsFieldSize;\n  /** Sens dans lequel les options se suivent. `horizontal` passe à la ligne sur un petit écran. */\n  orientation?: AdsRadioGroupOrientation;\n  /** Langue des erreurs. Par défaut, celle de la page. */\n  lang?: string;\n  /** Masque le libellé à l'écran ; un lecteur d'écran le lit toujours. */\n  'without-label'?: boolean = false; // property: withoutLabel\n}\n```\n\n## Events\n\n```\nexport type AdsRadioGroupEvents = {\n  /** Une autre option est choisie ; `value` est à jour. */\n  input: Event;\n  /** Une autre option est choisie ; `value` est à jour. */\n  change: Event;\n  /** La vérification du groupe a échoué. */\n  invalid: Event;\n}\n```\n\n## Slots\n\n- default: Options du groupe : des `ads-radio`.\n- label: Libellé, à la place de l'attribut `label`.\n- hint: Aide, à la place de l'attribut `hint`.",
       "renderer": "web-components",
       "customElementsManifest": {
         "manifestPath": "custom-elements.json",
@@ -387,6 +419,18 @@
             },
             {
               "kind": "field",
+              "name": "withoutLabel",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+              "default": "false",
+              "attribute": "without-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "handleChoice",
               "privacy": "private",
               "readonly": true
@@ -495,6 +539,15 @@
               },
               "description": "Langue des erreurs. Par défaut, celle de la page.",
               "fieldName": "lang"
+            },
+            {
+              "name": "without-label",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+              "default": "false",
+              "fieldName": "withoutLabel"
             }
           ],
           "superclass": {

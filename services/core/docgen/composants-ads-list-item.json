@@ -100,7 +100,7 @@
         },
         "href": {
           "name": "href",
-          "description": "Adresse de l'élément. Sans elle, la ligne ne se clique pas.",
+          "description": "Adresse de l'élément. Sans elle, la ligne ne se clique pas.\nVérifier celle qui vient d'un utilisateur : comme sur un `<a>`, `javascript:` s'exécute.",
           "type": {
             "name": "string"
           },
@@ -181,7 +181,7 @@
           }
         }
       },
-      "apiDescription": "## Attributes\n\n```\nexport type AdsListItemAttributes = {\n  /** Adresse de l'élément. Sans elle, la ligne ne se clique pas. */\n  href?: string | null = null;\n  /** Où ouvrir le lien : `_blank` pour un nouvel onglet, alors protégé par `rel`. */\n  target?: string | null = null;\n  /** Relation avec la page liée, comme sur un `<a>`. */\n  rel?: string | null = null;\n  /**\n   * Lien indisponible : il reste atteint au clavier, mais sans effet. Les actions gardent leur propre état. Sans `href`,\n   * l'élément n'a rien à désactiver.\n   */\n  disabled?: boolean = false;\n  /** Taille du texte et des marges. */\n  size?: AdsListItemSize = \"medium\";\n}\n```\n\n## Events\n\n```\nexport type AdsListItemEvents = {\n  /** Le lien va être suivi dans la page. Annulable : l'application route alors elle-même. */\n  'ads-navigate': { href: string };\n}\n```\n\n## Methods\n\n```\nexport type AdsListItemMethods = {\n  /** Place le focus sur le lien de l'élément. */\n  focus(options?: FocusOptions): void;\n  /** Ouvre la page de l'élément, comme un clic de l'utilisateur. */\n  click(): void;\n}\n```\n\n## Slots\n\n- default: Titre.\n- description: Détails sous le titre.\n- start: Icône ou avatar avant le titre.\n- end: État, en texte ou en badge.\n- actions: Boutons et menus de l'élément.",
+      "apiDescription": "## Attributes\n\n```\nexport type AdsListItemAttributes = {\n  /**\n   * Adresse de l'élément. Sans elle, la ligne ne se clique pas.\n   * Vérifier celle qui vient d'un utilisateur : comme sur un `<a>`, `javascript:` s'exécute.\n   */\n  href?: string | null = null;\n  /** Où ouvrir le lien : `_blank` pour un nouvel onglet, alors protégé par `rel`. */\n  target?: string | null = null;\n  /** Relation avec la page liée, comme sur un `<a>`. */\n  rel?: string | null = null;\n  /**\n   * Lien indisponible : il reste atteint au clavier, mais sans effet. Les actions gardent leur propre état. Sans `href`,\n   * l'élément n'a rien à désactiver.\n   */\n  disabled?: boolean = false;\n  /** Taille du texte et des marges. */\n  size?: AdsListItemSize = \"medium\";\n}\n```\n\n## Events\n\n```\nexport type AdsListItemEvents = {\n  /** Le lien va être suivi dans la page. Annulable : l'application route alors elle-même. */\n  'ads-navigate': { href: string };\n}\n```\n\n## Methods\n\n```\nexport type AdsListItemMethods = {\n  /** Place le focus sur le lien de l'élément. */\n  focus(options?: FocusOptions): void;\n  /** Ouvre la page de l'élément, comme un clic de l'utilisateur. */\n  click(): void;\n}\n```\n\n## Slots\n\n- default: Titre.\n- description: Détails sous le titre.\n- start: Icône ou avatar avant le titre.\n- end: État, en texte ou en badge.\n- actions: Boutons et menus de l'élément.",
       "renderer": "web-components",
       "customElementsManifest": {
         "manifestPath": "custom-elements.json",
@@ -219,7 +219,7 @@
               "type": {
                 "text": "string | null"
               },
-              "description": "Adresse de l'élément. Sans elle, la ligne ne se clique pas.",
+              "description": "Adresse de l'élément. Sans elle, la ligne ne se clique pas.\nVérifier celle qui vient d'un utilisateur : comme sur un `<a>`, `javascript:` s'exécute.",
               "default": "null",
               "attribute": "href",
               "reflects": true
@@ -357,7 +357,7 @@
               "type": {
                 "text": "string | null"
               },
-              "description": "Adresse de l'élément. Sans elle, la ligne ne se clique pas.",
+              "description": "Adresse de l'élément. Sans elle, la ligne ne se clique pas.\nVérifier celle qui vient d'un utilisateur : comme sur un `<a>`, `javascript:` s'exécute.",
               "default": "null",
               "fieldName": "href"
             },

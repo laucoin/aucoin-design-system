@@ -54,7 +54,7 @@
         },
         "href": {
           "name": "href",
-          "description": "Adresse du niveau. Sans elle, le nom s'affiche sans lien.",
+          "description": "Adresse du niveau. Sans elle, le nom s'affiche sans lien.\nVérifier celle qui vient d'un utilisateur : comme sur un `<a>`, `javascript:` s'exécute.",
           "type": {
             "name": "string"
           },
@@ -117,7 +117,7 @@
           }
         }
       },
-      "apiDescription": "## Attributes\n\n```\nexport type AdsBreadcrumbItemAttributes = {\n  /** Adresse du niveau. Sans elle, le nom s'affiche sans lien. */\n  href?: string | null = null;\n  /** Où ouvrir le lien : `_blank` pour un nouvel onglet, alors protégé par `rel`. */\n  target?: string | null = null;\n  /** Relation avec la page liée, comme sur un `<a>`. */\n  rel?: string | null = null;\n  /** Niveau de la page affichée, le dernier en général. Un lecteur d'écran l'annonce comme la page courante. */\n  current?: boolean = false;\n}\n```\n\n## Events\n\n```\nexport type AdsBreadcrumbItemEvents = {\n  /** Le lien va être suivi dans la page. Annulable : l'application route alors elle-même. */\n  'ads-navigate': { href: string };\n}\n```\n\n## Slots\n\n- default: Nom du niveau.\n- start: Icône ou texte court avant le nom.\n- end: Icône ou texte court après le nom.",
+      "apiDescription": "## Attributes\n\n```\nexport type AdsBreadcrumbItemAttributes = {\n  /**\n   * Adresse du niveau. Sans elle, le nom s'affiche sans lien.\n   * Vérifier celle qui vient d'un utilisateur : comme sur un `<a>`, `javascript:` s'exécute.\n   */\n  href?: string | null = null;\n  /** Où ouvrir le lien : `_blank` pour un nouvel onglet, alors protégé par `rel`. */\n  target?: string | null = null;\n  /** Relation avec la page liée, comme sur un `<a>`. */\n  rel?: string | null = null;\n  /** Niveau de la page affichée, le dernier en général. Un lecteur d'écran l'annonce comme la page courante. */\n  current?: boolean = false;\n}\n```\n\n## Events\n\n```\nexport type AdsBreadcrumbItemEvents = {\n  /** Le lien va être suivi dans la page. Annulable : l'application route alors elle-même. */\n  'ads-navigate': { href: string };\n}\n```\n\n## Slots\n\n- default: Nom du niveau.\n- start: Icône ou texte court avant le nom.\n- end: Icône ou texte court après le nom.",
       "renderer": "web-components",
       "customElementsManifest": {
         "manifestPath": "custom-elements.json",
@@ -147,7 +147,7 @@
               "type": {
                 "text": "string | null"
               },
-              "description": "Adresse du niveau. Sans elle, le nom s'affiche sans lien.",
+              "description": "Adresse du niveau. Sans elle, le nom s'affiche sans lien.\nVérifier celle qui vient d'un utilisateur : comme sur un `<a>`, `javascript:` s'exécute.",
               "default": "null",
               "attribute": "href",
               "reflects": true
@@ -228,7 +228,7 @@
               "type": {
                 "text": "string | null"
               },
-              "description": "Adresse du niveau. Sans elle, le nom s'affiche sans lien.",
+              "description": "Adresse du niveau. Sans elle, le nom s'affiche sans lien.\nVérifier celle qui vient d'un utilisateur : comme sur un `<a>`, `javascript:` s'exécute.",
               "default": "null",
               "fieldName": "href"
             },

@@ -227,7 +227,7 @@
         },
         "href": {
           "name": "href",
-          "description": "Adresse : le bouton devient un lien.",
+          "description": "Adresse : le bouton devient un lien.\nVérifier celle qui vient d'un utilisateur : comme sur un `<a>`, `javascript:` s'exécute.",
           "type": {
             "name": "string"
           },
@@ -302,7 +302,7 @@
           }
         }
       },
-      "apiDescription": "## Attributes\n\n```\nexport type AdsButtonAttributes = {\n  /** Le bouton prend toute la largeur de son conteneur. */\n  block?: boolean = false;\n  /** Sens de l'action. */\n  variant?: AdsButtonVariant = \"neutral\";\n  /** Apparence : fond plein (`solid`), contour (`outlined`) ou texte seul (`text`). */\n  appearance?: AdsButtonAppearance = \"solid\";\n  /** Taille du bouton. */\n  size?: AdsButtonSize = \"medium\";\n  /** Effet sur le formulaire qui contient le bouton : aucun, envoi ou remise à zéro. Ignoré avec `href`. */\n  type?: AdsButtonType = \"button\";\n  /** Désactive le bouton. Un `fieldset` désactivé le fait aussi. */\n  disabled?: boolean = false;\n  /** Attente en cours : le spinner remplace le contenu, sans changer la largeur, et l'attente est annoncée. */\n  loading?: boolean = false;\n  /** Nom envoyé avec le formulaire, seulement si ce bouton l'envoie. */\n  name?: string = \"\";\n  /** Valeur envoyée avec le formulaire, seulement si ce bouton l'envoie. */\n  value?: string = \"\";\n  /** Adresse : le bouton devient un lien. */\n  href?: string = \"\";\n  /** Où ouvrir le lien. Pour un nouvel onglet, `rel` contient toujours `noopener` et `noreferrer`. */\n  target?: string = \"\";\n  /** Relation du lien avec la page. */\n  rel?: string = \"\";\n  /** Le lien télécharge le fichier, sous ce nom. */\n  download?: string | undefined;\n  /** Langue des libellés du bouton. Par défaut, celle de la page. */\n  lang?: string;\n}\n```\n\n## Methods\n\n```\nexport type AdsButtonMethods = {\n  /** Active le bouton, comme un clic de l'utilisateur. */\n  click(): void;\n  /** Appelé par le navigateur quand un `fieldset` désactive ou réactive le bouton. */\n  formDisabledCallback(): void;\n}\n```\n\n## Slots\n\n- default: Libellé du bouton.\n- start: Icône avant le libellé.\n- end: Icône après le libellé.\n\n## CSS Parts\n\n- button: Le bouton ou le lien natif.",
+      "apiDescription": "## Attributes\n\n```\nexport type AdsButtonAttributes = {\n  /** Le bouton prend toute la largeur de son conteneur. */\n  block?: boolean = false;\n  /** Sens de l'action. */\n  variant?: AdsButtonVariant = \"neutral\";\n  /** Apparence : fond plein (`solid`), contour (`outlined`) ou texte seul (`text`). */\n  appearance?: AdsButtonAppearance = \"solid\";\n  /** Taille du bouton. */\n  size?: AdsButtonSize = \"medium\";\n  /** Effet sur le formulaire qui contient le bouton : aucun, envoi ou remise à zéro. Ignoré avec `href`. */\n  type?: AdsButtonType = \"button\";\n  /** Désactive le bouton. Un `fieldset` désactivé le fait aussi. */\n  disabled?: boolean = false;\n  /** Attente en cours : le spinner remplace le contenu, sans changer la largeur, et l'attente est annoncée. */\n  loading?: boolean = false;\n  /** Nom envoyé avec le formulaire, seulement si ce bouton l'envoie. */\n  name?: string = \"\";\n  /** Valeur envoyée avec le formulaire, seulement si ce bouton l'envoie. */\n  value?: string = \"\";\n  /**\n   * Adresse : le bouton devient un lien.\n   * Vérifier celle qui vient d'un utilisateur : comme sur un `<a>`, `javascript:` s'exécute.\n   */\n  href?: string = \"\";\n  /** Où ouvrir le lien. Pour un nouvel onglet, `rel` contient toujours `noopener` et `noreferrer`. */\n  target?: string = \"\";\n  /** Relation du lien avec la page. */\n  rel?: string = \"\";\n  /** Le lien télécharge le fichier, sous ce nom. */\n  download?: string | undefined;\n  /** Langue des libellés du bouton. Par défaut, celle de la page. */\n  lang?: string;\n}\n```\n\n## Methods\n\n```\nexport type AdsButtonMethods = {\n  /** Active le bouton, comme un clic de l'utilisateur. */\n  click(): void;\n  /** Appelé par le navigateur quand un `fieldset` désactive ou réactive le bouton. */\n  formDisabledCallback(): void;\n}\n```\n\n## Slots\n\n- default: Libellé du bouton.\n- start: Icône avant le libellé.\n- end: Icône après le libellé.\n\n## CSS Parts\n\n- button: Le bouton ou le lien natif.",
       "renderer": "web-components",
       "customElementsManifest": {
         "manifestPath": "custom-elements.json",
@@ -519,7 +519,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Adresse : le bouton devient un lien.",
+              "description": "Adresse : le bouton devient un lien.\nVérifier celle qui vient d'un utilisateur : comme sur un `<a>`, `javascript:` s'exécute.",
               "default": "\"\"",
               "attribute": "href",
               "reflects": true,
@@ -843,7 +843,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Adresse : le bouton devient un lien.",
+              "description": "Adresse : le bouton devient un lien.\nVérifier celle qui vient d'un utilisateur : comme sur un `<a>`, `javascript:` s'exécute.",
               "default": "\"\"",
               "fieldName": "href",
               "inheritedFrom": {
