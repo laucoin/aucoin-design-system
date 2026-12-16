@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">14 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">14/14 infos</a><span class="filter-pill ok" aria-disabled="true">14 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">7 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">21 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">21/21 infos</a><span class="filter-pill ok" aria-disabled="true">21 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">7 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -860,6 +860,396 @@ export type AdsBreadcrumbItemEvents = {
   </div>
 </article>
 <article
+  id="composants-ads-button"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-button">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-button</h2>
+      <div class="badges">
+        <label for="c-2-composants-ads-button-props" class="badge ok as-toggle">API description</label>
+        <label for="c-2-composants-ads-button-info" class="badge info as-toggle">1 info</label>
+        <label for="c-2-composants-ads-button-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/button/button.stories.ts">composants-ads-button · ./src/components/button/button.stories.ts</div>
+    
+    <div class="hint">Bouton qui déclenche une action, envoie ou remet à zéro un formulaire, ou ouvre un lien avec `href`. En chargement ou
+désactivé, il n&#39;émet aucun `click`.
+
+Limite des navigateurs : dans un formulaire de plusieurs champs natifs, la touche Entrée n&#39;envoie rien sans un
+`&lt;button type=&quot;submit&quot;&gt;` natif.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-2-composants-ads-button-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-2-composants-ads-button-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-2-composants-ads-button-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-button } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsButtonAttributes = {
+  /** Le bouton prend toute la largeur de son conteneur. */
+  block?: boolean = false;
+  /** Sens de l&#39;action. */
+  variant?: AdsButtonVariant = &quot;neutral&quot;;
+  /** Apparence : fond plein (`solid`), contour (`outlined`) ou texte seul (`text`). */
+  appearance?: AdsButtonAppearance = &quot;solid&quot;;
+  /** Taille du bouton. */
+  size?: AdsButtonSize = &quot;medium&quot;;
+  /** Effet sur le formulaire qui contient le bouton : aucun, envoi ou remise à zéro. Ignoré avec `href`. */
+  type?: AdsButtonType = &quot;button&quot;;
+  /** Désactive le bouton. Un `fieldset` désactivé le fait aussi. */
+  disabled?: boolean = false;
+  /** Attente en cours : le spinner remplace le contenu, sans changer la largeur, et l&#39;attente est annoncée. */
+  loading?: boolean = false;
+  /** Nom envoyé avec le formulaire, seulement si ce bouton l&#39;envoie. */
+  name?: string = &quot;&quot;;
+  /** Valeur envoyée avec le formulaire, seulement si ce bouton l&#39;envoie. */
+  value?: string = &quot;&quot;;
+  /** Adresse : le bouton devient un lien. */
+  href?: string = &quot;&quot;;
+  /** Où ouvrir le lien. Pour un nouvel onglet, `rel` contient toujours `noopener` et `noreferrer`. */
+  target?: string = &quot;&quot;;
+  /** Relation du lien avec la page. */
+  rel?: string = &quot;&quot;;
+  /** Le lien télécharge le fichier, sous ce nom. */
+  download?: string | undefined;
+  /** Langue des libellés du bouton. Par défaut, celle de la page. */
+  lang?: string;
+}
+```
+
+## Methods
+
+```
+export type AdsButtonMethods = {
+  /** Active le bouton, comme un clic de l&#39;utilisateur. */
+  click(): void;
+  /** Appelé par le navigateur quand un `fieldset` désactive ou réactive le bouton. */
+  formDisabledCallback(): void;
+}
+```
+
+## Slots
+
+- default: Libellé du bouton.
+- start: Icône avant le libellé.
+- end: Icône après le libellé.
+
+## CSS Parts
+
+- button: Le bouton ou le lien natif.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-button
+	variant=${&#39;brand&#39;}
+	appearance=${&#39;solid&#39;}
+	size=${&#39;medium&#39;}
+	type=${&#39;button&#39;}
+	?disabled=${false}
+	?loading=${false}
+	?block=${false}
+	name=${&#39;&#39;}
+	value=${&#39;&#39;}
+	href=${&#39;&#39;}
+	target=${&#39;&#39;}
+	rel=${&#39;&#39;}
+	download=${ifDefined(undefined)}
+	lang=${ifDefined(undefined)}
+	&gt;${&#39;&#39; ? html`&lt;ads-icon slot=&quot;start&quot; name=${&#39;&#39;}&gt;&lt;/ads-icon&gt;` : &quot;&quot;}${&#39;Enregistrer&#39;}${
+		&#39;&#39; ? html`&lt;ads-icon slot=&quot;end&quot; name=${&#39;&#39;}&gt;&lt;/ads-icon&gt;` : &quot;&quot;
+	}&lt;/ads-button
+&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="composants-ads-button-group"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-button-group">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-button-group</h2>
+      <div class="badges">
+        <label for="c-3-composants-ads-button-group-props" class="badge ok as-toggle">API description</label>
+        <label for="c-3-composants-ads-button-group-info" class="badge info as-toggle">1 info</label>
+        <label for="c-3-composants-ads-button-group-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/button-group/button-group.stories.ts">composants-ads-button-group · ./src/components/button-group/button-group.stories.ts</div>
+    
+    <div class="hint">Boutons liés, réunis en un seul bloc : une barre de mise en forme, une action et ses variantes. Chaque bouton garde
+ses propres états et prend le focus à son tour.
+
+Le groupe horizontal reste sur une ligne : au-delà de trois boutons courts, préférez `orientation=&quot;vertical&quot;` sur un
+petit écran. Il ne sert pas à
+choisir une valeur dans un formulaire, c&#39;est le rôle d&#39;`ads-radio-group`.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-3-composants-ads-button-group-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-3-composants-ads-button-group-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-3-composants-ads-button-group-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-button-group } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsButtonGroupAttributes = {
+  /** Nom du groupe, lu par un lecteur d&#39;écran et jamais affiché. */
+  label?: string = &quot;&quot;;
+  /** Boutons côte à côte (`horizontal`) ou empilés, de même largeur (`vertical`). */
+  orientation?: AdsButtonGroupOrientation = &quot;horizontal&quot;;
+}
+```
+
+## Slots
+
+- default: Les `ads-button` et `ads-icon-button` du groupe, rien d&#39;autre : une `ads-tooltip` se place à côté du groupe. Un bouton de trop se retire, il ne se cache pas, sinon les coins arrondis restent les siens.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-button-group label=${&#39;Mise en forme&#39;} orientation=${&#39;horizontal&#39;}&gt;
+	&lt;ads-button appearance=&quot;outlined&quot;&gt;Gras&lt;/ads-button&gt;
+	&lt;ads-button appearance=&quot;outlined&quot;&gt;Italique&lt;/ads-button&gt;
+	&lt;ads-button appearance=&quot;outlined&quot;&gt;Barré&lt;/ads-button&gt;
+&lt;/ads-button-group&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="composants-ads-copy-button"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-copy-button">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-copy-button</h2>
+      <div class="badges">
+        <label for="c-4-composants-ads-copy-button-props" class="badge ok as-toggle">API description</label>
+        <label for="c-4-composants-ads-copy-button-info" class="badge info as-toggle">1 info</label>
+        <label for="c-4-composants-ads-copy-button-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/copy-button/copy-button.stories.ts">composants-ads-copy-button · ./src/components/copy-button/copy-button.stories.ts</div>
+    
+    <div class="hint">Bouton qui copie un texte en un geste : un lien, un code, un identifiant. L&#39;icône, l&#39;infobulle et l&#39;annonce au
+lecteur d&#39;écran disent ensemble si la copie a réussi. Le bouton ignore les clics pendant ce message, deux à trois
+secondes, puis revient au repos.
+
+Les navigateurs n&#39;autorisent la copie qu&#39;en HTTPS ou en local ; ailleurs, elle échoue toujours. Ne l&#39;utilisez pas
+pour un secret (mot de passe, clé, jeton) : toute application peut lire le presse-papiers, et il peut être conservé.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-4-composants-ads-copy-button-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-4-composants-ads-copy-button-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-4-composants-ads-copy-button-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-copy-button } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsCopyButtonAttributes = {
+  /** Texte à copier, tel quel : il n&#39;est jamais interprété comme du HTML. */
+  value?: string = &quot;&quot;;
+  /** Nom du bouton au repos, « Copier » par défaut. Dans une autre langue, remplacez les trois libellés. */
+  &#39;copy-label&#39;?: string = &quot;&quot;; // property: copyLabel
+  /** Message d&#39;une copie réussie, « Copié » par défaut. */
+  &#39;success-label&#39;?: string = &quot;&quot;; // property: successLabel
+  /** Message d&#39;une copie échouée, « Échec de la copie » par défaut. */
+  &#39;error-label&#39;?: string = &quot;&quot;; // property: errorLabel
+  /** Désactive le bouton. */
+  disabled?: boolean = false;
+  /** Langue des libellés du bouton. Par défaut, celle de la page. */
+  lang?: string;
+}
+```
+
+## Events
+
+```
+export type AdsCopyButtonEvents = {
+  /** Le texte est dans le presse-papiers ; `detail.value` est ce texte. */
+  &#39;ads-copy&#39;: { value: string };
+  /** Rien n&#39;est copié : `value` est vide ou le navigateur a refusé. */
+  &#39;ads-error&#39;: undefined;
+}
+```
+
+## Methods
+
+```
+export type AdsCopyButtonMethods = {
+  /** Copie la valeur, comme un clic de l&#39;utilisateur. */
+  click(): void;
+  /** Donne le focus au bouton natif. */
+  focus(options?: FocusOptions): void;
+}
+```
+
+## CSS Parts
+
+- button: Le bouton natif.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-copy-button
+	value=${&#39;https://aucoin.fr/invitation/4821&#39;}
+	copy-label=${&#39;&#39;}
+	success-label=${&#39;&#39;}
+	error-label=${&#39;&#39;}
+	?disabled=${false}
+	lang=${ifDefined(undefined)}
+&gt;&lt;/ads-copy-button&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="composants-ads-footer"
   class="card 
   no-error
@@ -874,9 +1264,9 @@ export type AdsBreadcrumbItemEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-footer</h2>
       <div class="badges">
-        <label for="c-2-composants-ads-footer-props" class="badge ok as-toggle">API description</label>
-        <label for="c-2-composants-ads-footer-info" class="badge info as-toggle">1 info</label>
-        <label for="c-2-composants-ads-footer-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-5-composants-ads-footer-props" class="badge ok as-toggle">API description</label>
+        <label for="c-5-composants-ads-footer-info" class="badge info as-toggle">1 info</label>
+        <label for="c-5-composants-ads-footer-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -904,11 +1294,11 @@ charge `webawesome.css`. Un bouton y garde un fond à lui.
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-2-composants-ads-footer-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-2-composants-ads-footer-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-5-composants-ads-footer-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-5-composants-ads-footer-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-2-composants-ads-footer-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-5-composants-ads-footer-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -971,6 +1361,262 @@ export type AdsFooterAttributes = {
   </div>
 </article>
 <article
+  id="composants-ads-icon"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-icon">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-icon</h2>
+      <div class="badges">
+        <label for="c-6-composants-ads-icon-props" class="badge ok as-toggle">API description</label>
+        <label for="c-6-composants-ads-icon-info" class="badge info as-toggle">1 info</label>
+        <label for="c-6-composants-ads-icon-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/icon/icon.stories.ts">composants-ads-icon · ./src/components/icon/icon.stories.ts</div>
+    
+    <div class="hint">Pictogramme Font Awesome Free, servi par l&#39;application. Il prend la couleur et la taille du texte qui l&#39;entoure.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-6-composants-ads-icon-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-6-composants-ads-icon-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-6-composants-ads-icon-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-icon } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsIconAttributes = {
+  /** Nom de l&#39;icône dans Font Awesome Free. */
+  name?: string = &quot;&quot;;
+  /** Style : plein (`solid`) ou au trait (`regular`). Une autre valeur donne `solid`. */
+  variant?: AdsIconVariant = &quot;solid&quot;;
+  /** Texte lu par un lecteur d&#39;écran. Vide, l&#39;icône est décorative et ignorée. */
+  label?: string = &quot;&quot;;
+}
+```
+
+## Events
+
+```
+export type AdsIconEvents = {
+  /** L&#39;icône est introuvable : rien n&#39;est dessiné. */
+  &#39;ads-error&#39;: undefined;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-icon name=${&#39;house&#39;} variant=${&#39;solid&#39;} label=${&#39;&#39;}&gt;&lt;/ads-icon&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="composants-ads-icon-button"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-icon-button">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-icon-button</h2>
+      <div class="badges">
+        <label for="c-7-composants-ads-icon-button-props" class="badge ok as-toggle">API description</label>
+        <label for="c-7-composants-ads-icon-button-info" class="badge info as-toggle">1 info</label>
+        <label for="c-7-composants-ads-icon-button-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/icon-button/icon-button.stories.ts">composants-ads-icon-button · ./src/components/icon-button/icon-button.stories.ts</div>
+    
+    <div class="hint">Bouton réduit à une icône, pour une action compacte. `label` lui donne son nom ; `ads-tooltip` peut le montrer à
+l&#39;écran.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-7-composants-ads-icon-button-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-7-composants-ads-icon-button-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-7-composants-ads-icon-button-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-icon-button } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsIconButtonAttributes = {
+  /** Nom de l&#39;icône dans Font Awesome Free. */
+  icon?: string = &quot;&quot;;
+  /** Style de l&#39;icône : plein (`solid`) ou au trait (`regular`). */
+  &#39;icon-variant&#39;?: AdsIconVariant = &quot;solid&quot;; // property: iconVariant
+  /** Nom du bouton, lu par un lecteur d&#39;écran. Obligatoire : l&#39;icône seule ne dit pas l&#39;action. */
+  label?: string = &quot;&quot;;
+  /** Apparence : texte seul (`text`), contour (`outlined`) ou fond plein (`solid`). */
+  appearance?: AdsButtonAppearance = &quot;text&quot;;
+  /** Sens de l&#39;action. */
+  variant?: AdsButtonVariant = &quot;neutral&quot;;
+  /** Taille du bouton. */
+  size?: AdsButtonSize = &quot;medium&quot;;
+  /** Effet sur le formulaire qui contient le bouton : aucun, envoi ou remise à zéro. Ignoré avec `href`. */
+  type?: AdsButtonType = &quot;button&quot;;
+  /** Désactive le bouton. Un `fieldset` désactivé le fait aussi. */
+  disabled?: boolean = false;
+  /** Attente en cours : le spinner remplace le contenu, sans changer la largeur, et l&#39;attente est annoncée. */
+  loading?: boolean = false;
+  /** Nom envoyé avec le formulaire, seulement si ce bouton l&#39;envoie. */
+  name?: string = &quot;&quot;;
+  /** Valeur envoyée avec le formulaire, seulement si ce bouton l&#39;envoie. */
+  value?: string = &quot;&quot;;
+  /** Adresse : le bouton devient un lien. */
+  href?: string = &quot;&quot;;
+  /** Où ouvrir le lien. Pour un nouvel onglet, `rel` contient toujours `noopener` et `noreferrer`. */
+  target?: string = &quot;&quot;;
+  /** Relation du lien avec la page. */
+  rel?: string = &quot;&quot;;
+  /** Le lien télécharge le fichier, sous ce nom. */
+  download?: string | undefined;
+  /** Langue des libellés du bouton. Par défaut, celle de la page. */
+  lang?: string;
+}
+```
+
+## Methods
+
+```
+export type AdsIconButtonMethods = {
+  /** Active le bouton, comme un clic de l&#39;utilisateur. */
+  click(): void;
+  /** Appelé par le navigateur quand un `fieldset` désactive ou réactive le bouton. */
+  formDisabledCallback(): void;
+}
+```
+
+## CSS Parts
+
+- button: Le bouton ou le lien natif.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-icon-button
+	id=&quot;delete&quot;
+	icon=${&#39;trash&#39;}
+	icon-variant=${&#39;solid&#39;}
+	label=${&#39;Supprimer&#39;}
+	variant=${&#39;neutral&#39;}
+	appearance=${&#39;text&#39;}
+	size=${&#39;medium&#39;}
+	type=${&#39;button&#39;}
+	?disabled=${false}
+	?loading=${false}
+	name=${&#39;&#39;}
+	value=${&#39;&#39;}
+	href=${&#39;&#39;}
+	target=${&#39;&#39;}
+	rel=${&#39;&#39;}
+	download=${ifDefined(undefined)}
+	lang=${ifDefined(undefined)}
+&gt;&lt;/ads-icon-button&gt;
+&lt;ads-tooltip
+	for=&quot;delete&quot;
+	placement=${&#39;top&#39;}
+	?open=${false}
+	?disabled=${false}
+	&gt;${&#39;Définitif, sans corbeille&#39;}&lt;/ads-tooltip
+&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="composants-ads-nav-group"
   class="card 
   no-error
@@ -985,9 +1631,9 @@ export type AdsFooterAttributes = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-nav-group</h2>
       <div class="badges">
-        <label for="c-3-composants-ads-nav-group-props" class="badge ok as-toggle">API description</label>
-        <label for="c-3-composants-ads-nav-group-info" class="badge info as-toggle">1 info</label>
-        <label for="c-3-composants-ads-nav-group-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-8-composants-ads-nav-group-props" class="badge ok as-toggle">API description</label>
+        <label for="c-8-composants-ads-nav-group-info" class="badge info as-toggle">1 info</label>
+        <label for="c-8-composants-ads-nav-group-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -1000,11 +1646,11 @@ export type AdsFooterAttributes = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-3-composants-ads-nav-group-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-3-composants-ads-nav-group-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-8-composants-ads-nav-group-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-8-composants-ads-nav-group-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-3-composants-ads-nav-group-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-8-composants-ads-nav-group-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1095,9 +1741,9 @@ export type AdsNavGroupEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-nav-item</h2>
       <div class="badges">
-        <label for="c-4-composants-ads-nav-item-props" class="badge ok as-toggle">API description</label>
-        <label for="c-4-composants-ads-nav-item-info" class="badge info as-toggle">1 info</label>
-        <label for="c-4-composants-ads-nav-item-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-9-composants-ads-nav-item-props" class="badge ok as-toggle">API description</label>
+        <label for="c-9-composants-ads-nav-item-info" class="badge info as-toggle">1 info</label>
+        <label for="c-9-composants-ads-nav-item-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -1118,11 +1764,11 @@ exemple « 3 devis à relire ».
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-4-composants-ads-nav-item-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-4-composants-ads-nav-item-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-9-composants-ads-nav-item-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-9-composants-ads-nav-item-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-4-composants-ads-nav-item-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-9-composants-ads-nav-item-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1224,9 +1870,9 @@ export type AdsNavItemEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-navbar</h2>
       <div class="badges">
-        <label for="c-5-composants-ads-navbar-props" class="badge ok as-toggle">API description</label>
-        <label for="c-5-composants-ads-navbar-info" class="badge info as-toggle">1 info</label>
-        <label for="c-5-composants-ads-navbar-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-10-composants-ads-navbar-props" class="badge ok as-toggle">API description</label>
+        <label for="c-10-composants-ads-navbar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-10-composants-ads-navbar-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -1260,11 +1906,11 @@ Les rubriques sont des enfants directs : transmises par le `&lt;slot&gt;` d&#39;
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-5-composants-ads-navbar-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-5-composants-ads-navbar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-10-composants-ads-navbar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-10-composants-ads-navbar-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-5-composants-ads-navbar-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-10-composants-ads-navbar-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1375,9 +2021,9 @@ export type AdsNavbarEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-page-title</h2>
       <div class="badges">
-        <label for="c-6-composants-ads-page-title-props" class="badge ok as-toggle">API description</label>
-        <label for="c-6-composants-ads-page-title-info" class="badge info as-toggle">1 info</label>
-        <label for="c-6-composants-ads-page-title-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-11-composants-ads-page-title-props" class="badge ok as-toggle">API description</label>
+        <label for="c-11-composants-ads-page-title-info" class="badge info as-toggle">1 info</label>
+        <label for="c-11-composants-ads-page-title-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -1399,11 +2045,11 @@ cette page.
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-6-composants-ads-page-title-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-6-composants-ads-page-title-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-11-composants-ads-page-title-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-11-composants-ads-page-title-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-6-composants-ads-page-title-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-11-composants-ads-page-title-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1512,9 +2158,9 @@ export type AdsPageTitleEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-pagination</h2>
       <div class="badges">
-        <label for="c-7-composants-ads-pagination-props" class="badge ok as-toggle">API description</label>
-        <label for="c-7-composants-ads-pagination-info" class="badge info as-toggle">1 info</label>
-        <label for="c-7-composants-ads-pagination-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-12-composants-ads-pagination-props" class="badge ok as-toggle">API description</label>
+        <label for="c-12-composants-ads-pagination-info" class="badge info as-toggle">1 info</label>
+        <label for="c-12-composants-ads-pagination-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -1531,11 +2177,11 @@ l&#39;application de le dire, avec `ads-empty-state` par exemple.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-7-composants-ads-pagination-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-7-composants-ads-pagination-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-12-composants-ads-pagination-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-12-composants-ads-pagination-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-7-composants-ads-pagination-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-12-composants-ads-pagination-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1650,9 +2296,9 @@ export type AdsPaginationEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-sidebar</h2>
       <div class="badges">
-        <label for="c-8-composants-ads-sidebar-props" class="badge ok as-toggle">API description</label>
-        <label for="c-8-composants-ads-sidebar-info" class="badge info as-toggle">1 info</label>
-        <label for="c-8-composants-ads-sidebar-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-13-composants-ads-sidebar-props" class="badge ok as-toggle">API description</label>
+        <label for="c-13-composants-ads-sidebar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-13-composants-ads-sidebar-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -1681,11 +2327,11 @@ icône dans `footer`.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-8-composants-ads-sidebar-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-8-composants-ads-sidebar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-13-composants-ads-sidebar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-13-composants-ads-sidebar-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-8-composants-ads-sidebar-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-13-composants-ads-sidebar-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1791,6 +2437,95 @@ export type AdsSidebarEvents = {
   </div>
 </article>
 <article
+  id="composants-ads-spinner"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-spinner">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-spinner</h2>
+      <div class="badges">
+        <label for="c-14-composants-ads-spinner-props" class="badge ok as-toggle">API description</label>
+        <label for="c-14-composants-ads-spinner-info" class="badge info as-toggle">1 info</label>
+        <label for="c-14-composants-ads-spinner-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/spinner/spinner.stories.ts">composants-ads-spinner · ./src/components/spinner/spinner.stories.ts</div>
+    
+    <div class="hint">Indicateur d&#39;attente, quand la durée n&#39;est pas connue. Il prend la couleur et la taille du texte qui l&#39;entoure, et
+reste immobile quand l&#39;utilisateur a demandé de réduire les animations.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-14-composants-ads-spinner-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-14-composants-ads-spinner-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-14-composants-ads-spinner-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-spinner } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsSpinnerAttributes = {
+  /** Texte lu par un lecteur d&#39;écran. Vide : « Chargement », ou « Loading » en anglais. */
+  label?: string = &quot;&quot;;
+  /** Langue du libellé. Par défaut, celle de la page. */
+  lang?: string;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-spinner label=${&#39;&#39;} lang=${ifDefined(undefined)}&gt;&lt;/ads-spinner&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="composants-ads-step"
   class="card 
   no-error
@@ -1805,9 +2540,9 @@ export type AdsSidebarEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-step</h2>
       <div class="badges">
-        <label for="c-9-composants-ads-step-props" class="badge ok as-toggle">API description</label>
-        <label for="c-9-composants-ads-step-info" class="badge info as-toggle">1 info</label>
-        <label for="c-9-composants-ads-step-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-15-composants-ads-step-props" class="badge ok as-toggle">API description</label>
+        <label for="c-15-composants-ads-step-info" class="badge info as-toggle">1 info</label>
+        <label for="c-15-composants-ads-step-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -1823,11 +2558,11 @@ lit le même état, dans la langue du parcours.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-9-composants-ads-step-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-9-composants-ads-step-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-15-composants-ads-step-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-15-composants-ads-step-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-9-composants-ads-step-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-15-composants-ads-step-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1921,9 +2656,9 @@ export type AdsStepAttributes = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-stepper</h2>
       <div class="badges">
-        <label for="c-10-composants-ads-stepper-props" class="badge ok as-toggle">API description</label>
-        <label for="c-10-composants-ads-stepper-info" class="badge info as-toggle">1 info</label>
-        <label for="c-10-composants-ads-stepper-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-16-composants-ads-stepper-props" class="badge ok as-toggle">API description</label>
+        <label for="c-16-composants-ads-stepper-info" class="badge info as-toggle">1 info</label>
+        <label for="c-16-composants-ads-stepper-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -1948,11 +2683,11 @@ suivent la première étape non faite.
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-10-composants-ads-stepper-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-10-composants-ads-stepper-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-16-composants-ads-stepper-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-16-composants-ads-stepper-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-10-composants-ads-stepper-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-16-composants-ads-stepper-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2054,9 +2789,9 @@ export type AdsStepperEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-tab</h2>
       <div class="badges">
-        <label for="c-11-composants-ads-tab-props" class="badge ok as-toggle">API description</label>
-        <label for="c-11-composants-ads-tab-info" class="badge info as-toggle">1 info</label>
-        <label for="c-11-composants-ads-tab-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-17-composants-ads-tab-props" class="badge ok as-toggle">API description</label>
+        <label for="c-17-composants-ads-tab-info" class="badge info as-toggle">1 info</label>
+        <label for="c-17-composants-ads-tab-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -2071,11 +2806,11 @@ Une icône se place dans son contenu, avant le texte. Pour aller vers une autre 
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-11-composants-ads-tab-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-11-composants-ads-tab-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-17-composants-ads-tab-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-17-composants-ads-tab-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-11-composants-ads-tab-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-17-composants-ads-tab-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2156,9 +2891,9 @@ export type AdsTabAttributes = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-tab-group</h2>
       <div class="badges">
-        <label for="c-12-composants-ads-tab-group-props" class="badge ok as-toggle">API description</label>
-        <label for="c-12-composants-ads-tab-group-info" class="badge info as-toggle">1 info</label>
-        <label for="c-12-composants-ads-tab-group-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-18-composants-ads-tab-group-props" class="badge ok as-toggle">API description</label>
+        <label for="c-18-composants-ads-tab-group-info" class="badge info as-toggle">1 info</label>
+        <label for="c-18-composants-ads-tab-group-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -2184,11 +2919,11 @@ dans un nouvel onglet du navigateur et se partagent.
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-12-composants-ads-tab-group-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-12-composants-ads-tab-group-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-18-composants-ads-tab-group-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-18-composants-ads-tab-group-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-12-composants-ads-tab-group-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-18-composants-ads-tab-group-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2297,9 +3032,9 @@ export type AdsTabGroupEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-tab-panel</h2>
       <div class="badges">
-        <label for="c-13-composants-ads-tab-panel-props" class="badge ok as-toggle">API description</label>
-        <label for="c-13-composants-ads-tab-panel-info" class="badge info as-toggle">1 info</label>
-        <label for="c-13-composants-ads-tab-panel-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-19-composants-ads-tab-panel-props" class="badge ok as-toggle">API description</label>
+        <label for="c-19-composants-ads-tab-panel-info" class="badge info as-toggle">1 info</label>
+        <label for="c-19-composants-ads-tab-panel-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -2312,11 +3047,11 @@ export type AdsTabGroupEvents = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-13-composants-ads-tab-panel-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-13-composants-ads-tab-panel-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-19-composants-ads-tab-panel-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-19-composants-ads-tab-panel-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-13-composants-ads-tab-panel-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-19-composants-ads-tab-panel-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2369,6 +3104,132 @@ export type AdsTabPanelAttributes = {
 	&lt;ads-tab panel=&quot;client&quot;&gt;Client&lt;/ads-tab&gt;
 	&lt;ads-tab-panel name=${&#39;lignes&#39;}&gt;${&#39;Charpente en chêne, 42 m².&#39;}&lt;/ads-tab-panel&gt;
 &lt;/ads-tab-group&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="composants-ads-tooltip"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-tooltip">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-tooltip</h2>
+      <div class="badges">
+        <label for="c-20-composants-ads-tooltip-props" class="badge ok as-toggle">API description</label>
+        <label for="c-20-composants-ads-tooltip-info" class="badge info as-toggle">1 info</label>
+        <label for="c-20-composants-ads-tooltip-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/tooltip/tooltip.stories.ts">composants-ads-tooltip · ./src/components/tooltip/tooltip.stories.ts</div>
+    
+    <div class="hint">Texte court qui précise un élément, au survol et au focus. Échap la ferme.
+
+Elle peut ne pas s&#39;afficher sur un écran tactile : elle ne porte jamais une information absente ailleurs, et l&#39;élément
+décrit garde son propre nom. Son contenu n&#39;est pas interactif.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-20-composants-ads-tooltip-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-20-composants-ads-tooltip-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-20-composants-ads-tooltip-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-tooltip } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsTooltipAttributes = {
+  /** `id` de l&#39;élément décrit, présent dans la même page avant l&#39;infobulle. */
+  for?: string | null;
+  /** Côté préféré, au-dessus par défaut ; l&#39;infobulle passe de l&#39;autre côté quand la place manque. */
+  placement?: AdsTooltipPlacement;
+  /** Infobulle affichée. */
+  open?: boolean;
+  /** Infobulle jamais affichée ni annoncée. */
+  disabled?: boolean;
+}
+```
+
+## Events
+
+```
+export type AdsTooltipEvents = {
+  /** L&#39;infobulle s&#39;affiche. */
+  &#39;ads-show&#39;: undefined;
+  /** L&#39;infobulle se ferme. */
+  &#39;ads-hide&#39;: undefined;
+}
+```
+
+## Methods
+
+```
+export type AdsTooltipMethods = {
+  handleForChange(): void;
+  handleDisabledChange(): void;
+}
+```
+
+## Slots
+
+- default: Texte court de l&#39;infobulle.
+
+## CSS Parts
+
+- tooltip: L&#39;infobulle.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-button id=&quot;delete&quot;&gt;Supprimer&lt;/ads-button&gt;
+&lt;ads-tooltip for=${&#39;delete&#39; ?? &quot;&quot;} placement=${&#39;top&#39;} ?open=${false} ?disabled=${false}
+	&gt;${&#39;Définitif, sans corbeille&#39;}&lt;/ads-tooltip
+&gt;`</code></pre>
               
             </div>
         </div>
@@ -2452,7 +3313,8 @@ export const decisions = Object.entries(
             <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
 
 import &quot;@awesome.me/webawesome/dist/components/details/details.js&quot;;
-import &quot;@awesome.me/webawesome/dist/components/icon/icon.js&quot;;
+
+import &quot;../components/icon/icon.js&quot;;
 
 &lt;Meta title=&quot;Documentation/Icônes&quot; /&gt;
 
@@ -2486,13 +3348,19 @@ Le nom vient de la [recherche Font Awesome, filtrée sur les icônes gratuites](
 Le style `solid` est celui par défaut ; `variant=&quot;regular&quot;` prend le style au trait, quand l&#39;icône l&#39;a en version
 gratuite.
 
+```html
+&lt;ads-icon name=&quot;star&quot; variant=&quot;regular&quot; label=&quot;Favori&quot;&gt;&lt;/ads-icon&gt;
+```
+
+Sans `label`, l&#39;icône est décorative et un lecteur d&#39;écran l&#39;ignore. Avec `label`, il l&#39;annonce comme une image.
+
 **Rien ne s&#39;affiche à la place de l&#39;icône ?** Le nom n&#39;existe pas, ou pas dans ce style en version gratuite : vérifier
-le nom sur la recherche. L&#39;élément émet alors l&#39;événement `wa-error`, sans bloquer la page.
+le nom sur la recherche. L&#39;élément émet alors l&#39;événement `ads-error`, sans bloquer la page.
 
 &lt;div className=&quot;sb-unstyled docs-example&quot;&gt;
-	&lt;wa-icon name=&quot;house&quot; label=&quot;Maison&quot;&gt;&lt;/wa-icon&gt;
-	&lt;wa-icon name=&quot;star&quot; variant=&quot;regular&quot; label=&quot;Favori&quot;&gt;&lt;/wa-icon&gt;
-	&lt;wa-icon name=&quot;bell&quot; label=&quot;Notifications&quot;&gt;&lt;/wa-icon&gt;
+	&lt;ads-icon name=&quot;house&quot; label=&quot;Maison&quot;&gt;&lt;/ads-icon&gt;
+	&lt;ads-icon name=&quot;star&quot; variant=&quot;regular&quot; label=&quot;Favori&quot;&gt;&lt;/ads-icon&gt;
+	&lt;ads-icon name=&quot;bell&quot; label=&quot;Notifications&quot;&gt;&lt;/ads-icon&gt;
 &lt;/div&gt;
 
 ## Icônes des éléments
@@ -2541,7 +3409,7 @@ taille suit celle du texte.
           <div class="mdx-content">
             <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
 
-import &quot;@awesome.me/webawesome/dist/components/copy-button/copy-button.js&quot;;
+import &quot;../components/copy-button/copy-button.js&quot;;
 
 &lt;Meta title=&quot;Documentation/Langue&quot; /&gt;
 
@@ -2561,6 +3429,11 @@ Un `ads-*` prend, dans l&#39;ordre :
 Changer `&lt;html lang&gt;` sans recharger la page change aussitôt tous les libellés. La barre d&#39;outils de ce Storybook fait
 la même chose avec « Langue ».
 
+&lt;div className=&quot;sb-unstyled docs-example&quot;&gt;
+	&lt;ads-copy-button value=&quot;Aucoin&quot;&gt;&lt;/ads-copy-button&gt;
+	Le bouton de copie dit « Copier » ou « Copy » selon la langue, au survol ou au focus.
+&lt;/div&gt;
+
 ```html
 &lt;html lang=&quot;en&quot;&gt;
 	…
@@ -2570,11 +3443,6 @@ la même chose avec « Langue ».
 
 Un élément Web Awesome utilisé seul, hors d&#39;un `ads-*`, garde le comportement de Web Awesome : sans `lang` sur la page,
 il prend la langue du navigateur, puis l&#39;anglais. Mettre `lang` sur `&lt;html&gt;` évite cet écart.
-
-&lt;div className=&quot;sb-unstyled docs-example&quot;&gt;
-	&lt;wa-copy-button value=&quot;Aucoin&quot;&gt;&lt;/wa-copy-button&gt;
-	Le bouton de copie dit « Copier » ou « Copy » selon la langue, au survol ou au focus.
-&lt;/div&gt;
 
 ## Remplacer un terme
 
@@ -2746,6 +3614,16 @@ export const Sample = () =&gt; (
 	&lt;/&gt;
 );
 
+export const BrandSample = () =&gt; (
+	&lt;&gt;
+		&lt;wa-button variant=&quot;brand&quot;&gt;Enregistrer&lt;/wa-button&gt;
+		&lt;wa-button variant=&quot;brand&quot; appearance=&quot;outlined&quot;&gt;
+			Modifier
+		&lt;/wa-button&gt;
+		&lt;wa-switch checked&gt;Notifications&lt;/wa-switch&gt;
+	&lt;/&gt;
+);
+
 # Thème
 
 Le thème donne à chaque élément Web Awesome, donc à chaque `ads-*`, l&#39;apparence d&#39;Aucoin, en clair et en sombre. Il est
@@ -2784,33 +3662,43 @@ les couleurs sombres, le reste de la page garde les siennes.
 
 ## Couleurs
 
-- **Marque** de Web Awesome (`variant=&quot;brand&quot;`) : la couleur du logiciel, sarcelle par défaut. La framboise reste une
+- **Marque** de Web Awesome (`variant=&quot;brand&quot;`) : la couleur du logiciel, choisie ci-dessous. La framboise reste une
   pointe : le focus.
-- **Succès**, **avertissement**, **danger** : les couleurs de retour des jetons.
+- **Succès**, **avertissement**, **danger** : les couleurs de retour des jetons, identiques pour tous les logiciels.
 - **Neutre** : les gris des jetons.
 
-Un logiciel d&#39;une autre couleur redéclare sa marque, après le thème, avec ses jetons `color.role.*` (bleu, indigo,
-terracotta) :
+## Couleur du logiciel
 
-```css
-:root,
-[data-theme] {
-	--wa-color-brand-fill-quiet: var(--color-role-blue-surface);
-	--wa-color-brand-fill-normal: var(--color-role-blue-surface);
-	--wa-color-brand-fill-loud: var(--color-role-blue-fill);
-	--wa-color-brand-border-quiet: var(--color-role-blue-border);
-	--wa-color-brand-border-normal: var(--color-role-blue-border);
-	--wa-color-brand-border-loud: var(--color-role-blue-border);
-	--wa-color-brand-on-quiet: var(--color-role-blue-on-surface);
-	--wa-color-brand-on-normal: var(--color-role-blue-on-surface);
-	--wa-color-text-link: var(--color-role-blue-on-surface);
-	--wa-form-control-activated-color: var(--color-role-blue-fill);
-}
+`data-brand`, sur `&lt;html&gt;` ou sur n&#39;importe quel conteneur, donne sa couleur au logiciel : boutons de marque, liens et
+champs actifs. Elle se choisit parmi celles des jetons, jamais une couleur libre, et se combine avec `data-theme`.
+
+```html
+&lt;html lang=&quot;fr&quot; data-brand=&quot;blue&quot; data-theme=&quot;dark&quot;&gt;&lt;/html&gt;
 ```
 
-Chaque paire texte/fond atteint 4,5:1, chaque bordure de contrôle et le focus 3:1, en clair et en sombre :
-`pnpm check-theme` le vérifie en CI, comme le lien de chaque `--wa-*` de couleur, police, arrondi, ombre et focus vers
-un jeton.
+- `teal` : sarcelle, Aucoin Travaux
+- `blue` : bleu, Aucoin Pro
+- `indigo` : indigo, Aucoin Scénarios
+- `terracotta` : terre cuite, Aucoin Gestion
+
+Sans `data-brand`, ou avec une valeur inconnue, la couleur est la sarcelle. Un navigateur sans `@scope` (Firefox avant
+la version 146) reste aussi en sarcelle.
+
+&lt;div className=&quot;sb-unstyled docs-example theme-example&quot; data-brand=&quot;blue&quot;&gt;
+	&lt;BrandSample /&gt;
+&lt;/div&gt;
+
+&lt;div className=&quot;sb-unstyled docs-example theme-example&quot; data-brand=&quot;indigo&quot;&gt;
+	&lt;BrandSample /&gt;
+&lt;/div&gt;
+
+&lt;div className=&quot;sb-unstyled docs-example theme-example&quot; data-brand=&quot;terracotta&quot;&gt;
+	&lt;BrandSample /&gt;
+&lt;/div&gt;
+
+Chaque paire texte/fond atteint 4,5:1, chaque bordure de contrôle et le focus 3:1, pour chaque couleur de logiciel, en
+clair et en sombre : `pnpm check-theme` le vérifie en CI, comme le lien de chaque `--wa-*` de couleur, police, arrondi,
+ombre et focus vers un jeton.
 </code></pre>
           </div>
         </div>
@@ -2859,8 +3747,8 @@ Chaque composant a deux entrées :
   documentation.
 - **Playground** : le composant, avec un contrôle pour chacune de ses options.
 
-La barre d&#39;outils passe l&#39;aperçu en **clair** ou **sombre**, et en **français** ou **anglais**, comme le ferait une
-application avec `data-theme` et `lang` sur `&lt;html&gt;`.
+La barre d&#39;outils donne à l&#39;aperçu la **couleur du logiciel**, le passe en **clair** ou **sombre**, et en **français**
+ou **anglais**, comme le ferait une application avec `data-brand`, `data-theme` et `lang` sur `&lt;html&gt;`.
 
 ## Versions
 
