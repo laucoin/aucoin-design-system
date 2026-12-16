@@ -28,6 +28,7 @@ const meta: Meta<TagInputArguments> = {
 		disabled: false,
 		readonly: false,
 		size: "medium",
+		withoutLabel: false,
 		lang: "",
 		placeholder: "Ajouter un mot-clé",
 		delimiter: ",",
@@ -50,6 +51,7 @@ const meta: Meta<TagInputArguments> = {
 		disabled: { control: "boolean" },
 		readonly: { control: "boolean" },
 		size: { control: "select", options: ["small", "medium", "large"] },
+		withoutLabel: { control: "boolean" },
 		lang: { control: "select", options: ["", "fr", "en"] },
 		placeholder: { control: "text" },
 		delimiter: { control: "text" },
@@ -73,6 +75,7 @@ const meta: Meta<TagInputArguments> = {
 			?disabled=${args.disabled}
 			?readonly=${args.readonly}
 			size=${args.size}
+			?without-label=${args.withoutLabel}
 			lang=${args.lang}
 			placeholder=${args.placeholder}
 			delimiter=${args.delimiter}

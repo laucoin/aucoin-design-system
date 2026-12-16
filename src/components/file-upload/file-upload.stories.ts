@@ -20,6 +20,7 @@ const meta: Meta<FileUploadArguments> = {
 		accept: ".pdf, image/*",
 		maxSize: 5 * 1024 * 1024,
 		maxFiles: 5,
+		withoutLabel: false,
 		lang: "",
 		files: [
 			new File(["Plan"], "plan-masse.pdf", { type: "application/pdf" }),
@@ -41,6 +42,7 @@ const meta: Meta<FileUploadArguments> = {
 		accept: { control: "text" },
 		maxSize: { control: "number" },
 		maxFiles: { control: "number" },
+		withoutLabel: { control: "boolean" },
 		lang: { control: "select", options: ["", "fr", "en"] },
 		files: { control: "object" },
 		labelSlot: { control: "text", description: "Slot label", table: { category: "slots" } },
@@ -58,6 +60,7 @@ const meta: Meta<FileUploadArguments> = {
 			accept=${args.accept}
 			max-size=${args.maxSize}
 			max-files=${args.maxFiles}
+			?without-label=${args.withoutLabel}
 			lang=${args.lang}
 			.files=${args.files}
 			>${args.labelSlot ? html`<span slot="label">${args.labelSlot}</span>` : nothing}${

@@ -120,7 +120,10 @@ export class AdsMenuItem extends MenuItemBase {
 	/** Action affichée mais impossible à choisir. */
 	declare disabled: boolean;
 
-	/** Adresse à ouvrir : l'action devient un lien. */
+	/**
+	 * Adresse à ouvrir : l'action devient un lien.
+	 * Vérifier celle qui vient d'un utilisateur : comme sur un `<a>`, `javascript:` s'exécute.
+	 */
 	declare href: string | undefined;
 
 	/** Où ouvrir le lien. Pour un nouvel onglet, `rel` contient toujours `noopener` et `noreferrer`. */

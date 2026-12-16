@@ -70,6 +70,15 @@ export function testFieldContract(contract: FieldContract): void {
 			await expect.element(named()).toHaveAccessibleDescription(`${read}Rue et numéro`);
 		});
 
+		it.skipIf(contract.isLabelledByContent)("masque son libellé, qu'un lecteur d'écran lit toujours", async () => {
+			// when
+			const { field } = await addForm(create({ "without-label": "" }));
+			// then
+			const label = field.shadowRoot?.querySelector('[part~="form-control-label"], #label');
+			expect(label?.getBoundingClientRect().height).toBeLessThanOrEqual(1);
+			await expect.element(named()).toBeInTheDocument();
+		});
+
 		it("affiche l'erreur de l'application, reliée au champ, sans bloquer l'envoi", async () => {
 			// given
 			const { field, sent, submit } = await addForm(create({ hint: "Rue et numéro", error: "Valeur refusée" }));

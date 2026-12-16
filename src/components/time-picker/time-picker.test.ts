@@ -327,14 +327,6 @@ describe("ads-time-picker", () => {
 		expect(options().at(-1)).toBe("01:00");
 	});
 
-	it("masque son libellé sans le perdre", async () => {
-		// when
-		await addForm(createTime({ withoutLabel: true }));
-		// then
-		await expect.element(entry()).toBeVisible();
-		expect(page.getByText("Heure", { exact: true }).element().getBoundingClientRect().width).toBeLessThanOrEqual(1);
-	});
-
 	it("reprend sa valeur avec le bouton Précédent du navigateur", async () => {
 		// given
 		const { field } = await addForm(createTime());

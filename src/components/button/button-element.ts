@@ -84,7 +84,10 @@ export abstract class AdsButtonElement extends LitElement {
 	/** Valeur envoyée avec le formulaire, seulement si ce bouton l'envoie. */
 	declare value: string;
 
-	/** Adresse : le bouton devient un lien. */
+	/**
+	 * Adresse : le bouton devient un lien.
+	 * Vérifier celle qui vient d'un utilisateur : comme sur un `<a>`, `javascript:` s'exécute.
+	 */
 	declare href: string;
 
 	/** Où ouvrir le lien. Pour un nouvel onglet, `rel` contient toujours `noopener` et `noreferrer`. */

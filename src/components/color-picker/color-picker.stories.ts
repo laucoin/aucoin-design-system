@@ -19,6 +19,7 @@ const meta: Meta<ColorPickerArguments> = {
 		disabled: false,
 		readonly: false,
 		size: "medium",
+		withoutLabel: false,
 		lang: "",
 		format: "hex",
 		opacity: false,
@@ -42,6 +43,7 @@ const meta: Meta<ColorPickerArguments> = {
 		disabled: { control: "boolean" },
 		readonly: { control: "boolean" },
 		size: { control: "select", options: ["small", "medium", "large"] },
+		withoutLabel: { control: "boolean" },
 		lang: { control: "select", options: ["", "fr", "en"] },
 		format: { control: "select", options: ["hex", "rgb", "hsl"] },
 		opacity: { control: "boolean" },
@@ -62,6 +64,7 @@ const meta: Meta<ColorPickerArguments> = {
 			?disabled=${args.disabled}
 			?readonly=${args.readonly}
 			size=${args.size}
+			?without-label=${args.withoutLabel}
 			lang=${args.lang}
 			format=${args.format}
 			?opacity=${args.opacity}

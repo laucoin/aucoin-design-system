@@ -71,6 +71,7 @@ export class AdsOtpInput extends OtpInputBase {
 		readonly: { type: Boolean, reflect: true },
 		size: { reflect: true },
 		lang: { reflect: true },
+		withoutLabel: { type: Boolean, attribute: "without-label", reflect: true },
 		length: { type: Number, reflect: true },
 		type: { reflect: true },
 		autosubmit: { type: Boolean, reflect: true },
@@ -152,6 +153,9 @@ export class AdsOtpInput extends OtpInputBase {
 	/** Langue des erreurs. Par défaut, celle de la page. */
 	declare lang: string;
 
+	/** Masque le libellé à l'écran ; un lecteur d'écran le lit toujours. */
+	declare withoutLabel: boolean;
+
 	/** Nombre de caractères du code. */
 	declare length: number;
 
@@ -164,6 +168,7 @@ export class AdsOtpInput extends OtpInputBase {
 	constructor() {
 		super();
 		this.addEventListener("wa-complete", this.relayComplete);
+		this.withoutLabel = false;
 		rememberDefaults(this);
 	}
 

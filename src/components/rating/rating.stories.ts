@@ -21,6 +21,7 @@ const meta: Meta<RatingArguments> = {
 		disabled: false,
 		readonly: false,
 		size: "medium",
+		withoutLabel: false,
 		lang: "",
 		hintSlot: "",
 	},
@@ -36,6 +37,7 @@ const meta: Meta<RatingArguments> = {
 		disabled: { control: "boolean" },
 		readonly: { control: "boolean" },
 		size: { control: "select", options: ["small", "medium", "large"] },
+		withoutLabel: { control: "boolean" },
 		lang: { control: "select", options: ["", "fr", "en"] },
 		hintSlot: { control: "text", description: "Slot hint", table: { category: "slots" } },
 	},
@@ -52,6 +54,7 @@ const meta: Meta<RatingArguments> = {
 			?disabled=${args.disabled}
 			?readonly=${args.readonly}
 			size=${args.size}
+			?without-label=${args.withoutLabel}
 			lang=${args.lang}
 			>${args.hintSlot ? html`<span slot="hint">${args.hintSlot}</span>` : nothing}</ads-rating
 		>`,

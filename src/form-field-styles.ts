@@ -20,7 +20,7 @@ export const formFieldStyles = css`
 		overflow-wrap: anywhere;
 	}
 
-	:host([without-label]) [part~="form-control-label"] {
+	:host([without-label]) :is([part~="form-control-label"], #label) {
 		position: absolute;
 		inline-size: 1px;
 		block-size: 1px;

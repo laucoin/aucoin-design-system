@@ -77,6 +77,7 @@ export class AdsColorPicker extends ColorPickerBase {
 		readonly: { type: Boolean, reflect: true },
 		size: { reflect: true },
 		lang: { reflect: true },
+		withoutLabel: { type: Boolean, attribute: "without-label", reflect: true },
 		format: { reflect: true },
 		opacity: { type: Boolean, reflect: true },
 		open: { type: Boolean, reflect: true },
@@ -207,6 +208,9 @@ export class AdsColorPicker extends ColorPickerBase {
 	/** Langue des libellés internes et des erreurs. Par défaut, celle de la page. */
 	declare lang: string;
 
+	/** Masque le libellé à l'écran ; un lecteur d'écran le lit toujours. */
+	declare withoutLabel: boolean;
+
 	/** Écriture de la couleur, affichée et envoyée. */
 	declare format: AdsColorFormat;
 
@@ -228,6 +232,7 @@ export class AdsColorPicker extends ColorPickerBase {
 		this.swatches = [];
 		this.addEventListener("wa-show", this.relayPanelEvent);
 		this.addEventListener("wa-hide", this.relayPanelEvent);
+		this.withoutLabel = false;
 		rememberDefaults(this);
 	}
 

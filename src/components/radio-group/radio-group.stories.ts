@@ -19,6 +19,7 @@ const meta: Meta<AdsRadioGroup> = {
 		readonly: false,
 		size: "medium",
 		orientation: "vertical",
+		withoutLabel: false,
 		lang: "",
 	},
 	argTypes: {
@@ -32,6 +33,7 @@ const meta: Meta<AdsRadioGroup> = {
 		readonly: { control: "boolean" },
 		size: { control: "select", options: ["small", "medium", "large"] },
 		orientation: { control: "select", options: ["vertical", "horizontal"] },
+		withoutLabel: { control: "boolean" },
 		lang: { control: "select", options: ["", "fr", "en"] },
 	},
 	render: (args) =>
@@ -46,6 +48,7 @@ const meta: Meta<AdsRadioGroup> = {
 			?readonly=${args.readonly}
 			size=${args.size}
 			orientation=${args.orientation}
+			?without-label=${args.withoutLabel}
 			lang=${args.lang}
 		>
 			<ads-radio value="agence">En agence</ads-radio>

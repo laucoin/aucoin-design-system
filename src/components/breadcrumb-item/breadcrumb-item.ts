@@ -95,7 +95,10 @@ export class AdsBreadcrumbItem extends LitElement {
 		}
 	`;
 
-	/** Adresse du niveau. Sans elle, le nom s'affiche sans lien. */
+	/**
+	 * Adresse du niveau. Sans elle, le nom s'affiche sans lien.
+	 * Vérifier celle qui vient d'un utilisateur : comme sur un `<a>`, `javascript:` s'exécute.
+	 */
 	declare href: string | null;
 
 	/** Où ouvrir le lien : `_blank` pour un nouvel onglet, alors protégé par `rel`. */

@@ -41,6 +41,7 @@ export class AdsRating extends OwnField {
 		readonly: { type: Boolean, reflect: true },
 		size: { reflect: true },
 		lang: { reflect: true },
+		withoutLabel: { type: Boolean, attribute: "without-label", reflect: true },
 	};
 
 	static styles = [
@@ -124,6 +125,9 @@ export class AdsRating extends OwnField {
 	/** Langue de la note lue et des erreurs. Par défaut, celle de la page. */
 	declare lang: string;
 
+	/** Masque le libellé à l'écran ; un lecteur d'écran le lit toujours. */
+	declare withoutLabel: boolean;
+
 	constructor() {
 		super();
 		this.label = "";
@@ -134,6 +138,7 @@ export class AdsRating extends OwnField {
 		this.precision = 1;
 		this.required = false;
 		this.readonly = false;
+		this.withoutLabel = false;
 		rememberDefaults(this);
 	}
 
