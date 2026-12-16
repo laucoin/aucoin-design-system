@@ -142,7 +142,10 @@ export class AdsTooltip extends WaTooltip {
 
 	private refreshDescription(): void {
 		if (!this.focusedControl) return;
-		this.focusedControl.ariaDescription = this.disabled ? this.ownDescription : this.textContent.trim();
+		const text = this.textContent.trim();
+		// Déjà lu comme nom : un lecteur d'écran le dirait deux fois
+		const isAlreadyRead = text === this.focusedControl.ariaLabel;
+		this.focusedControl.ariaDescription = this.disabled || isAlreadyRead ? this.ownDescription : text;
 	}
 
 	private readonly removeDescription = (): void => {

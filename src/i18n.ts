@@ -58,6 +58,7 @@ interface AdsTerms {
 	dateUnavailable: string;
 	dateMissing: string;
 	timeMissing: string;
+	timeline: string;
 	periodStart: string;
 	periodEnd: string;
 	periodStartTime: string;
@@ -143,6 +144,7 @@ const adsFrench: AdsTerms & Partial<Translation> = {
 	dateUnavailable: "Cette date n'est pas disponible, choisissez-en une autre",
 	dateMissing: "Saisissez aussi la date",
 	timeMissing: "Saisissez aussi l'heure",
+	timeline: "Frise chronologique",
 	periodStart: "Début",
 	periodEnd: "Fin",
 	periodStartTime: "Heure de début",
@@ -218,6 +220,7 @@ const adsEnglish: AdsTerms & Partial<Translation> = {
 	dateUnavailable: "This date is not available, choose another one",
 	dateMissing: "Enter the date too",
 	timeMissing: "Enter the time too",
+	timeline: "Timeline",
 	periodStart: "Start",
 	periodEnd: "End",
 	periodStartTime: "Start time",
