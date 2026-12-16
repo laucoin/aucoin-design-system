@@ -1,5 +1,5 @@
 {
-	"dist/index.js": 47104,
+	"dist/index.js": 53248,
 	"dist/i18n.js": 3072,
 	"dist/components/badge/badge.js": 1536,
 	"dist/components/breadcrumb-item/breadcrumb-item.js": 3072,
@@ -29,6 +29,9 @@
 	"dist/components/skeleton/skeleton.js": 1536,
 	"dist/components/spinner/spinner.js": 3072,
 	"dist/components/switch/switch.js": 9216,
+	"dist/components/tab-group/tab-group.js": 8192,
+	"dist/components/tab-panel/tab-panel.js": 1024,
+	"dist/components/tab/tab.js": 2048,
 	"dist/components/tag/tag.js": 4096,
 	"dist/components/textarea/textarea.js": 9216,
 	"dist/components/toast-item/toast-item.js": 5120,
