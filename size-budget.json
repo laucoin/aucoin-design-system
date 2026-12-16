@@ -1,11 +1,12 @@
 {
-	"dist/index.js": 71680,
+	"dist/index.js": 76800,
 	"dist/i18n.js": 3072,
 	"dist/components/badge/badge.js": 1536,
 	"dist/components/breadcrumb-item/breadcrumb-item.js": 3072,
 	"dist/components/breadcrumb/breadcrumb.js": 6144,
 	"dist/components/button-group/button-group.js": 2048,
 	"dist/components/button/button.js": 6144,
+	"dist/components/calendar/calendar.js": 13312,
 	"dist/components/callout/callout.js": 2560,
 	"dist/components/checkbox-group/checkbox-group.js": 11264,
 	"dist/components/checkbox/checkbox.js": 9216,
