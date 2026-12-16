@@ -1,0 +1,4 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{c as t,t as n}from"./lit-C-yi4tJF.js";import{n as r,t as i}from"./carousel-BM4oA64t.js";var a,o,s;function c(){return(c=e((()=>{n(),i(),r(),a={title:`Composants/ads-carousel-item`,component:`ads-carousel-item`,args:{content:`Cuisine, avant les travaux`},argTypes:{content:{control:`text`,description:`Slot par défaut`,table:{category:`slots`}}},render:e=>t`<ads-carousel label="Photos du chantier" navigation>
+			<ads-carousel-item><p>${e.content}</p></ads-carousel-item>
+			<ads-carousel-item><p>Cuisine, après les travaux</p></ads-carousel-item>
+		</ads-carousel>`},o={},s=[`Playground`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{}`,...o.parameters?.docs?.source}}}})))()}c();export{o as Playground,s as __namedExportsOrder,a as default};
