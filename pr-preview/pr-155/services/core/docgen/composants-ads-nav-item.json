@@ -1,0 +1,400 @@
+{
+  "components": {
+    "composants-ads-nav-item": {
+      "id": "composants-ads-nav-item",
+      "name": "ads-nav-item",
+      "path": "./src/components/nav-item/nav-item.stories.ts",
+      "description": "Rubrique d'un menu : un lien qui montre où est l'utilisateur. Elle se place dans `ads-sidebar`, `ads-navbar` ou\n`ads-nav-group`.\n\nLe slot `badge` reçoit un compteur. Un chiffre seul dit peu à un lecteur d'écran : le compléter d'un texte masqué, par\nexemple « 3 devis à relire ».\n\n```html\n<ads-nav-item href=\"/devis\" current>Devis<wa-icon slot=\"icon\" name=\"file-invoice\"></wa-icon></ads-nav-item>\n```",
+      "jsDocTags": {},
+      "argTypes": {
+        "ads-navigate-event": {
+          "name": "ads-navigate",
+          "description": "Le lien va être suivi dans la page. Annulable : l'application route alors elle-même.",
+          "type": {
+            "name": "other",
+            "value": "{ href: string }"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "{ href: string }"
+            },
+            "category": "events"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "Nom de la rubrique.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "icon-slot": {
+          "name": "icon",
+          "description": "Icône avant le nom, indispensable avec `collapsed`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "badge-slot": {
+          "name": "badge",
+          "description": "Compteur ou état court après le nom.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "href": {
+          "name": "href",
+          "description": "Adresse de la rubrique. Sans elle, le nom s'affiche sans lien.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "target": {
+          "name": "target",
+          "description": "Où ouvrir le lien : `_blank` pour un nouvel onglet, alors protégé par `rel`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "rel": {
+          "name": "rel",
+          "description": "Relation avec la page liée, comme sur un `<a>`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "current": {
+          "name": "current",
+          "description": "Rubrique de la page affichée. Un lecteur d'écran l'annonce comme la page courante.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Rubrique désactivée : visible et atteinte au clavier, mais sans effet.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "collapsed": {
+          "name": "collapsed",
+          "description": "N'affiche que l'icône ; le nom vient dans une infobulle et reste lu par un lecteur d'écran.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsNavItemAttributes = {\n  /** Adresse de la rubrique. Sans elle, le nom s'affiche sans lien. */\n  href?: string | null = null;\n  /** Où ouvrir le lien : `_blank` pour un nouvel onglet, alors protégé par `rel`. */\n  target?: string | null = null;\n  /** Relation avec la page liée, comme sur un `<a>`. */\n  rel?: string | null = null;\n  /** Rubrique de la page affichée. Un lecteur d'écran l'annonce comme la page courante. */\n  current?: boolean = false;\n  /** Rubrique désactivée : visible et atteinte au clavier, mais sans effet. */\n  disabled?: boolean = false;\n  /** N'affiche que l'icône ; le nom vient dans une infobulle et reste lu par un lecteur d'écran. */\n  collapsed?: boolean = false;\n}\n```\n\n## Events\n\n```\nexport type AdsNavItemEvents = {\n  /** Le lien va être suivi dans la page. Annulable : l'application route alors elle-même. */\n  'ads-navigate': { href: string };\n}\n```\n\n## Slots\n\n- default: Nom de la rubrique.\n- icon: Icône avant le nom, indispensable avec `collapsed`.\n- badge: Compteur ou état court après le nom.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Rubrique d'un menu : un lien qui montre où est l'utilisateur. Elle se place dans `ads-sidebar`, `ads-navbar` ou\n`ads-nav-group`.\n\nLe slot `badge` reçoit un compteur. Un chiffre seul dit peu à un lecteur d'écran : le compléter d'un texte masqué, par\nexemple « 3 devis à relire ».\n\n```html\n<ads-nav-item href=\"/devis\" current>Devis<wa-icon slot=\"icon\" name=\"file-invoice\"></wa-icon></ads-nav-item>\n```",
+          "name": "AdsNavItem",
+          "slots": [
+            {
+              "description": "Nom de la rubrique.",
+              "name": ""
+            },
+            {
+              "description": "Icône avant le nom, indispensable avec `collapsed`.",
+              "name": "icon"
+            },
+            {
+              "description": "Compteur ou état court après le nom.",
+              "name": "badge"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Adresse de la rubrique. Sans elle, le nom s'affiche sans lien.",
+              "default": "null",
+              "attribute": "href",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Où ouvrir le lien : `_blank` pour un nouvel onglet, alors protégé par `rel`.",
+              "default": "null",
+              "attribute": "target",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "rel",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Relation avec la page liée, comme sur un `<a>`.",
+              "default": "null",
+              "attribute": "rel",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "current",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Rubrique de la page affichée. Un lecteur d'écran l'annonce comme la page courante.",
+              "default": "false",
+              "attribute": "current",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Rubrique désactivée : visible et atteinte au clavier, mais sans effet.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "collapsed",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "N'affiche que l'icône ; le nom vient dans une infobulle et reste lu par un lecteur d'écran.",
+              "default": "false",
+              "attribute": "collapsed",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "isReducedBySidebar",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "wasReduced",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "isReduced",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "tooltip",
+              "type": {
+                "text": "WaTooltip | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "keepFullName",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderTooltip",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "updateName",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "{ href: string }"
+              },
+              "description": "Le lien va être suivi dans la page. Annulable : l'application route alors elle-même.",
+              "name": "ads-navigate"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "href",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Adresse de la rubrique. Sans elle, le nom s'affiche sans lien.",
+              "default": "null",
+              "fieldName": "href"
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Où ouvrir le lien : `_blank` pour un nouvel onglet, alors protégé par `rel`.",
+              "default": "null",
+              "fieldName": "target"
+            },
+            {
+              "name": "rel",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Relation avec la page liée, comme sur un `<a>`.",
+              "default": "null",
+              "fieldName": "rel"
+            },
+            {
+              "name": "current",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Rubrique de la page affichée. Un lecteur d'écran l'annonce comme la page courante.",
+              "default": "false",
+              "fieldName": "current"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Rubrique désactivée : visible et atteinte au clavier, mais sans effet.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "collapsed",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "N'affiche que l'icône ; le nom vient dans une infobulle et reste lu par un lecteur d'écran.",
+              "default": "false",
+              "fieldName": "collapsed"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ads-nav-item",
+          "customElement": true
+        }
+      }
+    }
+  }
+}
