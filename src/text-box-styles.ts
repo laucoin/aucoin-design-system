@@ -22,7 +22,7 @@ export const textBoxStyles = css`
 	}
 
 	/* Seule la saisie à corriger est en erreur, pas toutes celles du champ */
-	:host(:state(user-invalid)) .box:not(:has([aria-invalid])) {
+	:host(:state(user-invalid)) .box:not(.is-invalid) {
 		--wa-form-control-border-color: inherit;
 		--wa-form-control-border-width: inherit;
 	}

@@ -302,8 +302,11 @@ export abstract class ValueField extends ValueFieldBase {
 		const isErrorShown = Boolean(this.shadowRoot?.getElementById("error")?.textContent.trim());
 		const idsToFix = this.error ? undefined : this.problem?.inputIds;
 		for (const input of this.inputs) {
-			if (isErrorShown && (idsToFix?.includes(input.id) ?? true)) input.setAttribute("aria-invalid", "true");
+			const isInvalid = isErrorShown && (idsToFix?.includes(input.id) ?? true);
+			if (isInvalid) input.setAttribute("aria-invalid", "true");
 			else input.removeAttribute("aria-invalid");
+			// Firefox ne recalcule pas un `:has()` placé après `:host` quand le contenu change : une classe le remplace
+			input.closest(".box")?.classList.toggle("is-invalid", isInvalid);
 		}
 	}
 

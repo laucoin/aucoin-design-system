@@ -52,8 +52,8 @@ export const selectStyles = css`
 		outline: var(--wa-focus-ring);
 	}
 
-	/* Un seul contour de focus à la fois */
-	:host .enabled.open:has(.search:focus) [part~="combobox"] {
+	/* Un seul contour de focus à la fois. Sans « :host », après lequel Firefox ne recalcule pas « :has() » */
+	.enabled.open.open:has(.search:focus) [part~="combobox"] {
 		outline-color: transparent;
 	}
 
