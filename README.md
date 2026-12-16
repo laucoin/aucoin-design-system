@@ -71,6 +71,14 @@ import "@laucoin/aucoin-design-system/icon.js";
 </form>
 ```
 
+### Prévenir l'utilisateur
+
+| Besoin                                                | Composant     | Exemple                                |
+| ----------------------------------------------------- | ------------- | -------------------------------------- |
+| Message qui reste dans la page, là où il s'applique   | `ads-callout` | Erreur à corriger, risque avant d'agir |
+| Résultat d'une action, que l'utilisateur peut ignorer | `ads-toast`   | Devis envoyé                           |
+| Réponse indispensable avant de continuer              | `ads-dialog`  | Confirmer une suppression              |
+
 ### Prérequis pour contribuer
 
 - [NVM](https://github.com/nvm-sh/nvm) pour Node (version dans [`.nvmrc`](.nvmrc)) et
