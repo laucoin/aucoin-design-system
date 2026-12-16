@@ -1,0 +1,68 @@
+{
+  "components": {
+    "composants-ads-popover": {
+      "id": "composants-ads-popover",
+      "name": "ads-popover",
+      "path": "./src/components/popover/popover.stories.ts",
+      "stories": {
+        "composants-ads-popover--playground": {
+          "id": "composants-ads-popover--playground",
+          "name": "Playground",
+          "snippet": "html`<wa-button id=${'taux' ?? \"\"}>Quel taux choisir ?</wa-button>\n<ads-popover\n\tfor=${'taux' ?? nothing}\n\t?open=${false}\n\tplacement=${'bottom'}\n\tlabel=${'Taux de TVA'}\n\tstyle=${\n\t\t'' ? `--ads-popover-max-width: ${''}` : nothing\n\t}\n\t>${'Le taux réduit s\\'applique aux logements de plus de deux ans.'}</ads-popover\n>`",
+          "template": [
+            "html`<wa-button id=${",
+            {
+              "kind": "code",
+              "arg": "for",
+              "text": "'taux'"
+            },
+            " ?? \"\"}>Quel taux choisir ?</wa-button>\n<ads-popover\n\tfor=${",
+            {
+              "kind": "code",
+              "arg": "for",
+              "text": "'taux'"
+            },
+            " ?? nothing}\n\t?open=${",
+            {
+              "kind": "code",
+              "arg": "open",
+              "text": "false"
+            },
+            "}\n\tplacement=${",
+            {
+              "kind": "code",
+              "arg": "placement",
+              "text": "'bottom'"
+            },
+            "}\n\tlabel=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Taux de TVA'"
+            },
+            "}\n\tstyle=${\n\t\t",
+            {
+              "kind": "code",
+              "arg": "--ads-popover-max-width",
+              "text": "''"
+            },
+            " ? `--ads-popover-max-width: ${",
+            {
+              "kind": "code",
+              "arg": "--ads-popover-max-width",
+              "text": "''"
+            },
+            "}` : nothing\n\t}\n\t>${",
+            {
+              "kind": "code",
+              "arg": "content",
+              "text": "'Le taux réduit s\\'applique aux logements de plus de deux ans.'"
+            },
+            "}</ads-popover\n>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
