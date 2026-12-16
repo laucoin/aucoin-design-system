@@ -1,0 +1,910 @@
+{
+  "components": {
+    "composants-ads-file-upload": {
+      "id": "composants-ads-file-upload",
+      "name": "ads-file-upload",
+      "path": "./src/components/file-upload/file-upload.stories.ts",
+      "description": "Champ pour joindre des fichiers, choisis dans la fenêtre du système ou déposés. Les fichiers refusés sont nommés, avec la\nraison. Sans `multiple`, un nouveau fichier remplace le précédent.\n\nIl s'envoie, se vérifie et se remet à zéro avec son formulaire, en `multipart/form-data` : voir `ads-input`.\n\n`accept`, `max-size` et `max-files` aident l'utilisateur, sans rien garantir : le type vient du nom du fichier, et une\nrequête peut se faire sans cette page. Le serveur contrôle le type, la taille et le nombre, lui aussi.",
+      "jsDocTags": {},
+      "argTypes": {
+        "ads-reject-event": {
+          "name": "ads-reject",
+          "description": "Des fichiers sont refusés, chacun avec sa raison : `type`, `size`, `count` ou `duplicate`.",
+          "type": {
+            "name": "other",
+            "value": "{ files: AdsRejectedFile[] }"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "{ files: AdsRejectedFile[] }"
+            },
+            "category": "events"
+          }
+        },
+        "name-event": {
+          "name": "name",
+          "type": {
+            "name": "other",
+            "value": "Event"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "Event"
+            },
+            "category": "events"
+          }
+        },
+        "input-event": {
+          "name": "input",
+          "description": "Un fichier est ajouté ou retiré ; `files` est à jour.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "change-event": {
+          "name": "change",
+          "description": "Un fichier est ajouté ou retiré ; `files` est à jour.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "focus-event": {
+          "name": "focus",
+          "description": "Le champ prend le focus.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "blur-event": {
+          "name": "blur",
+          "description": "Le champ perd le focus.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "invalid-event": {
+          "name": "invalid",
+          "description": "La vérification du champ a échoué.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "focus-method": {
+          "name": "focus",
+          "description": "Place le focus sur le bouton qui choisit les fichiers.",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(options?: FocusOptions) => void"
+            },
+            "category": "methods"
+          }
+        },
+        "label-slot": {
+          "name": "label",
+          "description": "Libellé, à la place de l'attribut `label`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "hint-slot": {
+          "name": "hint",
+          "description": "Aide, à la place de l'attribut `hint` : types et taille acceptés, par exemple.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "maxSize": {
+          "name": "maxSize",
+          "description": "Taille maximale d'un fichier, en octets. À 0, sans limite.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "properties"
+          }
+        },
+        "maxFiles": {
+          "name": "maxFiles",
+          "description": "Nombre maximal de fichiers, avec `multiple`. À 0, sans limite.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "properties"
+          }
+        },
+        "files": {
+          "name": "files",
+          "description": "Fichiers choisis. Pour les changer, donner une nouvelle liste.",
+          "type": {
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "File"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "File[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "properties"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Libellé du champ.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "Aide sous le champ.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Erreur de l'application, affichée à la place de celle de la validation.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Nom des fichiers dans le formulaire envoyé.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Au moins un fichier est à joindre.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Champ désactivé : ni modifiable, ni envoyé.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "multiple": {
+          "name": "multiple",
+          "description": "Accepte plusieurs fichiers : les nouveaux s'ajoutent aux précédents.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "accept": {
+          "name": "accept",
+          "description": "Types acceptés, séparés par des virgules : `.pdf`, `image/*`, `application/pdf`. Vide, tous.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "max-size": {
+          "name": "max-size",
+          "description": "Taille maximale d'un fichier, en octets. À 0, sans limite.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "attributes"
+          }
+        },
+        "max-files": {
+          "name": "max-files",
+          "description": "Nombre maximal de fichiers, avec `multiple`. À 0, sans limite.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "attributes"
+          }
+        },
+        "lang": {
+          "name": "lang",
+          "description": "Langue des libellés internes et des erreurs. Par défaut, celle de la page.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsFileUploadAttributes = {\n  /** Libellé du champ. */\n  label?: string = \"\";\n  /** Aide sous le champ. */\n  hint?: string = \"\";\n  /** Erreur de l'application, affichée à la place de celle de la validation. */\n  error?: string;\n  /** Nom des fichiers dans le formulaire envoyé. */\n  name?: string | null = null;\n  /** Au moins un fichier est à joindre. */\n  required?: boolean = false;\n  /** Champ désactivé : ni modifiable, ni envoyé. */\n  disabled?: boolean;\n  /** Accepte plusieurs fichiers : les nouveaux s'ajoutent aux précédents. */\n  multiple?: boolean = false;\n  /** Types acceptés, séparés par des virgules : `.pdf`, `image/*`, `application/pdf`. Vide, tous. */\n  accept?: string = \"\";\n  /** Taille maximale d'un fichier, en octets. À 0, sans limite. */\n  'max-size'?: number = 0; // property: maxSize\n  /** Nombre maximal de fichiers, avec `multiple`. À 0, sans limite. */\n  'max-files'?: number = 0; // property: maxFiles\n  /** Langue des libellés internes et des erreurs. Par défaut, celle de la page. */\n  lang?: string;\n}\n```\n\n## Properties\n\n```\nexport type AdsFileUploadProperties = {\n  /** Fichiers choisis. Pour les changer, donner une nouvelle liste. */\n  files?: File[] = [];\n}\n```\n\n## Events\n\n```\nexport type AdsFileUploadEvents = {\n  /** Des fichiers sont refusés, chacun avec sa raison : `type`, `size`, `count` ou `duplicate`. */\n  'ads-reject': { files: AdsRejectedFile[] };\n  name: Event;\n  /** Un fichier est ajouté ou retiré ; `files` est à jour. */\n  input: Event;\n  /** Un fichier est ajouté ou retiré ; `files` est à jour. */\n  change: Event;\n  /** Le champ prend le focus. */\n  focus: Event;\n  /** Le champ perd le focus. */\n  blur: Event;\n  /** La vérification du champ a échoué. */\n  invalid: Event;\n}\n```\n\n## Methods\n\n```\nexport type AdsFileUploadMethods = {\n  /** Place le focus sur le bouton qui choisit les fichiers. */\n  focus(options?: FocusOptions): void;\n}\n```\n\n## Slots\n\n- label: Libellé, à la place de l'attribut `label`.\n- hint: Aide, à la place de l'attribut `hint` : types et taille acceptés, par exemple.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Champ pour joindre des fichiers, choisis dans la fenêtre du système ou déposés. Les fichiers refusés sont nommés, avec la\nraison. Sans `multiple`, un nouveau fichier remplace le précédent.\n\nIl s'envoie, se vérifie et se remet à zéro avec son formulaire, en `multipart/form-data` : voir `ads-input`.\n\n`accept`, `max-size` et `max-files` aident l'utilisateur, sans rien garantir : le type vient du nom du fichier, et une\nrequête peut se faire sans cette page. Le serveur contrôle le type, la taille et le nombre, lui aussi.",
+          "name": "AdsFileUpload",
+          "slots": [
+            {
+              "description": "Libellé, à la place de l'attribut `label`.",
+              "name": "label"
+            },
+            {
+              "description": "Aide, à la place de l'attribut `hint` : types et taille acceptés, par exemple.",
+              "name": "hint"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Libellé du champ.",
+              "default": "\"\"",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hint",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Aide sous le champ.",
+              "default": "\"\"",
+              "attribute": "hint",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Erreur de l'application, affichée à la place de celle de la validation.",
+              "attribute": "error",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Nom des fichiers dans le formulaire envoyé.",
+              "default": "null",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Au moins un fichier est à joindre.",
+              "default": "false",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Champ désactivé : ni modifiable, ni envoyé.",
+              "attribute": "disabled"
+            },
+            {
+              "kind": "field",
+              "name": "multiple",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Accepte plusieurs fichiers : les nouveaux s'ajoutent aux précédents.",
+              "default": "false",
+              "attribute": "multiple",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "accept",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Types acceptés, séparés par des virgules : `.pdf`, `image/*`, `application/pdf`. Vide, tous.",
+              "default": "\"\"",
+              "attribute": "accept",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "maxSize",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Taille maximale d'un fichier, en octets. À 0, sans limite.",
+              "default": "0",
+              "attribute": "max-size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "maxFiles",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Nombre maximal de fichiers, avec `multiple`. À 0, sans limite.",
+              "default": "0",
+              "attribute": "max-files",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lang",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue des libellés internes et des erreurs. Par défaut, celle de la page.",
+              "attribute": "lang",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "files",
+              "privacy": "public",
+              "type": {
+                "text": "File[]"
+              },
+              "description": "Fichiers choisis. Pour les changer, donner une nouvelle liste.",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "rejections",
+              "privacy": "private",
+              "type": {
+                "text": "AdsRejectedFile[]"
+              },
+              "default": "[]",
+              "attribute": "rejections"
+            },
+            {
+              "kind": "field",
+              "name": "announcement",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "announcement"
+            },
+            {
+              "kind": "field",
+              "name": "isDragging",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "isDragging"
+            },
+            {
+              "kind": "field",
+              "name": "focusedRow",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "-1"
+            },
+            {
+              "kind": "field",
+              "name": "nativeInput",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Place le focus sur le bouton qui choisit les fichiers."
+            },
+            {
+              "kind": "field",
+              "name": "rows",
+              "type": {
+                "text": "HTMLElement[]"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focusRow",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderZone",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderRejections",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderFiles",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderFile",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "file",
+                  "type": {
+                    "text": "File"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "fileLimit",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "addFiles",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "files",
+                  "type": {
+                    "text": "File[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "removeFile",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "file",
+                  "type": {
+                    "text": "File"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "changeFiles",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "files",
+                  "type": {
+                    "text": "File[]"
+                  }
+                },
+                {
+                  "name": "announcement",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleChoice",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleDragOver",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleDragLeave",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleDrop",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "name": "ads-reject",
+              "type": {
+                "text": "{ files: AdsRejectedFile[] }"
+              },
+              "description": "Des fichiers sont refusés, chacun avec sa raison : `type`, `size`, `count` ou `duplicate`."
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "description": "Un fichier est ajouté ou retiré ; `files` est à jour.",
+              "name": "input"
+            },
+            {
+              "description": "Un fichier est ajouté ou retiré ; `files` est à jour.",
+              "name": "change"
+            },
+            {
+              "description": "Le champ prend le focus.",
+              "name": "focus"
+            },
+            {
+              "description": "Le champ perd le focus.",
+              "name": "blur"
+            },
+            {
+              "description": "La vérification du champ a échoué.",
+              "name": "invalid"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Libellé du champ.",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "name": "hint",
+              "type": {
+                "text": "string"
+              },
+              "description": "Aide sous le champ.",
+              "default": "\"\"",
+              "fieldName": "hint"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Erreur de l'application, affichée à la place de celle de la validation.",
+              "fieldName": "error"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Nom des fichiers dans le formulaire envoyé.",
+              "default": "null",
+              "fieldName": "name"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Au moins un fichier est à joindre.",
+              "default": "false",
+              "fieldName": "required"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Champ désactivé : ni modifiable, ni envoyé.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "multiple",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Accepte plusieurs fichiers : les nouveaux s'ajoutent aux précédents.",
+              "default": "false",
+              "fieldName": "multiple"
+            },
+            {
+              "name": "accept",
+              "type": {
+                "text": "string"
+              },
+              "description": "Types acceptés, séparés par des virgules : `.pdf`, `image/*`, `application/pdf`. Vide, tous.",
+              "default": "\"\"",
+              "fieldName": "accept"
+            },
+            {
+              "name": "max-size",
+              "type": {
+                "text": "number"
+              },
+              "description": "Taille maximale d'un fichier, en octets. À 0, sans limite.",
+              "default": "0",
+              "fieldName": "maxSize"
+            },
+            {
+              "name": "max-files",
+              "type": {
+                "text": "number"
+              },
+              "description": "Nombre maximal de fichiers, avec `multiple`. À 0, sans limite.",
+              "default": "0",
+              "fieldName": "maxFiles"
+            },
+            {
+              "name": "lang",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue des libellés internes et des erreurs. Par défaut, celle de la page.",
+              "fieldName": "lang"
+            },
+            {
+              "name": "rejections",
+              "type": {
+                "text": "AdsRejectedFile[]"
+              },
+              "default": "[]",
+              "fieldName": "rejections"
+            },
+            {
+              "name": "announcement",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "announcement"
+            },
+            {
+              "name": "isDragging",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "isDragging"
+            }
+          ],
+          "superclass": {
+            "name": "OwnField",
+            "module": "/src/own-field.js"
+          },
+          "tagName": "ads-file-upload",
+          "customElement": true
+        }
+      }
+    }
+  }
+}
