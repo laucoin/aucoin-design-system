@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";function t(e){return[...e.filter(({observedAttributes:e})=>!e?.includes(`required`)),n]}var n;function r(){return(r=e((()=>{n={observedAttributes:[`required`],checkValidity(e){let{required:t,readonly:n,hasChoice:r}=e,i=t&&!n&&!r;return{message:``,isValid:!i,invalidKeys:i?[`valueMissing`]:[]}}}})))()}export{t as n,r as t};

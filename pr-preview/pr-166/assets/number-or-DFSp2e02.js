@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";function t(e,t){let n=e==null||e===``?NaN:Number(e);return Number.isFinite(n)?n:t}function n(){return(n=e((()=>{})))()}export{t as n,n as t};
