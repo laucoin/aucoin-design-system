@@ -1,6 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{c as t,i as n,t as r}from"./lit-C-yi4tJF.js";import{n as i,t as a}from"./breadcrumb-CkiM_z2y.js";var o,s,c;function l(){return(l=e((()=>{r(),i(),a(),o={title:`Composants/ads-breadcrumb`,component:`ads-breadcrumb`,args:{label:``,lang:``,separator:``},argTypes:{label:{control:`text`},lang:{control:`select`,options:[``,`fr`,`en`]},separator:{control:`text`,description:`Slot separator`,table:{category:`slots`}}},render:e=>t`<ads-breadcrumb label=${e.label} lang=${e.lang}>
-			${e.separator?t`<span slot="separator">${e.separator}</span>`:n}
-			<ads-breadcrumb-item href="#chantiers">Chantiers</ads-breadcrumb-item>
-			<ads-breadcrumb-item href="#rue-des-lilas">Rue des Lilas</ads-breadcrumb-item>
-			<ads-breadcrumb-item current>Devis de charpente</ads-breadcrumb-item>
-		</ads-breadcrumb>`},s={},c=[`Playground`],s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`{}`,...s.parameters?.docs?.source}}}})))()}l();export{s as Playground,c as __namedExportsOrder,o as default};
