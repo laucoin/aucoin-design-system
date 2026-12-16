@@ -4,7 +4,7 @@
       "id": "composants-ads-character",
       "name": "ads-character",
       "path": "./src/components/character/character.stories.ts",
-      "description": "Personnage de la charte, toujours animé. Il n'est immobile que si l'utilisateur a demandé de réduire les animations.",
+      "description": "Personnage de la charte. Il fait ses gestes à son apparition, moins de 5 secondes, puis reste immobile. Il l'est dès le\ndépart si l'utilisateur a demandé de réduire les animations.",
       "jsDocTags": {},
       "argTypes": {
         "--ads-character-size": {
@@ -70,7 +70,7 @@
         "manifestPath": "custom-elements.json",
         "declaration": {
           "kind": "class",
-          "description": "Personnage de la charte, toujours animé. Il n'est immobile que si l'utilisateur a demandé de réduire les animations.",
+          "description": "Personnage de la charte. Il fait ses gestes à son apparition, moins de 5 secondes, puis reste immobile. Il l'est dès le\ndépart si l'utilisateur a demandé de réduire les animations.",
           "name": "AdsCharacter",
           "cssProperties": [
             {
