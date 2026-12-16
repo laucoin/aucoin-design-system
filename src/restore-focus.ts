@@ -1,6 +1,6 @@
 function parentOf(element: Element): Element | null {
 	const root = element.getRootNode();
-	return element.parentElement ?? (root instanceof ShadowRoot ? root.host : null);
+	return element.assignedSlot ?? element.parentElement ?? (root instanceof ShadowRoot ? root.host : null);
 }
 
 /** Élément qui a le focus, jusque dans les shadow DOM, puis chacun de ses ancêtres jusqu'à `<body>` exclu. */
