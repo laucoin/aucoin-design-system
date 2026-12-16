@@ -1,0 +1,141 @@
+{
+  "v": 1,
+  "components": {
+    "composants-ads-button-group": {
+      "id": "composants-ads-button-group",
+      "name": "ads-button-group",
+      "description": "Boutons liés, réunis en un seul bloc : une barre de mise en forme, une action et ses variantes. Chaque bouton garde\nses propres états et prend le focus à son tour.\n\nLe groupe horizontal reste sur une ligne : au-delà de trois boutons courts, préférez `orientation=\"vertical\"` sur un\npetit écran. Il ne sert pas à\nchoisir une valeur dans un formulaire, c'est le rôle d'`ads-radio-group`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-button-group.json#/components/composants-ads-button-group"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-button-group.json#/components/composants-ads-button-group"
+      }
+    },
+    "composants-ads-button": {
+      "id": "composants-ads-button",
+      "name": "ads-button",
+      "description": "Bouton qui déclenche une action, envoie ou remet à zéro un formulaire, ou ouvre un lien avec `href`. En chargement ou\ndésactivé, il n'émet aucun `click`.\n\nLimite des navigateurs : dans un formulaire de plusieurs champs natifs, la touche Entrée n'envoie rien sans un\n`<button type=\"submit\">` natif.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-button.json#/components/composants-ads-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-button.json#/components/composants-ads-button"
+      }
+    },
+    "composants-ads-carousel-item": {
+      "id": "composants-ads-carousel-item",
+      "name": "ads-carousel-item",
+      "description": "Vue d'un `ads-carousel` : une image, une carte ou tout autre contenu.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-carousel-item.json#/components/composants-ads-carousel-item"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-carousel-item.json#/components/composants-ads-carousel-item"
+      }
+    },
+    "composants-ads-carousel": {
+      "id": "composants-ads-carousel",
+      "name": "ads-carousel",
+      "description": "Série de vues, images ou cartes, montrées une par une ou côte à côte. Elles se font glisser au doigt, et défilent avec les\nflèches du clavier.\n\nDonner `navigation` ou `pagination` : sans l'un d'eux, rien ne montre à la souris qu'il y a d'autres vues.\n\nAvec `autoplay`, un bouton « Pause » apparaît. Le défilement s'arrête aussi le temps du survol, et dès qu'un élément prend le\nfocus, jusqu'à ce que l'utilisateur le relance. Il ne démarre pas seul chez un utilisateur qui réduit les animations.\n\nAvec `loop`, les premières et les dernières vues sont copiées dans la page, une fois pour toutes : ne pas y mettre d'`id`,\nd'écouteur posé directement sur leurs éléments, de contenu qui change, ni d'`ads-zoomable-frame`.\n\nUne image porte son texte alternatif (`alt`), affiché si elle ne se charge pas.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-carousel.json#/components/composants-ads-carousel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-carousel.json#/components/composants-ads-carousel"
+      }
+    },
+    "composants-ads-comparison": {
+      "id": "composants-ads-comparison",
+      "name": "ads-comparison",
+      "description": "Deux images superposées, un avant et un après, séparées par une limite que l'on déplace à la souris, au doigt ou au\nclavier : flèches, Maj + flèches pour aller plus vite, Début et Fin.\n\nChaque image porte son texte alternatif (`alt`) : les deux sont lues, quelle que soit la limite. Des images de proportions\ndifférentes restent entières, sans être déformées. Placer directement un `<img>` ou un `<svg>` dans le slot : l'image d'un\n`<picture>` n'est pas ajustée.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-comparison.json#/components/composants-ads-comparison"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-comparison.json#/components/composants-ads-comparison"
+      }
+    },
+    "composants-ads-copy-button": {
+      "id": "composants-ads-copy-button",
+      "name": "ads-copy-button",
+      "description": "Bouton qui copie un texte en un geste : un lien, un code, un identifiant. L'icône, l'infobulle et l'annonce au\nlecteur d'écran disent ensemble si la copie a réussi. Le bouton ignore les clics pendant ce message, deux à trois\nsecondes, puis revient au repos.\n\nLes navigateurs n'autorisent la copie qu'en HTTPS ou en local ; ailleurs, elle échoue toujours. Ne l'utilisez pas\npour un secret (mot de passe, clé, jeton) : toute application peut lire le presse-papiers, et il peut être conservé.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-copy-button.json#/components/composants-ads-copy-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-copy-button.json#/components/composants-ads-copy-button"
+      }
+    },
+    "composants-ads-icon-button": {
+      "id": "composants-ads-icon-button",
+      "name": "ads-icon-button",
+      "description": "Bouton réduit à une icône, pour une action compacte. `label` lui donne son nom ; `ads-tooltip` peut le montrer à\nl'écran.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-icon-button.json#/components/composants-ads-icon-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-icon-button.json#/components/composants-ads-icon-button"
+      }
+    },
+    "composants-ads-icon": {
+      "id": "composants-ads-icon",
+      "name": "ads-icon",
+      "description": "Pictogramme Font Awesome Free, servi par l'application. Il prend la couleur et la taille du texte qui l'entoure.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-icon.json#/components/composants-ads-icon"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-icon.json#/components/composants-ads-icon"
+      }
+    },
+    "composants-ads-qr-code": {
+      "id": "composants-ads-qr-code",
+      "name": "ads-qr-code",
+      "description": "QR code qui ouvre un lien, ou donne un texte, sur le téléphone qui le vise. Il reste foncé sur fond clair en mode sombre :\ndes téléphones ne lisent pas l'inverse.\n\nDonner aussi le lien en texte à côté, avec `ads-copy-button`, pour qui n'a pas de second appareil.\n\nUn QR code se photographie : ne pas y mettre un secret durable, comme un mot de passe ou un lien d'accès sans date de fin.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-qr-code.json#/components/composants-ads-qr-code"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-qr-code.json#/components/composants-ads-qr-code"
+      }
+    },
+    "composants-ads-spinner": {
+      "id": "composants-ads-spinner",
+      "name": "ads-spinner",
+      "description": "Indicateur d'attente, quand la durée n'est pas connue. Il prend la couleur et la taille du texte qui l'entoure, et\nreste immobile quand l'utilisateur a demandé de réduire les animations.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-spinner.json#/components/composants-ads-spinner"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-spinner.json#/components/composants-ads-spinner"
+      }
+    },
+    "composants-ads-tooltip": {
+      "id": "composants-ads-tooltip",
+      "name": "ads-tooltip",
+      "description": "Texte court qui précise un élément, au survol et au focus. Échap la ferme.\n\nElle peut ne pas s'afficher sur un écran tactile : elle ne porte jamais une information absente ailleurs, et l'élément\ndécrit garde son propre nom. Son contenu n'est pas interactif.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-tooltip.json#/components/composants-ads-tooltip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-tooltip.json#/components/composants-ads-tooltip"
+      }
+    },
+    "composants-ads-zoomable-frame": {
+      "id": "composants-ads-zoomable-frame",
+      "name": "ads-zoomable-frame",
+      "description": "Aperçu d'une page, que l'on agrandit et réduit. La page est isolée : sans `sandbox` donné, elle n'exécute aucun script, n'ouvre\naucune fenêtre, n'envoie aucun formulaire et ne lit rien de l'application.\n\nCertains sites refusent d'être affichés dans une autre page, et le navigateur ne le signale pas : ajouter à côté un lien\nvers la page. Un PDF ne s'affiche pas dans un cadre isolé : donner un lien vers le fichier.\n\nNe jamais ouvrir `allow-scripts` et `allow-same-origin` ensemble pour `srcdoc`, une adresse `blob:` ou une page du même\nsite : la page embarquée aurait tous les droits de l'application. Avec `allow-scripts`, une page connaît l'origine de\nl'application ; avec `srcdoc`, elle lit aussi son adresse complète : n'y mettre aucun jeton.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-zoomable-frame.json#/components/composants-ads-zoomable-frame"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-zoomable-frame.json#/components/composants-ads-zoomable-frame"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "custom-elements-manifest",
+    "durationMs": 0
+  }
+}

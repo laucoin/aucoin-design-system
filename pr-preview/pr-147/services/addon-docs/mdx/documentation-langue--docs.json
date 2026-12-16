@@ -1,0 +1,18 @@
+{
+  "components": {
+    "documentation-langue--docs": {
+      "id": "documentation-langue--docs",
+      "name": "documentation-langue--docs",
+      "docs": {
+        "documentation-langue--docs": {
+          "id": "documentation-langue--docs",
+          "name": "Docs",
+          "path": "./src/docs/language.mdx",
+          "title": "Documentation/Langue",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\nimport \"../components/copy-button/copy-button.js\";\n\n<Meta title=\"Documentation/Langue\" />\n\n# Langue\n\nLes libellés internes des composants (fermer, copier, page précédente…) existent en français et en anglais. Le français\nest la langue par défaut.\n\n## Choisir la langue\n\nUn `ads-*` prend, dans l'ordre :\n\n1. son propre attribut `lang` ;\n2. sinon l'attribut `lang` de `<html>` ;\n3. sinon le français, jamais la langue du navigateur.\n\nChanger `<html lang>` sans recharger la page change aussitôt tous les libellés. La barre d'outils de ce Storybook fait\nla même chose avec « Langue ».\n\n<div className=\"sb-unstyled docs-example\">\n\t<ads-copy-button value=\"Aucoin\"></ads-copy-button>\n\tLe bouton de copie dit « Copier » ou « Copy » selon la langue, au survol ou au focus.\n</div>\n\n```html\n<html lang=\"en\">\n\t…\n\t<ads-example lang=\"fr\"></ads-example>\n</html>\n```\n\nUn élément Web Awesome utilisé seul, hors d'un `ads-*`, garde le comportement de Web Awesome : sans `lang` sur la page,\nil prend la langue du navigateur, puis l'anglais. Mettre `lang` sur `<html>` évite cet écart.\n\n## Remplacer un terme\n\n`registerTranslation` complète la traduction d'une langue déjà là, terme par terme :\n\n```js\nimport { registerTranslation } from \"@laucoin/aucoin-design-system/i18n\";\n\nregisterTranslation({ $code: \"fr\", $name: \"Français\", $dir: \"ltr\", close: \"Fermer la fenêtre\" });\n```\n\nLe nom de chaque terme vient du type `AdsTranslation`, que l'éditeur propose. L'import depuis le package arrive avec son\npoint d'entrée (#16).\n\n## Ajouter une langue\n\nUne page dans une langue sans traduction, `lang=\"de\"` par exemple, affiche les libellés en français. Pour l'allemand,\nenregistrer une traduction `de` avec les termes du type `AdsTranslation` :\n\n```ts\nimport { registerTranslation, type AdsTranslation } from \"@laucoin/aucoin-design-system/i18n\";\n\nconst german: Partial<AdsTranslation> = { close: \"Schließen\", copy: \"Kopieren\" };\n\nregisterTranslation({ $code: \"de\", $name: \"Deutsch\", $dir: \"ltr\", ...german });\n```\n\nUn terme absent de la première traduction enregistrée pour une langue s'affiche en français, jamais par son nom brut,\ndans les `ads-*` comme dans les éléments Web Awesome. Un lecteur d'écran le lit alors avec la voix de la page : préférer\nune traduction complète. Web Awesome en fournit une pour ses termes, à passer par `registerTranslation` pour que les\nremplacements suivants la gardent :\n\n```ts\nimport german from \"@awesome.me/webawesome/dist/translations/de.js\";\nimport { registerTranslation } from \"@laucoin/aucoin-design-system/i18n\";\n\nregisterTranslation(german);\n```\n\nUne variante régionale, `en-GB` par exemple, prend ses termes absents de sa langue, `en`.\n",
+          "summary": "registerTranslation(); ``` Le nom de chaque terme vient du type `AdsTranslation`, que l'éd..."
+        }
+      }
+    }
+  }
+}

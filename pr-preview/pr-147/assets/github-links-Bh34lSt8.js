@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";function t(e,t){return e.replace(/\]\((?!https?:|#|mailto:)([^)]+)\)/g,(e,r)=>`](${t===``?n:`${n}/${t}`}/${r})`)}var n;function r(){return(r=e((()=>{n=`https://github.com/laucoin/aucoin-design-system/blob/main`})))()}export{t as n,r as t};
