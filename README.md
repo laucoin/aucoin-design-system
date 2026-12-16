@@ -113,6 +113,65 @@ email.addEventListener("input", () => (email.error = ""), { once: true });
 
 Les règles communes à tous les champs sont dans l'[ADR-008](docs/adr/008-contrat-des-champs.md).
 
+### Assembler une page
+
+Squelette d'une page complète, avec ses repères pour un lecteur d'écran :
+
+<body>
+	<header>
+		<button id="menu-button" aria-expanded="false">Menu</button>
+		<ads-navbar>
+			<a slot="brand" href="/">Atelier</a>
+			<ads-nav-item href="/devis" current>Devis</ads-nav-item>
+			<ads-nav-item href="/clients">Clients</ads-nav-item>
+		</ads-navbar>
+	</header>
+	<div class="layout">
+		<ads-sidebar id="menu" label="Devis">
+			<ads-nav-item href="/devis/en-cours" current>En cours</ads-nav-item>
+			<ads-nav-item href="/devis/signes">Signés</ads-nav-item>
+		</ads-sidebar>
+		<main>
+			<ads-page-title title="Devis en cours"></ads-page-title>
+			<!-- contenu de la page -->
+		</main>
+	</div>
+	<ads-footer>
+		<a href="/contact">Contact</a>
+		<a slot="legal" href="/mentions-legales">Mentions légales</a>
+	</ads-footer>
+</body>
+
+````css
+.layout {
+	display: flex;
+}
+
+main {
+	flex: 1;
+	min-inline-size: 0;
+	padding: var(--wa-space-m);
+}
+
+@media (width >= 768px) {
+	#menu-button {
+		display: none;
+	}
+}
+
+const menu = document.querySelector("#menu");
+const menuButton = document.querySelector("#menu-button");
+
+menuButton.addEventListener("click", () => {
+	menu.open = true;
+});
+menu.addEventListener("ads-show", () => menuButton.setAttribute("aria-expanded", "true"));
+menu.addEventListener("ads-hide", () => menuButton.setAttribute("aria-expanded", "false"));
+
+- `ads-navbar` se place dans un `<header>` ; `ads-footer` contient déjà son `<footer>`, à laisser hors de `<main>`.
+- Chaque navigation a un nom différent : ici « Navigation principale », par défaut, et « Devis ».
+- Sous 768 px, la largeur `breakpoint` par défaut, le menu latéral est masqué : un bouton de l'application l'ouvre.
+
 ### Prérequis pour contribuer
 
 - [NVM](https://github.com/nvm-sh/nvm) pour Node (version dans [`.nvmrc`](.nvmrc)) et
@@ -130,7 +189,8 @@ Les règles communes à tous les champs sont dans l'[ADR-008](docs/adr/008-contr
 1. Cloner ce dépôt avec :
    ```shell
    git clone git@github.com:laucoin/aucoin-design-system.git
-   ```
+````
+
 2. Se placer dans le répertoire du projet
    ```shell
    cd aucoin-design-system/
