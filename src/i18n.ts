@@ -39,6 +39,8 @@ const adsFrench: AdsTerms & Partial<Translation> = {
 	tooShort: (minimum) => `Saisissez au moins ${String(minimum)} ${minimum > 1 ? "caractères" : "caractère"}`,
 	clearEntry: "Effacer",
 	showPassword: "Afficher le mot de passe",
+	numCharactersRemaining: (count) =>
+		`${String(count)} ${Math.abs(count) > 1 ? "caractères restants" : "caractère restant"}`,
 };
 
 /** Termes propres aux `ads-*`, en anglais, ou qui remplacent celui de Web Awesome. */
