@@ -1,0 +1,125 @@
+{
+  "components": {
+    "composants-ads-button-group": {
+      "id": "composants-ads-button-group",
+      "name": "ads-button-group",
+      "path": "./src/components/button-group/button-group.stories.ts",
+      "description": "Boutons liés, réunis en un seul bloc : une barre de mise en forme, une action et ses variantes. Chaque bouton garde\nses propres états et prend le focus à son tour.\n\nLe groupe horizontal reste sur une ligne : au-delà de trois boutons courts, préférez `orientation=\"vertical\"` sur un\npetit écran. Il ne sert pas à\nchoisir une valeur dans un formulaire, c'est le rôle d'`ads-radio-group`.",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "Les `ads-button` et `ads-icon-button` du groupe, rien d'autre : une `ads-tooltip` se place à côté du groupe. Un bouton de trop se retire, il ne se cache pas, sinon les coins arrondis restent les siens.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nom du groupe, lu par un lecteur d'écran et jamais affiché.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "orientation": {
+          "name": "orientation",
+          "description": "Boutons côte à côte (`horizontal`) ou empilés, de même largeur (`vertical`).",
+          "type": {
+            "name": "other",
+            "value": "AdsButtonGroupOrientation"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "AdsButtonGroupOrientation"
+            },
+            "defaultValue": {
+              "summary": "\"horizontal\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsButtonGroupAttributes = {\n  /** Nom du groupe, lu par un lecteur d'écran et jamais affiché. */\n  label?: string = \"\";\n  /** Boutons côte à côte (`horizontal`) ou empilés, de même largeur (`vertical`). */\n  orientation?: AdsButtonGroupOrientation = \"horizontal\";\n}\n```\n\n## Slots\n\n- default: Les `ads-button` et `ads-icon-button` du groupe, rien d'autre : une `ads-tooltip` se place à côté du groupe. Un bouton de trop se retire, il ne se cache pas, sinon les coins arrondis restent les siens.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Boutons liés, réunis en un seul bloc : une barre de mise en forme, une action et ses variantes. Chaque bouton garde\nses propres états et prend le focus à son tour.\n\nLe groupe horizontal reste sur une ligne : au-delà de trois boutons courts, préférez `orientation=\"vertical\"` sur un\npetit écran. Il ne sert pas à\nchoisir une valeur dans un formulaire, c'est le rôle d'`ads-radio-group`.",
+          "name": "AdsButtonGroup",
+          "slots": [
+            {
+              "description": "Les `ads-button` et `ads-icon-button` du groupe, rien d'autre : une `ads-tooltip` se place à côté du groupe. Un bouton de trop se retire, il ne se cache pas, sinon les coins arrondis restent les siens.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom du groupe, lu par un lecteur d'écran et jamais affiché.",
+              "default": "\"\"",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "AdsButtonGroupOrientation"
+              },
+              "description": "Boutons côte à côte (`horizontal`) ou empilés, de même largeur (`vertical`).",
+              "default": "\"horizontal\"",
+              "attribute": "orientation",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom du groupe, lu par un lecteur d'écran et jamais affiché.",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "name": "orientation",
+              "type": {
+                "text": "AdsButtonGroupOrientation"
+              },
+              "description": "Boutons côte à côte (`horizontal`) ou empilés, de même largeur (`vertical`).",
+              "default": "\"horizontal\"",
+              "fieldName": "orientation"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ads-button-group",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

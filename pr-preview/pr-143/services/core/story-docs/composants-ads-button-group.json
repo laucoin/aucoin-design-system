@@ -1,0 +1,32 @@
+{
+  "components": {
+    "composants-ads-button-group": {
+      "id": "composants-ads-button-group",
+      "name": "ads-button-group",
+      "path": "./src/components/button-group/button-group.stories.ts",
+      "stories": {
+        "composants-ads-button-group--playground": {
+          "id": "composants-ads-button-group--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-button-group label=${'Mise en forme'} orientation=${'horizontal'}>\n\t<ads-button appearance=\"outlined\">Gras</ads-button>\n\t<ads-button appearance=\"outlined\">Italique</ads-button>\n\t<ads-button appearance=\"outlined\">Barré</ads-button>\n</ads-button-group>`",
+          "template": [
+            "html`<ads-button-group label=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Mise en forme'"
+            },
+            "} orientation=${",
+            {
+              "kind": "code",
+              "arg": "orientation",
+              "text": "'horizontal'"
+            },
+            "}>\n\t<ads-button appearance=\"outlined\">Gras</ads-button>\n\t<ads-button appearance=\"outlined\">Italique</ads-button>\n\t<ads-button appearance=\"outlined\">Barré</ads-button>\n</ads-button-group>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
