@@ -44,3 +44,5 @@ export { AdsPagination } from "./components/pagination/pagination.js";
 export { AdsTab } from "./components/tab/tab.js";
 export { AdsTabGroup } from "./components/tab-group/tab-group.js";
 export { AdsTabPanel } from "./components/tab-panel/tab-panel.js";
+export { AdsStep } from "./components/step/step.js";
+export { AdsStepper } from "./components/stepper/stepper.js";
