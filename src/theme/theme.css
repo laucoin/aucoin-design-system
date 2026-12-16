@@ -222,3 +222,12 @@
 .wa-scroll-lock body {
 	overflow: hidden;
 }
+
+/*
+ * Sur une barre de la couleur du logiciel, l'anneau de focus de la page ne se voit pas. Posé sur le bouton qui ouvre un menu
+ * et pas sur le menu, dont le panneau garde le fond et l'anneau de la page
+ */
+:is(ads-navbar, ads-sidebar)[appearance="solid"] > :is(a, button, ads-button, ads-icon-button, wa-button),
+:is(ads-navbar, ads-sidebar)[appearance="solid"] > * > [slot="trigger"] {
+	--wa-focus-ring: var(--wa-focus-ring-style) var(--wa-focus-ring-width) var(--wa-color-brand-on-loud);
+}
