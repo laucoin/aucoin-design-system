@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const nativeEvents = {
+	click: "MouseEvent",
 	input: "InputEvent",
 	change: "Event",
 	focus: "FocusEvent",

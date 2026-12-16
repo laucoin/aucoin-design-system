@@ -66,6 +66,7 @@
 	"dist/components/tag-input/tag-input.js": 12288,
 	"dist/components/tag/tag.js": 6144,
 	"dist/components/textarea/textarea.js": 11264,
+	"dist/components/tile/tile.js": 4096,
 	"dist/components/time-picker/time-picker.js": 18432,
 	"dist/components/timeline/timeline.js": 11264,
 	"dist/components/toast-item/toast-item.js": 7168,
