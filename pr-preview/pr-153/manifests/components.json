@@ -1,6 +1,17 @@
 {
   "v": 1,
   "components": {
+    "composants-ads-badge": {
+      "id": "composants-ads-badge",
+      "name": "ads-badge",
+      "description": "Étiquette courte qui donne l'état ou le nombre d'un élément, sans action. Son texte dit l'état : la couleur ne fait que\nl'appuyer. Pour une étiquette à retirer, prenez `ads-tag`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-badge.json#/components/composants-ads-badge"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-badge.json#/components/composants-ads-badge"
+      }
+    },
     "composants-ads-button-group": {
       "id": "composants-ads-button-group",
       "name": "ads-button-group",
@@ -23,6 +34,17 @@
         "$ref": "../services/core/story-docs/composants-ads-button.json#/components/composants-ads-button"
       }
     },
+    "composants-ads-callout": {
+      "id": "composants-ads-callout",
+      "name": "ads-callout",
+      "description": "Message affiché dans la page, là où il concerne l'utilisateur : une information, une réussite, un risque ou une\nerreur. Le titre ou le texte dit ce sens ; la couleur et l'icône l'appuient.\n\nAjouté à une page déjà affichée, il est annoncé par un lecteur d'écran : tout de suite pour `danger`, sans couper la\nlecture pour les autres. Présent dès le chargement, il est lu à sa place. Une erreur récupérable contient un bouton\n« Réessayer », fourni par l'application.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-callout.json#/components/composants-ads-callout"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-callout.json#/components/composants-ads-callout"
+      }
+    },
     "composants-ads-card": {
       "id": "composants-ads-card",
       "name": "ads-card",
@@ -32,6 +54,28 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/composants-ads-card.json#/components/composants-ads-card"
+      }
+    },
+    "composants-ads-checkbox-group": {
+      "id": "composants-ads-checkbox-group",
+      "name": "ads-checkbox-group",
+      "description": "Question à plusieurs réponses : des `ads-checkbox` sous un même libellé. Le groupe s'envoie, se vérifie et se remet à\nzéro avec son formulaire ; il porte l'erreur, une seule fois : voir `ads-input`.\n\nChaque case donne sa valeur avec `value`, sans `name` : les valeurs cochées partent sous le nom du groupe. `disabled` et\n`size` s'appliquent à toutes les cases. Placer les cases directement dans le groupe, sans élément autour.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-checkbox-group.json#/components/composants-ads-checkbox-group"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-checkbox-group.json#/components/composants-ads-checkbox-group"
+      }
+    },
+    "composants-ads-checkbox": {
+      "id": "composants-ads-checkbox",
+      "name": "ads-checkbox",
+      "description": "Case à cocher avec son libellé : accepter une condition, retenir une option. Elle s'envoie, se vérifie et se remet à\nzéro avec son formulaire, comme un `<input type=\"checkbox\">` : voir `ads-input` pour les erreurs.\n\nUn réglage qui prend effet aussitôt se présente avec `ads-switch` ; plusieurs cases liées, avec `ads-checkbox-group`.\nÉcrire le libellé à l'affirmative : « Recevoir la lettre », pas « Ne pas recevoir ».",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-checkbox.json#/components/composants-ads-checkbox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-checkbox.json#/components/composants-ads-checkbox"
       }
     },
     "composants-ads-copy-button": {
@@ -45,6 +89,17 @@
         "$ref": "../services/core/story-docs/composants-ads-copy-button.json#/components/composants-ads-copy-button"
       }
     },
+    "composants-ads-dialog": {
+      "id": "composants-ads-dialog",
+      "name": "ads-dialog",
+      "description": "Fenêtre qui demande une réponse, par-dessus la page : le focus y reste, la page derrière ne défile plus, Échap la\nferme et le focus revient où il était. Un contenu avec `autofocus` reçoit le focus à l'ouverture.\n\nLe titre nomme la fenêtre : sans lui, un avertissement s'affiche dans la console. Si l'action échoue, l'application\nl'affiche dans la fenêtre avec un `ads-callout`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-dialog.json#/components/composants-ads-dialog"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-dialog.json#/components/composants-ads-dialog"
+      }
+    },
     "composants-ads-divider": {
       "id": "composants-ads-divider",
       "name": "ads-divider",
@@ -54,6 +109,28 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/composants-ads-divider.json#/components/composants-ads-divider"
+      }
+    },
+    "composants-ads-drawer": {
+      "id": "composants-ads-drawer",
+      "name": "ads-drawer",
+      "description": "Panneau qui glisse depuis un côté de l'écran, pour un détail ou des réglages, en gardant la page en vue. Le focus y\nreste, la page derrière ne défile plus, Échap le ferme et le focus revient où il était. Un contenu avec `autofocus`\nreçoit le focus à l'ouverture. Une réponse à obtenir avant de continuer se demande plutôt avec `ads-dialog`.\n\nLe titre nomme le panneau : sans lui, un avertissement s'affiche dans la console. Si une action échoue, l'application\nl'affiche dans le panneau avec un `ads-callout`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-drawer.json#/components/composants-ads-drawer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-drawer.json#/components/composants-ads-drawer"
+      }
+    },
+    "composants-ads-field-error": {
+      "id": "composants-ads-field-error",
+      "name": "ads-field-error",
+      "description": "Message d'erreur d'un formulaire : une règle qui lie plusieurs champs, une liste incomplète. Un lecteur d'écran le lit\nquand il apparaît ; vide, il ne s'affiche pas.\n\nLe laisser dans la page et changer son texte, plutôt que l'ajouter avec l'erreur : l'annonce est alors sûre. L'erreur\nd'un seul champ se donne à ce champ, avec son attribut `error`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-field-error.json#/components/composants-ads-field-error"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-field-error.json#/components/composants-ads-field-error"
       }
     },
     "composants-ads-format-bytes": {
@@ -100,6 +177,127 @@
         "$ref": "../services/core/story-docs/composants-ads-icon.json#/components/composants-ads-icon"
       }
     },
+    "composants-ads-input": {
+      "id": "composants-ads-input",
+      "name": "ads-input",
+      "description": "Champ pour une valeur courte, avec son libellé, son aide et son erreur. Il s'envoie, se vérifie et se remet à zéro avec\nson formulaire, comme un `<input>`.\n\nUne valeur invalide s'explique sous le champ une fois qu'il a été modifié puis quitté, ou quand le formulaire est\nenvoyé. `error` affiche l'erreur de l'application, refus du serveur par exemple : elle passe avant, n'empêche pas\nl'envoi, et reste jusqu'à ce que l'application la retire.\n\nEntrée envoie le formulaire par son bouton d'envoi : il en faut un.\n\nUn format demandé, par `mask` ou `pattern`, se décrit dans `hint` : l'utilisateur le lit avant de se tromper. Expliquer\nl'astérisque des champs obligatoires une fois par formulaire.\n\n`checkValidity()`, `reportValidity()` et `setCustomValidity()` s'utilisent comme sur un `<input>`. Seul le petit champ\nfait zoomer la page sur iPhone à la prise de focus : son texte est sous 16 pixels.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-input.json#/components/composants-ads-input"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-input.json#/components/composants-ads-input"
+      }
+    },
+    "composants-ads-menu-item": {
+      "id": "composants-ads-menu-item",
+      "name": "ads-menu-item",
+      "description": "Une action d'un `ads-menu`, un choix à cocher ou un lien. Choisie, elle fait émettre `ads-select` à son menu.\n\nSon texte dit ce qu'elle fait : « Supprimer le devis » se comprend sans la couleur de `variant=\"danger\"`. Une action\navec un sous-menu l'ouvre, et ne se choisit pas.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-menu-item.json#/components/composants-ads-menu-item"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-menu-item.json#/components/composants-ads-menu-item"
+      }
+    },
+    "composants-ads-menu": {
+      "id": "composants-ads-menu",
+      "name": "ads-menu",
+      "description": "Actions secondaires, derrière un bouton. Les flèches, Début, Fin et la première lettre d'une action la trouvent ;\nEntrée la choisit ; Échap ferme le menu. Sans action, il ne s'ouvre pas.\n\nLe bouton du slot `trigger` nomme aussi le menu : un bouton avec une icône seule a donc besoin d'un nom. Pour une aide\nou un formulaire, utiliser `ads-popover`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-menu.json#/components/composants-ads-menu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-menu.json#/components/composants-ads-menu"
+      }
+    },
+    "composants-ads-number-input": {
+      "id": "composants-ads-number-input",
+      "name": "ads-number-input",
+      "description": "Champ pour une quantité, avec son libellé, son aide et son erreur : il se tape, ou s'ajuste avec les boutons et les\nflèches haut et bas. Il s'envoie, se vérifie et se remet à zéro avec son formulaire, comme un\n`<input type=\"number\">` : voir `ads-input` pour les erreurs.\n\nUn nombre hors bornes est gardé et expliqué, jamais corrigé à la place de l'utilisateur. Un code postal, un numéro de\ntéléphone ou de carte n'est pas une quantité : préférer `ads-input` avec `inputmode=\"numeric\"`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-number-input.json#/components/composants-ads-number-input"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-number-input.json#/components/composants-ads-number-input"
+      }
+    },
+    "composants-ads-option": {
+      "id": "composants-ads-option",
+      "name": "ads-option",
+      "description": "Option d'un `ads-select`. Elle ne s'utilise pas hors d'une liste.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-option.json#/components/composants-ads-option"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-option.json#/components/composants-ads-option"
+      }
+    },
+    "composants-ads-popover": {
+      "id": "composants-ads-popover",
+      "name": "ads-popover",
+      "description": "Contenu qui s'ouvre à côté d'un bouton, interactif ou non : une aide longue, un petit formulaire, des liens. Un\nsecond appui sur le bouton, Échap ou un clic ailleurs le ferme. Un seul est ouvert à la fois.\n\nLe placer juste après son bouton : la touche Tab passe alors du bouton au contenu, puis à la suite de la page. Un texte\ncourt qui précise un élément au survol est un `ads-tooltip` ; une liste d'actions, un `ads-menu`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-popover.json#/components/composants-ads-popover"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-popover.json#/components/composants-ads-popover"
+      }
+    },
+    "composants-ads-progress-bar": {
+      "id": "composants-ads-progress-bar",
+      "name": "ads-progress-bar",
+      "description": "Avancement d'une tâche, en pourcentage, ou attente sans durée connue avec `indeterminate`. Une fois la tâche finie,\nl'application la remplace par le résultat ; en cas d'échec, par un `ads-callout` qui propose de réessayer.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-progress-bar.json#/components/composants-ads-progress-bar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-progress-bar.json#/components/composants-ads-progress-bar"
+      }
+    },
+    "composants-ads-radio-group": {
+      "id": "composants-ads-radio-group",
+      "name": "ads-radio-group",
+      "description": "Question à une seule réponse, dont toutes les options restent visibles : des `ads-radio` sous un même libellé. Le groupe\ns'envoie, se vérifie et se remet à zéro avec son formulaire : voir `ads-input` pour les erreurs.\n\nAu clavier, Tab arrive sur l'option choisie et les flèches choisissent une autre option. Au-delà de six options,\npréférer `ads-select`. Une option choisie ne se retire pas : ajouter « Aucune » quand c'est une réponse possible.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-radio-group.json#/components/composants-ads-radio-group"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-radio-group.json#/components/composants-ads-radio-group"
+      }
+    },
+    "composants-ads-radio": {
+      "id": "composants-ads-radio",
+      "name": "ads-radio",
+      "description": "Option d'un `ads-radio-group`, qui en retient une seule. Elle ne s'utilise pas hors d'un groupe.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-radio.json#/components/composants-ads-radio"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-radio.json#/components/composants-ads-radio"
+      }
+    },
+    "composants-ads-select": {
+      "id": "composants-ads-select",
+      "name": "ads-select",
+      "description": "Liste déroulante à un ou plusieurs choix, dont les options sont des `ads-option`. Elle s'envoie, se vérifie et se remet à\nzéro avec son formulaire : voir `ads-input` pour les erreurs.\n\nAu clavier, la flèche bas ou Entrée ouvre la liste, les flèches et la première lettre avancent, Entrée choisit, Échap\nferme sans rien changer. Jusqu'à six options à choix unique, préférer `ads-radio-group`, qui les montre toutes.\n\nLes options peuvent arriver après la valeur : elle s'affiche dès que la sienne est là.\n\n`with-search` ajoute un champ qui filtre les options, sans tenir compte des accents ni des majuscules. Pour une liste\ntrop longue à charger, `without-filter` laisse l'application chercher : elle écoute `ads-search`, attend une pause dans\nla frappe, met `loading` pendant la requête, puis remplace les options. Elle garde parmi elles celles déjà choisies,\nsinon leur choix n'est plus envoyé.\n\n```js\nlet pause;\nselect.addEventListener(\"ads-search\", ({ detail }) => {\n\tclearTimeout(pause);\n\tpause = setTimeout(() => loadOptions(detail.query), 300);\n});\n```",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-select.json#/components/composants-ads-select"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-select.json#/components/composants-ads-select"
+      }
+    },
+    "composants-ads-skeleton": {
+      "id": "composants-ads-skeleton",
+      "name": "ads-skeleton",
+      "description": "Place tenue par un contenu qui arrive, à sa forme et à sa taille : celle du CSS de l'application. Un lecteur d'écran\nl'ignore ; la zone en chargement porte `aria-busy=\"true\"` et dit elle-même qu'elle charge.\n\nL'application le remplace par le contenu, ou par un `ads-callout` si le chargement échoue.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-skeleton.json#/components/composants-ads-skeleton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-skeleton.json#/components/composants-ads-skeleton"
+      }
+    },
     "composants-ads-spinner": {
       "id": "composants-ads-spinner",
       "name": "ads-spinner",
@@ -120,6 +318,61 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/composants-ads-stat.json#/components/composants-ads-stat"
+      }
+    },
+    "composants-ads-switch": {
+      "id": "composants-ads-switch",
+      "name": "ads-switch",
+      "description": "Interrupteur avec son libellé : un réglage qui prend effet aussitôt. Il s'envoie, se vérifie et se remet à zéro avec son\nformulaire, comme un `<input type=\"checkbox\">` : voir `ads-input` pour les erreurs.\n\nUn choix validé avec le formulaire se présente avec `ads-checkbox`. Le libellé nomme le réglage, sans changer avec son\nétat. Si l'enregistrement échoue, remettre `checked` à son ancienne valeur et l'expliquer avec `error`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-switch.json#/components/composants-ads-switch"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-switch.json#/components/composants-ads-switch"
+      }
+    },
+    "composants-ads-tag": {
+      "id": "composants-ads-tag",
+      "name": "ads-tag",
+      "description": "Étiquette qui range un élément dans une catégorie ou rappelle un choix. Avec `removable`, sa croix demande à\nl'application de la retirer : l'étiquette ne disparaît jamais seule, et l'application choisit où va alors le focus. Pour un état ou un nombre, prenez `ads-badge`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-tag.json#/components/composants-ads-tag"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-tag.json#/components/composants-ads-tag"
+      }
+    },
+    "composants-ads-textarea": {
+      "id": "composants-ads-textarea",
+      "name": "ads-textarea",
+      "description": "Champ pour un texte de plusieurs lignes, avec son libellé, son aide et son erreur. Il s'envoie, se vérifie et se remet à\nzéro avec son formulaire, comme un `<textarea>` : voir `ads-input` pour les erreurs.\n\nIl grandit avec le texte, pour se relire sans défiler. Avec `maxlength`, ajouter `with-count` : la saisie s'arrête à la\nlimite, l'utilisateur doit la voir venir.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-textarea.json#/components/composants-ads-textarea"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-textarea.json#/components/composants-ads-textarea"
+      }
+    },
+    "composants-ads-toast-item": {
+      "id": "composants-ads-toast-item",
+      "name": "ads-toast-item",
+      "description": "Une notification : le résultat d'une action, sans interrompre l'utilisateur. Elle s'affiche quand l'application\nl'ajoute dans un `ads-toast`, puis disparaît et quitte la page. Une notification fermée ne se réaffiche pas : en\najouter une autre.\n\nLe titre ou le texte dit son sens ; la couleur et l'icône l'appuient. Elle est courte, et jamais indispensable : une erreur à corriger s'affiche dans la page avec `ads-callout`, une\ndécision à prendre avec `ads-dialog`. Avec un lien ou un bouton, mettre `duration=\"0\"` pour laisser le temps d'agir.\n\nLe délai s'arrête pendant le survol et le focus, puis repart du début. Échap ferme la plus récente.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-toast-item.json#/components/composants-ads-toast-item"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-toast-item.json#/components/composants-ads-toast-item"
+      }
+    },
+    "composants-ads-toast": {
+      "id": "composants-ads-toast",
+      "name": "ads-toast",
+      "description": "Pile de notifications, par-dessus la page et sans la bloquer. La placer une fois dans la page, vide ; y ajouter un\n`ads-toast-item` affiche la notification et la fait lire par un lecteur d'écran, sans déplacer le focus.\n\nUne fenêtre ouverte passe devant la pile et la rend muette : notifier après l'avoir fermée.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-toast.json#/components/composants-ads-toast"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-toast.json#/components/composants-ads-toast"
       }
     },
     "composants-ads-tooltip": {
