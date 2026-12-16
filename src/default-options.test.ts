@@ -13,17 +13,17 @@ interface OptionElement extends HTMLElement {
 interface Option {
 	tag: string;
 	property: string;
+	isFlag: boolean;
 }
 
-function textOptionsOf(tag: string): Option[] {
+function optionsOf(tag: string): Option[] {
 	const element = customElements.get(tag) as { elementProperties?: Map<string, PropertyDeclaration> } | undefined;
 	return [...(element?.elementProperties ?? [])]
-		.filter(([, { reflect, type }]) => reflect && type !== Boolean)
-		.map(([property]) => ({ tag, property }));
+		.filter(([, { reflect }]) => reflect)
+		.map(([property, { type }]) => ({ tag, property, isFlag: type === Boolean }));
 }
 
 const tags = Object.keys(modules).map((path) => `ads-${path.split("/").at(-1)?.replace(".ts", "") ?? ""}`);
-const givenValue = "7";
 
 describe("option retirée", () => {
 	afterEach(() => {
@@ -31,10 +31,11 @@ describe("option retirée", () => {
 		vi.restoreAllMocks();
 	});
 
-	it.each(tags.flatMap(textOptionsOf))("$tag oublie $property", async ({ tag, property }) => {
+	it.each(tags.flatMap(optionsOf))("$tag oublie $property", async ({ tag, property, isFlag }) => {
 		// given
 		vi.spyOn(console, "warn").mockImplementation(() => undefined);
 		const element = document.createElement(tag) as OptionElement;
+		const givenValue = isFlag ? !Reflect.get(element, property) : "7";
 		Object.assign(element, { [property]: givenValue });
 		document.body.append(element);
 		await element.updateComplete;
@@ -42,6 +43,6 @@ describe("option retirée", () => {
 		Object.assign(element, { [property]: undefined });
 		await element.updateComplete;
 		// then
-		expect(String(Reflect.get(element, property))).not.toBe(givenValue);
+		expect(String(Reflect.get(element, property))).not.toBe(String(givenValue));
 	});
 });

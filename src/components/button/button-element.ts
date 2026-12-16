@@ -33,6 +33,10 @@ function protectedRel(rel: string | undefined, target: string | undefined): stri
 	return [...new Set([...(rel ?? "").split(/\s+/).filter(Boolean), ...newTabProtection])].join(" ");
 }
 
+function presentText(option: string | null | undefined): string {
+	return option ?? "";
+}
+
 /** Comme pour un bouton natif : un `fieldset` désactivé désactive son contenu, sauf sa légende. */
 function isInDisabledFieldset(element: Element): boolean {
 	const fieldset = element.closest("fieldset:disabled");
@@ -197,8 +201,9 @@ export abstract class AdsButtonElement extends LitElement {
 	private submit(form: HTMLFormElement): void {
 		const submitter = document.createElement("button");
 		submitter.hidden = true;
-		submitter.name = this.name;
-		submitter.value = this.value;
+		// Une option retirée vaut undefined ou null, que le formulaire enverrait en toutes lettres
+		submitter.name = presentText(this.name);
+		submitter.value = presentText(this.value);
 		form.append(submitter);
 		form.requestSubmit(submitter);
 		submitter.remove();

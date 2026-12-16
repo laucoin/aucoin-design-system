@@ -169,6 +169,41 @@ describe("ads-button", () => {
 		expect(document.querySelector("form > button")).toBeNull();
 	});
 
+	it.each([undefined, null])("n'envoie rien de lui-même quand name et value valent %s", async (absent) => {
+		// given
+		const button = await renderPage(
+			html`<form>
+				<input name="nom" value="Athéna" />
+				<ads-button type="submit" name="action" value="publier">Publier</ads-button>
+			</form>`,
+		);
+		Object.assign(button, { name: absent, value: absent });
+		const { submits } = listenSubmit();
+		// when
+		await userEvent.click(button);
+		await nextTask();
+		// then
+		expect(submits).toEqual([["nom=Athéna"]]);
+	});
+
+	it.each([
+		{ value: undefined, expected: "action=" },
+		{ value: null, expected: "action=" },
+		{ value: 0, expected: "action=0" },
+	])("envoie « $expected » quand value vaut $value", async ({ value, expected }) => {
+		// given
+		const button = await renderPage(
+			html`<form><ads-button type="submit" name="action" value="publier">Publier</ads-button></form>`,
+		);
+		Object.assign(button, { value });
+		const { submits } = listenSubmit();
+		// when
+		await userEvent.click(button);
+		await nextTask();
+		// then
+		expect(submits).toEqual([[expected]]);
+	});
+
 	it("n'envoie pas le formulaire quand l'application annule le click", async () => {
 		// given
 		const cancel = (event: Event) => {
