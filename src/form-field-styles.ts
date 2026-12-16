@@ -40,27 +40,28 @@ export const formFieldStyles = css`
 
 /** Styles du cadre d'un champ de saisie : survol, lecture seule, désactivé et erreur. */
 export const fieldBoxStyles = css`
-	:is([part~="base"], [part~="combobox"]) {
+	:is([part~="base"], [part~="combobox"], [part~="segments"]) {
 		--wa-form-control-border-radius: var(--wa-border-radius-s);
 	}
 
 	@media (hover: hover) {
-		:is([part~="base"], [part~="combobox"]):hover {
+		:is([part~="base"], [part~="combobox"], [part~="segments"]):hover {
 			--wa-form-control-border-color: var(--wa-color-text-normal);
 		}
 	}
 
-	:host([readonly]) :is([part~="base"], [part~="combobox"]) {
+	:host([readonly]) :is([part~="base"], [part~="combobox"], [part~="segments"]) {
 		--wa-form-control-background-color: var(--wa-color-surface-lowered);
 		--wa-form-control-border-style: dashed;
 	}
 
-	:host(:is(:state(user-invalid), [error]:not([error=""]))) :is([part~="base"], [part~="combobox"]) {
+	:host(:is(:state(user-invalid), [error]:not([error=""])))
+		:is([part~="base"], [part~="combobox"], [part~="segments"]) {
 		--wa-form-control-border-color: var(--wa-color-danger-fill-loud);
 		--wa-form-control-border-width: var(--wa-border-width-m);
 	}
 
-	:host(:disabled) :is([part~="base"], [part~="combobox"]):has(:disabled) {
+	:host(:disabled) :is([part~="base"], [part~="combobox"], [part~="segments"]):has(:disabled) {
 		--wa-form-control-background-color: var(--ads-disabled-fill);
 		--wa-form-control-border-color: var(--ads-disabled-border);
 		--wa-form-control-value-color: var(--ads-disabled-content);
@@ -70,18 +71,18 @@ export const fieldBoxStyles = css`
 	}
 
 	/* Cible d'au moins 24 pixels, même dans un petit champ (WCAG 2.5.8) */
-	:is([part~="base"], [part~="combobox"]) button {
+	:is([part~="base"], [part~="combobox"], [part~="segments"]) button {
 		min-inline-size: var(--wa-space-l);
 		min-block-size: var(--wa-space-l);
 	}
 
 	/* Couleurs forcées : un contour transparent y devient visible, chaque champ semblerait avoir le focus */
 	@media (forced-colors: active) {
-		:is([part~="base"], [part~="combobox"]):not(:focus-within) {
+		:is([part~="base"], [part~="combobox"], [part~="segments"]):not(:focus-within) {
 			outline: none;
 		}
 
-		:host(:disabled) :is([part~="base"], [part~="combobox"]):has(:disabled) {
+		:host(:disabled) :is([part~="base"], [part~="combobox"], [part~="segments"]):has(:disabled) {
 			--wa-form-control-border-color: GrayText;
 			--wa-form-control-value-color: GrayText;
 		}
