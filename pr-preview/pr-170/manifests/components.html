@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">60 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">60/60 infos</a><span class="filter-pill ok" aria-disabled="true">60 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">7 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">75 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">75/75 infos</a><span class="filter-pill ok" aria-disabled="true">75 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">7 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -1585,6 +1585,158 @@ export type AdsButtonGroupAttributes = {
   </div>
 </article>
 <article
+  id="composants-ads-calendar"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-calendar">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-calendar</h2>
+      <div class="badges">
+        <label for="c-8-composants-ads-calendar-props" class="badge ok as-toggle">API description</label>
+        <label for="c-8-composants-ads-calendar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-8-composants-ads-calendar-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/calendar/calendar.stories.ts">composants-ads-calendar · ./src/components/calendar/calendar.stories.ts</div>
+    
+    <div class="hint">Mois où choisir un jour, à la souris, au doigt ou au clavier. Seul, ou dans un champ : pour saisir une date dans un
+formulaire, prendre `ads-date-time-picker`.
+
+Au clavier, Tab entre dans le mois par un seul jour. Les flèches changent de jour et de semaine, Début et Fin vont
+aux bornes de la semaine, Page précédente et Page suivante changent de mois, ou d&#39;année avec Maj. Entrée ou Espace
+choisit.
+
+Un jour interdit reste atteint au clavier et se dit indisponible : l&#39;application explique pourquoi à côté.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-8-composants-ads-calendar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-8-composants-ads-calendar-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-8-composants-ads-calendar-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-calendar } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsCalendarAttributes = {
+  /** Jour choisi, `AAAA-MM-JJ`. Vide, aucun. */
+  value?: string = &quot;&quot;;
+  /** Premier jour permis, `AAAA-MM-JJ`. */
+  min?: string = &quot;&quot;;
+  /** Dernier jour permis, `AAAA-MM-JJ`. */
+  max?: string = &quot;&quot;;
+  /**
+   * Mois affiché, `AAAA-MM`. Par défaut, celui du jour choisi, sinon du début de la période, sinon le mois courant.
+   * Il suit ensuite l&#39;utilisateur.
+   */
+  month?: string = &quot;&quot;;
+  /** Premier jour d&#39;une période mise en valeur, `AAAA-MM-JJ`. */
+  &#39;range-start&#39;?: string = &quot;&quot;; // property: rangeStart
+  /** Dernier jour de cette période, `AAAA-MM-JJ`. */
+  &#39;range-end&#39;?: string = &quot;&quot;; // property: rangeEnd
+  /** Premier jour de la semaine, de 0 pour dimanche à 6 pour samedi. Par défaut, celui de la langue. */
+  firstDayOfWeek?: number | undefined;
+  /** Désactive tout le calendrier : il se lit, mais rien ne se choisit. */
+  disabled?: boolean = false;
+  /** Langue des mois, des jours et des libellés. Par défaut, celle de la page. */
+  lang?: string;
+}
+```
+
+## Properties
+
+```
+export type AdsCalendarProperties = {
+  /** Interdit un jour, en plus de `min` et `max` : reçoit `AAAA-MM-JJ`, répond `true` pour un jour interdit. */
+  isDateDisabled?: ((day: string) =&gt; boolean) | undefined;
+}
+```
+
+## Events
+
+```
+export type AdsCalendarEvents = {
+  /** L&#39;utilisateur a changé de mois. */
+  &#39;ads-month-change&#39;: { month: string };
+  /** Un jour est choisi. `value` le donne. */
+  change: Event;
+}
+```
+
+## Methods
+
+```
+export type AdsCalendarMethods = {
+  /** Place le focus sur le dernier jour atteint ; au départ, le jour choisi, le jour courant ou le premier du mois. */
+  focus(options?: FocusOptions): void;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-calendar
+	value=${&#39;&#39;}
+	month=${&#39;2026-10&#39;}
+	min=${&#39;2026-10-05&#39;}
+	max=${&#39;&#39;}
+	range-start=${&#39;2026-10-13&#39;}
+	range-end=${&#39;2026-10-16&#39;}
+	first-day-of-week=${undefined ?? nothing}
+	?disabled=${false}
+	.isDateDisabled=${&#39;Week-ends&#39;}
+	lang=${&#39;&#39;}
+&gt;&lt;/ads-calendar&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="composants-ads-callout"
   class="card 
   no-error
@@ -1599,9 +1751,9 @@ export type AdsButtonGroupAttributes = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-callout</h2>
       <div class="badges">
-        <label for="c-8-composants-ads-callout-props" class="badge ok as-toggle">API description</label>
-        <label for="c-8-composants-ads-callout-info" class="badge info as-toggle">1 info</label>
-        <label for="c-8-composants-ads-callout-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-9-composants-ads-callout-props" class="badge ok as-toggle">API description</label>
+        <label for="c-9-composants-ads-callout-info" class="badge info as-toggle">1 info</label>
+        <label for="c-9-composants-ads-callout-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -1619,11 +1771,11 @@ lecture pour les autres. Présent dès le chargement, il est lu à sa place. Une
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-8-composants-ads-callout-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-8-composants-ads-callout-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-9-composants-ads-callout-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-9-composants-ads-callout-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-8-composants-ads-callout-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-9-composants-ads-callout-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1706,9 +1858,9 @@ export type AdsCalloutAttributes = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-card</h2>
       <div class="badges">
-        <label for="c-9-composants-ads-card-props" class="badge ok as-toggle">API description</label>
-        <label for="c-9-composants-ads-card-info" class="badge info as-toggle">1 info</label>
-        <label for="c-9-composants-ads-card-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-10-composants-ads-card-props" class="badge ok as-toggle">API description</label>
+        <label for="c-10-composants-ads-card-info" class="badge info as-toggle">1 info</label>
+        <label for="c-10-composants-ads-card-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -1724,11 +1876,11 @@ des boutons ou des liens.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-9-composants-ads-card-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-9-composants-ads-card-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-10-composants-ads-card-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-10-composants-ads-card-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-9-composants-ads-card-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-10-composants-ads-card-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1820,9 +1972,9 @@ export type AdsCardAttributes = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-checkbox</h2>
       <div class="badges">
-        <label for="c-10-composants-ads-checkbox-props" class="badge ok as-toggle">API description</label>
-        <label for="c-10-composants-ads-checkbox-info" class="badge info as-toggle">1 info</label>
-        <label for="c-10-composants-ads-checkbox-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-11-composants-ads-checkbox-props" class="badge ok as-toggle">API description</label>
+        <label for="c-11-composants-ads-checkbox-info" class="badge info as-toggle">1 info</label>
+        <label for="c-11-composants-ads-checkbox-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -1839,11 +1991,11 @@ Un réglage qui prend effet aussitôt se présente avec `ads-switch` ; plusieurs
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-10-composants-ads-checkbox-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-10-composants-ads-checkbox-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-11-composants-ads-checkbox-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-11-composants-ads-checkbox-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-10-composants-ads-checkbox-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-11-composants-ads-checkbox-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1962,9 +2114,9 @@ export type AdsCheckboxEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-checkbox-group</h2>
       <div class="badges">
-        <label for="c-11-composants-ads-checkbox-group-props" class="badge ok as-toggle">API description</label>
-        <label for="c-11-composants-ads-checkbox-group-info" class="badge info as-toggle">1 info</label>
-        <label for="c-11-composants-ads-checkbox-group-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-12-composants-ads-checkbox-group-props" class="badge ok as-toggle">API description</label>
+        <label for="c-12-composants-ads-checkbox-group-info" class="badge info as-toggle">1 info</label>
+        <label for="c-12-composants-ads-checkbox-group-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -1981,11 +2133,11 @@ Chaque case donne sa valeur avec `value`, sans `name` : les valeurs cochées par
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-11-composants-ads-checkbox-group-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-11-composants-ads-checkbox-group-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-12-composants-ads-checkbox-group-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-12-composants-ads-checkbox-group-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-11-composants-ads-checkbox-group-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-12-composants-ads-checkbox-group-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2112,6 +2264,189 @@ export type AdsCheckboxGroupMethods = {
   </div>
 </article>
 <article
+  id="composants-ads-color-picker"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-color-picker">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-color-picker</h2>
+      <div class="badges">
+        <label for="c-13-composants-ads-color-picker-props" class="badge ok as-toggle">API description</label>
+        <label for="c-13-composants-ads-color-picker-info" class="badge info as-toggle">1 info</label>
+        <label for="c-13-composants-ads-color-picker-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/color-picker/color-picker.stories.ts">composants-ads-color-picker · ./src/components/color-picker/color-picker.stories.ts</div>
+    
+    <div class="hint">Champ pour choisir une couleur : à vue dans son panneau, par son code, ou parmi celles de `swatches`. Tout se règle aussi
+au clavier ; Échap ferme le panneau. La couleur choisie se lit à côté du bouton.
+
+Il s&#39;envoie, se vérifie et se remet à zéro avec son formulaire : voir `ads-input`. La valeur suit `format` : changer de
+format dans le panneau change aussi le texte envoyé. Avec `without-format-toggle`, l&#39;application reçoit toujours le même.
+
+Un code refusé ne remplace pas la couleur en cours. La couleur est une donnée de l&#39;utilisateur : elle ne change pas celles du
+design system.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-13-composants-ads-color-picker-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-13-composants-ads-color-picker-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-13-composants-ads-color-picker-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-color-picker } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsColorPickerAttributes = {
+  /** Couleur en cours, écrite dans `format`. L&#39;attribut donne la couleur de départ, reprise à la remise à zéro. */
+  value?: string | null;
+  /** Libellé du champ. */
+  label?: string;
+  /** Aide sous le champ. */
+  hint?: string;
+  /** Erreur de l&#39;application, affichée à la place de celle de la validation. */
+  error?: string;
+  /** Nom de la valeur dans le formulaire envoyé. */
+  name?: string | null;
+  /** Couleur obligatoire. */
+  required?: boolean;
+  /** Champ désactivé : ni modifiable, ni envoyé. */
+  disabled?: boolean;
+  /** Couleur non modifiable, mais envoyée : le panneau ne s&#39;ouvre pas. */
+  readonly?: boolean = false;
+  /** Taille du champ. */
+  size?: AdsFieldSize;
+  /** Langue des libellés internes et des erreurs. Par défaut, celle de la page. */
+  lang?: string;
+  /** Écriture de la couleur, affichée et envoyée. */
+  format?: AdsColorFormat;
+  /** Permet une couleur en partie transparente. */
+  opacity?: boolean;
+  /** Panneau ouvert. */
+  open?: boolean;
+  /** Retire le bouton qui change le format. */
+  &#39;without-format-toggle&#39;?: boolean; // property: withoutFormatToggle
+}
+```
+
+## Properties
+
+```
+export type AdsColorPickerProperties = {
+  /** Couleurs proposées sous le panneau. Donner un nom à chacune : sans lui, un lecteur d&#39;écran lit son code. */
+  swatches?: AdsColorSwatch[] = [];
+}
+```
+
+## Events
+
+```
+export type AdsColorPickerEvents = {
+  name: Event;
+  /** La couleur change, pendant le geste. */
+  input: Event;
+  /** La couleur a changé, à la fin du geste. */
+  change: Event;
+  /** Le champ prend le focus. */
+  focus: Event;
+  /** Le champ perd le focus. */
+  blur: Event;
+  /** La vérification du champ a échoué. */
+  invalid: Event;
+  /** Le panneau s&#39;ouvre. */
+  &#39;ads-show&#39;: undefined;
+  /** Le panneau se ferme. */
+  &#39;ads-hide&#39;: undefined;
+}
+```
+
+## Methods
+
+```
+export type AdsColorPickerMethods = {
+  /** Ouvre le panneau. */
+  show(): Promise&lt;void&gt;;
+}
+```
+
+## Slots
+
+- label: Libellé, à la place de l&#39;attribut `label`.
+- hint: Aide, à la place de l&#39;attribut `hint`.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-color-picker
+	label=${&#39;Couleur de l\&#39;étiquette&#39;}
+	hint=${&#39;Visible dans la liste des chantiers&#39;}
+	error=${&#39;&#39;}
+	name=${&#39;couleur&#39; ?? nothing}
+	value=${&#39;#0f6466&#39; ?? &quot;&quot;}
+	?required=${false}
+	?disabled=${false}
+	?readonly=${false}
+	size=${&#39;medium&#39;}
+	lang=${&#39;&#39;}
+	format=${&#39;hex&#39;}
+	?opacity=${false}
+	?open=${false}
+	?without-format-toggle=${false}
+	.swatches=${[{ color: &#39;#0f6466&#39;, label: &#39;Pétrole&#39; }, { color: &#39;#b4532a&#39;, label: &#39;Terre cuite&#39; }, { color: &#39;#3d4a9e&#39;, label: &#39;Indigo&#39; }]}
+	&gt;${&#39;&#39; ? html`&lt;span slot=&quot;label&quot;&gt;${&#39;&#39;}&lt;/span&gt;` : nothing}${
+		&#39;&#39; ? html`&lt;span slot=&quot;hint&quot;&gt;${&#39;&#39;}&lt;/span&gt;` : nothing
+	}&lt;/ads-color-picker
+&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="composants-ads-copy-button"
   class="card 
   no-error
@@ -2126,9 +2461,9 @@ export type AdsCheckboxGroupMethods = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-copy-button</h2>
       <div class="badges">
-        <label for="c-12-composants-ads-copy-button-props" class="badge ok as-toggle">API description</label>
-        <label for="c-12-composants-ads-copy-button-info" class="badge info as-toggle">1 info</label>
-        <label for="c-12-composants-ads-copy-button-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-14-composants-ads-copy-button-props" class="badge ok as-toggle">API description</label>
+        <label for="c-14-composants-ads-copy-button-info" class="badge info as-toggle">1 info</label>
+        <label for="c-14-composants-ads-copy-button-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -2146,11 +2481,11 @@ pour un secret (mot de passe, clé, jeton) : toute application peut lire le pres
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-12-composants-ads-copy-button-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-12-composants-ads-copy-button-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-14-composants-ads-copy-button-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-14-composants-ads-copy-button-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-12-composants-ads-copy-button-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-14-composants-ads-copy-button-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2246,6 +2581,418 @@ export type AdsCopyButtonMethods = {
   </div>
 </article>
 <article
+  id="composants-ads-date-time-picker"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-date-time-picker">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-date-time-picker</h2>
+      <div class="badges">
+        <label for="c-15-composants-ads-date-time-picker-props" class="badge ok as-toggle">API description</label>
+        <label for="c-15-composants-ads-date-time-picker-info" class="badge info as-toggle">1 info</label>
+        <label for="c-15-composants-ads-date-time-picker-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/date-time-picker/date-time-picker.stories.ts">composants-ads-date-time-picker · ./src/components/date-time-picker/date-time-picker.stories.ts</div>
+    
+    <div class="hint">Champ pour une date, avec une heure si besoin, sans fuseau horaire. La date se tape dans l&#39;ordre de la langue
+(`31/10/2026`, ou `31102026` d&#39;un trait) ou se choisit dans un calendrier.
+
+`value` vaut `AAAA-MM-JJ`, ou `AAAA-MM-JJTHH:mm` avec une heure. Une date sans heure reste une date : elle ne vaut
+jamais minuit. Elle est vide tant que la date manque.
+
+Au clavier, la flèche bas ouvre le calendrier, Échap le ferme. Il s&#39;envoie, se vérifie et se remet à zéro avec son
+formulaire : voir `ads-input` pour les erreurs. Pour une heure seule, prendre `ads-time-picker`.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-15-composants-ads-date-time-picker-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-15-composants-ads-date-time-picker-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-15-composants-ads-date-time-picker-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-date-time-picker } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsDateTimePickerAttributes = {
+  /** Ajoute la saisie d&#39;une heure. */
+  &#39;with-time&#39;?: boolean = false; // property: withTime
+  /** Avec `with-time`, une date donnée sans heure est refusée. */
+  &#39;time-required&#39;?: boolean = false; // property: timeRequired
+  /** Minutes entre deux heures de la liste, 5 au moins. */
+  &#39;time-step&#39;?: number = defaultTimeStep; // property: timeStep
+  /** Premier jour accepté, `AAAA-MM-JJ`. */
+  min?: string = &quot;&quot;;
+  /** Dernier jour accepté, `AAAA-MM-JJ`. */
+  max?: string = &quot;&quot;;
+  /** Premier jour de la semaine du calendrier : 0 pour dimanche, 1 pour lundi. Par défaut, celui de la langue. */
+  firstDayOfWeek?: number | undefined;
+  /**
+   * Valeur en cours, vide tant que la saisie est absente ou illisible. L&#39;attribut donne la valeur de départ, reprise
+   * à la remise à zéro.
+   */
+  value?: null = null; // property: defaultValue
+  /** Libellé du champ. */
+  label?: string = &quot;&quot;;
+  /** Aide sous le champ : ce qui est attendu. */
+  hint?: string = &quot;&quot;;
+  /** Erreur de l&#39;application, affichée à la place de celle de la validation. */
+  error?: string;
+  /** Nom de la valeur dans le formulaire envoyé. */
+  name?: string | null = null;
+  /** Valeur obligatoire. */
+  required?: boolean = false;
+  /** Champ désactivé : ni modifiable, ni envoyé. */
+  disabled?: boolean;
+  /** Valeur non modifiable, mais envoyée. */
+  readonly?: boolean = false;
+  /** Taille du champ. */
+  size?: AdsFieldSize;
+  /** Langue de la saisie, des libellés internes et des erreurs. Par défaut, celle de la page. */
+  lang?: string;
+  /** Affiche un bouton pour effacer la saisie. */
+  &#39;with-clear&#39;?: boolean = false; // property: withClear
+  /** Masque le libellé à l&#39;écran ; un lecteur d&#39;écran le lit toujours. */
+  &#39;without-label&#39;?: boolean = false; // property: withoutLabel
+}
+```
+
+## Properties
+
+```
+export type AdsDateTimePickerProperties = {
+  /** Refuse des jours entre les bornes : reçoit `AAAA-MM-JJ`, répond `true` pour un jour refusé. */
+  isDateDisabled?: ((day: string) =&gt; boolean) | undefined;
+  /**
+   * Valeur en cours, vide tant que la saisie est absente ou illisible. L&#39;attribut donne la valeur de départ, reprise
+   * à la remise à zéro.
+   */
+  value?: string;
+}
+```
+
+## Events
+
+```
+export type AdsDateTimePickerEvents = {
+  /** La saisie change, à chaque frappe ou au choix d&#39;un jour ou d&#39;une heure. */
+  input: InputEvent;
+  /** La valeur a changé : choisie, ou tapée une fois le champ quitté. */
+  change: Event;
+  /** Le champ prend le focus. */
+  focus: Event;
+  /** Le champ perd le focus. */
+  blur: Event;
+  /** La vérification du champ a échoué. */
+  invalid: Event;
+  /** Le calendrier s&#39;ouvre. */
+  &#39;ads-show&#39;: undefined;
+  /** Le calendrier va se fermer. Annulable : il reste alors ouvert. */
+  &#39;ads-hide&#39;: undefined;
+}
+```
+
+## Methods
+
+```
+export type AdsDateTimePickerMethods = {
+  focus(options?: FocusOptions): void;
+}
+```
+
+## Slots
+
+- label: Libellé, à la place de l&#39;attribut `label`.
+- hint: Aide, à la place de l&#39;attribut `hint`.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-date-time-picker
+	label=${&#39;Début de l\&#39;intervention&#39;}
+	hint=${&#39;Du lundi au vendredi, à partir du 1er octobre&#39;}
+	error=${&#39;&#39;}
+	name=${&#39;debut&#39; ?? &quot;&quot;}
+	value=${&#39;2026-10-14&#39;}
+	?with-time=${true}
+	?time-required=${false}
+	time-step=${30}
+	min=${&#39;2026-10-01&#39;}
+	max=${&#39;&#39;}
+	first-day-of-week=${undefined ?? nothing}
+	.isDateDisabled=${&#39;Week-ends&#39;}
+	?required=${true}
+	?disabled=${false}
+	?readonly=${false}
+	size=${&#39;medium&#39;}
+	?with-clear=${true}
+	?without-label=${false}
+	lang=${&#39;&#39;}
+&gt;&lt;/ads-date-time-picker&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="composants-ads-date-time-range-picker"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-date-time-range-picker">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-date-time-range-picker</h2>
+      <div class="badges">
+        <label for="c-16-composants-ads-date-time-range-picker-props" class="badge ok as-toggle">API description</label>
+        <label for="c-16-composants-ads-date-time-range-picker-info" class="badge info as-toggle">1 info</label>
+        <label for="c-16-composants-ads-date-time-range-picker-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/date-time-range-picker/date-time-range-picker.stories.ts">composants-ads-date-time-range-picker · ./src/components/date-time-range-picker/date-time-range-picker.stories.ts</div>
+    
+    <div class="hint">Champ pour une période, du premier au dernier jour inclus, avec des heures si besoin. Les deux dates se tapent dans
+l&#39;ordre de la langue, ou se choisissent en deux clics dans un calendrier : le début, puis la fin.
+
+`value` vaut `AAAA-MM-JJ/AAAA-MM-JJ`, fin incluse. Elle est vide tant que la période est incomplète, et une période
+commencée doit être finie pour s&#39;envoyer, même dans un champ facultatif. Un jour refusé au milieu de la période ne la
+bloque pas : seuls le début et la fin sont vérifiés.
+
+Avec `with-time`, chaque borne peut avoir une heure : `2026-10-12T09:00/2026-10-12T17:00`. Une heure absente n&#39;est
+jamais minuit : la borne reste un jour entier.
+
+Il s&#39;envoie, se vérifie et se remet à zéro avec son formulaire : voir `ads-input` pour les erreurs. Pour une seule
+date, prendre `ads-date-time-picker`.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-16-composants-ads-date-time-range-picker-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-16-composants-ads-date-time-range-picker-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-16-composants-ads-date-time-range-picker-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-date-time-range-picker } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsDateTimeRangePickerAttributes = {
+  /** Nom de la première date. Par défaut, « Début ». */
+  &#39;start-label&#39;?: string = &quot;&quot;; // property: startLabel
+  /** Nom de la seconde date. Par défaut, « Fin ». */
+  &#39;end-label&#39;?: string = &quot;&quot;; // property: endLabel
+  /** Ajoute la saisie d&#39;une heure à chaque date. */
+  &#39;with-time&#39;?: boolean = false; // property: withTime
+  /** Avec `with-time`, une date donnée sans heure est refusée. */
+  &#39;time-required&#39;?: boolean = false; // property: timeRequired
+  /** Minutes entre deux heures de la liste, 5 au moins. */
+  &#39;time-step&#39;?: number = defaultTimeStep; // property: timeStep
+  /** Nom de la première heure. Par défaut, « Heure de début ». */
+  &#39;start-time-label&#39;?: string = &quot;&quot;; // property: startTimeLabel
+  /** Nom de la seconde heure. Par défaut, « Heure de fin ». */
+  &#39;end-time-label&#39;?: string = &quot;&quot;; // property: endTimeLabel
+  /** Premier jour accepté, `AAAA-MM-JJ`. */
+  min?: string = &quot;&quot;;
+  /** Dernier jour accepté, `AAAA-MM-JJ`. */
+  max?: string = &quot;&quot;;
+  /** Premier jour de la semaine du calendrier : 0 pour dimanche, 1 pour lundi. Par défaut, celui de la langue. */
+  firstDayOfWeek?: number | undefined;
+  /**
+   * Valeur en cours, vide tant que la saisie est absente ou illisible. L&#39;attribut donne la valeur de départ, reprise
+   * à la remise à zéro.
+   */
+  value?: null = null; // property: defaultValue
+  /** Libellé du champ. */
+  label?: string = &quot;&quot;;
+  /** Aide sous le champ : ce qui est attendu. */
+  hint?: string = &quot;&quot;;
+  /** Erreur de l&#39;application, affichée à la place de celle de la validation. */
+  error?: string;
+  /** Nom de la valeur dans le formulaire envoyé. */
+  name?: string | null = null;
+  /** Valeur obligatoire. */
+  required?: boolean = false;
+  /** Champ désactivé : ni modifiable, ni envoyé. */
+  disabled?: boolean;
+  /** Valeur non modifiable, mais envoyée. */
+  readonly?: boolean = false;
+  /** Taille du champ. */
+  size?: AdsFieldSize;
+  /** Langue de la saisie, des libellés internes et des erreurs. Par défaut, celle de la page. */
+  lang?: string;
+  /** Affiche un bouton pour effacer la saisie. */
+  &#39;with-clear&#39;?: boolean = false; // property: withClear
+  /** Masque le libellé à l&#39;écran ; un lecteur d&#39;écran le lit toujours. */
+  &#39;without-label&#39;?: boolean = false; // property: withoutLabel
+}
+```
+
+## Properties
+
+```
+export type AdsDateTimeRangePickerProperties = {
+  /** Refuse des jours entre les bornes : reçoit `AAAA-MM-JJ`, répond `true` pour un jour refusé. */
+  isDateDisabled?: ((day: string) =&gt; boolean) | undefined;
+  /**
+   * Valeur en cours, vide tant que la saisie est absente ou illisible. L&#39;attribut donne la valeur de départ, reprise
+   * à la remise à zéro.
+   */
+  value?: string;
+}
+```
+
+## Events
+
+```
+export type AdsDateTimeRangePickerEvents = {
+  /** La saisie change, à chaque frappe ou au choix d&#39;un jour ou d&#39;une heure. */
+  input: InputEvent;
+  /** La valeur a changé : choisie, ou tapée une fois le champ quitté. */
+  change: Event;
+  /** Le champ prend le focus. */
+  focus: Event;
+  /** Le champ perd le focus. */
+  blur: Event;
+  /** La vérification du champ a échoué. */
+  invalid: Event;
+  /** Le calendrier s&#39;ouvre. */
+  &#39;ads-show&#39;: undefined;
+  /** Le calendrier va se fermer. Annulable : il reste alors ouvert. */
+  &#39;ads-hide&#39;: undefined;
+}
+```
+
+## Methods
+
+```
+export type AdsDateTimeRangePickerMethods = {
+  focus(options?: FocusOptions): void;
+}
+```
+
+## Slots
+
+- label: Libellé, à la place de l&#39;attribut `label`.
+- hint: Aide, à la place de l&#39;attribut `hint`.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-date-time-range-picker
+	label=${&#39;Période du chantier&#39;}
+	hint=${&#39;Début et fin un jour ouvré&#39;}
+	error=${&#39;&#39;}
+	name=${&#39;periode&#39; ?? &quot;&quot;}
+	value=${&#39;2026-10-12T09:00/2026-10-16T17:00&#39;}
+	start-label=${&#39;&#39;}
+	end-label=${&#39;&#39;}
+	?with-time=${true}
+	?time-required=${false}
+	time-step=${30}
+	start-time-label=${&#39;&#39;}
+	end-time-label=${&#39;&#39;}
+	min=${&#39;2026-10-01&#39;}
+	max=${&#39;&#39;}
+	first-day-of-week=${undefined ?? nothing}
+	.isDateDisabled=${&#39;Week-ends&#39;}
+	?required=${true}
+	?disabled=${false}
+	?readonly=${false}
+	size=${&#39;medium&#39;}
+	?with-clear=${true}
+	?without-label=${false}
+	lang=${&#39;&#39;}
+&gt;&lt;/ads-date-time-range-picker&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="composants-ads-dialog"
   class="card 
   no-error
@@ -2260,9 +3007,9 @@ export type AdsCopyButtonMethods = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-dialog</h2>
       <div class="badges">
-        <label for="c-13-composants-ads-dialog-props" class="badge ok as-toggle">API description</label>
-        <label for="c-13-composants-ads-dialog-info" class="badge info as-toggle">1 info</label>
-        <label for="c-13-composants-ads-dialog-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-17-composants-ads-dialog-props" class="badge ok as-toggle">API description</label>
+        <label for="c-17-composants-ads-dialog-info" class="badge info as-toggle">1 info</label>
+        <label for="c-17-composants-ads-dialog-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -2279,11 +3026,11 @@ l&#39;affiche dans la fenêtre avec un `ads-callout`.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-13-composants-ads-dialog-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-13-composants-ads-dialog-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-17-composants-ads-dialog-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-17-composants-ads-dialog-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-13-composants-ads-dialog-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-17-composants-ads-dialog-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2406,9 +3153,9 @@ export type AdsDialogEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-divider</h2>
       <div class="badges">
-        <label for="c-14-composants-ads-divider-props" class="badge ok as-toggle">API description</label>
-        <label for="c-14-composants-ads-divider-info" class="badge info as-toggle">1 info</label>
-        <label for="c-14-composants-ads-divider-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-18-composants-ads-divider-props" class="badge ok as-toggle">API description</label>
+        <label for="c-18-composants-ads-divider-info" class="badge info as-toggle">1 info</label>
+        <label for="c-18-composants-ads-divider-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -2421,11 +3168,11 @@ export type AdsDialogEvents = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-14-composants-ads-divider-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-14-composants-ads-divider-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-18-composants-ads-divider-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-18-composants-ads-divider-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-14-composants-ads-divider-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-18-composants-ads-divider-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2500,9 +3247,9 @@ export type AdsDividerAttributes = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-drawer</h2>
       <div class="badges">
-        <label for="c-15-composants-ads-drawer-props" class="badge ok as-toggle">API description</label>
-        <label for="c-15-composants-ads-drawer-info" class="badge info as-toggle">1 info</label>
-        <label for="c-15-composants-ads-drawer-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-19-composants-ads-drawer-props" class="badge ok as-toggle">API description</label>
+        <label for="c-19-composants-ads-drawer-info" class="badge info as-toggle">1 info</label>
+        <label for="c-19-composants-ads-drawer-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -2520,11 +3267,11 @@ l&#39;affiche dans le panneau avec un `ads-callout`.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-15-composants-ads-drawer-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-15-composants-ads-drawer-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-19-composants-ads-drawer-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-19-composants-ads-drawer-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-15-composants-ads-drawer-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-19-composants-ads-drawer-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2636,6 +3383,188 @@ export type AdsDrawerEvents = {
   </div>
 </article>
 <article
+  id="composants-ads-duration-picker"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-duration-picker">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-duration-picker</h2>
+      <div class="badges">
+        <label for="c-20-composants-ads-duration-picker-props" class="badge ok as-toggle">API description</label>
+        <label for="c-20-composants-ads-duration-picker-info" class="badge info as-toggle">1 info</label>
+        <label for="c-20-composants-ads-duration-picker-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/duration-picker/duration-picker.stories.ts">composants-ads-duration-picker · ./src/components/duration-picker/duration-picker.stories.ts</div>
+    
+    <div class="hint">Champ pour une durée, une case par unité. `value` est au format ISO 8601 : `P2DT3H30M`.
+
+Une unité n&#39;est jamais convertie dans une autre : 90 minutes valent `PT90M`. Seules les semaines, `P2W`, se lisent en
+jours. Un champ vide n&#39;a pas de valeur ; une durée nulle se tape avec un 0. Une unité présente dans la valeur mais
+absente de `units` y reste.
+
+Au clavier, les flèches haut et bas ajoutent et retirent 1. Il s&#39;envoie, se vérifie et se remet à zéro avec son
+formulaire : voir `ads-input` pour les erreurs.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-20-composants-ads-duration-picker-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-20-composants-ads-duration-picker-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-20-composants-ads-duration-picker-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-duration-picker } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsDurationPickerAttributes = {
+  /**
+   * Unités affichées, séparées par des espaces : `years`, `months`, `days`, `hours`, `minutes`, `seconds`. Elles vont
+   * toujours de la plus grande à la plus petite.
+   */
+  units?: string = &quot;days hours minutes&quot;;
+  /** Retire les boutons − et + ; les flèches du clavier restent. */
+  &#39;without-steppers&#39;?: boolean = false; // property: withoutSteppers
+  /**
+   * Valeur en cours, vide tant que la saisie est absente ou illisible. L&#39;attribut donne la valeur de départ, reprise
+   * à la remise à zéro.
+   */
+  value?: null = null; // property: defaultValue
+  /** Libellé du champ. */
+  label?: string = &quot;&quot;;
+  /** Aide sous le champ : ce qui est attendu. */
+  hint?: string = &quot;&quot;;
+  /** Erreur de l&#39;application, affichée à la place de celle de la validation. */
+  error?: string;
+  /** Nom de la valeur dans le formulaire envoyé. */
+  name?: string | null = null;
+  /** Valeur obligatoire. */
+  required?: boolean = false;
+  /** Champ désactivé : ni modifiable, ni envoyé. */
+  disabled?: boolean;
+  /** Valeur non modifiable, mais envoyée. */
+  readonly?: boolean = false;
+  /** Taille du champ. */
+  size?: AdsFieldSize;
+  /** Langue de la saisie, des libellés internes et des erreurs. Par défaut, celle de la page. */
+  lang?: string;
+  /** Affiche un bouton pour effacer la saisie. */
+  &#39;with-clear&#39;?: boolean = false; // property: withClear
+  /** Masque le libellé à l&#39;écran ; un lecteur d&#39;écran le lit toujours. */
+  &#39;without-label&#39;?: boolean = false; // property: withoutLabel
+}
+```
+
+## Properties
+
+```
+export type AdsDurationPickerProperties = {
+  /**
+   * Valeur en cours, vide tant que la saisie est absente ou illisible. L&#39;attribut donne la valeur de départ, reprise
+   * à la remise à zéro.
+   */
+  value?: string;
+}
+```
+
+## Events
+
+```
+export type AdsDurationPickerEvents = {
+  /** La saisie change, à chaque frappe, flèche ou bouton. */
+  input: InputEvent;
+  /** La durée a changé : par une flèche ou un bouton, ou tapée une fois le champ quitté. */
+  change: Event;
+  /** Le champ prend le focus. */
+  focus: Event;
+  /** Le champ perd le focus. */
+  blur: Event;
+  /** La vérification du champ a échoué. */
+  invalid: Event;
+}
+```
+
+## Methods
+
+```
+export type AdsDurationPickerMethods = {
+  focus(options?: FocusOptions): void;
+}
+```
+
+## Slots
+
+- label: Libellé, à la place de l&#39;attribut `label`.
+- hint: Aide, à la place de l&#39;attribut `hint`.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-duration-picker
+	label=${&#39;Temps passé&#39;}
+	hint=${&#39;Trajet compris&#39;}
+	error=${&#39;&#39;}
+	name=${&#39;duree&#39; ?? &quot;&quot;}
+	value=${&#39;P1DT3H30M&#39;}
+	units=${&#39;days hours minutes&#39;}
+	?without-steppers=${false}
+	?required=${true}
+	?disabled=${false}
+	?readonly=${false}
+	size=${&#39;medium&#39;}
+	?with-clear=${false}
+	?without-label=${false}
+	lang=${&#39;&#39;}
+&gt;&lt;/ads-duration-picker&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="composants-ads-field-error"
   class="card 
   no-error
@@ -2650,9 +3579,9 @@ export type AdsDrawerEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-field-error</h2>
       <div class="badges">
-        <label for="c-16-composants-ads-field-error-props" class="badge ok as-toggle">API description</label>
-        <label for="c-16-composants-ads-field-error-info" class="badge info as-toggle">1 info</label>
-        <label for="c-16-composants-ads-field-error-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-21-composants-ads-field-error-props" class="badge ok as-toggle">API description</label>
+        <label for="c-21-composants-ads-field-error-info" class="badge info as-toggle">1 info</label>
+        <label for="c-21-composants-ads-field-error-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -2669,11 +3598,11 @@ d&#39;un seul champ se donne à ce champ, avec son attribut `error`.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-16-composants-ads-field-error-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-16-composants-ads-field-error-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-21-composants-ads-field-error-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-21-composants-ads-field-error-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-16-composants-ads-field-error-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-21-composants-ads-field-error-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2721,6 +3650,191 @@ d&#39;un seul champ se donne à ce champ, avec son attribut `error`.</div>
   </div>
 </article>
 <article
+  id="composants-ads-file-upload"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-file-upload">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-file-upload</h2>
+      <div class="badges">
+        <label for="c-22-composants-ads-file-upload-props" class="badge ok as-toggle">API description</label>
+        <label for="c-22-composants-ads-file-upload-info" class="badge info as-toggle">1 info</label>
+        <label for="c-22-composants-ads-file-upload-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/file-upload/file-upload.stories.ts">composants-ads-file-upload · ./src/components/file-upload/file-upload.stories.ts</div>
+    
+    <div class="hint">Champ pour joindre des fichiers, choisis dans la fenêtre du système ou déposés. Les fichiers refusés sont nommés, avec la
+raison. Sans `multiple`, un nouveau fichier remplace le précédent.
+
+Il s&#39;envoie, se vérifie et se remet à zéro avec son formulaire, en `multipart/form-data` : voir `ads-input`.
+
+Le champ n&#39;envoie rien lui-même : seuls les fichiers du navigateur partent, avec le formulaire. Une application qui envoie
+elle-même un fichier le remplace dans `files` par un objet `{ name, size, file, status, progress }`, et le met à jour ; ceux
+déjà sur le serveur s&#39;y ajoutent avec `{ name, size, href }`. Ces objets ne partent pas avec le formulaire, et restent à la
+remise à zéro, sauf avec `status: &quot;pending&quot;` : leur `file` part alors comme un fichier du navigateur.
+
+`accept`, `max-size` et `max-files` aident l&#39;utilisateur, sans rien garantir : le type vient du nom du fichier, et une
+requête peut se faire sans cette page. Le serveur contrôle le type, la taille et le nombre, lui aussi.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-22-composants-ads-file-upload-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-22-composants-ads-file-upload-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-22-composants-ads-file-upload-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-file-upload } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsFileUploadAttributes = {
+  /** Libellé du champ. */
+  label?: string = &quot;&quot;;
+  /** Aide sous le champ. */
+  hint?: string = &quot;&quot;;
+  /** Erreur de l&#39;application, affichée à la place de celle de la validation. */
+  error?: string;
+  /** Nom des fichiers dans le formulaire envoyé. */
+  name?: string | null = null;
+  /** Au moins un fichier est à joindre. */
+  required?: boolean = false;
+  /** Champ désactivé : ni modifiable, ni envoyé. */
+  disabled?: boolean;
+  /** Accepte plusieurs fichiers : les nouveaux s&#39;ajoutent aux précédents. */
+  multiple?: boolean = false;
+  /** Types acceptés, séparés par des virgules : `.pdf`, `image/*`, `application/pdf`. Vide, tous. */
+  accept?: string = &quot;&quot;;
+  /** Taille maximale d&#39;un fichier, en octets. À 0, sans limite. */
+  &#39;max-size&#39;?: number = 0; // property: maxSize
+  /** Nombre maximal de fichiers, avec `multiple`. À 0, sans limite. */
+  &#39;max-files&#39;?: number = 0; // property: maxFiles
+  /** Langue des libellés internes et des erreurs. Par défaut, celle de la page. */
+  lang?: string;
+}
+```
+
+## Properties
+
+```
+export type AdsFileUploadProperties = {
+  /** Fichiers de la liste : ceux du navigateur, et ceux que l&#39;application suit. Pour les changer, donner une nouvelle liste. */
+  files?: AdsFileItem[] = [];
+}
+```
+
+## Events
+
+```
+export type AdsFileUploadEvents = {
+  /** L&#39;utilisateur demande un nouvel essai après un échec. */
+  &#39;ads-retry&#39;: { file: AdsFileItem };
+  /** Des fichiers sont refusés, chacun avec sa raison : `type`, `size`, `count` ou `duplicate`. */
+  &#39;ads-reject&#39;: { files: AdsRejectedFile[] };
+  name: Event;
+  /** Un fichier est ajouté ou retiré ; `files` est à jour. */
+  input: Event;
+  /** Un fichier est ajouté ou retiré ; `files` est à jour. */
+  change: Event;
+  /** Le champ prend le focus. */
+  focus: Event;
+  /** Le champ perd le focus. */
+  blur: Event;
+  /** La vérification du champ a échoué. */
+  invalid: Event;
+  /** Un fichier va être retiré, ou remplacé par un autre. Annulable : il reste alors. */
+  &#39;ads-remove&#39;: { file: AdsFileItem };
+}
+```
+
+## Methods
+
+```
+export type AdsFileUploadMethods = {
+  /** Place le focus sur le bouton qui choisit les fichiers. */
+  focus(options?: FocusOptions): void;
+}
+```
+
+## Slots
+
+- label: Libellé, à la place de l&#39;attribut `label`.
+- hint: Aide, à la place de l&#39;attribut `hint` : types et taille acceptés, par exemple.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-file-upload
+	label=${&#39;Plans du chantier&#39;}
+	hint=${&#39;PDF ou images, 5 Mo au plus par fichier&#39;}
+	error=${&#39;&#39;}
+	name=${&#39;plans&#39; ?? nothing}
+	?required=${false}
+	?disabled=${false}
+	?multiple=${true}
+	accept=${&#39;.pdf, image/*&#39;}
+	max-size=${5 * 1024 * 1024}
+	max-files=${5}
+	lang=${&#39;&#39;}
+	.files=${[
+	new File([&quot;Plan&quot;], &quot;plan-masse.pdf&quot;, { type: &quot;application/pdf&quot; }),
+	{ name: &quot;facade.jpg&quot;, size: 2_400_000, status: &quot;uploading&quot;, progress: 40 },
+	{ name: &quot;devis.pdf&quot;, size: 180_000, href: &quot;./devis.pdf&quot; },
+	{ name: &quot;coupe.pdf&quot;, size: 900_000, status: &quot;failed&quot;, error: &quot;Connexion perdue pendant l&#39;envoi&quot; },
+]}
+	&gt;${&#39;&#39; ? html`&lt;span slot=&quot;label&quot;&gt;${&#39;&#39;}&lt;/span&gt;` : nothing}${
+		&#39;&#39; ? html`&lt;span slot=&quot;hint&quot;&gt;${&#39;&#39;}&lt;/span&gt;` : nothing
+	}&lt;/ads-file-upload
+&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="composants-ads-footer"
   class="card 
   no-error
@@ -2735,9 +3849,9 @@ d&#39;un seul champ se donne à ce champ, avec son attribut `error`.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-footer</h2>
       <div class="badges">
-        <label for="c-17-composants-ads-footer-props" class="badge ok as-toggle">API description</label>
-        <label for="c-17-composants-ads-footer-info" class="badge info as-toggle">1 info</label>
-        <label for="c-17-composants-ads-footer-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-23-composants-ads-footer-props" class="badge ok as-toggle">API description</label>
+        <label for="c-23-composants-ads-footer-info" class="badge info as-toggle">1 info</label>
+        <label for="c-23-composants-ads-footer-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -2765,11 +3879,11 @@ charge `webawesome.css`. Un bouton y garde un fond à lui.
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-17-composants-ads-footer-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-17-composants-ads-footer-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-23-composants-ads-footer-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-23-composants-ads-footer-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-17-composants-ads-footer-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-23-composants-ads-footer-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2846,9 +3960,9 @@ export type AdsFooterAttributes = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-format-bytes</h2>
       <div class="badges">
-        <label for="c-18-composants-ads-format-bytes-props" class="badge ok as-toggle">API description</label>
-        <label for="c-18-composants-ads-format-bytes-info" class="badge info as-toggle">1 info</label>
-        <label for="c-18-composants-ads-format-bytes-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-24-composants-ads-format-bytes-props" class="badge ok as-toggle">API description</label>
+        <label for="c-24-composants-ads-format-bytes-info" class="badge info as-toggle">1 info</label>
+        <label for="c-24-composants-ads-format-bytes-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -2862,11 +3976,11 @@ d&#39;octets fait un kilo-octet. Une taille absente, illisible ou négative n&#3
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-18-composants-ads-format-bytes-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-18-composants-ads-format-bytes-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-24-composants-ads-format-bytes-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-24-composants-ads-format-bytes-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-18-composants-ads-format-bytes-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-24-composants-ads-format-bytes-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2939,6 +4053,248 @@ export type AdsFormatBytesProperties = {
   </div>
 </article>
 <article
+  id="composants-ads-format-date"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-format-date">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-format-date</h2>
+      <div class="badges">
+        <label for="c-25-composants-ads-format-date-props" class="badge ok as-toggle">API description</label>
+        <label for="c-25-composants-ads-format-date-info" class="badge info as-toggle">1 info</label>
+        <label for="c-25-composants-ads-format-date-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/format-date/format-date.stories.ts">composants-ads-format-date · ./src/components/format-date/format-date.stories.ts</div>
+    
+    <div class="hint">Date écrite dans la langue de la page. Un jour (`2026-10-31`) reste le même jour partout ; seul un instant
+(`2026-10-31T13:30:00Z`) dépend du fuseau horaire.
+
+Les options disent ce qui est écrit, dans l&#39;ordre de la langue. Sans aucune : « 31 octobre 2026 ».
+
+```html
+&lt;ads-format-date date=&quot;2026-10-31&quot;&gt;&lt;/ads-format-date&gt; &lt;ads-format-date date=&quot;2026-10-31T13:30:00Z&quot;
+time-zone=&quot;Europe/Paris&quot; hour=&quot;numeric&quot; minute=&quot;2-digit&quot;&gt;&lt;/ads-format-date&gt;
+```</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-25-composants-ads-format-date-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-25-composants-ads-format-date-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-25-composants-ads-format-date-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-format-date } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsFormatDateAttributes = {
+  /**
+   * Jour `AAAA-MM-JJ`, jour et heure `AAAA-MM-JJTHH:mm`, ou instant ISO 8601 avec son fuseau. Vide, rien ne s&#39;affiche
+   * ; illisible non plus, et la console le dit.
+   */
+  date?: string = &quot;&quot;;
+  /** Jour de la semaine. */
+  weekday?: AdsFormatDateWeekday | undefined;
+  /** Année. */
+  year?: AdsFormatDateNumber | undefined;
+  /** Mois, en lettres ou en chiffres. */
+  month?: AdsFormatDateMonth | undefined;
+  /** Jour du mois. */
+  day?: AdsFormatDateNumber | undefined;
+  /** Heure. Sans effet sur un jour seul : il n&#39;a pas d&#39;heure. */
+  hour?: AdsFormatDateNumber | undefined;
+  /** Minutes. Sans effet sur un jour seul. */
+  minute?: AdsFormatDateNumber | undefined;
+  /**
+   * Fuseau horaire d&#39;un instant, `Europe/Paris` par exemple. Par défaut, celui de l&#39;appareil. Sans effet sur une date
+   * sans fuseau.
+   */
+  &#39;time-zone&#39;?: string = &quot;&quot;; // property: timeZone
+  /** Langue de la date. Par défaut, celle de la page. */
+  lang?: string;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-format-date
+	date=${&#39;2026-10-31&#39;}
+	weekday=${undefined ?? nothing}
+	year=${undefined ?? nothing}
+	month=${undefined ?? nothing}
+	day=${undefined ?? nothing}
+	hour=${undefined ?? nothing}
+	minute=${undefined ?? nothing}
+	time-zone=${&#39;&#39;}
+	lang=${&#39;&#39;}
+&gt;&lt;/ads-format-date&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="composants-ads-format-duration"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-format-duration">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-format-duration</h2>
+      <div class="badges">
+        <label for="c-26-composants-ads-format-duration-props" class="badge ok as-toggle">API description</label>
+        <label for="c-26-composants-ads-format-duration-info" class="badge info as-toggle">1 info</label>
+        <label for="c-26-composants-ads-format-duration-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/format-duration/format-duration.stories.ts">composants-ads-format-duration · ./src/components/format-duration/format-duration.stories.ts</div>
+    
+    <div class="hint">Durée écrite dans la langue de la page : « 1 heure et 30 minutes ». Elle vient de `value`, ou se calcule entre deux
+dates. Sans heure au début et à la fin, elle se compte en jours, le dernier inclus : du 12 au 15 octobre, « 4 jours
+».
+
+`value` ne change pas d&#39;unité : `PT90M` s&#39;écrit « 90 minutes ». Seules les semaines se lisent en jours, sauf avec
+`with-weeks`.
+
+```html
+&lt;ads-format-duration value=&quot;PT1H30M&quot;&gt;&lt;/ads-format-duration&gt;
+&lt;ads-format-duration start=&quot;2026-10-12&quot; end=&quot;2026-10-15&quot;&gt;&lt;/ads-format-duration&gt;
+```</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-26-composants-ads-format-duration-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-26-composants-ads-format-duration-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-26-composants-ads-format-duration-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-format-duration } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsFormatDurationAttributes = {
+  /**
+   * Durée ISO 8601, `P2DT3H30M`. Vide, rien ne s&#39;affiche ; illisible non plus, et la console le dit. Sans effet avec
+   * `start` ou `end`.
+   */
+  value?: string = &quot;&quot;;
+  /** Début de la période : `AAAA-MM-JJ` ou `AAAA-MM-JJTHH:mm`. */
+  start?: string = &quot;&quot;;
+  /** Fin de la période, au même format. */
+  end?: string = &quot;&quot;;
+  /** Longueur des unités. */
+  format?: AdsFormatDurationFormat = &quot;long&quot;;
+  /** Compte les jours en semaines : « 2 semaines et 1 jour » au lieu de « 15 jours ». */
+  &#39;with-weeks&#39;?: boolean = false; // property: withWeeks
+  /** Langue de la durée. Par défaut, celle de la page. */
+  lang?: string;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-format-duration
+	value=${&#39;PT1H30M&#39;}
+	start=${&#39;&#39;}
+	end=${&#39;&#39;}
+	format=${&#39;long&#39;}
+	?with-weeks=${false}
+	lang=${&#39;&#39;}
+&gt;&lt;/ads-format-duration&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="composants-ads-format-number"
   class="card 
   no-error
@@ -2953,9 +4309,9 @@ export type AdsFormatBytesProperties = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-format-number</h2>
       <div class="badges">
-        <label for="c-19-composants-ads-format-number-props" class="badge ok as-toggle">API description</label>
-        <label for="c-19-composants-ads-format-number-info" class="badge info as-toggle">1 info</label>
-        <label for="c-19-composants-ads-format-number-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-27-composants-ads-format-number-props" class="badge ok as-toggle">API description</label>
+        <label for="c-27-composants-ads-format-number-info" class="badge info as-toggle">1 info</label>
+        <label for="c-27-composants-ads-format-number-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -2969,11 +4325,11 @@ l&#39;entoure. Un nombre absent ou illisible n&#39;affiche rien.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-19-composants-ads-format-number-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-19-composants-ads-format-number-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-27-composants-ads-format-number-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-27-composants-ads-format-number-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-19-composants-ads-format-number-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-27-composants-ads-format-number-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3066,9 +4422,9 @@ export type AdsFormatNumberProperties = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-icon</h2>
       <div class="badges">
-        <label for="c-20-composants-ads-icon-props" class="badge ok as-toggle">API description</label>
-        <label for="c-20-composants-ads-icon-info" class="badge info as-toggle">1 info</label>
-        <label for="c-20-composants-ads-icon-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-28-composants-ads-icon-props" class="badge ok as-toggle">API description</label>
+        <label for="c-28-composants-ads-icon-info" class="badge info as-toggle">1 info</label>
+        <label for="c-28-composants-ads-icon-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -3081,11 +4437,11 @@ export type AdsFormatNumberProperties = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-20-composants-ads-icon-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-20-composants-ads-icon-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-28-composants-ads-icon-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-28-composants-ads-icon-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-20-composants-ads-icon-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-28-composants-ads-icon-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3165,9 +4521,9 @@ export type AdsIconEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-icon-button</h2>
       <div class="badges">
-        <label for="c-21-composants-ads-icon-button-props" class="badge ok as-toggle">API description</label>
-        <label for="c-21-composants-ads-icon-button-info" class="badge info as-toggle">1 info</label>
-        <label for="c-21-composants-ads-icon-button-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-29-composants-ads-icon-button-props" class="badge ok as-toggle">API description</label>
+        <label for="c-29-composants-ads-icon-button-info" class="badge info as-toggle">1 info</label>
+        <label for="c-29-composants-ads-icon-button-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -3181,11 +4537,11 @@ l&#39;écran.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-21-composants-ads-icon-button-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-21-composants-ads-icon-button-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-29-composants-ads-icon-button-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-29-composants-ads-icon-button-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-21-composants-ads-icon-button-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-29-composants-ads-icon-button-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3322,9 +4678,9 @@ export type AdsIconButtonMethods = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-input</h2>
       <div class="badges">
-        <label for="c-22-composants-ads-input-props" class="badge ok as-toggle">API description</label>
-        <label for="c-22-composants-ads-input-info" class="badge info as-toggle">1 info</label>
-        <label for="c-22-composants-ads-input-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-30-composants-ads-input-props" class="badge ok as-toggle">API description</label>
+        <label for="c-30-composants-ads-input-info" class="badge info as-toggle">1 info</label>
+        <label for="c-30-composants-ads-input-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -3350,11 +4706,11 @@ fait zoomer la page sur iPhone à la prise de focus : son texte est sous 16 pixe
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-22-composants-ads-input-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-22-composants-ads-input-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-30-composants-ads-input-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-30-composants-ads-input-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-22-composants-ads-input-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-30-composants-ads-input-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3523,9 +4879,9 @@ export type AdsInputEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-list</h2>
       <div class="badges">
-        <label for="c-23-composants-ads-list-props" class="badge ok as-toggle">API description</label>
-        <label for="c-23-composants-ads-list-info" class="badge info as-toggle">1 info</label>
-        <label for="c-23-composants-ads-list-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-31-composants-ads-list-props" class="badge ok as-toggle">API description</label>
+        <label for="c-31-composants-ads-list-info" class="badge info as-toggle">1 info</label>
+        <label for="c-31-composants-ads-list-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -3558,11 +4914,11 @@ Vide, en chargement ou en échec, l&#39;application affiche autre chose à sa pl
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-23-composants-ads-list-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-23-composants-ads-list-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-31-composants-ads-list-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-31-composants-ads-list-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-23-composants-ads-list-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-31-composants-ads-list-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3645,9 +5001,9 @@ export type AdsListAttributes = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-list-item</h2>
       <div class="badges">
-        <label for="c-24-composants-ads-list-item-props" class="badge ok as-toggle">API description</label>
-        <label for="c-24-composants-ads-list-item-info" class="badge info as-toggle">1 info</label>
-        <label for="c-24-composants-ads-list-item-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-32-composants-ads-list-item-props" class="badge ok as-toggle">API description</label>
+        <label for="c-32-composants-ads-list-item-info" class="badge info as-toggle">1 info</label>
+        <label for="c-32-composants-ads-list-item-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -3672,11 +5028,11 @@ Un lecteur d&#39;écran lit le titre comme un lien, puis la description et l&#39
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-24-composants-ads-list-item-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-24-composants-ads-list-item-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-32-composants-ads-list-item-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-32-composants-ads-list-item-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-24-composants-ads-list-item-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-32-composants-ads-list-item-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3795,9 +5151,9 @@ export type AdsListItemMethods = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-menu</h2>
       <div class="badges">
-        <label for="c-25-composants-ads-menu-props" class="badge ok as-toggle">API description</label>
-        <label for="c-25-composants-ads-menu-info" class="badge info as-toggle">1 info</label>
-        <label for="c-25-composants-ads-menu-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-33-composants-ads-menu-props" class="badge ok as-toggle">API description</label>
+        <label for="c-33-composants-ads-menu-info" class="badge info as-toggle">1 info</label>
+        <label for="c-33-composants-ads-menu-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -3814,11 +5170,11 @@ ou un formulaire, utiliser `ads-popover`.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-25-composants-ads-menu-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-25-composants-ads-menu-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-33-composants-ads-menu-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-33-composants-ads-menu-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-25-composants-ads-menu-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-33-composants-ads-menu-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3924,9 +5280,9 @@ export type AdsMenuEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-menu-item</h2>
       <div class="badges">
-        <label for="c-26-composants-ads-menu-item-props" class="badge ok as-toggle">API description</label>
-        <label for="c-26-composants-ads-menu-item-info" class="badge info as-toggle">1 info</label>
-        <label for="c-26-composants-ads-menu-item-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-34-composants-ads-menu-item-props" class="badge ok as-toggle">API description</label>
+        <label for="c-34-composants-ads-menu-item-info" class="badge info as-toggle">1 info</label>
+        <label for="c-34-composants-ads-menu-item-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -3942,11 +5298,11 @@ avec un sous-menu l&#39;ouvre, et ne se choisit pas.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-26-composants-ads-menu-item-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-26-composants-ads-menu-item-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-34-composants-ads-menu-item-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-34-composants-ads-menu-item-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-26-composants-ads-menu-item-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-34-composants-ads-menu-item-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4049,9 +5405,9 @@ export type AdsMenuItemAttributes = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-nav-group</h2>
       <div class="badges">
-        <label for="c-27-composants-ads-nav-group-props" class="badge ok as-toggle">API description</label>
-        <label for="c-27-composants-ads-nav-group-info" class="badge info as-toggle">1 info</label>
-        <label for="c-27-composants-ads-nav-group-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-35-composants-ads-nav-group-props" class="badge ok as-toggle">API description</label>
+        <label for="c-35-composants-ads-nav-group-info" class="badge info as-toggle">1 info</label>
+        <label for="c-35-composants-ads-nav-group-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -4064,11 +5420,11 @@ export type AdsMenuItemAttributes = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-27-composants-ads-nav-group-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-27-composants-ads-nav-group-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-35-composants-ads-nav-group-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-35-composants-ads-nav-group-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-27-composants-ads-nav-group-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-35-composants-ads-nav-group-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4159,9 +5515,9 @@ export type AdsNavGroupEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-nav-item</h2>
       <div class="badges">
-        <label for="c-28-composants-ads-nav-item-props" class="badge ok as-toggle">API description</label>
-        <label for="c-28-composants-ads-nav-item-info" class="badge info as-toggle">1 info</label>
-        <label for="c-28-composants-ads-nav-item-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-36-composants-ads-nav-item-props" class="badge ok as-toggle">API description</label>
+        <label for="c-36-composants-ads-nav-item-info" class="badge info as-toggle">1 info</label>
+        <label for="c-36-composants-ads-nav-item-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -4182,11 +5538,11 @@ exemple « 3 devis à relire ».
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-28-composants-ads-nav-item-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-28-composants-ads-nav-item-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-36-composants-ads-nav-item-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-36-composants-ads-nav-item-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-28-composants-ads-nav-item-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-36-composants-ads-nav-item-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4288,9 +5644,9 @@ export type AdsNavItemEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-navbar</h2>
       <div class="badges">
-        <label for="c-29-composants-ads-navbar-props" class="badge ok as-toggle">API description</label>
-        <label for="c-29-composants-ads-navbar-info" class="badge info as-toggle">1 info</label>
-        <label for="c-29-composants-ads-navbar-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-37-composants-ads-navbar-props" class="badge ok as-toggle">API description</label>
+        <label for="c-37-composants-ads-navbar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-37-composants-ads-navbar-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -4324,11 +5680,11 @@ Les rubriques sont des enfants directs : transmises par le `&lt;slot&gt;` d&#39;
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-29-composants-ads-navbar-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-29-composants-ads-navbar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-37-composants-ads-navbar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-37-composants-ads-navbar-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-29-composants-ads-navbar-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-37-composants-ads-navbar-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4439,9 +5795,9 @@ export type AdsNavbarEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-number-input</h2>
       <div class="badges">
-        <label for="c-30-composants-ads-number-input-props" class="badge ok as-toggle">API description</label>
-        <label for="c-30-composants-ads-number-input-info" class="badge info as-toggle">1 info</label>
-        <label for="c-30-composants-ads-number-input-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-38-composants-ads-number-input-props" class="badge ok as-toggle">API description</label>
+        <label for="c-38-composants-ads-number-input-info" class="badge info as-toggle">1 info</label>
+        <label for="c-38-composants-ads-number-input-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -4459,11 +5815,11 @@ téléphone ou de carte n&#39;est pas une quantité : préférer `ads-input` ave
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-30-composants-ads-number-input-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-30-composants-ads-number-input-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-38-composants-ads-number-input-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-38-composants-ads-number-input-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-30-composants-ads-number-input-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-38-composants-ads-number-input-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4619,9 +5975,9 @@ export type AdsNumberInputMethods = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-option</h2>
       <div class="badges">
-        <label for="c-31-composants-ads-option-props" class="badge ok as-toggle">API description</label>
-        <label for="c-31-composants-ads-option-info" class="badge info as-toggle">1 info</label>
-        <label for="c-31-composants-ads-option-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-39-composants-ads-option-props" class="badge ok as-toggle">API description</label>
+        <label for="c-39-composants-ads-option-info" class="badge info as-toggle">1 info</label>
+        <label for="c-39-composants-ads-option-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -4634,11 +5990,11 @@ export type AdsNumberInputMethods = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-31-composants-ads-option-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-31-composants-ads-option-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-39-composants-ads-option-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-39-composants-ads-option-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-31-composants-ads-option-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-39-composants-ads-option-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4716,6 +6072,160 @@ export type AdsOptionMethods = {
   </div>
 </article>
 <article
+  id="composants-ads-otp-input"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-otp-input">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-otp-input</h2>
+      <div class="badges">
+        <label for="c-40-composants-ads-otp-input-props" class="badge ok as-toggle">API description</label>
+        <label for="c-40-composants-ads-otp-input-info" class="badge info as-toggle">1 info</label>
+        <label for="c-40-composants-ads-otp-input-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/otp-input/otp-input.stories.ts">composants-ads-otp-input · ./src/components/otp-input/otp-input.stories.ts</div>
+    
+    <div class="hint">Champ pour un code reçu par message, une case par caractère. La saisie avance seule, un code collé ou proposé par le
+téléphone remplit toutes les cases. Un lecteur d&#39;écran y trouve un seul champ, pas une suite de cases.
+
+Il s&#39;envoie, se vérifie et se remet à zéro avec son formulaire : voir `ads-input` pour les erreurs. Un code refusé par le
+serveur s&#39;explique avec `error` : le code reste, et se corrige.
+
+`hint` dit où le code a été envoyé. Avec `autosubmit`, y annoncer aussi l&#39;envoi automatique : le formulaire part sans
+autre action.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-40-composants-ads-otp-input-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-40-composants-ads-otp-input-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-40-composants-ads-otp-input-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-otp-input } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsOtpInputAttributes = {
+  /** Code en cours, sans espace. L&#39;attribut donne la valeur de départ, reprise à la remise à zéro. */
+  value?: string;
+  /** Libellé du champ. */
+  label?: string;
+  /** Aide sous le champ : où le code a été envoyé, par exemple. */
+  hint?: string;
+  /** Erreur de l&#39;application, affichée à la place de celle de la validation. */
+  error?: string;
+  /** Nom de la valeur dans le formulaire envoyé. */
+  name?: string | null;
+  /** Valeur obligatoire. */
+  required?: boolean;
+  /** Champ désactivé : ni modifiable, ni envoyé. */
+  disabled?: boolean;
+  /** Valeur non modifiable, mais envoyée. */
+  readonly?: boolean;
+  /** Taille du champ. */
+  size?: AdsFieldSize;
+  /** Langue des erreurs. Par défaut, celle de la page. */
+  lang?: string;
+  /** Nombre de caractères du code. */
+  length?: number;
+  /** Caractères acceptés ; les autres sont ignorés. */
+  type?: AdsOtpInputType;
+  /** Envoie le formulaire dès que le code est complet. */
+  autosubmit?: boolean;
+}
+```
+
+## Events
+
+```
+export type AdsOtpInputEvents = {
+  /** Le code change, à chaque frappe. */
+  input: Event;
+  /** Le code a changé, une fois le champ quitté. */
+  change: Event;
+  /** La vérification du champ a échoué. */
+  invalid: Event;
+  /** Le dernier caractère vient d&#39;être saisi. Annulable : `autosubmit` n&#39;envoie alors pas le formulaire. */
+  &#39;ads-complete&#39;: { value: string };
+}
+```
+
+## Slots
+
+- label: Libellé, à la place de l&#39;attribut `label`.
+- hint: Aide, à la place de l&#39;attribut `hint`.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-otp-input
+	label=${&#39;Code de connexion&#39;}
+	hint=${&#39;Envoyé par SMS au 06 •• •• •• 42&#39;}
+	error=${&#39;&#39;}
+	name=${&#39;code&#39; ?? nothing}
+	value=${&#39;&#39;}
+	?required=${true}
+	?disabled=${false}
+	?readonly=${false}
+	size=${&#39;medium&#39;}
+	length=${6}
+	type=${&#39;numeric&#39;}
+	?autosubmit=${false}
+	lang=${&#39;&#39;}
+	&gt;${&#39;&#39; ? html`&lt;span slot=&quot;label&quot;&gt;${&#39;&#39;}&lt;/span&gt;` : nothing}${
+		&#39;&#39; ? html`&lt;span slot=&quot;hint&quot;&gt;${&#39;&#39;}&lt;/span&gt;` : nothing
+	}&lt;/ads-otp-input
+&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="composants-ads-page-title"
   class="card 
   no-error
@@ -4730,9 +6240,9 @@ export type AdsOptionMethods = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-page-title</h2>
       <div class="badges">
-        <label for="c-32-composants-ads-page-title-props" class="badge ok as-toggle">API description</label>
-        <label for="c-32-composants-ads-page-title-info" class="badge info as-toggle">1 info</label>
-        <label for="c-32-composants-ads-page-title-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-41-composants-ads-page-title-props" class="badge ok as-toggle">API description</label>
+        <label for="c-41-composants-ads-page-title-info" class="badge info as-toggle">1 info</label>
+        <label for="c-41-composants-ads-page-title-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -4754,11 +6264,11 @@ cette page.
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-32-composants-ads-page-title-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-32-composants-ads-page-title-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-41-composants-ads-page-title-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-41-composants-ads-page-title-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-32-composants-ads-page-title-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-41-composants-ads-page-title-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4867,9 +6377,9 @@ export type AdsPageTitleEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-pagination</h2>
       <div class="badges">
-        <label for="c-33-composants-ads-pagination-props" class="badge ok as-toggle">API description</label>
-        <label for="c-33-composants-ads-pagination-info" class="badge info as-toggle">1 info</label>
-        <label for="c-33-composants-ads-pagination-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-42-composants-ads-pagination-props" class="badge ok as-toggle">API description</label>
+        <label for="c-42-composants-ads-pagination-info" class="badge info as-toggle">1 info</label>
+        <label for="c-42-composants-ads-pagination-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -4886,11 +6396,11 @@ l&#39;application de le dire, avec `ads-empty-state` par exemple.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-33-composants-ads-pagination-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-33-composants-ads-pagination-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-42-composants-ads-pagination-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-42-composants-ads-pagination-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-33-composants-ads-pagination-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-42-composants-ads-pagination-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5005,9 +6515,9 @@ export type AdsPaginationEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-popover</h2>
       <div class="badges">
-        <label for="c-34-composants-ads-popover-props" class="badge ok as-toggle">API description</label>
-        <label for="c-34-composants-ads-popover-info" class="badge info as-toggle">1 info</label>
-        <label for="c-34-composants-ads-popover-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-43-composants-ads-popover-props" class="badge ok as-toggle">API description</label>
+        <label for="c-43-composants-ads-popover-info" class="badge info as-toggle">1 info</label>
+        <label for="c-43-composants-ads-popover-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -5024,11 +6534,11 @@ court qui précise un élément au survol est un `ads-tooltip` ; une liste d&#39
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-34-composants-ads-popover-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-34-composants-ads-popover-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-43-composants-ads-popover-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-43-composants-ads-popover-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-34-composants-ads-popover-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-43-composants-ads-popover-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5134,9 +6644,9 @@ export type AdsPopoverEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-progress-bar</h2>
       <div class="badges">
-        <label for="c-35-composants-ads-progress-bar-props" class="badge ok as-toggle">API description</label>
-        <label for="c-35-composants-ads-progress-bar-info" class="badge info as-toggle">1 info</label>
-        <label for="c-35-composants-ads-progress-bar-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-44-composants-ads-progress-bar-props" class="badge ok as-toggle">API description</label>
+        <label for="c-44-composants-ads-progress-bar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-44-composants-ads-progress-bar-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -5150,11 +6660,11 @@ l&#39;application la remplace par le résultat ; en cas d&#39;échec, par un `ad
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-35-composants-ads-progress-bar-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-35-composants-ads-progress-bar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-44-composants-ads-progress-bar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-44-composants-ads-progress-bar-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-35-composants-ads-progress-bar-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-44-composants-ads-progress-bar-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5240,9 +6750,9 @@ export type AdsProgressBarAttributes = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-radio</h2>
       <div class="badges">
-        <label for="c-36-composants-ads-radio-props" class="badge ok as-toggle">API description</label>
-        <label for="c-36-composants-ads-radio-info" class="badge info as-toggle">1 info</label>
-        <label for="c-36-composants-ads-radio-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-45-composants-ads-radio-props" class="badge ok as-toggle">API description</label>
+        <label for="c-45-composants-ads-radio-info" class="badge info as-toggle">1 info</label>
+        <label for="c-45-composants-ads-radio-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -5255,11 +6765,11 @@ export type AdsProgressBarAttributes = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-36-composants-ads-radio-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-36-composants-ads-radio-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-45-composants-ads-radio-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-45-composants-ads-radio-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-36-composants-ads-radio-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-45-composants-ads-radio-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5339,9 +6849,9 @@ export type AdsRadioAttributes = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-radio-group</h2>
       <div class="badges">
-        <label for="c-37-composants-ads-radio-group-props" class="badge ok as-toggle">API description</label>
-        <label for="c-37-composants-ads-radio-group-info" class="badge info as-toggle">1 info</label>
-        <label for="c-37-composants-ads-radio-group-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-46-composants-ads-radio-group-props" class="badge ok as-toggle">API description</label>
+        <label for="c-46-composants-ads-radio-group-info" class="badge info as-toggle">1 info</label>
+        <label for="c-46-composants-ads-radio-group-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -5358,11 +6868,11 @@ préférer `ads-select`. Une option choisie ne se retire pas : ajouter « Aucune
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-37-composants-ads-radio-group-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-37-composants-ads-radio-group-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-46-composants-ads-radio-group-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-46-composants-ads-radio-group-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-37-composants-ads-radio-group-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-46-composants-ads-radio-group-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5470,6 +6980,261 @@ export type AdsRadioGroupEvents = {
   </div>
 </article>
 <article
+  id="composants-ads-rating"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-rating">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-rating</h2>
+      <div class="badges">
+        <label for="c-47-composants-ads-rating-props" class="badge ok as-toggle">API description</label>
+        <label for="c-47-composants-ads-rating-info" class="badge info as-toggle">1 info</label>
+        <label for="c-47-composants-ads-rating-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/rating/rating.stories.ts">composants-ads-rating · ./src/components/rating/rating.stories.ts</div>
+    
+    <div class="hint">Note en étoiles, à donner ou, avec `readonly`, à lire. Elle se donne au clic et au clavier : flèches, Début et Fin.
+Cliquer de nouveau sur la note donnée l&#39;annule.
+
+Elle s&#39;envoie, se vérifie et se remet à zéro avec son formulaire : voir `ads-input`. Une note annulée ou jamais donnée vaut
+0 et part ainsi ; avec `required`, elle bloque l&#39;envoi.
+
+`precision=&quot;0.5&quot;` permet les demi-étoiles. Une moyenne se lit avec `readonly` : 3,7 s&#39;affiche et se lit tel quel.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-47-composants-ads-rating-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-47-composants-ads-rating-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-47-composants-ads-rating-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-rating } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsRatingAttributes = {
+  /** Ce qui est noté. */
+  label?: string = &quot;&quot;;
+  /** Aide sous les étoiles. */
+  hint?: string = &quot;&quot;;
+  /** Erreur de l&#39;application, affichée à la place de celle de la validation. */
+  error?: string;
+  /** Nom de la note dans le formulaire envoyé. */
+  name?: string | null = null;
+  /** Note, 0 quand elle n&#39;est pas donnée. L&#39;attribut donne la note de départ, reprise à la remise à zéro. */
+  value?: number = 0;
+  /** Nombre d&#39;étoiles. */
+  max?: number = 5;
+  /** Écart entre deux notes : `0.5` pour les demi-étoiles. */
+  precision?: number = 1;
+  /** Note obligatoire. */
+  required?: boolean = false;
+  /** Champ désactivé : ni modifiable, ni envoyé. */
+  disabled?: boolean;
+  /** Note à lire : elle ne se modifie pas et se lit comme une image, mais s&#39;envoie. */
+  readonly?: boolean = false;
+  /** Taille des étoiles et du libellé. */
+  size?: AdsFieldSize;
+  /** Langue de la note lue et des erreurs. Par défaut, celle de la page. */
+  lang?: string;
+}
+```
+
+## Events
+
+```
+export type AdsRatingEvents = {
+  /** La note change ; `value` est à jour. */
+  input: Event;
+  /** La note change ; `value` est à jour. */
+  change: Event;
+  /** La vérification du champ a échoué. */
+  invalid: Event;
+}
+```
+
+## Methods
+
+```
+export type AdsRatingMethods = {
+  /** Place le focus sur les étoiles. */
+  focus(options?: FocusOptions): void;
+}
+```
+
+## Slots
+
+- hint: Aide, à la place de l&#39;attribut `hint`.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-rating
+	label=${&#39;Qualité de l\&#39;accueil&#39;}
+	hint=${&#39;De 1 à 5 étoiles&#39;}
+	error=${&#39;&#39;}
+	name=${&#39;accueil&#39; ?? nothing}
+	value=${3.5}
+	max=${5}
+	precision=${0.5}
+	?required=${false}
+	?disabled=${false}
+	?readonly=${false}
+	size=${&#39;medium&#39;}
+	lang=${&#39;&#39;}
+	&gt;${&#39;&#39; ? html`&lt;span slot=&quot;hint&quot;&gt;${&#39;&#39;}&lt;/span&gt;` : nothing}&lt;/ads-rating
+&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="composants-ads-relative-time"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-relative-time">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-relative-time</h2>
+      <div class="badges">
+        <label for="c-48-composants-ads-relative-time-props" class="badge ok as-toggle">API description</label>
+        <label for="c-48-composants-ads-relative-time-info" class="badge info as-toggle">1 info</label>
+        <label for="c-48-composants-ads-relative-time-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/relative-time/relative-time.stories.ts">composants-ads-relative-time · ./src/components/relative-time/relative-time.stories.ts</div>
+    
+    <div class="hint">Temps écoulé ou restant, dans la langue de la page : « il y a 3 jours », « dans 2 heures ». Pour un jour précis,
+prendre `ads-format-date`.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-48-composants-ads-relative-time-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-48-composants-ads-relative-time-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-48-composants-ads-relative-time-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-relative-time } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsRelativeTimeAttributes = {
+  /**
+   * Instant ISO 8601, avec son fuseau : `2026-10-31T13:30:00Z`. Vide, rien ne s&#39;affiche ; illisible non plus, et la
+   * console le dit.
+   */
+  date?: string = &quot;&quot;;
+  /** Longueur du texte. */
+  format?: AdsRelativeTimeFormat = &quot;long&quot;;
+  /** Garde le texte à jour pendant que le temps passe, sans l&#39;annoncer. */
+  sync?: boolean = false;
+  /** Langue du texte. Par défaut, celle de la page. */
+  lang?: string;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-relative-time
+	date=${new Date(Date.now() - 3 * day).toISOString()}
+	format=${&#39;long&#39;}
+	?sync=${false}
+	lang=${&#39;&#39;}
+&gt;&lt;/ads-relative-time&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="composants-ads-select"
   class="card 
   no-error
@@ -5484,9 +7249,9 @@ export type AdsRadioGroupEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-select</h2>
       <div class="badges">
-        <label for="c-38-composants-ads-select-props" class="badge ok as-toggle">API description</label>
-        <label for="c-38-composants-ads-select-info" class="badge info as-toggle">1 info</label>
-        <label for="c-38-composants-ads-select-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-49-composants-ads-select-props" class="badge ok as-toggle">API description</label>
+        <label for="c-49-composants-ads-select-info" class="badge info as-toggle">1 info</label>
+        <label for="c-49-composants-ads-select-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -5518,11 +7283,11 @@ select.addEventListener(&quot;ads-search&quot;, ({ detail }) =&gt; {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-38-composants-ads-select-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-38-composants-ads-select-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-49-composants-ads-select-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-49-composants-ads-select-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-38-composants-ads-select-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-49-composants-ads-select-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5708,9 +7473,9 @@ export type AdsSelectEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-sidebar</h2>
       <div class="badges">
-        <label for="c-39-composants-ads-sidebar-props" class="badge ok as-toggle">API description</label>
-        <label for="c-39-composants-ads-sidebar-info" class="badge info as-toggle">1 info</label>
-        <label for="c-39-composants-ads-sidebar-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-50-composants-ads-sidebar-props" class="badge ok as-toggle">API description</label>
+        <label for="c-50-composants-ads-sidebar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-50-composants-ads-sidebar-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -5739,11 +7504,11 @@ icône dans `footer`.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-39-composants-ads-sidebar-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-39-composants-ads-sidebar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-50-composants-ads-sidebar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-50-composants-ads-sidebar-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-39-composants-ads-sidebar-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-50-composants-ads-sidebar-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5863,9 +7628,9 @@ export type AdsSidebarEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-skeleton</h2>
       <div class="badges">
-        <label for="c-40-composants-ads-skeleton-props" class="badge ok as-toggle">API description</label>
-        <label for="c-40-composants-ads-skeleton-info" class="badge info as-toggle">1 info</label>
-        <label for="c-40-composants-ads-skeleton-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-51-composants-ads-skeleton-props" class="badge ok as-toggle">API description</label>
+        <label for="c-51-composants-ads-skeleton-info" class="badge info as-toggle">1 info</label>
+        <label for="c-51-composants-ads-skeleton-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -5881,11 +7646,11 @@ L&#39;application le remplace par le contenu, ou par un `ads-callout` si le char
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-40-composants-ads-skeleton-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-40-composants-ads-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-51-composants-ads-skeleton-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-51-composants-ads-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-40-composants-ads-skeleton-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-51-composants-ads-skeleton-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5938,6 +7703,197 @@ export type AdsSkeletonAttributes = {
   </div>
 </article>
 <article
+  id="composants-ads-slider"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-slider">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-slider</h2>
+      <div class="badges">
+        <label for="c-52-composants-ads-slider-props" class="badge ok as-toggle">API description</label>
+        <label for="c-52-composants-ads-slider-info" class="badge info as-toggle">1 info</label>
+        <label for="c-52-composants-ads-slider-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/slider/slider.stories.ts">composants-ads-slider · ./src/components/slider/slider.stories.ts</div>
+    
+    <div class="hint">Curseur pour régler une valeur à vue, ou un intervalle avec `range`. Il se déplace au glisser, au clic sur l&#39;échelle et au
+clavier : flèches, Début, Fin, Page précédente et Page suivante.
+
+Il a toujours une valeur : `required` n&#39;a pas d&#39;effet sur l&#39;envoi. Un intervalle s&#39;envoie en deux valeurs sous le même nom,
+le minimum puis le maximum. Pour une valeur précise, préférer `ads-number-input`.
+
+La valeur ne s&#39;affiche que dans l&#39;infobulle de `with-tooltip` ; l&#39;application l&#39;écrit aussi dans la page quand elle
+compte. `with-markers` dessine un repère par pas : le garder pour les échelles de quelques pas.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-52-composants-ads-slider-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-52-composants-ads-slider-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-52-composants-ads-slider-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-slider } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsSliderAttributes = {
+  /** Valeur en cours. L&#39;attribut donne la valeur de départ, reprise à la remise à zéro. Par défaut, `min`. */
+  value?: number;
+  /** Libellé du champ. */
+  label?: string;
+  /** Aide sous le champ. */
+  hint?: string;
+  /** Erreur de l&#39;application. */
+  error?: string;
+  /** Nom de la valeur dans le formulaire envoyé. */
+  name?: string | null;
+  /** Présent pour le contrat commun des champs : un curseur a toujours une valeur. */
+  required?: boolean;
+  /** Champ désactivé : ni modifiable, ni envoyé. */
+  disabled?: boolean;
+  /** Valeur non modifiable, mais envoyée. */
+  readonly?: boolean;
+  /** Taille du champ. */
+  size?: AdsFieldSize;
+  /** Langue des libellés internes et des nombres. Par défaut, celle de la page. */
+  lang?: string;
+  /** Plus petite valeur de l&#39;échelle. */
+  min?: number;
+  /** Plus grande valeur de l&#39;échelle. */
+  max?: number;
+  /** Écart entre deux valeurs possibles. */
+  step?: number;
+  /** Règle un intervalle, avec deux curseurs : `min-value` et `max-value` remplacent `value`. */
+  range?: boolean;
+  /** Début de l&#39;intervalle. L&#39;attribut donne la valeur de départ. Par défaut, `min`. */
+  &#39;min-value&#39;?: number; // property: minValue
+  /** Fin de l&#39;intervalle. L&#39;attribut donne la valeur de départ. Par défaut, `max` au premier affichage. */
+  &#39;max-value&#39;?: number; // property: maxValue
+  /** Ce que règle le premier curseur, lu après le libellé. Par défaut, « minimum ». */
+  &#39;min-label&#39;?: string = &quot;&quot;; // property: minLabel
+  /** Ce que règle le second curseur, lu après le libellé. Par défaut, « maximum ». */
+  &#39;max-label&#39;?: string = &quot;&quot;; // property: maxLabel
+  /** Dessine un repère à chaque pas. */
+  &#39;with-markers&#39;?: boolean; // property: withMarkers
+  /** Affiche la valeur au-dessus du curseur pendant le geste et au focus. */
+  &#39;with-tooltip&#39;?: boolean; // property: withTooltip
+}
+```
+
+## Properties
+
+```
+export type AdsSliderProperties = {
+  /** Écrit une valeur pour l&#39;infobulle et le lecteur d&#39;écran : « 12 km ». */
+  valueFormatter?: ((value: number) =&gt; string) | undefined;
+}
+```
+
+## Events
+
+```
+export type AdsSliderEvents = {
+  /** La valeur change, pendant le geste. */
+  input: Event;
+  /** La valeur a changé, à la fin du geste ou à chaque touche. */
+  change: Event;
+  /** Le curseur prend le focus. */
+  focus: Event;
+  /** Le curseur perd le focus. */
+  blur: Event;
+  /** La vérification du champ a échoué. */
+  invalid: Event;
+}
+```
+
+## Slots
+
+- label: Libellé, à la place de l&#39;attribut `label`.
+- hint: Aide, à la place de l&#39;attribut `hint`.
+- reference: Repères écrits sous l&#39;échelle, du minimum au maximum. Un lecteur d&#39;écran ne les lit pas.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-slider
+	label=${&#39;Distance maximale&#39;}
+	hint=${&#39;Autour du chantier&#39;}
+	error=${&#39;&#39;}
+	name=${&#39;distance&#39; ?? nothing}
+	value=${20}
+	?required=${false}
+	?disabled=${false}
+	?readonly=${false}
+	size=${&#39;medium&#39;}
+	min=${0}
+	max=${100}
+	step=${10}
+	?range=${false}
+	min-value=${20}
+	max-value=${60}
+	min-label=${&#39;&#39;}
+	max-label=${&#39;&#39;}
+	?with-markers=${true}
+	?with-tooltip=${true}
+	lang=${&#39;&#39;}
+	.valueFormatter=${&#39;km&#39; ? (value: number) =&gt; `${value.toLocaleString(&quot;fr&quot;)} ${&#39;km&#39;}` : undefined}
+	&gt;${&#39;&#39; ? html`&lt;span slot=&quot;label&quot;&gt;${&#39;&#39;}&lt;/span&gt;` : nothing}${
+		&#39;&#39; ? html`&lt;span slot=&quot;hint&quot;&gt;${&#39;&#39;}&lt;/span&gt;` : nothing
+	}${(&#39;0 km, 50 km, 100 km&#39;)
+		.split(&quot;,&quot;)
+		.filter(Boolean)
+		.map((text) =&gt; html`&lt;span slot=&quot;reference&quot;&gt;${text.trim()}&lt;/span&gt;`)}&lt;/ads-slider
+&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="composants-ads-spinner"
   class="card 
   no-error
@@ -5952,9 +7908,9 @@ export type AdsSkeletonAttributes = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-spinner</h2>
       <div class="badges">
-        <label for="c-41-composants-ads-spinner-props" class="badge ok as-toggle">API description</label>
-        <label for="c-41-composants-ads-spinner-info" class="badge info as-toggle">1 info</label>
-        <label for="c-41-composants-ads-spinner-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-53-composants-ads-spinner-props" class="badge ok as-toggle">API description</label>
+        <label for="c-53-composants-ads-spinner-info" class="badge info as-toggle">1 info</label>
+        <label for="c-53-composants-ads-spinner-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -5968,11 +7924,11 @@ reste immobile quand l&#39;utilisateur a demandé de réduire les animations.</d
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-41-composants-ads-spinner-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-41-composants-ads-spinner-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-53-composants-ads-spinner-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-53-composants-ads-spinner-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-41-composants-ads-spinner-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-53-composants-ads-spinner-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -6041,9 +7997,9 @@ export type AdsSpinnerAttributes = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-stat</h2>
       <div class="badges">
-        <label for="c-42-composants-ads-stat-props" class="badge ok as-toggle">API description</label>
-        <label for="c-42-composants-ads-stat-info" class="badge info as-toggle">1 info</label>
-        <label for="c-42-composants-ads-stat-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-54-composants-ads-stat-props" class="badge ok as-toggle">API description</label>
+        <label for="c-54-composants-ads-stat-info" class="badge info as-toggle">1 info</label>
+        <label for="c-54-composants-ads-stat-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -6060,11 +8016,11 @@ elle remplace le chiffre par un `ads-callout` avec un nouvel essai.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-42-composants-ads-stat-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-42-composants-ads-stat-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-54-composants-ads-stat-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-54-composants-ads-stat-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-42-composants-ads-stat-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-54-composants-ads-stat-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -6168,9 +8124,9 @@ export type AdsStatAttributes = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-step</h2>
       <div class="badges">
-        <label for="c-43-composants-ads-step-props" class="badge ok as-toggle">API description</label>
-        <label for="c-43-composants-ads-step-info" class="badge info as-toggle">1 info</label>
-        <label for="c-43-composants-ads-step-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-55-composants-ads-step-props" class="badge ok as-toggle">API description</label>
+        <label for="c-55-composants-ads-step-info" class="badge info as-toggle">1 info</label>
+        <label for="c-55-composants-ads-step-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -6186,11 +8142,11 @@ lit le même état, dans la langue du parcours.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-43-composants-ads-step-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-43-composants-ads-step-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-55-composants-ads-step-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-55-composants-ads-step-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-43-composants-ads-step-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-55-composants-ads-step-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -6284,9 +8240,9 @@ export type AdsStepAttributes = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-stepper</h2>
       <div class="badges">
-        <label for="c-44-composants-ads-stepper-props" class="badge ok as-toggle">API description</label>
-        <label for="c-44-composants-ads-stepper-info" class="badge info as-toggle">1 info</label>
-        <label for="c-44-composants-ads-stepper-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-56-composants-ads-stepper-props" class="badge ok as-toggle">API description</label>
+        <label for="c-56-composants-ads-stepper-info" class="badge info as-toggle">1 info</label>
+        <label for="c-56-composants-ads-stepper-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -6311,11 +8267,11 @@ suivent la première étape non faite.
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-44-composants-ads-stepper-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-44-composants-ads-stepper-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-56-composants-ads-stepper-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-56-composants-ads-stepper-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-44-composants-ads-stepper-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-56-composants-ads-stepper-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -6417,9 +8373,9 @@ export type AdsStepperEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-switch</h2>
       <div class="badges">
-        <label for="c-45-composants-ads-switch-props" class="badge ok as-toggle">API description</label>
-        <label for="c-45-composants-ads-switch-info" class="badge info as-toggle">1 info</label>
-        <label for="c-45-composants-ads-switch-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-57-composants-ads-switch-props" class="badge ok as-toggle">API description</label>
+        <label for="c-57-composants-ads-switch-info" class="badge info as-toggle">1 info</label>
+        <label for="c-57-composants-ads-switch-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -6436,11 +8392,11 @@ Un choix validé avec le formulaire se présente avec `ads-checkbox`. Le libell�
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-45-composants-ads-switch-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-45-composants-ads-switch-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-57-composants-ads-switch-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-57-composants-ads-switch-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-45-composants-ads-switch-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-57-composants-ads-switch-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -6556,9 +8512,9 @@ export type AdsSwitchEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-tab</h2>
       <div class="badges">
-        <label for="c-46-composants-ads-tab-props" class="badge ok as-toggle">API description</label>
-        <label for="c-46-composants-ads-tab-info" class="badge info as-toggle">1 info</label>
-        <label for="c-46-composants-ads-tab-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-58-composants-ads-tab-props" class="badge ok as-toggle">API description</label>
+        <label for="c-58-composants-ads-tab-info" class="badge info as-toggle">1 info</label>
+        <label for="c-58-composants-ads-tab-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -6573,11 +8529,11 @@ Une icône se place dans son contenu, avant le texte. Pour aller vers une autre 
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-46-composants-ads-tab-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-46-composants-ads-tab-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-58-composants-ads-tab-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-58-composants-ads-tab-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-46-composants-ads-tab-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-58-composants-ads-tab-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -6658,9 +8614,9 @@ export type AdsTabAttributes = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-tab-group</h2>
       <div class="badges">
-        <label for="c-47-composants-ads-tab-group-props" class="badge ok as-toggle">API description</label>
-        <label for="c-47-composants-ads-tab-group-info" class="badge info as-toggle">1 info</label>
-        <label for="c-47-composants-ads-tab-group-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-59-composants-ads-tab-group-props" class="badge ok as-toggle">API description</label>
+        <label for="c-59-composants-ads-tab-group-info" class="badge info as-toggle">1 info</label>
+        <label for="c-59-composants-ads-tab-group-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -6686,11 +8642,11 @@ dans un nouvel onglet du navigateur et se partagent.
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-47-composants-ads-tab-group-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-47-composants-ads-tab-group-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-59-composants-ads-tab-group-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-59-composants-ads-tab-group-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-47-composants-ads-tab-group-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-59-composants-ads-tab-group-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -6799,9 +8755,9 @@ export type AdsTabGroupEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-tab-panel</h2>
       <div class="badges">
-        <label for="c-48-composants-ads-tab-panel-props" class="badge ok as-toggle">API description</label>
-        <label for="c-48-composants-ads-tab-panel-info" class="badge info as-toggle">1 info</label>
-        <label for="c-48-composants-ads-tab-panel-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-60-composants-ads-tab-panel-props" class="badge ok as-toggle">API description</label>
+        <label for="c-60-composants-ads-tab-panel-info" class="badge info as-toggle">1 info</label>
+        <label for="c-60-composants-ads-tab-panel-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -6814,11 +8770,11 @@ export type AdsTabGroupEvents = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-48-composants-ads-tab-panel-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-48-composants-ads-tab-panel-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-60-composants-ads-tab-panel-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-60-composants-ads-tab-panel-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-48-composants-ads-tab-panel-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-60-composants-ads-tab-panel-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -6893,9 +8849,9 @@ export type AdsTabPanelAttributes = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-table</h2>
       <div class="badges">
-        <label for="c-49-composants-ads-table-props" class="badge ok as-toggle">API description</label>
-        <label for="c-49-composants-ads-table-info" class="badge info as-toggle">1 info</label>
-        <label for="c-49-composants-ads-table-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-61-composants-ads-table-props" class="badge ok as-toggle">API description</label>
+        <label for="c-61-composants-ads-table-info" class="badge info as-toggle">1 info</label>
+        <label for="c-61-composants-ads-table-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -6912,11 +8868,11 @@ affiche autre chose à sa place.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-49-composants-ads-table-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-49-composants-ads-table-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-61-composants-ads-table-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-61-composants-ads-table-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-49-composants-ads-table-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-61-composants-ads-table-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -7004,9 +8960,9 @@ export type AdsTableAttributes = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-table-cell</h2>
       <div class="badges">
-        <label for="c-50-composants-ads-table-cell-props" class="badge ok as-toggle">API description</label>
-        <label for="c-50-composants-ads-table-cell-info" class="badge info as-toggle">1 info</label>
-        <label for="c-50-composants-ads-table-cell-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-62-composants-ads-table-cell-props" class="badge ok as-toggle">API description</label>
+        <label for="c-62-composants-ads-table-cell-info" class="badge info as-toggle">1 info</label>
+        <label for="c-62-composants-ads-table-cell-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -7020,11 +8976,11 @@ avec chaque cellule de sa ligne ou de sa colonne.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-50-composants-ads-table-cell-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-50-composants-ads-table-cell-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-62-composants-ads-table-cell-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-62-composants-ads-table-cell-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-50-composants-ads-table-cell-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-62-composants-ads-table-cell-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -7110,9 +9066,9 @@ export type AdsTableCellAttributes = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-table-row</h2>
       <div class="badges">
-        <label for="c-51-composants-ads-table-row-props" class="badge ok as-toggle">API description</label>
-        <label for="c-51-composants-ads-table-row-info" class="badge info as-toggle">1 info</label>
-        <label for="c-51-composants-ads-table-row-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-63-composants-ads-table-row-props" class="badge ok as-toggle">API description</label>
+        <label for="c-63-composants-ads-table-row-info" class="badge info as-toggle">1 info</label>
+        <label for="c-63-composants-ads-table-row-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -7125,11 +9081,11 @@ export type AdsTableCellAttributes = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-51-composants-ads-table-row-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-51-composants-ads-table-row-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-63-composants-ads-table-row-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-63-composants-ads-table-row-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-51-composants-ads-table-row-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-63-composants-ads-table-row-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -7200,9 +9156,9 @@ export type AdsTableCellAttributes = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-tag</h2>
       <div class="badges">
-        <label for="c-52-composants-ads-tag-props" class="badge ok as-toggle">API description</label>
-        <label for="c-52-composants-ads-tag-info" class="badge info as-toggle">1 info</label>
-        <label for="c-52-composants-ads-tag-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-64-composants-ads-tag-props" class="badge ok as-toggle">API description</label>
+        <label for="c-64-composants-ads-tag-info" class="badge info as-toggle">1 info</label>
+        <label for="c-64-composants-ads-tag-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -7216,11 +9172,11 @@ l&#39;application de la retirer : l&#39;étiquette ne disparaît jamais seule, e
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-52-composants-ads-tag-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-52-composants-ads-tag-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-64-composants-ads-tag-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-64-composants-ads-tag-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-52-composants-ads-tag-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-64-composants-ads-tag-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -7304,6 +9260,168 @@ export type AdsTagEvents = {
   </div>
 </article>
 <article
+  id="composants-ads-tag-input"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-tag-input">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-tag-input</h2>
+      <div class="badges">
+        <label for="c-65-composants-ads-tag-input-props" class="badge ok as-toggle">API description</label>
+        <label for="c-65-composants-ads-tag-input-info" class="badge info as-toggle">1 info</label>
+        <label for="c-65-composants-ads-tag-input-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/tag-input/tag-input.stories.ts">composants-ads-tag-input · ./src/components/tag-input/tag-input.stories.ts</div>
+    
+    <div class="hint">Champ pour une liste de mots-clés libres. Entrée, le séparateur ou la sortie du champ ajoutent le mot saisi ; un texte
+collé avec des séparateurs en ajoute plusieurs. Retour arrière, dans une saisie vide, retire le dernier ; les flèches
+atteignent les autres, à retirer avec Suppr. Pour choisir dans une liste connue, préférer `ads-select` avec `multiple`.
+
+Il s&#39;envoie, se vérifie et se remet à zéro avec son formulaire, une valeur par mot-clé : voir `ads-input`.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-65-composants-ads-tag-input-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-65-composants-ads-tag-input-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-65-composants-ads-tag-input-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-tag-input } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsTagInputAttributes = {
+  /** Mots-clés en cours. L&#39;attribut donne ceux de départ, séparés par `delimiter`, repris à la remise à zéro. */
+  value?: string[];
+  /** Libellé du champ. */
+  label?: string;
+  /** Aide sous le champ. */
+  hint?: string;
+  /** Erreur de l&#39;application, affichée à la place de celle de la validation. */
+  error?: string;
+  /** Nom des valeurs dans le formulaire envoyé. */
+  name?: string | null;
+  /** Au moins un mot-clé est à saisir. */
+  required?: boolean;
+  /** Champ désactivé : ni modifiable, ni envoyé. */
+  disabled?: boolean;
+  /** Mots-clés non modifiables, mais envoyés. */
+  readonly?: boolean;
+  /** Taille du champ. */
+  size?: AdsFieldSize;
+  /** Langue des libellés internes et des erreurs. Par défaut, celle de la page. */
+  lang?: string;
+  /** Exemple affiché dans le champ vide. Il ne remplace ni le libellé ni l&#39;aide. */
+  placeholder?: string;
+  /** Caractères qui séparent deux mots-clés, à la saisie et au collage. Vide, seule Entrée les sépare. */
+  delimiter?: string;
+  /** Nombre maximal de mots-clés. */
+  &#39;max-tags&#39;?: number | undefined; // property: maxTags
+  /** Nombre minimal de mots-clés, dès qu&#39;il y en a un. */
+  &#39;min-tags&#39;?: number | undefined; // property: minTags
+  /** Accepte deux fois le même mot-clé. */
+  &#39;allow-duplicates&#39;?: boolean; // property: allowDuplicates
+  /** Affiche un bouton pour retirer tous les mots-clés. */
+  &#39;with-clear&#39;?: boolean; // property: withClear
+}
+```
+
+## Events
+
+```
+export type AdsTagInputEvents = {
+  /** Un mot-clé est ajouté ou retiré, ou la saisie change. */
+  input: Event;
+  /** Un mot-clé est ajouté ou retiré. */
+  change: Event;
+  /** La vérification du champ a échoué. */
+  invalid: Event;
+  /** Un mot-clé va être ajouté. Annulable : il reste alors dans la saisie. */
+  &#39;ads-create&#39;: { value: string };
+}
+```
+
+## Slots
+
+- label: Libellé, à la place de l&#39;attribut `label`.
+- hint: Aide, à la place de l&#39;attribut `hint`.
+- start: Icône au début du champ.
+- end: Icône à la fin du champ.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-tag-input
+	label=${&#39;Mots-clés&#39;}
+	hint=${&#39;Séparés par une virgule ou Entrée&#39;}
+	error=${&#39;&#39;}
+	name=${&#39;mots-cles&#39; ?? nothing}
+	value=${&#39;toiture,façade&#39;}
+	?required=${false}
+	?disabled=${false}
+	?readonly=${false}
+	size=${&#39;medium&#39;}
+	lang=${&#39;&#39;}
+	placeholder=${&#39;Ajouter un mot-clé&#39;}
+	delimiter=${&#39;,&#39;}
+	max-tags=${5 ?? nothing}
+	min-tags=${0 ?? nothing}
+	?allow-duplicates=${false}
+	?with-clear=${true}
+	&gt;${&#39;&#39; ? html`&lt;span slot=&quot;label&quot;&gt;${&#39;&#39;}&lt;/span&gt;` : nothing}${
+		&#39;&#39; ? html`&lt;span slot=&quot;hint&quot;&gt;${&#39;&#39;}&lt;/span&gt;` : nothing
+	}${iconOf(&quot;start&quot;, &#39;&#39;)}${iconOf(&quot;end&quot;, &#39;&#39;)}&lt;/ads-tag-input
+&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="composants-ads-textarea"
   class="card 
   no-error
@@ -7318,9 +9436,9 @@ export type AdsTagEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-textarea</h2>
       <div class="badges">
-        <label for="c-53-composants-ads-textarea-props" class="badge ok as-toggle">API description</label>
-        <label for="c-53-composants-ads-textarea-info" class="badge info as-toggle">1 info</label>
-        <label for="c-53-composants-ads-textarea-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-66-composants-ads-textarea-props" class="badge ok as-toggle">API description</label>
+        <label for="c-66-composants-ads-textarea-info" class="badge info as-toggle">1 info</label>
+        <label for="c-66-composants-ads-textarea-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -7337,11 +9455,11 @@ limite, l&#39;utilisateur doit la voir venir.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-53-composants-ads-textarea-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-53-composants-ads-textarea-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-66-composants-ads-textarea-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-66-composants-ads-textarea-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-53-composants-ads-textarea-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-66-composants-ads-textarea-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -7484,9 +9602,9 @@ export type AdsTextareaEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-tile</h2>
       <div class="badges">
-        <label for="c-54-composants-ads-tile-props" class="badge ok as-toggle">API description</label>
-        <label for="c-54-composants-ads-tile-info" class="badge info as-toggle">1 info</label>
-        <label for="c-54-composants-ads-tile-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-67-composants-ads-tile-props" class="badge ok as-toggle">API description</label>
+        <label for="c-67-composants-ads-tile-info" class="badge info as-toggle">1 info</label>
+        <label for="c-67-composants-ads-tile-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -7510,11 +9628,11 @@ ses propres actions est une `ads-card`.
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-54-composants-ads-tile-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-54-composants-ads-tile-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-67-composants-ads-tile-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-67-composants-ads-tile-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-54-composants-ads-tile-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-67-composants-ads-tile-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -7612,6 +9730,313 @@ export type AdsTileMethods = {
   </div>
 </article>
 <article
+  id="composants-ads-time-picker"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-time-picker">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-time-picker</h2>
+      <div class="badges">
+        <label for="c-68-composants-ads-time-picker-props" class="badge ok as-toggle">API description</label>
+        <label for="c-68-composants-ads-time-picker-info" class="badge info as-toggle">1 info</label>
+        <label for="c-68-composants-ads-time-picker-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/time-picker/time-picker.stories.ts">composants-ads-time-picker · ./src/components/time-picker/time-picker.stories.ts</div>
+    
+    <div class="hint">Champ pour une heure, sans date ni fuseau horaire. Elle se tape (`9h30`, `09:30`, `930`) ou se choisit dans une
+liste. Elle s&#39;affiche sur 24 heures en français, selon la région en anglais ; `value` est toujours `HH:mm`.
+
+Au clavier, les flèches ouvrent la liste et la parcourent, Entrée choisit, Échap ferme. La liste est une aide : une
+heure entre deux créneaux se tape.
+
+Il s&#39;envoie, se vérifie et se remet à zéro avec son formulaire : voir `ads-input` pour les erreurs. Pour une date et
+une heure, prendre `ads-date-time-picker`.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-68-composants-ads-time-picker-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-68-composants-ads-time-picker-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-68-composants-ads-time-picker-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-time-picker } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsTimePickerAttributes = {
+  /** Première heure acceptée, `HH:mm`. Elle précède `max` : une plage ne passe pas minuit. */
+  min?: string = &quot;&quot;;
+  /** Dernière heure acceptée, `HH:mm`. */
+  max?: string = &quot;&quot;;
+  /** Minutes entre deux heures de la liste, 5 au moins. */
+  step?: number = defaultTimeStep;
+  /**
+   * Valeur en cours, vide tant que la saisie est absente ou illisible. L&#39;attribut donne la valeur de départ, reprise
+   * à la remise à zéro.
+   */
+  value?: null = null; // property: defaultValue
+  /** Libellé du champ. */
+  label?: string = &quot;&quot;;
+  /** Aide sous le champ : ce qui est attendu. */
+  hint?: string = &quot;&quot;;
+  /** Erreur de l&#39;application, affichée à la place de celle de la validation. */
+  error?: string;
+  /** Nom de la valeur dans le formulaire envoyé. */
+  name?: string | null = null;
+  /** Valeur obligatoire. */
+  required?: boolean = false;
+  /** Champ désactivé : ni modifiable, ni envoyé. */
+  disabled?: boolean;
+  /** Valeur non modifiable, mais envoyée. */
+  readonly?: boolean = false;
+  /** Taille du champ. */
+  size?: AdsFieldSize;
+  /** Langue de la saisie, des libellés internes et des erreurs. Par défaut, celle de la page. */
+  lang?: string;
+  /** Affiche un bouton pour effacer la saisie. */
+  &#39;with-clear&#39;?: boolean = false; // property: withClear
+  /** Masque le libellé à l&#39;écran ; un lecteur d&#39;écran le lit toujours. */
+  &#39;without-label&#39;?: boolean = false; // property: withoutLabel
+}
+```
+
+## Properties
+
+```
+export type AdsTimePickerProperties = {
+  /**
+   * Valeur en cours, vide tant que la saisie est absente ou illisible. L&#39;attribut donne la valeur de départ, reprise
+   * à la remise à zéro.
+   */
+  value?: string;
+}
+```
+
+## Events
+
+```
+export type AdsTimePickerEvents = {
+  /** La saisie change, à chaque frappe ou au choix d&#39;une heure. */
+  input: InputEvent;
+  /** L&#39;heure a changé : choisie dans la liste, ou tapée une fois le champ quitté. */
+  change: Event;
+  /** Le champ prend le focus. */
+  focus: Event;
+  /** Le champ perd le focus. */
+  blur: Event;
+  /** La vérification du champ a échoué. */
+  invalid: Event;
+}
+```
+
+## Methods
+
+```
+export type AdsTimePickerMethods = {
+  focus(options?: FocusOptions): void;
+}
+```
+
+## Slots
+
+- label: Libellé, à la place de l&#39;attribut `label`.
+- hint: Aide, à la place de l&#39;attribut `hint`.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-time-picker
+	label=${&#39;Heure du rendez-vous&#39;}
+	hint=${&#39;De 8 h à 18 h&#39;}
+	error=${&#39;&#39;}
+	name=${&#39;heure&#39; ?? &quot;&quot;}
+	value=${&#39;&#39;}
+	min=${&#39;08:00&#39;}
+	max=${&#39;18:00&#39;}
+	step=${30}
+	?required=${true}
+	?disabled=${false}
+	?readonly=${false}
+	size=${&#39;medium&#39;}
+	?with-clear=${true}
+	?without-label=${false}
+	lang=${&#39;&#39;}
+&gt;&lt;/ads-time-picker&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="composants-ads-timeline"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ads-timeline">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ads-timeline</h2>
+      <div class="badges">
+        <label for="c-69-composants-ads-timeline-props" class="badge ok as-toggle">API description</label>
+        <label for="c-69-composants-ads-timeline-info" class="badge info as-toggle">1 info</label>
+        <label for="c-69-composants-ads-timeline-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/timeline/timeline.stories.ts">composants-ads-timeline · ./src/components/timeline/timeline.stories.ts</div>
+    
+    <div class="hint">Périodes placées entre deux dates, pour voir des disponibilités et des chevauchements. Deux périodes qui se croisent
+vont sur deux rangées, et deux périodes trop courtes pour se voir côte à côte aussi.
+
+Une date sans heure compte le jour entier, le dernier inclus. Une période qui dépasse est coupée au cadre, mais ses
+vraies dates restent écrites. Une période entièrement en dehors n&#39;est dite que par la légende : sans `with-legend`,
+l&#39;application le signale.
+
+Sans légende, chaque période prend le focus, et son infobulle donne son nom et ses dates. Avec la légende, le dessin est
+décoratif : la liste dit tout. Sans période, la frise reste vide : l&#39;application dit pourquoi.
+
+```js
+frise.ranges = [{ start: &quot;2026-10-10&quot;, end: &quot;2026-10-20&quot;, label: &quot;Camp d&#39;automne&quot;, variant: &quot;success&quot; }];
+```</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-69-composants-ads-timeline-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-69-composants-ads-timeline-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-69-composants-ads-timeline-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ads-timeline } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type AdsTimelineAttributes = {
+  /** Début de la frise : `AAAA-MM-JJ` ou `AAAA-MM-JJTHH:mm`. Illisible, rien ne s&#39;affiche et la console le dit. */
+  start?: string = &quot;&quot;;
+  /** Fin de la frise, incluse, au même format. */
+  end?: string = &quot;&quot;;
+  /** Nom de la frise pour un lecteur d&#39;écran. Par défaut, « Frise chronologique ». */
+  label?: string = &quot;&quot;;
+  /** Écrit sous la frise la liste des périodes et de leurs dates. */
+  &#39;with-legend&#39;?: boolean = false; // property: withLegend
+  /** Écrit ses dates sous chaque période, qui a alors sa propre rangée. */
+  &#39;with-dates&#39;?: boolean = false; // property: withDates
+  /** Langue des dates et des libellés internes. Par défaut, celle de la page. */
+  lang?: string;
+}
+```
+
+## Properties
+
+```
+export type AdsTimelineProperties = {
+  /** Périodes à placer. Une période illisible ou inversée est ignorée, et la console le dit. */
+  ranges?: AdsTimelineRange[] = [];
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;ads-timeline
+	start=${&#39;2026-10-01&#39;}
+	end=${&#39;2026-10-31&#39;}
+	.ranges=${[{ start: &#39;2026-09-25&#39;, end: &#39;2026-10-05&#39;, label: &#39;Camille&#39;, variant: &#39;brand&#39; }, { start: &#39;2026-10-03&#39;, end: &#39;2026-10-14&#39;, label: &#39;Dominique&#39;, variant: &#39;success&#39; }, { start: &#39;2026-10-10&#39;, end: &#39;2026-10-20&#39;, label: &#39;Alix&#39;, variant: &#39;warning&#39; }, { start: &#39;2026-10-28&#39;, end: &#39;2026-10-30&#39;, label: &#39;Claude&#39;, variant: &#39;danger&#39; }, { start: &#39;2026-11-02&#39;, end: &#39;2026-11-08&#39;, label: &#39;Sacha&#39;, variant: &#39;neutral&#39; }]}
+	label=${&#39;Disponibilités en octobre&#39;}
+	?with-legend=${true}
+	?with-dates=${false}
+	lang=${&#39;&#39;}
+&gt;&lt;/ads-timeline&gt;`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="composants-ads-toast"
   class="card 
   no-error
@@ -7626,9 +10051,9 @@ export type AdsTileMethods = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-toast</h2>
       <div class="badges">
-        <label for="c-55-composants-ads-toast-props" class="badge ok as-toggle">API description</label>
-        <label for="c-55-composants-ads-toast-info" class="badge info as-toggle">1 info</label>
-        <label for="c-55-composants-ads-toast-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-70-composants-ads-toast-props" class="badge ok as-toggle">API description</label>
+        <label for="c-70-composants-ads-toast-info" class="badge info as-toggle">1 info</label>
+        <label for="c-70-composants-ads-toast-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -7644,11 +10069,11 @@ Une fenêtre ouverte passe devant la pile et la rend muette : notifier après l&
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-55-composants-ads-toast-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-55-composants-ads-toast-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-70-composants-ads-toast-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-70-composants-ads-toast-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-55-composants-ads-toast-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-70-composants-ads-toast-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -7722,9 +10147,9 @@ export type AdsToastAttributes = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-toast-item</h2>
       <div class="badges">
-        <label for="c-56-composants-ads-toast-item-props" class="badge ok as-toggle">API description</label>
-        <label for="c-56-composants-ads-toast-item-info" class="badge info as-toggle">1 info</label>
-        <label for="c-56-composants-ads-toast-item-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-71-composants-ads-toast-item-props" class="badge ok as-toggle">API description</label>
+        <label for="c-71-composants-ads-toast-item-info" class="badge info as-toggle">1 info</label>
+        <label for="c-71-composants-ads-toast-item-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -7744,11 +10169,11 @@ Le délai s&#39;arrête pendant le survol et le focus, puis repart du début. É
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-56-composants-ads-toast-item-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-56-composants-ads-toast-item-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-71-composants-ads-toast-item-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-71-composants-ads-toast-item-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-56-composants-ads-toast-item-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-71-composants-ads-toast-item-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -7872,9 +10297,9 @@ export type AdsToastItemMethods = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-tooltip</h2>
       <div class="badges">
-        <label for="c-57-composants-ads-tooltip-props" class="badge ok as-toggle">API description</label>
-        <label for="c-57-composants-ads-tooltip-info" class="badge info as-toggle">1 info</label>
-        <label for="c-57-composants-ads-tooltip-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-72-composants-ads-tooltip-props" class="badge ok as-toggle">API description</label>
+        <label for="c-72-composants-ads-tooltip-info" class="badge info as-toggle">1 info</label>
+        <label for="c-72-composants-ads-tooltip-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -7890,11 +10315,11 @@ décrit garde son propre nom. Son contenu n&#39;est pas interactif.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-57-composants-ads-tooltip-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-57-composants-ads-tooltip-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-72-composants-ads-tooltip-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-72-composants-ads-tooltip-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-57-composants-ads-tooltip-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-72-composants-ads-tooltip-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -7998,9 +10423,9 @@ export type AdsTooltipMethods = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-tree</h2>
       <div class="badges">
-        <label for="c-58-composants-ads-tree-props" class="badge ok as-toggle">API description</label>
-        <label for="c-58-composants-ads-tree-info" class="badge info as-toggle">1 info</label>
-        <label for="c-58-composants-ads-tree-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-73-composants-ads-tree-props" class="badge ok as-toggle">API description</label>
+        <label for="c-73-composants-ads-tree-info" class="badge info as-toggle">1 info</label>
+        <label for="c-73-composants-ads-tree-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -8016,11 +10441,11 @@ Un élément désactivé ne change pas quand sa branche est cochée. Sans élém
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-58-composants-ads-tree-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-58-composants-ads-tree-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-73-composants-ads-tree-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-73-composants-ads-tree-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-58-composants-ads-tree-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-73-composants-ads-tree-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -8115,9 +10540,9 @@ export type AdsTreeEvents = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ads-tree-item</h2>
       <div class="badges">
-        <label for="c-59-composants-ads-tree-item-props" class="badge ok as-toggle">API description</label>
-        <label for="c-59-composants-ads-tree-item-info" class="badge info as-toggle">1 info</label>
-        <label for="c-59-composants-ads-tree-item-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-74-composants-ads-tree-item-props" class="badge ok as-toggle">API description</label>
+        <label for="c-74-composants-ads-tree-item-info" class="badge info as-toggle">1 info</label>
+        <label for="c-74-composants-ads-tree-item-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -8133,11 +10558,11 @@ branche est vide, elle retire `lazy` ; si la requête échoue, elle retire `expa
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-59-composants-ads-tree-item-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-59-composants-ads-tree-item-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-74-composants-ads-tree-item-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-74-composants-ads-tree-item-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-59-composants-ads-tree-item-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-74-composants-ads-tree-item-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
