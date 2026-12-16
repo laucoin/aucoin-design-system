@@ -1,0 +1,514 @@
+{
+  "components": {
+    "composants-ads-pagination": {
+      "id": "composants-ads-pagination",
+      "name": "ads-pagination",
+      "path": "./src/components/pagination/pagination.stories.ts",
+      "description": "Pages d'une longue liste de résultats, que l'application charge une par une.\n\nLe composant change de page et l'annonce ; l'application charge les résultats quand `ads-page-change` est émis, et met\n`disabled` pendant la requête pour éviter un second clic. Sans résultat (`total=\"0\"`), rien ne s'affiche : c'est à\nl'application de le dire, avec `ads-empty-state` par exemple.",
+      "jsDocTags": {},
+      "argTypes": {
+        "ads-before-page-change-event": {
+          "name": "ads-before-page-change",
+          "description": "La page va changer. Annulable : la page affichée reste alors la même.",
+          "type": {
+            "name": "other",
+            "value": "{ page: number }"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "{ page: number }"
+            },
+            "category": "events"
+          }
+        },
+        "ads-page-change-event": {
+          "name": "ads-page-change",
+          "description": "L'utilisateur a changé de page.",
+          "type": {
+            "name": "other",
+            "value": "{ page: number }"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "{ page: number }"
+            },
+            "category": "events"
+          }
+        },
+        "pageSize": {
+          "name": "pageSize",
+          "description": "Nombre de résultats par page. Par défaut, 10.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "siblingCount": {
+          "name": "siblingCount",
+          "description": "Nombre de pages proposées de chaque côté de la page affichée. Par défaut, 2.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "withEdges": {
+          "name": "withEdges",
+          "description": "Ajoute les boutons « Première page » et « Dernière page ».",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "withSummary": {
+          "name": "withSummary",
+          "description": "Dit quels résultats sont affichés : « Résultats 1 à 10 sur 237 ».",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "hideSinglePage": {
+          "name": "hideSinglePage",
+          "description": "N'affiche rien quand une page suffit.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "localize": {
+          "name": "localize",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {
+              "summary": "new AdsLocalizeController(this)"
+            },
+            "category": "properties"
+          }
+        },
+        "total": {
+          "name": "total",
+          "description": "Nombre total de résultats. À 0, ou tant qu'il est inconnu, rien ne s'affiche.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "page": {
+          "name": "page",
+          "description": "Page affichée, à partir de 1. Elle revient sans événement à la dernière page quand les résultats diminuent.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "page-size": {
+          "name": "page-size",
+          "description": "Nombre de résultats par page. Par défaut, 10.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "sibling-count": {
+          "name": "sibling-count",
+          "description": "Nombre de pages proposées de chaque côté de la page affichée. Par défaut, 2.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "with-edges": {
+          "name": "with-edges",
+          "description": "Ajoute les boutons « Première page » et « Dernière page ».",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "with-summary": {
+          "name": "with-summary",
+          "description": "Dit quels résultats sont affichés : « Résultats 1 à 10 sur 237 ».",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "hide-single-page": {
+          "name": "hide-single-page",
+          "description": "N'affiche rien quand une page suffit.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nom de la navigation pour un lecteur d'écran, « Pagination » par défaut. Utile s'il y en a deux dans la page.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Refuse tout changement de page, pendant un chargement par exemple. Le focus reste où il est.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "lang": {
+          "name": "lang",
+          "description": "Langue des libellés internes. Par défaut, celle de la page.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsPaginationAttributes = {\n  /** Nombre total de résultats. À 0, ou tant qu'il est inconnu, rien ne s'affiche. */\n  total?: number;\n  /** Page affichée, à partir de 1. Elle revient sans événement à la dernière page quand les résultats diminuent. */\n  page?: number;\n  /** Nombre de résultats par page. Par défaut, 10. */\n  'page-size'?: number; // property: pageSize\n  /** Nombre de pages proposées de chaque côté de la page affichée. Par défaut, 2. */\n  'sibling-count'?: number; // property: siblingCount\n  /** Ajoute les boutons « Première page » et « Dernière page ». */\n  'with-edges'?: boolean; // property: withEdges\n  /** Dit quels résultats sont affichés : « Résultats 1 à 10 sur 237 ». */\n  'with-summary'?: boolean; // property: withSummary\n  /** N'affiche rien quand une page suffit. */\n  'hide-single-page'?: boolean; // property: hideSinglePage\n  /** Nom de la navigation pour un lecteur d'écran, « Pagination » par défaut. Utile s'il y en a deux dans la page. */\n  label?: string;\n  /** Refuse tout changement de page, pendant un chargement par exemple. Le focus reste où il est. */\n  disabled?: boolean;\n  /** Langue des libellés internes. Par défaut, celle de la page. */\n  lang?: string;\n}\n```\n\n## Properties\n\n```\nexport type AdsPaginationProperties = {\n  localize?: unknown = new AdsLocalizeController(this);\n}\n```\n\n## Events\n\n```\nexport type AdsPaginationEvents = {\n  /** La page va changer. Annulable : la page affichée reste alors la même. */\n  'ads-before-page-change': { page: number };\n  /** L'utilisateur a changé de page. */\n  'ads-page-change': { page: number };\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Pages d'une longue liste de résultats, que l'application charge une par une.\n\nLe composant change de page et l'annonce ; l'application charge les résultats quand `ads-page-change` est émis, et met\n`disabled` pendant la requête pour éviter un second clic. Sans résultat (`total=\"0\"`), rien ne s'affiche : c'est à\nl'application de le dire, avec `ads-empty-state` par exemple.",
+          "name": "AdsPagination",
+          "members": [
+            {
+              "kind": "field",
+              "name": "total",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Nombre total de résultats. À 0, ou tant qu'il est inconnu, rien ne s'affiche.",
+              "attribute": "total",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "page",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Page affichée, à partir de 1. Elle revient sans événement à la dernière page quand les résultats diminuent.",
+              "attribute": "page",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "pageSize",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Nombre de résultats par page. Par défaut, 10.",
+              "attribute": "page-size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "siblingCount",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Nombre de pages proposées de chaque côté de la page affichée. Par défaut, 2.",
+              "attribute": "sibling-count",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "withEdges",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Ajoute les boutons « Première page » et « Dernière page ».",
+              "attribute": "with-edges",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "withSummary",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Dit quels résultats sont affichés : « Résultats 1 à 10 sur 237 ».",
+              "attribute": "with-summary",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hideSinglePage",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "N'affiche rien quand une page suffit.",
+              "attribute": "hide-single-page",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom de la navigation pour un lecteur d'écran, « Pagination » par défaut. Utile s'il y en a deux dans la page.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Refuse tout changement de page, pendant un chargement par exemple. Le focus reste où il est.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lang",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue des libellés internes. Par défaut, celle de la page.",
+              "attribute": "lang",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "announcement",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "announceChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "default": "new AdsLocalizeController(this)"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "{ page: number }"
+              },
+              "description": "La page va changer. Annulable : la page affichée reste alors la même.",
+              "name": "ads-before-page-change"
+            },
+            {
+              "type": {
+                "text": "{ page: number }"
+              },
+              "description": "L'utilisateur a changé de page.",
+              "name": "ads-page-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "total",
+              "type": {
+                "text": "number"
+              },
+              "description": "Nombre total de résultats. À 0, ou tant qu'il est inconnu, rien ne s'affiche.",
+              "fieldName": "total"
+            },
+            {
+              "name": "page",
+              "type": {
+                "text": "number"
+              },
+              "description": "Page affichée, à partir de 1. Elle revient sans événement à la dernière page quand les résultats diminuent.",
+              "fieldName": "page"
+            },
+            {
+              "name": "page-size",
+              "type": {
+                "text": "number"
+              },
+              "description": "Nombre de résultats par page. Par défaut, 10.",
+              "fieldName": "pageSize"
+            },
+            {
+              "name": "sibling-count",
+              "type": {
+                "text": "number"
+              },
+              "description": "Nombre de pages proposées de chaque côté de la page affichée. Par défaut, 2.",
+              "fieldName": "siblingCount"
+            },
+            {
+              "name": "with-edges",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Ajoute les boutons « Première page » et « Dernière page ».",
+              "fieldName": "withEdges"
+            },
+            {
+              "name": "with-summary",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Dit quels résultats sont affichés : « Résultats 1 à 10 sur 237 ».",
+              "fieldName": "withSummary"
+            },
+            {
+              "name": "hide-single-page",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "N'affiche rien quand une page suffit.",
+              "fieldName": "hideSinglePage"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom de la navigation pour un lecteur d'écran, « Pagination » par défaut. Utile s'il y en a deux dans la page.",
+              "fieldName": "label"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Refuse tout changement de page, pendant un chargement par exemple. Le focus reste où il est.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "lang",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue des libellés internes. Par défaut, celle de la page.",
+              "fieldName": "lang"
+            }
+          ],
+          "superclass": {
+            "name": "PaginationBase",
+            "module": "src/components/pagination/pagination.ts"
+          },
+          "tagName": "ads-pagination",
+          "customElement": true
+        }
+      }
+    }
+  }
+}
