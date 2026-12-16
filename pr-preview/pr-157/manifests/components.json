@@ -1,0 +1,229 @@
+{
+  "v": 1,
+  "components": {
+    "composants-ads-accordion-item": {
+      "id": "composants-ads-accordion-item",
+      "name": "ads-accordion-item",
+      "description": "Section d'un `ads-accordion` : un titre qui montre ou cache son contenu. Fermé, le contenu n'est ni lu ni atteint au\nclavier, mais la recherche du navigateur l'ouvre quand elle sait le faire.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-accordion-item.json#/components/composants-ads-accordion-item"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-accordion-item.json#/components/composants-ads-accordion-item"
+      }
+    },
+    "composants-ads-accordion": {
+      "id": "composants-ads-accordion",
+      "name": "ads-accordion",
+      "description": "Sections que l'utilisateur ouvre et ferme : d'un clic, avec Entrée ou Espace. Les flèches haut et bas, Début et Fin\npassent d'un titre à l'autre.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-accordion.json#/components/composants-ads-accordion"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-accordion.json#/components/composants-ads-accordion"
+      }
+    },
+    "composants-ads-avatar": {
+      "id": "composants-ads-avatar",
+      "name": "ads-avatar",
+      "description": "Photo, initiales ou icône d'une personne. Les initiales, ou l'icône, tiennent la place de la photo tant qu'elle charge et\nsi elle échoue.\n\nÀ côté du nom écrit, ne pas donner de `label` : le nom ne serait pas lu deux fois. L'avatar ne se clique pas : pour\nouvrir un profil, le placer dans un bouton ou un lien.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-avatar.json#/components/composants-ads-avatar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-avatar.json#/components/composants-ads-avatar"
+      }
+    },
+    "composants-ads-button-group": {
+      "id": "composants-ads-button-group",
+      "name": "ads-button-group",
+      "description": "Boutons liés, réunis en un seul bloc : une barre de mise en forme, une action et ses variantes. Chaque bouton garde\nses propres états et prend le focus à son tour.\n\nLe groupe horizontal reste sur une ligne : au-delà de trois boutons courts, préférez `orientation=\"vertical\"` sur un\npetit écran. Il ne sert pas à\nchoisir une valeur dans un formulaire, c'est le rôle d'`ads-radio-group`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-button-group.json#/components/composants-ads-button-group"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-button-group.json#/components/composants-ads-button-group"
+      }
+    },
+    "composants-ads-button": {
+      "id": "composants-ads-button",
+      "name": "ads-button",
+      "description": "Bouton qui déclenche une action, envoie ou remet à zéro un formulaire, ou ouvre un lien avec `href`. En chargement ou\ndésactivé, il n'émet aucun `click`.\n\nLimite des navigateurs : dans un formulaire de plusieurs champs natifs, la touche Entrée n'envoie rien sans un\n`<button type=\"submit\">` natif.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-button.json#/components/composants-ads-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-button.json#/components/composants-ads-button"
+      }
+    },
+    "composants-ads-card": {
+      "id": "composants-ads-card",
+      "name": "ads-card",
+      "description": "Bloc de contenu distinct du reste de la page. Seuls les blocs remplis prennent de la place.\n\nLe titre est un titre HTML (`h2`, `h3`…), au niveau qui convient à la page. La carte ne se clique pas : ses actions sont\ndes boutons ou des liens.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-card.json#/components/composants-ads-card"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-card.json#/components/composants-ads-card"
+      }
+    },
+    "composants-ads-copy-button": {
+      "id": "composants-ads-copy-button",
+      "name": "ads-copy-button",
+      "description": "Bouton qui copie un texte en un geste : un lien, un code, un identifiant. L'icône, l'infobulle et l'annonce au\nlecteur d'écran disent ensemble si la copie a réussi. Le bouton ignore les clics pendant ce message, deux à trois\nsecondes, puis revient au repos.\n\nLes navigateurs n'autorisent la copie qu'en HTTPS ou en local ; ailleurs, elle échoue toujours. Ne l'utilisez pas\npour un secret (mot de passe, clé, jeton) : toute application peut lire le presse-papiers, et il peut être conservé.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-copy-button.json#/components/composants-ads-copy-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-copy-button.json#/components/composants-ads-copy-button"
+      }
+    },
+    "composants-ads-divider": {
+      "id": "composants-ads-divider",
+      "name": "ads-divider",
+      "description": "Trait entre deux blocs ou, à la verticale, entre deux éléments d'une ligne. Un lecteur d'écran annonce une séparation.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-divider.json#/components/composants-ads-divider"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-divider.json#/components/composants-ads-divider"
+      }
+    },
+    "composants-ads-format-bytes": {
+      "id": "composants-ads-format-bytes",
+      "name": "ads-format-bytes",
+      "description": "Taille d'un fichier ou d'un envoi, arrondie et écrite selon la langue de la page. Un millier\nd'octets fait un kilo-octet. Une taille absente, illisible ou négative n'affiche rien.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-format-bytes.json#/components/composants-ads-format-bytes"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-format-bytes.json#/components/composants-ads-format-bytes"
+      }
+    },
+    "composants-ads-format-number": {
+      "id": "composants-ads-format-number",
+      "name": "ads-format-number",
+      "description": "Nombre, montant ou pourcentage écrit selon la langue de la page. Il prend la police et la couleur du texte qui\nl'entoure. Un nombre absent ou illisible n'affiche rien.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-format-number.json#/components/composants-ads-format-number"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-format-number.json#/components/composants-ads-format-number"
+      }
+    },
+    "composants-ads-icon-button": {
+      "id": "composants-ads-icon-button",
+      "name": "ads-icon-button",
+      "description": "Bouton réduit à une icône, pour une action compacte. `label` lui donne son nom ; `ads-tooltip` peut le montrer à\nl'écran.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-icon-button.json#/components/composants-ads-icon-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-icon-button.json#/components/composants-ads-icon-button"
+      }
+    },
+    "composants-ads-icon": {
+      "id": "composants-ads-icon",
+      "name": "ads-icon",
+      "description": "Pictogramme Font Awesome Free, servi par l'application. Il prend la couleur et la taille du texte qui l'entoure.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-icon.json#/components/composants-ads-icon"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-icon.json#/components/composants-ads-icon"
+      }
+    },
+    "composants-ads-spinner": {
+      "id": "composants-ads-spinner",
+      "name": "ads-spinner",
+      "description": "Indicateur d'attente, quand la durée n'est pas connue. Il prend la couleur et la taille du texte qui l'entoure, et\nreste immobile quand l'utilisateur a demandé de réduire les animations.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-spinner.json#/components/composants-ads-spinner"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-spinner.json#/components/composants-ads-spinner"
+      }
+    },
+    "composants-ads-stat": {
+      "id": "composants-ads-stat",
+      "name": "ads-stat",
+      "description": "Chiffre clé : un titre, une valeur et, en dessous, son évolution et un texte de comparaison.\n\nL'application met la valeur en forme, ou place un `ads-format-number` dans le slot par défaut, à laisser vide sans\nvaleur. Si le chargement échoue,\nelle remplace le chiffre par un `ads-callout` avec un nouvel essai.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-stat.json#/components/composants-ads-stat"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-stat.json#/components/composants-ads-stat"
+      }
+    },
+    "composants-ads-table-cell": {
+      "id": "composants-ads-table-cell",
+      "name": "ads-table-cell",
+      "description": "Cellule d'une `ads-table-row`. Un en-tête a toujours un texte, même celui du coin du tableau : un lecteur d'écran le lit\navec chaque cellule de sa ligne ou de sa colonne.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-table-cell.json#/components/composants-ads-table-cell"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-table-cell.json#/components/composants-ads-table-cell"
+      }
+    },
+    "composants-ads-table-row": {
+      "id": "composants-ads-table-row",
+      "name": "ads-table-row",
+      "description": "Ligne d'un `ads-table`. La première porte les en-têtes de colonne.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-table-row.json#/components/composants-ads-table-row"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-table-row.json#/components/composants-ads-table-row"
+      }
+    },
+    "composants-ads-table": {
+      "id": "composants-ads-table",
+      "name": "ads-table",
+      "description": "Tableau de données comparées ligne à ligne et colonne à colonne. Trop large pour l'écran, il défile dans son cadre, à la\nsouris, au doigt ou aux flèches du clavier.\n\nPour parcourir des éléments, surtout sur téléphone, prendre `ads-list`. Vide, en chargement ou en échec, l'application\naffiche autre chose à sa place.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-table.json#/components/composants-ads-table"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-table.json#/components/composants-ads-table"
+      }
+    },
+    "composants-ads-tooltip": {
+      "id": "composants-ads-tooltip",
+      "name": "ads-tooltip",
+      "description": "Texte court qui précise un élément, au survol et au focus. Échap la ferme.\n\nElle peut ne pas s'afficher sur un écran tactile : elle ne porte jamais une information absente ailleurs, et l'élément\ndécrit garde son propre nom. Son contenu n'est pas interactif.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-tooltip.json#/components/composants-ads-tooltip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-tooltip.json#/components/composants-ads-tooltip"
+      }
+    },
+    "composants-ads-tree-item": {
+      "id": "composants-ads-tree-item",
+      "name": "ads-tree-item",
+      "description": "Élément d'un `ads-tree`. Il devient une branche quand il contient d'autres `ads-tree-item`.\n\nAvec `lazy`, l'application charge le contenu à l'ouverture : elle écoute `ads-lazy-load`, puis ajoute les éléments. Si la\nbranche est vide, elle retire `lazy` ; si la requête échoue, elle retire `expanded` et l'utilisateur peut la rouvrir.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-tree-item.json#/components/composants-ads-tree-item"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-tree-item.json#/components/composants-ads-tree-item"
+      }
+    },
+    "composants-ads-tree": {
+      "id": "composants-ads-tree",
+      "name": "ads-tree",
+      "description": "Éléments imbriqués à explorer et à choisir. Au clavier : haut et bas passent d'un élément à l'autre, droite ouvre une\nbranche ou y entre, gauche la ferme ou remonte, Début et Fin vont aux extrémités, Entrée et Espace choisissent.\n\nUn élément désactivé ne change pas quand sa branche est cochée. Sans élément, l'application affiche un texte à la place.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-tree.json#/components/composants-ads-tree"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-tree.json#/components/composants-ads-tree"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "custom-elements-manifest",
+    "durationMs": 0
+  }
+}
