@@ -28,6 +28,11 @@ interface AdsTerms {
 	missingDigits: (count: number) => string;
 	missingCharacters: (count: number) => string;
 	invalidNumber: string;
+	noColor: string;
+	colorShade: string;
+	colorShadeValue: (saturation: number, brightness: number) => string;
+	colorHue: string;
+	colorOpacity: string;
 	tagLimitReached: (maximum: number) => string;
 	ratingValue: (value: string, max: string) => string;
 	minimum: string;
@@ -119,6 +124,11 @@ const adsFrench: AdsTerms & Partial<Translation> = {
 		maximum > 1
 			? `${String(maximum)} étiquettes au plus : retirez-en une pour en ajouter une autre`
 			: "Une seule étiquette : retirez-la pour en ajouter une autre",
+	noColor: "Aucune couleur",
+	colorShade: "Nuance",
+	colorShadeValue: (saturation, brightness) => `saturation ${String(saturation)} %, luminosité ${String(brightness)} %`,
+	colorHue: "Teinte",
+	colorOpacity: "Opacité",
 	invalidNumber: "Saisissez un nombre",
 	numberTooLow: (minimum) => `Le minimum est ${minimum}`,
 	numberTooHigh: (maximum) => `Le maximum est ${maximum}`,
@@ -205,6 +215,11 @@ const adsEnglish: AdsTerms & Partial<Translation> = {
 		maximum > 1
 			? `${String(maximum)} tags at most: remove one to add another`
 			: "Only one tag: remove it to add another",
+	noColor: "No color",
+	colorShade: "Shade",
+	colorShadeValue: (saturation, brightness) => `saturation ${String(saturation)}%, brightness ${String(brightness)}%`,
+	colorHue: "Hue",
+	colorOpacity: "Opacity",
 	invalidNumber: "Enter a number",
 	numberTooLow: (minimum) => `The minimum is ${minimum}`,
 	numberTooHigh: (maximum) => `The maximum is ${maximum}`,
