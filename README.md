@@ -269,9 +269,11 @@ menu.addEventListener("ads-hide", () => menuButton.setAttribute("aria-expanded",
 | `pnpm check-package` | Après `pnpm build` : publint, puis chaque entrée JS importée dans Node, sans DOM                                                                                         |
 | `pnpm check-size`    | Après `pnpm build` : taille gzip de chaque entrée face à son budget, dans `size-budget.json`                                                                             |
 | `pnpm test`          | Vitest dans Chromium : tests des modules, et chaque story Storybook contrôlée par axe                                                                                    |
+| `pnpm test:firefox`  | Chaque story Storybook dans Firefox, contrôlée par axe ; une fois avant : `pnpm exec playwright install firefox`                                                         |
 
 La CI lance `pnpm format:check`, `pnpm typecheck`, `pnpm lint`, `pnpm check-theme`, `pnpm build`, `pnpm check-package`,
-`pnpm check-size`, `pnpm test` et `pnpm build-storybook` sur chaque PR ; une erreur bloque la fusion.
+`pnpm check-size`, `pnpm test`, `pnpm test:firefox` et `pnpm build-storybook` sur chaque PR ; une erreur bloque la
+fusion.
 
 ### Storybook
 
