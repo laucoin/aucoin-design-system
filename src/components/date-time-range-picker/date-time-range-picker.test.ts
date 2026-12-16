@@ -16,6 +16,8 @@ function createPeriod(options: Partial<AdsDateTimeRangePicker> = {}): AdsDateTim
 
 const startEntry = () => page.getByRole("textbox", { name: "Début", exact: true });
 const endEntry = () => page.getByRole("textbox", { name: "Fin", exact: true });
+const startTime = () => page.getByRole("combobox", { name: "Heure de début", exact: true });
+const endTime = () => page.getByRole("combobox", { name: "Heure de fin", exact: true });
 const day = (name: string) => page.getByRole("gridcell", { name, exact: true });
 const calendarOf = (field: AdsDateTimeRangePicker) => field.shadowRoot?.querySelector("ads-calendar");
 const isFocused = (element: Element) => element.matches(":focus");
@@ -214,6 +216,103 @@ describe("ads-date-time-range-picker", () => {
 			expect(warn).toHaveBeenCalledOnce();
 		},
 	);
+
+	it("donne une période avec ses heures, saisies dans l'ordre de lecture", async () => {
+		// given
+		const { field } = await addForm(createPeriod({ withTime: true }));
+		field.focus();
+		const order: (string | undefined)[] = [];
+		// when
+		for (const text of ["12102026", "9h", "12102026", "17h"]) {
+			order.push(field.shadowRoot?.activeElement?.id);
+			await userEvent.keyboard(text);
+			await userEvent.tab();
+			// Le bouton du calendrier suit la date de fin
+			if (order.at(-1) === "end") await userEvent.tab();
+		}
+		// then
+		expect(order).toEqual(["start", "start-time", "end", "end-time"]);
+		expect(field.value).toBe("2026-10-12T09:00/2026-10-12T17:00");
+	});
+
+	it("refuse une fin avant le début le même jour", async () => {
+		// given
+		const { field, submit } = await addForm(
+			createPeriod({ withTime: true, value: "2026-10-12T17:00/2026-10-12T09:00" }),
+		);
+		// when
+		await submit();
+		// then
+		await expect.poll(() => shownError(field)).toBe("La fin précède le début : corrigez l'un des deux");
+		await expect.poll(() => isFocused(endTime().element())).toBe(true);
+	});
+
+	it("accepte une seule heure, sans compléter l'autre", async () => {
+		// given
+		const { field } = await addForm(createPeriod({ withTime: true, value: "2026-10-12/2026-10-12" }));
+		// when
+		await userEvent.fill(startTime(), "17:00");
+		// then
+		expect(field.value).toBe("2026-10-12T17:00/2026-10-12");
+		expect(field.validity.valid).toBe(true);
+	});
+
+	it("demande chaque heure obligatoire qui manque", async () => {
+		// given
+		const { field, sent, submit } = await addForm(
+			createPeriod({ withTime: true, timeRequired: true, value: "2026-10-12/2026-10-15" }),
+		);
+		// when
+		await submit();
+		// then
+		await expect.poll(() => shownError(field)).toBe("Début : Saisissez aussi l'heure. Fin : Saisissez aussi l'heure");
+		expect(sent).toHaveLength(0);
+	});
+
+	it("demande le jour d'une heure donnée seule", async () => {
+		// given
+		const { field, submit } = await addForm(createPeriod({ withTime: true }));
+		await userEvent.fill(startEntry(), "12/10/2026");
+		await userEvent.fill(endTime(), "17:00");
+		// when
+		await submit();
+		// then
+		await expect.poll(() => shownError(field)).toBe("Fin : Saisissez aussi la date");
+		await expect.poll(() => isFocused(endEntry().element())).toBe(true);
+	});
+
+	it("annonce la période tapée même si l'application retire les heures entre-temps", async () => {
+		// given
+		const { field } = await addForm(createPeriod({ withTime: true, value: "2026-10-12/2026-10-15" }));
+		const onChange = vi.fn();
+		field.addEventListener("change", onChange);
+		await userEvent.fill(startEntry(), "13/10/2026");
+		// when
+		field.withTime = false;
+		await field.updateComplete;
+		(document.activeElement as HTMLElement).blur();
+		// then
+		await expect.poll(() => onChange.mock.calls.length).toBe(1);
+	});
+
+	it("garde les jours quand l'application retire les heures", async () => {
+		// given
+		const { field } = await addForm(createPeriod({ withTime: true, value: "2026-10-12T09:00/2026-10-15T17:00" }));
+		// when
+		field.withTime = false;
+		await field.updateComplete;
+		// then
+		expect(field.value).toBe("2026-10-12/2026-10-15");
+		await expect.element(startEntry()).toHaveValue("12/10/2026");
+	});
+
+	it("nomme les heures avec les mots de l'application", async () => {
+		// when
+		await addForm(createPeriod({ withTime: true, startTimeLabel: "Ouverture", endTimeLabel: "Fermeture" }));
+		// then
+		await expect.element(page.getByRole("combobox", { name: "Ouverture", exact: true })).toBeVisible();
+		await expect.element(page.getByRole("combobox", { name: "Fermeture", exact: true })).toBeVisible();
+	});
 
 	it("empile les deux dates à 320 px", async () => {
 		// given

@@ -10,7 +10,7 @@ import { MomentEntry, momentStyles } from "../../moment-entry.js";
 import { ownFieldStyles } from "../../own-field.js";
 import { isInOrder } from "../../period.js";
 import { textBoxStyles } from "../../text-box-styles.js";
-import { defaultTimeStep } from "../../time-entry.js";
+import { defaultTimeStep, timeEntryStyles } from "../../time-entry.js";
 import type { TypedText } from "../../typed-text.js";
 import { type FieldProblem, ValueField } from "../../value-field.js";
 import { periodStyles } from "./period-styles.js";
@@ -24,12 +24,15 @@ interface Label {
 }
 
 /**
- * Champ pour une période, du premier au dernier jour inclus. Les deux dates se tapent dans
+ * Champ pour une période, du premier au dernier jour inclus, avec des heures si besoin. Les deux dates se tapent dans
  * l'ordre de la langue, ou se choisissent en deux clics dans un calendrier : le début, puis la fin.
  *
  * `value` vaut `AAAA-MM-JJ/AAAA-MM-JJ`, fin incluse. Elle est vide tant que la période est incomplète, et une période
  * commencée doit être finie pour s'envoyer, même dans un champ facultatif. Un jour refusé au milieu de la période ne la
  * bloque pas : seuls le début et la fin sont vérifiés.
+ *
+ * Avec `with-time`, chaque borne peut avoir une heure : `2026-10-12T09:00/2026-10-12T17:00`. Une heure absente n'est
+ * jamais minuit : la borne reste un jour entier.
  *
  * Il s'envoie, se vérifie et se remet à zéro avec son formulaire : voir `ads-input` pour les erreurs. Pour une seule
  * date, prendre `ads-date-time-picker`.
@@ -39,7 +42,7 @@ interface Label {
  * @slot label - Libellé, à la place de l'attribut `label`.
  * @slot hint - Aide, à la place de l'attribut `hint`.
  *
- * @fires input - La saisie change, à chaque frappe ou au choix d'un jour.
+ * @fires input - La saisie change, à chaque frappe ou au choix d'un jour ou d'une heure.
  * @fires change - La valeur a changé : choisie, ou tapée une fois le champ quitté.
  * @fires focus - Le champ prend le focus.
  * @fires blur - Le champ perd le focus.
@@ -52,19 +55,39 @@ export class AdsDateTimeRangePicker extends ValueField {
 		...ValueField.properties,
 		startLabel: { attribute: "start-label", reflect: true },
 		endLabel: { attribute: "end-label", reflect: true },
+		withTime: { type: Boolean, attribute: "with-time", reflect: true },
+		timeRequired: { type: Boolean, attribute: "time-required", reflect: true },
+		timeStep: { type: Number, attribute: "time-step", reflect: true },
+		startTimeLabel: { attribute: "start-time-label", reflect: true },
+		endTimeLabel: { attribute: "end-time-label", reflect: true },
 		min: { reflect: true },
 		max: { reflect: true },
 		firstDayOfWeek: firstDayOfWeekProperty,
 		isDateDisabled: { attribute: false },
 	};
 
-	static styles = [ownFieldStyles, fieldBoxStyles, textBoxStyles, momentStyles, periodStyles];
+	static styles = [ownFieldStyles, fieldBoxStyles, textBoxStyles, momentStyles, timeEntryStyles, periodStyles];
 
 	/** Nom de la première date. Par défaut, « Début ». */
 	declare startLabel: string;
 
 	/** Nom de la seconde date. Par défaut, « Fin ». */
 	declare endLabel: string;
+
+	/** Ajoute la saisie d'une heure à chaque date. */
+	declare withTime: boolean;
+
+	/** Avec `with-time`, une date donnée sans heure est refusée. */
+	declare timeRequired: boolean;
+
+	/** Minutes entre deux heures de la liste, 5 au moins. */
+	declare timeStep: number;
+
+	/** Nom de la première heure. Par défaut, « Heure de début ». */
+	declare startTimeLabel: string;
+
+	/** Nom de la seconde heure. Par défaut, « Heure de fin ». */
+	declare endTimeLabel: string;
 
 	/** Premier jour accepté, `AAAA-MM-JJ`. */
 	declare min: string;
@@ -96,6 +119,11 @@ export class AdsDateTimeRangePicker extends ValueField {
 		super();
 		this.startLabel = "";
 		this.endLabel = "";
+		this.withTime = false;
+		this.timeRequired = false;
+		this.timeStep = defaultTimeStep;
+		this.startTimeLabel = "";
+		this.endTimeLabel = "";
 		this.min = "";
 		this.max = "";
 		this.firstDayOfWeek = undefined;
@@ -104,17 +132,12 @@ export class AdsDateTimeRangePicker extends ValueField {
 	}
 
 	private createMoment(id: string): MomentEntry {
-		return new MomentEntry(this, { date: id, time: `${id}-time` }, () => this.momentOptions, this.momentListener);
-	}
-
-	private get momentOptions() {
-		const { min, max, isDateDisabled, required, disabled, readonly } = this;
-		const time = { withTime: false, timeRequired: false, timeStep: defaultTimeStep };
-		return { min, max, isDateDisabled, required, disabled, readonly, ...time };
+		return new MomentEntry(this, { date: id, time: `${id}-time` }, () => this, this.momentListener);
 	}
 
 	protected override willUpdate(changedProperties: PropertyValues): void {
 		this.warnUnreadableLimits(changedProperties, isDay);
+		if (changedProperties.has("withTime")) this.acceptValue();
 		super.willUpdate(changedProperties);
 	}
 
@@ -137,13 +160,15 @@ export class AdsDateTimeRangePicker extends ValueField {
 
 	private get labels() {
 		const { localize } = this;
-		const labelOf = (given: string, term: "periodStart" | "periodEnd") => ({
+		const labelOf = (given: string, term: "periodStart" | "periodEnd" | "periodStartTime" | "periodEndTime") => ({
 			text: given || localize.adsTerm(term),
 			lang: localize.langOf(given),
 		});
 		return {
 			start: labelOf(this.startLabel, "periodStart"),
 			end: labelOf(this.endLabel, "periodEnd"),
+			startTime: labelOf(this.startTimeLabel, "periodStartTime"),
+			endTime: labelOf(this.endTimeLabel, "periodEndTime"),
 		};
 	}
 
@@ -157,14 +182,15 @@ export class AdsDateTimeRangePicker extends ValueField {
 		})}`;
 		return this.renderField(
 			html`<div class="period" role="group" aria-labelledby="label">
-				${this.renderBound(start, labels.start)} ${this.renderBound(end, labels.end, buttons)}
+				${this.renderBound(start, labels.start, labels.startTime)}
+				${this.renderBound(end, labels.end, labels.endTime, buttons)}
 			</div>`,
 		);
 	}
 
-	private renderBound(moment: MomentEntry, label: Label, buttons?: TemplateResult): TemplateResult {
-		const name = renderLabel(moment.date.id, label);
-		return html`<div class="bound moment">${moment.render({ date: name, time: name }, buttons)}</div>`;
+	private renderBound(moment: MomentEntry, label: Label, timeLabel: Label, buttons?: TemplateResult): TemplateResult {
+		const names = { date: renderLabel(moment.date.id, label), time: renderLabel(moment.time.id, timeLabel) };
+		return html`<div class="bound moment">${moment.render(names, buttons)}</div>`;
 	}
 
 	/**
@@ -236,7 +262,9 @@ export class AdsDateTimeRangePicker extends ValueField {
 
 	private findOrderProblem(): FieldProblem | undefined {
 		if (!this.value || isInOrder(this.start.value, this.end.value)) return undefined;
-		const inputIds = [endId];
+		const { start, end } = this;
+		const isSameDay = start.date.text.value === end.date.text.value;
+		const inputIds = [isSameDay ? end.time.id : end.date.id];
 		return { flags: { rangeUnderflow: true }, message: this.localize.adsTerm("endBeforeStart"), inputIds };
 	}
 }

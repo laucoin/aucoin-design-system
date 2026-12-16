@@ -60,6 +60,8 @@ interface AdsTerms {
 	timeMissing: string;
 	periodStart: string;
 	periodEnd: string;
+	periodStartTime: string;
+	periodEndTime: string;
 	startMissing: string;
 	endMissing: string;
 	endBeforeStart: string;
@@ -143,6 +145,8 @@ const adsFrench: AdsTerms & Partial<Translation> = {
 	timeMissing: "Saisissez aussi l'heure",
 	periodStart: "Début",
 	periodEnd: "Fin",
+	periodStartTime: "Heure de début",
+	periodEndTime: "Heure de fin",
 	startMissing: "Saisissez aussi le début de la période",
 	endMissing: "Saisissez aussi la fin de la période",
 	endBeforeStart: "La fin précède le début : corrigez l'un des deux",
@@ -216,6 +220,8 @@ const adsEnglish: AdsTerms & Partial<Translation> = {
 	timeMissing: "Enter the time too",
 	periodStart: "Start",
 	periodEnd: "End",
+	periodStartTime: "Start time",
+	periodEndTime: "End time",
 	startMissing: "Enter the start of the period too",
 	endMissing: "Enter the end of the period too",
 	endBeforeStart: "The end is before the start: correct one of them",
