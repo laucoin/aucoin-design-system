@@ -26,6 +26,11 @@ const meta: Meta<SelectArguments> = {
 		withClear: false,
 		open: false,
 		withoutLabel: false,
+		withSearch: false,
+		searchLabel: "",
+		withoutFilter: false,
+		loading: false,
+		loadError: "",
 		lang: "",
 		start: "",
 		end: "",
@@ -46,6 +51,11 @@ const meta: Meta<SelectArguments> = {
 		withClear: { control: "boolean" },
 		open: { control: "boolean" },
 		withoutLabel: { control: "boolean" },
+		withSearch: { control: "boolean" },
+		searchLabel: { control: "text" },
+		withoutFilter: { control: "boolean" },
+		loading: { control: "boolean" },
+		loadError: { control: "text" },
 		lang: { control: "select", options: ["", "fr", "en"] },
 		start: { control: "text", description: "Slot start", table: { category: "slots" } },
 		end: { control: "text", description: "Slot end", table: { category: "slots" } },
@@ -67,6 +77,11 @@ const meta: Meta<SelectArguments> = {
 			?with-clear=${args.withClear}
 			?open=${args.open}
 			?without-label=${args.withoutLabel}
+			?with-search=${args.withSearch}
+			search-label=${args.searchLabel}
+			?without-filter=${args.withoutFilter}
+			?loading=${args.loading}
+			load-error=${args.loadError}
 			lang=${args.lang}
 		>
 			${args.start ? html`<span slot="start">${args.start}</span>` : nothing}

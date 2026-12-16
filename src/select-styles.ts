@@ -2,23 +2,76 @@ import { css } from "lit";
 
 /** Styles propres à la liste, après ceux du champ. */
 export const selectStyles = css`
-	.listbox,
-	.message {
+	/* Le cadre entoure la recherche, les options et le message ; seules les options défilent */
+	.select::part(popup) {
 		box-sizing: border-box;
+		max-block-size: var(--auto-size-available-height);
 		border: var(--wa-border-width-s) var(--wa-border-style) var(--wa-color-surface-border);
 		border-radius: var(--wa-border-radius-s);
 		background: var(--wa-color-surface-raised);
 		box-shadow: var(--wa-shadow-s);
 	}
 
+	.select[active]::part(popup) {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.listbox {
+		flex: 1 1 auto;
+		min-block-size: 0;
+		border: none;
+		background: none;
+		box-shadow: none;
+	}
+
+	:host(:state(without-list)) .listbox {
+		display: none;
+	}
+
+	.search {
+		box-sizing: border-box;
+		flex: none;
+		min-inline-size: 0;
+		min-block-size: var(--wa-form-control-height);
+		margin: var(--wa-space-2xs);
+		padding: 0 var(--wa-form-control-padding-inline);
+		border: var(--wa-form-control-border-width) var(--wa-form-control-border-style) var(--wa-form-control-border-color);
+		border-radius: var(--wa-border-radius-s);
+		background: var(--wa-form-control-background-color);
+		color: var(--wa-form-control-value-color);
+		font: inherit;
+	}
+
+	.search::placeholder {
+		color: var(--wa-form-control-placeholder-color);
+		opacity: 1;
+	}
+
+	.search:focus-visible {
+		outline: var(--wa-focus-ring);
+	}
+
+	/* Un seul contour de focus à la fois */
+	:host .enabled.open:has(.search:focus) [part~="combobox"] {
+		outline-color: transparent;
+	}
+
 	.message {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--wa-space-s);
 		margin: 0;
 		padding: var(--wa-space-s) var(--wa-space-m);
 		color: var(--wa-color-text-quiet);
+		overflow-wrap: anywhere;
 	}
 
-	:host(:state(empty)) .listbox {
-		display: none;
+	@media (prefers-reduced-motion: reduce) {
+		.message wa-spinner {
+			display: none;
+		}
 	}
 
 	.status {
