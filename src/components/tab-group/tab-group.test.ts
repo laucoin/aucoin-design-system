@@ -228,6 +228,14 @@ describe("ads-tab-group", () => {
 		expect(events).toEqual([]);
 	});
 
+	// Firefox s'arrête avec Tab sur une zone qui défile : ces tests, dans Chromium, ne le verraient pas
+	it("garde sa barre hors du parcours au clavier", async () => {
+		// when
+		const { group } = await addGroup();
+		// then
+		expect(group.shadowRoot?.querySelector('[role="tablist"]')?.getAttribute("tabindex")).toBe("-1");
+	});
+
 	it("fait défiler la barre seule quand il y a trop d'onglets pour l'écran", async () => {
 		// given
 		await page.viewport(320, 640);

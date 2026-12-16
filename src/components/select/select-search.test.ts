@@ -194,6 +194,20 @@ describe("ads-select avec recherche", () => {
 		expect(field.open).toBe(true);
 	});
 
+	it("n'entoure que la recherche quand elle a le focus", async () => {
+		// given
+		const { field } = await addForm(createSelect());
+		// when
+		await openSearch();
+		// then
+		const outlineOf = (selector: string) => {
+			const element = field.shadowRoot?.querySelector(selector);
+			return element && getComputedStyle(element).outlineColor;
+		};
+		expect(outlineOf(".search")).not.toBe("rgba(0, 0, 0, 0)");
+		await expect.poll(() => outlineOf('[part~="combobox"]')).toBe("rgba(0, 0, 0, 0)");
+	});
+
 	it("se ferme avec Échap et rend le focus au champ", async () => {
 		// given
 		const { field } = await addForm(createSelect());

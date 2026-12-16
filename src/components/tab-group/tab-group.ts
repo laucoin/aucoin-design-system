@@ -225,6 +225,7 @@ export class AdsTabGroup extends LitElement {
 		this.requestUpdate();
 	}
 
+	// Barre hors du parcours de Tab : Firefox s'arrête sinon sur toute zone qui défile
 	override render() {
 		return html`<div class="group">
 			<div class="bar">
@@ -232,6 +233,7 @@ export class AdsTabGroup extends LitElement {
 				<div
 					class="tabs"
 					role="tablist"
+					tabindex="-1"
 					aria-label=${this.label || nothing}
 					aria-orientation=${this.isVertical ? "vertical" : nothing}
 					@click=${this.handleClick}
