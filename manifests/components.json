@@ -45,6 +45,28 @@
         "$ref": "../services/core/story-docs/composants-ads-callout.json#/components/composants-ads-callout"
       }
     },
+    "composants-ads-checkbox-group": {
+      "id": "composants-ads-checkbox-group",
+      "name": "ads-checkbox-group",
+      "description": "Question à plusieurs réponses : des `ads-checkbox` sous un même libellé. Le groupe s'envoie, se vérifie et se remet à\nzéro avec son formulaire ; il porte l'erreur, une seule fois : voir `ads-input`.\n\nChaque case donne sa valeur avec `value`, sans `name` : les valeurs cochées partent sous le nom du groupe. `disabled` et\n`size` s'appliquent à toutes les cases. Placer les cases directement dans le groupe, sans élément autour.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-checkbox-group.json#/components/composants-ads-checkbox-group"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-checkbox-group.json#/components/composants-ads-checkbox-group"
+      }
+    },
+    "composants-ads-checkbox": {
+      "id": "composants-ads-checkbox",
+      "name": "ads-checkbox",
+      "description": "Case à cocher avec son libellé : accepter une condition, retenir une option. Elle s'envoie, se vérifie et se remet à\nzéro avec son formulaire, comme un `<input type=\"checkbox\">` : voir `ads-input` pour les erreurs.\n\nUn réglage qui prend effet aussitôt se présente avec `ads-switch` ; plusieurs cases liées, avec `ads-checkbox-group`.\nÉcrire le libellé à l'affirmative : « Recevoir la lettre », pas « Ne pas recevoir ».",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-checkbox.json#/components/composants-ads-checkbox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-checkbox.json#/components/composants-ads-checkbox"
+      }
+    },
     "composants-ads-copy-button": {
       "id": "composants-ads-copy-button",
       "name": "ads-copy-button",
@@ -78,6 +100,17 @@
         "$ref": "../services/core/story-docs/composants-ads-drawer.json#/components/composants-ads-drawer"
       }
     },
+    "composants-ads-field-error": {
+      "id": "composants-ads-field-error",
+      "name": "ads-field-error",
+      "description": "Message d'erreur d'un formulaire : une règle qui lie plusieurs champs, une liste incomplète. Un lecteur d'écran le lit\nquand il apparaît ; vide, il ne s'affiche pas.\n\nLe laisser dans la page et changer son texte, plutôt que l'ajouter avec l'erreur : l'annonce est alors sûre. L'erreur\nd'un seul champ se donne à ce champ, avec son attribut `error`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-field-error.json#/components/composants-ads-field-error"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-field-error.json#/components/composants-ads-field-error"
+      }
+    },
     "composants-ads-icon-button": {
       "id": "composants-ads-icon-button",
       "name": "ads-icon-button",
@@ -98,6 +131,17 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/composants-ads-icon.json#/components/composants-ads-icon"
+      }
+    },
+    "composants-ads-input": {
+      "id": "composants-ads-input",
+      "name": "ads-input",
+      "description": "Champ pour une valeur courte, avec son libellé, son aide et son erreur. Il s'envoie, se vérifie et se remet à zéro avec\nson formulaire, comme un `<input>`.\n\nUne valeur invalide s'explique sous le champ une fois qu'il a été modifié puis quitté, ou quand le formulaire est\nenvoyé. `error` affiche l'erreur de l'application, refus du serveur par exemple : elle passe avant, n'empêche pas\nl'envoi, et reste jusqu'à ce que l'application la retire.\n\nEntrée envoie le formulaire par son bouton d'envoi : il en faut un.\n\nUn format demandé, par `mask` ou `pattern`, se décrit dans `hint` : l'utilisateur le lit avant de se tromper. Expliquer\nl'astérisque des champs obligatoires une fois par formulaire.\n\n`checkValidity()`, `reportValidity()` et `setCustomValidity()` s'utilisent comme sur un `<input>`. Seul le petit champ\nfait zoomer la page sur iPhone à la prise de focus : son texte est sous 16 pixels.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-input.json#/components/composants-ads-input"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-input.json#/components/composants-ads-input"
       }
     },
     "composants-ads-menu-item": {
@@ -122,6 +166,28 @@
         "$ref": "../services/core/story-docs/composants-ads-menu.json#/components/composants-ads-menu"
       }
     },
+    "composants-ads-number-input": {
+      "id": "composants-ads-number-input",
+      "name": "ads-number-input",
+      "description": "Champ pour une quantité, avec son libellé, son aide et son erreur : il se tape, ou s'ajuste avec les boutons et les\nflèches haut et bas. Il s'envoie, se vérifie et se remet à zéro avec son formulaire, comme un\n`<input type=\"number\">` : voir `ads-input` pour les erreurs.\n\nUn nombre hors bornes est gardé et expliqué, jamais corrigé à la place de l'utilisateur. Un code postal, un numéro de\ntéléphone ou de carte n'est pas une quantité : préférer `ads-input` avec `inputmode=\"numeric\"`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-number-input.json#/components/composants-ads-number-input"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-number-input.json#/components/composants-ads-number-input"
+      }
+    },
+    "composants-ads-option": {
+      "id": "composants-ads-option",
+      "name": "ads-option",
+      "description": "Option d'un `ads-select`. Elle ne s'utilise pas hors d'une liste.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-option.json#/components/composants-ads-option"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-option.json#/components/composants-ads-option"
+      }
+    },
     "composants-ads-popover": {
       "id": "composants-ads-popover",
       "name": "ads-popover",
@@ -142,6 +208,39 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/composants-ads-progress-bar.json#/components/composants-ads-progress-bar"
+      }
+    },
+    "composants-ads-radio-group": {
+      "id": "composants-ads-radio-group",
+      "name": "ads-radio-group",
+      "description": "Question à une seule réponse, dont toutes les options restent visibles : des `ads-radio` sous un même libellé. Le groupe\ns'envoie, se vérifie et se remet à zéro avec son formulaire : voir `ads-input` pour les erreurs.\n\nAu clavier, Tab arrive sur l'option choisie et les flèches choisissent une autre option. Au-delà de six options,\npréférer `ads-select`. Une option choisie ne se retire pas : ajouter « Aucune » quand c'est une réponse possible.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-radio-group.json#/components/composants-ads-radio-group"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-radio-group.json#/components/composants-ads-radio-group"
+      }
+    },
+    "composants-ads-radio": {
+      "id": "composants-ads-radio",
+      "name": "ads-radio",
+      "description": "Option d'un `ads-radio-group`, qui en retient une seule. Elle ne s'utilise pas hors d'un groupe.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-radio.json#/components/composants-ads-radio"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-radio.json#/components/composants-ads-radio"
+      }
+    },
+    "composants-ads-select": {
+      "id": "composants-ads-select",
+      "name": "ads-select",
+      "description": "Liste déroulante à un ou plusieurs choix, dont les options sont des `ads-option`. Elle s'envoie, se vérifie et se remet à\nzéro avec son formulaire : voir `ads-input` pour les erreurs.\n\nAu clavier, la flèche bas ou Entrée ouvre la liste, les flèches et la première lettre avancent, Entrée choisit, Échap\nferme sans rien changer. Jusqu'à six options à choix unique, préférer `ads-radio-group`, qui les montre toutes.\n\nLes options peuvent arriver après la valeur : elle s'affiche dès que la sienne est là.\n\n`with-search` ajoute un champ qui filtre les options, sans tenir compte des accents ni des majuscules. Pour une liste\ntrop longue à charger, `without-filter` laisse l'application chercher : elle écoute `ads-search`, attend une pause dans\nla frappe, met `loading` pendant la requête, puis remplace les options. Elle garde parmi elles celles déjà choisies,\nsinon leur choix n'est plus envoyé.\n\n```js\nlet pause;\nselect.addEventListener(\"ads-search\", ({ detail }) => {\n\tclearTimeout(pause);\n\tpause = setTimeout(() => loadOptions(detail.query), 300);\n});\n```",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-select.json#/components/composants-ads-select"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-select.json#/components/composants-ads-select"
       }
     },
     "composants-ads-skeleton": {
@@ -166,6 +265,17 @@
         "$ref": "../services/core/story-docs/composants-ads-spinner.json#/components/composants-ads-spinner"
       }
     },
+    "composants-ads-switch": {
+      "id": "composants-ads-switch",
+      "name": "ads-switch",
+      "description": "Interrupteur avec son libellé : un réglage qui prend effet aussitôt. Il s'envoie, se vérifie et se remet à zéro avec son\nformulaire, comme un `<input type=\"checkbox\">` : voir `ads-input` pour les erreurs.\n\nUn choix validé avec le formulaire se présente avec `ads-checkbox`. Le libellé nomme le réglage, sans changer avec son\nétat. Si l'enregistrement échoue, remettre `checked` à son ancienne valeur et l'expliquer avec `error`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-switch.json#/components/composants-ads-switch"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-switch.json#/components/composants-ads-switch"
+      }
+    },
     "composants-ads-tag": {
       "id": "composants-ads-tag",
       "name": "ads-tag",
@@ -175,6 +285,17 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/composants-ads-tag.json#/components/composants-ads-tag"
+      }
+    },
+    "composants-ads-textarea": {
+      "id": "composants-ads-textarea",
+      "name": "ads-textarea",
+      "description": "Champ pour un texte de plusieurs lignes, avec son libellé, son aide et son erreur. Il s'envoie, se vérifie et se remet à\nzéro avec son formulaire, comme un `<textarea>` : voir `ads-input` pour les erreurs.\n\nIl grandit avec le texte, pour se relire sans défiler. Avec `maxlength`, ajouter `with-count` : la saisie s'arrête à la\nlimite, l'utilisateur doit la voir venir.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-textarea.json#/components/composants-ads-textarea"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-textarea.json#/components/composants-ads-textarea"
       }
     },
     "composants-ads-toast-item": {
