@@ -1,5 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{c as t,t as n}from"./lit-C-yi4tJF.js";import{n as r,t as i}from"./accordion-RIukAynS.js";var a,o,s;function c(){return(c=e((()=>{n(),i(),r(),a={title:`Composants/ads-accordion-item`,component:`ads-accordion-item`,args:{title:`Quelle garantie ?`,expanded:!1,disabled:!1},argTypes:{title:{control:`text`},expanded:{control:`boolean`},disabled:{control:`boolean`}},render:e=>t`<ads-accordion>
-			<ads-accordion-item title=${e.title} ?expanded=${e.expanded} ?disabled=${e.disabled}>
-				Les travaux ont une garantie de dix ans.
-			</ads-accordion-item>
-		</ads-accordion>`},o={},s=[`Playground`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{}`,...o.parameters?.docs?.source}}}})))()}c();export{o as Playground,s as __namedExportsOrder,a as default};
