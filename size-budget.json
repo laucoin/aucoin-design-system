@@ -1,5 +1,5 @@
 {
-	"dist/index.js": 116736,
+	"dist/index.js": 121856,
 	"dist/i18n.js": 5120,
 	"dist/components/avatar/avatar.js": 3072,
 	"dist/components/badge/badge.js": 1536,
@@ -58,6 +58,9 @@
 	"dist/components/tab-group/tab-group.js": 10240,
 	"dist/components/tab-panel/tab-panel.js": 1024,
 	"dist/components/tab/tab.js": 2048,
+	"dist/components/table-cell/table-cell.js": 1024,
+	"dist/components/table-row/table-row.js": 1024,
+	"dist/components/table/table.js": 3072,
 	"dist/components/tag-input/tag-input.js": 12288,
 	"dist/components/tag/tag.js": 6144,
 	"dist/components/textarea/textarea.js": 11264,
