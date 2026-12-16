@@ -155,6 +155,17 @@
         "$ref": "../services/core/story-docs/composants-ads-carousel.json#/components/composants-ads-carousel"
       }
     },
+    "composants-ads-character": {
+      "id": "composants-ads-character",
+      "name": "ads-character",
+      "description": "Personnage de la charte. Il fait ses gestes à son apparition, moins de 5 secondes, puis reste immobile. Il l'est dès le\ndépart si l'utilisateur a demandé de réduire les animations.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-character.json#/components/composants-ads-character"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-character.json#/components/composants-ads-character"
+      }
+    },
     "composants-ads-checkbox-group": {
       "id": "composants-ads-checkbox-group",
       "name": "ads-checkbox-group",
