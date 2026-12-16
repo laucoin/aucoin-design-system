@@ -49,6 +49,15 @@ interface AdsTerms {
 	secondaryNavigation: string;
 	moreItems: string;
 	back: string;
+	dayLetters: string;
+	monthLetters: string;
+	yearLetters: string;
+	invalidDate: (example: string) => string;
+	dateTooEarly: (minimum: string) => string;
+	dateTooLate: (maximum: string) => string;
+	dateUnavailable: string;
+	dateMissing: string;
+	timeMissing: string;
 	timePlaceholder: string;
 	invalidTime: (example: string) => string;
 	timeTooEarly: (minimum: string) => string;
@@ -115,6 +124,15 @@ const adsFrench: AdsTerms & Partial<Translation> = {
 	secondaryNavigation: "Navigation secondaire",
 	moreItems: "Plus",
 	back: "Retour",
+	dayLetters: "jj",
+	monthLetters: "mm",
+	yearLetters: "aaaa",
+	invalidDate: (example) => `Saisissez une date qui existe, avec l'année sur quatre chiffres, par exemple ${example}`,
+	dateTooEarly: (minimum) => `Saisissez le ${minimum} ou une date plus tardive`,
+	dateTooLate: (maximum) => `Saisissez le ${maximum} ou une date antérieure`,
+	dateUnavailable: "Cette date n'est pas disponible, choisissez-en une autre",
+	dateMissing: "Saisissez aussi la date",
+	timeMissing: "Saisissez aussi l'heure",
 	timePlaceholder: "hh:mm",
 	invalidTime: (example) => `Saisissez une heure qui existe, par exemple ${example}`,
 	timeTooEarly: (minimum) => `Saisissez ${minimum} ou une heure plus tardive`,
@@ -171,6 +189,15 @@ const adsEnglish: AdsTerms & Partial<Translation> = {
 	secondaryNavigation: "Secondary navigation",
 	moreItems: "More",
 	back: "Back",
+	dayLetters: "dd",
+	monthLetters: "mm",
+	yearLetters: "yyyy",
+	invalidDate: (example) => `Enter a valid date with a four-digit year, for example ${example}`,
+	dateTooEarly: (minimum) => `Enter ${minimum} or a later date`,
+	dateTooLate: (maximum) => `Enter ${maximum} or an earlier date`,
+	dateUnavailable: "This date is not available, choose another one",
+	dateMissing: "Enter the date too",
+	timeMissing: "Enter the time too",
 	timePlaceholder: "hh:mm",
 	invalidTime: (example) => `Enter a valid time, for example ${example}`,
 	timeTooEarly: (minimum) => `Enter ${minimum} or later`,
