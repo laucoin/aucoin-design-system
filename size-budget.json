@@ -1,5 +1,5 @@
 {
-	"dist/index.js": 57344,
+	"dist/index.js": 62464,
 	"dist/i18n.js": 3072,
 	"dist/components/badge/badge.js": 1536,
 	"dist/components/breadcrumb-item/breadcrumb-item.js": 3072,
@@ -28,6 +28,7 @@
 	"dist/components/radio-group/radio-group.js": 11264,
 	"dist/components/radio/radio.js": 2048,
 	"dist/components/select/select.js": 15360,
+	"dist/components/sidebar/sidebar.js": 10240,
 	"dist/components/skeleton/skeleton.js": 1536,
 	"dist/components/spinner/spinner.js": 4096,
 	"dist/components/step/step.js": 5120,

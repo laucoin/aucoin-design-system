@@ -44,6 +44,7 @@ interface AdsTerms {
 	stepFailed: string;
 	stepLocked: string;
 	stepDisabled: string;
+	sideNavigation: string;
 	stepReached: (position: number, count: number, name: string) => string;
 }
 
@@ -101,6 +102,7 @@ const adsFrench: AdsTerms & Partial<Translation> = {
 	stepFailed: "en erreur",
 	stepLocked: "verrouillée",
 	stepDisabled: "désactivée",
+	sideNavigation: "Navigation latérale",
 	stepReached: (position, count, name) => `Étape ${String(position)} sur ${String(count)} : ${name}`,
 };
 
@@ -148,6 +150,7 @@ const adsEnglish: AdsTerms & Partial<Translation> = {
 	stepFailed: "in error",
 	stepLocked: "locked",
 	stepDisabled: "disabled",
+	sideNavigation: "Side navigation",
 	stepReached: (position, count, name) => `Step ${String(position)} of ${String(count)}: ${name}`,
 };
 
