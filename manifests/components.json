@@ -653,7 +653,7 @@
     "composants-ads-slider": {
       "id": "composants-ads-slider",
       "name": "ads-slider",
-      "description": "Curseur pour régler une valeur à vue, ou un intervalle avec `range`. Il se déplace au glisser, au clic sur l'échelle et au\nclavier : flèches, Début, Fin, Page précédente et Page suivante.\n\nIl a toujours une valeur : `required` n'a pas d'effet sur l'envoi. Un intervalle s'envoie en deux valeurs sous le même nom,\nle minimum puis le maximum. Pour une valeur précise, préférer `ads-number-input`.\n\nLa valeur ne s'affiche que dans l'infobulle de `with-tooltip` ; l'application l'écrit aussi dans la page quand elle\ncompte. `with-markers` dessine un repère par pas : le garder pour les échelles de quelques pas.",
+      "description": "Curseur pour régler une valeur à vue, ou un intervalle avec `range`. Il se déplace au glisser, au clic sur l'échelle et au\nclavier : flèches, Début, Fin, Page précédente et Page suivante.\n\nIl a toujours une valeur : `required` n'a pas d'effet sur l'envoi. Un intervalle s'envoie en deux valeurs sous le même nom,\nle minimum puis le maximum. Pour une valeur précise, préférer `ads-number-input`.\n\nLa valeur ne s'affiche que dans l'infobulle de `with-tooltip` ; l'application l'écrit aussi dans la page quand elle\ncompte. `with-markers` dessine un repère par pas : le garder pour les échelles de quelques pas. Au-delà de 1 000 pas,\naucun repère ne se dessine.",
       "docgen": {
         "$ref": "../services/core/docgen/composants-ads-slider.json#/components/composants-ads-slider"
       },

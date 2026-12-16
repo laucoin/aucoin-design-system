@@ -4,7 +4,7 @@
       "id": "composants-ads-slider",
       "name": "ads-slider",
       "path": "./src/components/slider/slider.stories.ts",
-      "description": "Curseur pour régler une valeur à vue, ou un intervalle avec `range`. Il se déplace au glisser, au clic sur l'échelle et au\nclavier : flèches, Début, Fin, Page précédente et Page suivante.\n\nIl a toujours une valeur : `required` n'a pas d'effet sur l'envoi. Un intervalle s'envoie en deux valeurs sous le même nom,\nle minimum puis le maximum. Pour une valeur précise, préférer `ads-number-input`.\n\nLa valeur ne s'affiche que dans l'infobulle de `with-tooltip` ; l'application l'écrit aussi dans la page quand elle\ncompte. `with-markers` dessine un repère par pas : le garder pour les échelles de quelques pas.",
+      "description": "Curseur pour régler une valeur à vue, ou un intervalle avec `range`. Il se déplace au glisser, au clic sur l'échelle et au\nclavier : flèches, Début, Fin, Page précédente et Page suivante.\n\nIl a toujours une valeur : `required` n'a pas d'effet sur l'envoi. Un intervalle s'envoie en deux valeurs sous le même nom,\nle minimum puis le maximum. Pour une valeur précise, préférer `ads-number-input`.\n\nLa valeur ne s'affiche que dans l'infobulle de `with-tooltip` ; l'application l'écrit aussi dans la page quand elle\ncompte. `with-markers` dessine un repère par pas : le garder pour les échelles de quelques pas. Au-delà de 1 000 pas,\naucun repère ne se dessine.",
       "jsDocTags": {},
       "argTypes": {
         "input-event": {
@@ -190,7 +190,7 @@
         },
         "withMarkers": {
           "name": "withMarkers",
-          "description": "Dessine un repère à chaque pas.",
+          "description": "Dessine un repère à chaque pas, jusqu'à 1 000 pas.",
           "type": {
             "name": "boolean"
           },
@@ -506,7 +506,7 @@
         },
         "with-markers": {
           "name": "with-markers",
-          "description": "Dessine un repère à chaque pas.",
+          "description": "Dessine un repère à chaque pas, jusqu'à 1 000 pas.",
           "type": {
             "name": "boolean"
           },
@@ -533,13 +533,13 @@
           }
         }
       },
-      "apiDescription": "## Attributes\n\n```\nexport type AdsSliderAttributes = {\n  /** Valeur en cours. L'attribut donne la valeur de départ, reprise à la remise à zéro. Par défaut, `min`. */\n  value?: number;\n  /** Libellé du champ. */\n  label?: string;\n  /** Aide sous le champ. */\n  hint?: string;\n  /** Erreur de l'application. */\n  error?: string;\n  /** Nom de la valeur dans le formulaire envoyé. */\n  name?: string | null;\n  /** Présent pour le contrat commun des champs : un curseur a toujours une valeur. */\n  required?: boolean;\n  /** Champ désactivé : ni modifiable, ni envoyé. */\n  disabled?: boolean;\n  /** Valeur non modifiable, mais envoyée. */\n  readonly?: boolean;\n  /** Taille du champ. */\n  size?: AdsFieldSize;\n  /** Langue des libellés internes et des nombres. Par défaut, celle de la page. */\n  lang?: string;\n  /** Masque le libellé à l'écran ; un lecteur d'écran le lit toujours. */\n  'without-label'?: boolean = false; // property: withoutLabel\n  /** Plus petite valeur de l'échelle. */\n  min?: number;\n  /** Plus grande valeur de l'échelle. */\n  max?: number;\n  /** Écart entre deux valeurs possibles. */\n  step?: number;\n  /** Règle un intervalle, avec deux curseurs : `min-value` et `max-value` remplacent `value`. */\n  range?: boolean;\n  /** Début de l'intervalle. L'attribut donne la valeur de départ. Par défaut, `min`. */\n  'min-value'?: number; // property: minValue\n  /** Fin de l'intervalle. L'attribut donne la valeur de départ. Par défaut, `max` au premier affichage. */\n  'max-value'?: number; // property: maxValue\n  /** Ce que règle le premier curseur, lu après le libellé. Par défaut, « minimum ». */\n  'min-label'?: string = \"\"; // property: minLabel\n  /** Ce que règle le second curseur, lu après le libellé. Par défaut, « maximum ». */\n  'max-label'?: string = \"\"; // property: maxLabel\n  /** Dessine un repère à chaque pas. */\n  'with-markers'?: boolean; // property: withMarkers\n  /** Affiche la valeur au-dessus du curseur pendant le geste et au focus. */\n  'with-tooltip'?: boolean; // property: withTooltip\n}\n```\n\n## Properties\n\n```\nexport type AdsSliderProperties = {\n  /** Écrit une valeur pour l'infobulle et le lecteur d'écran : « 12 km ». */\n  valueFormatter?: ((value: number) => string) | undefined;\n}\n```\n\n## Events\n\n```\nexport type AdsSliderEvents = {\n  /** La valeur change, pendant le geste. */\n  input: Event;\n  /** La valeur a changé, à la fin du geste ou à chaque touche. */\n  change: Event;\n  /** Le curseur prend le focus. */\n  focus: Event;\n  /** Le curseur perd le focus. */\n  blur: Event;\n  /** La vérification du champ a échoué. */\n  invalid: Event;\n}\n```\n\n## Slots\n\n- label: Libellé, à la place de l'attribut `label`.\n- hint: Aide, à la place de l'attribut `hint`.\n- reference: Repères écrits sous l'échelle, du minimum au maximum. Un lecteur d'écran ne les lit pas.",
+      "apiDescription": "## Attributes\n\n```\nexport type AdsSliderAttributes = {\n  /** Valeur en cours. L'attribut donne la valeur de départ, reprise à la remise à zéro. Par défaut, `min`. */\n  value?: number;\n  /** Libellé du champ. */\n  label?: string;\n  /** Aide sous le champ. */\n  hint?: string;\n  /** Erreur de l'application. */\n  error?: string;\n  /** Nom de la valeur dans le formulaire envoyé. */\n  name?: string | null;\n  /** Présent pour le contrat commun des champs : un curseur a toujours une valeur. */\n  required?: boolean;\n  /** Champ désactivé : ni modifiable, ni envoyé. */\n  disabled?: boolean;\n  /** Valeur non modifiable, mais envoyée. */\n  readonly?: boolean;\n  /** Taille du champ. */\n  size?: AdsFieldSize;\n  /** Langue des libellés internes et des nombres. Par défaut, celle de la page. */\n  lang?: string;\n  /** Masque le libellé à l'écran ; un lecteur d'écran le lit toujours. */\n  'without-label'?: boolean = false; // property: withoutLabel\n  /** Plus petite valeur de l'échelle. */\n  min?: number;\n  /** Plus grande valeur de l'échelle. */\n  max?: number;\n  /** Écart entre deux valeurs possibles. */\n  step?: number;\n  /** Règle un intervalle, avec deux curseurs : `min-value` et `max-value` remplacent `value`. */\n  range?: boolean;\n  /** Début de l'intervalle. L'attribut donne la valeur de départ. Par défaut, `min`. */\n  'min-value'?: number; // property: minValue\n  /** Fin de l'intervalle. L'attribut donne la valeur de départ. Par défaut, `max` au premier affichage. */\n  'max-value'?: number; // property: maxValue\n  /** Ce que règle le premier curseur, lu après le libellé. Par défaut, « minimum ». */\n  'min-label'?: string = \"\"; // property: minLabel\n  /** Ce que règle le second curseur, lu après le libellé. Par défaut, « maximum ». */\n  'max-label'?: string = \"\"; // property: maxLabel\n  /** Dessine un repère à chaque pas, jusqu'à 1 000 pas. */\n  'with-markers'?: boolean; // property: withMarkers\n  /** Affiche la valeur au-dessus du curseur pendant le geste et au focus. */\n  'with-tooltip'?: boolean; // property: withTooltip\n}\n```\n\n## Properties\n\n```\nexport type AdsSliderProperties = {\n  /** Écrit une valeur pour l'infobulle et le lecteur d'écran : « 12 km ». */\n  valueFormatter?: ((value: number) => string) | undefined;\n}\n```\n\n## Events\n\n```\nexport type AdsSliderEvents = {\n  /** La valeur change, pendant le geste. */\n  input: Event;\n  /** La valeur a changé, à la fin du geste ou à chaque touche. */\n  change: Event;\n  /** Le curseur prend le focus. */\n  focus: Event;\n  /** Le curseur perd le focus. */\n  blur: Event;\n  /** La vérification du champ a échoué. */\n  invalid: Event;\n}\n```\n\n## Slots\n\n- label: Libellé, à la place de l'attribut `label`.\n- hint: Aide, à la place de l'attribut `hint`.\n- reference: Repères écrits sous l'échelle, du minimum au maximum. Un lecteur d'écran ne les lit pas.",
       "renderer": "web-components",
       "customElementsManifest": {
         "manifestPath": "custom-elements.json",
         "declaration": {
           "kind": "class",
-          "description": "Curseur pour régler une valeur à vue, ou un intervalle avec `range`. Il se déplace au glisser, au clic sur l'échelle et au\nclavier : flèches, Début, Fin, Page précédente et Page suivante.\n\nIl a toujours une valeur : `required` n'a pas d'effet sur l'envoi. Un intervalle s'envoie en deux valeurs sous le même nom,\nle minimum puis le maximum. Pour une valeur précise, préférer `ads-number-input`.\n\nLa valeur ne s'affiche que dans l'infobulle de `with-tooltip` ; l'application l'écrit aussi dans la page quand elle\ncompte. `with-markers` dessine un repère par pas : le garder pour les échelles de quelques pas.",
+          "description": "Curseur pour régler une valeur à vue, ou un intervalle avec `range`. Il se déplace au glisser, au clic sur l'échelle et au\nclavier : flèches, Début, Fin, Page précédente et Page suivante.\n\nIl a toujours une valeur : `required` n'a pas d'effet sur l'envoi. Un intervalle s'envoie en deux valeurs sous le même nom,\nle minimum puis le maximum. Pour une valeur précise, préférer `ads-number-input`.\n\nLa valeur ne s'affiche que dans l'infobulle de `with-tooltip` ; l'application l'écrit aussi dans la page quand elle\ncompte. `with-markers` dessine un repère par pas : le garder pour les échelles de quelques pas. Au-delà de 1 000 pas,\naucun repère ne se dessine.",
           "name": "AdsSlider",
           "slots": [
             {
@@ -770,7 +770,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Dessine un repère à chaque pas.",
+              "description": "Dessine un repère à chaque pas, jusqu'à 1 000 pas.",
               "attribute": "with-markers",
               "reflects": true
             },
@@ -803,6 +803,15 @@
                   "text": "void"
                 }
               }
+            },
+            {
+              "kind": "field",
+              "name": "canDrawMarkers",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "readonly": true
             },
             {
               "kind": "field",
@@ -1023,7 +1032,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Dessine un repère à chaque pas.",
+              "description": "Dessine un repère à chaque pas, jusqu'à 1 000 pas.",
               "fieldName": "withMarkers"
             },
             {
