@@ -90,6 +90,14 @@ describe("ads-file-upload", () => {
 		await expect.element(input()).toHaveAccessibleDescription("PDF, 5 Mo au plus");
 	});
 
+	it("masque son libellé, qu'un lecteur d'écran lit toujours", async () => {
+		// when
+		const { field } = await addForm(createUpload({ "without-label": "" }));
+		// then
+		expect(field.shadowRoot?.querySelector("#label")?.getBoundingClientRect().height).toBeLessThanOrEqual(1);
+		await expect.element(input()).toHaveAccessibleName("Plans Choisir un fichier");
+	});
+
 	it("signale un fichier survolant la zone, puis l'ajoute", async () => {
 		// given
 		const { field } = await addForm(createUpload());

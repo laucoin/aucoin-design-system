@@ -55,6 +55,7 @@ export class AdsSlider extends SliderBase {
 		readonly: { type: Boolean, reflect: true },
 		size: { reflect: true },
 		lang: { reflect: true },
+		withoutLabel: { type: Boolean, attribute: "without-label", reflect: true },
 		min: { type: Number, reflect: true },
 		max: { type: Number, reflect: true },
 		step: { type: Number, reflect: true },
@@ -172,6 +173,9 @@ export class AdsSlider extends SliderBase {
 	/** Langue des libellés internes et des nombres. Par défaut, celle de la page. */
 	declare lang: string;
 
+	/** Masque le libellé à l'écran ; un lecteur d'écran le lit toujours. */
+	declare withoutLabel: boolean;
+
 	/** Plus petite valeur de l'échelle. */
 	declare min: number;
 
@@ -211,6 +215,7 @@ export class AdsSlider extends SliderBase {
 		this.minLabel = "";
 		this.maxLabel = "";
 		for (const name of ["focus", "blur"]) this.addEventListener(name, stopRepeatedEvent);
+		this.withoutLabel = false;
 		rememberDefaults(this);
 	}
 

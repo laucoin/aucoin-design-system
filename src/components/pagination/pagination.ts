@@ -24,7 +24,7 @@ const PaginationBase = WaPagination as unknown as new () => PaginationBehaviour;
  *
  * Le composant change de page et l'annonce ; l'application charge les résultats quand `ads-page-change` est émis, et met
  * `disabled` pendant la requête pour éviter un second clic. Sans résultat (`total="0"`), rien ne s'affiche : c'est à
- * l'application de le dire, avec `ads-empty-state` par exemple.
+ * l'application de le dire.
  *
  * @element ads-pagination
  *

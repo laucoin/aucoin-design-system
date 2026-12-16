@@ -6,7 +6,10 @@ export interface AdsTrackedFile {
 	name: string;
 	/** Taille en octets. */
 	size?: number | null | undefined;
-	/** Adresse où le télécharger : sur le même site, ou qui répond avec `Content-Disposition: attachment`. */
+	/**
+	 * Adresse où le télécharger. Le serveur y répond avec `Content-Disposition: attachment` : sans cela, le fichier HTML
+	 * ou SVG d'un autre utilisateur peut s'exécuter dans la session de celui qui l'ouvre.
+	 */
 	href?: string | undefined;
 	/** `uploaded` par défaut. */
 	status?: AdsFileStatus | undefined;

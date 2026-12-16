@@ -29,6 +29,7 @@ const meta: Meta<SliderArguments> = {
 		maxLabel: "",
 		withMarkers: true,
 		withTooltip: true,
+		withoutLabel: false,
 		lang: "",
 		unit: "km",
 		labelSlot: "",
@@ -55,6 +56,7 @@ const meta: Meta<SliderArguments> = {
 		maxLabel: { control: "text" },
 		withMarkers: { control: "boolean" },
 		withTooltip: { control: "boolean" },
+		withoutLabel: { control: "boolean" },
 		lang: { control: "select", options: ["", "fr", "en"] },
 		valueFormatter: { control: false },
 		unit: { control: "text", description: "Unité ajoutée ici par `valueFormatter`" },
@@ -87,6 +89,7 @@ const meta: Meta<SliderArguments> = {
 			max-label=${args.maxLabel}
 			?with-markers=${args.withMarkers}
 			?with-tooltip=${args.withTooltip}
+			?without-label=${args.withoutLabel}
 			lang=${args.lang}
 			.valueFormatter=${args.unit ? (value: number) => `${value.toLocaleString("fr")} ${args.unit}` : undefined}
 			>${args.labelSlot ? html`<span slot="label">${args.labelSlot}</span>` : nothing}${

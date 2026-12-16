@@ -53,6 +53,7 @@ export class AdsTagInput extends TagInputBase {
 		readonly: { type: Boolean, reflect: true },
 		size: { reflect: true },
 		lang: { reflect: true },
+		withoutLabel: { type: Boolean, attribute: "without-label", reflect: true },
 		placeholder: { reflect: true },
 		delimiter: { reflect: true },
 		maxTags: { type: Number, attribute: "max-tags", reflect: true },
@@ -140,6 +141,9 @@ export class AdsTagInput extends TagInputBase {
 	/** Langue des libellés internes et des erreurs. Par défaut, celle de la page. */
 	declare lang: string;
 
+	/** Masque le libellé à l'écran ; un lecteur d'écran le lit toujours. */
+	declare withoutLabel: boolean;
+
 	/** Exemple affiché dans le champ vide. Il ne remplace ni le libellé ni l'aide. */
 	declare placeholder: string;
 
@@ -165,6 +169,7 @@ export class AdsTagInput extends TagInputBase {
 		super();
 		this.notice = "";
 		this.addEventListener("wa-create", this.relayCreate);
+		this.withoutLabel = false;
 		rememberDefaults(this);
 	}
 

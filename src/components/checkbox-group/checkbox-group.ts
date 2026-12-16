@@ -47,6 +47,7 @@ export class AdsCheckboxGroup extends CheckboxGroupBase {
 		orientation: { reflect: true },
 		size: { reflect: true },
 		lang: { reflect: true },
+		withoutLabel: { type: Boolean, attribute: "without-label", reflect: true },
 	};
 
 	/** @internal */
@@ -93,6 +94,9 @@ export class AdsCheckboxGroup extends CheckboxGroupBase {
 	/** Langue des erreurs. Par défaut, celle de la page. */
 	declare lang: string;
 
+	/** Masque le libellé à l'écran ; un lecteur d'écran le lit toujours. */
+	declare withoutLabel: boolean;
+
 	private requestedValue: string[] | undefined;
 	private readonly knownCheckboxes = new WeakSet<AdsCheckbox>();
 
@@ -109,6 +113,7 @@ export class AdsCheckboxGroup extends CheckboxGroupBase {
 		this.required = false;
 		this.addEventListener("input", this.relayEvent);
 		this.addEventListener("change", this.relayEvent);
+		this.withoutLabel = false;
 		rememberDefaults(this);
 	}
 

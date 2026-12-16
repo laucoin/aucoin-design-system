@@ -20,6 +20,7 @@ const meta: Meta<AdsCheckboxGroup> = {
 		disabled: false,
 		orientation: "vertical",
 		size: "medium",
+		withoutLabel: false,
 		lang: "",
 	},
 	argTypes: {
@@ -34,6 +35,7 @@ const meta: Meta<AdsCheckboxGroup> = {
 		disabled: { control: "boolean" },
 		orientation: { control: "select", options: ["vertical", "horizontal"] },
 		size: { control: "select", options: ["small", "medium", "large"] },
+		withoutLabel: { control: "boolean" },
 		lang: { control: "select", options: ["", "fr", "en"] },
 	},
 	render: (args) =>
@@ -49,6 +51,7 @@ const meta: Meta<AdsCheckboxGroup> = {
 			?disabled=${args.disabled}
 			orientation=${args.orientation}
 			size=${args.size}
+			?without-label=${args.withoutLabel}
 			lang=${args.lang}
 		>
 			<ads-checkbox value="charpente">Charpente</ads-checkbox>

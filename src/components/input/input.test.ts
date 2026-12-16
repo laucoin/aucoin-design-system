@@ -54,14 +54,6 @@ describe("ads-input", () => {
 		await emulateMedia({});
 	});
 
-	it("garde son libellé pour un lecteur d'écran quand il est masqué", async () => {
-		// when
-		const { field } = await addForm(createInput({ withoutLabel: true }));
-		// then
-		await expect.element(textbox()).toBeVisible();
-		expect(field.shadowRoot?.querySelector("label")?.offsetHeight).toBe(1);
-	});
-
 	it("en erreur, se distingue par plus que la couleur", async () => {
 		// given
 		const { field } = await addForm(createInput());

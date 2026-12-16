@@ -67,6 +67,7 @@ export class AdsFileUpload extends OwnField {
 		maxSize: { type: Number, attribute: "max-size", reflect: true },
 		maxFiles: { type: Number, attribute: "max-files", reflect: true },
 		lang: { reflect: true },
+		withoutLabel: { type: Boolean, attribute: "without-label", reflect: true },
 		files: { attribute: false },
 		rejections: { state: true },
 		announcement: { state: true },
@@ -108,6 +109,9 @@ export class AdsFileUpload extends OwnField {
 	/** Langue des libellés internes et des erreurs. Par défaut, celle de la page. */
 	declare lang: string;
 
+	/** Masque le libellé à l'écran ; un lecteur d'écran le lit toujours. */
+	declare withoutLabel: boolean;
+
 	/**
 	 * Fichiers de la liste : ceux du navigateur, et ceux que l'application suit. Pour les changer, donner une nouvelle liste.
 	 */
@@ -133,6 +137,7 @@ export class AdsFileUpload extends OwnField {
 		this.rejections = [];
 		this.announcement = "";
 		this.isDragging = false;
+		this.withoutLabel = false;
 		rememberDefaults(this);
 	}
 

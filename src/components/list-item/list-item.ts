@@ -44,7 +44,10 @@ export class AdsListItem extends LitElement {
 	/** @internal */
 	static override styles = listItemStyles;
 
-	/** Adresse de l'élément. Sans elle, la ligne ne se clique pas. */
+	/**
+	 * Adresse de l'élément. Sans elle, la ligne ne se clique pas.
+	 * Vérifier celle qui vient d'un utilisateur : comme sur un `<a>`, `javascript:` s'exécute.
+	 */
 	declare href: string | null;
 
 	/** Où ouvrir le lien : `_blank` pour un nouvel onglet, alors protégé par `rel`. */

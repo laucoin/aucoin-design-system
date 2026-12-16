@@ -46,7 +46,10 @@ export class AdsTile extends LitElement {
 	/** Titre de la tuile. */
 	declare title: string;
 
-	/** Adresse de la rubrique. Sans elle, la tuile est un bouton. */
+	/**
+	 * Adresse de la rubrique. Sans elle, la tuile est un bouton.
+	 * Vérifier celle qui vient d'un utilisateur : comme sur un `<a>`, `javascript:` s'exécute.
+	 */
 	declare href: string | null;
 
 	/** Où ouvrir le lien : `_blank` pour un nouvel onglet, alors protégé par `rel`. */

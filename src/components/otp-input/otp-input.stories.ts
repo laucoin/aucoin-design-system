@@ -22,6 +22,7 @@ const meta: Meta<OtpInputArguments> = {
 		length: 6,
 		type: "numeric",
 		autosubmit: false,
+		withoutLabel: false,
 		lang: "",
 		labelSlot: "",
 		hintSlot: "",
@@ -39,6 +40,7 @@ const meta: Meta<OtpInputArguments> = {
 		length: { control: "number" },
 		type: { control: "select", options: ["numeric", "alphanumeric"] },
 		autosubmit: { control: "boolean" },
+		withoutLabel: { control: "boolean" },
 		lang: { control: "select", options: ["", "fr", "en"] },
 		labelSlot: { control: "text", description: "Slot label", table: { category: "slots" } },
 		hintSlot: { control: "text", description: "Slot hint", table: { category: "slots" } },
@@ -57,6 +59,7 @@ const meta: Meta<OtpInputArguments> = {
 			length=${args.length}
 			type=${args.type}
 			?autosubmit=${args.autosubmit}
+			?without-label=${args.withoutLabel}
 			lang=${args.lang}
 			>${args.labelSlot ? html`<span slot="label">${args.labelSlot}</span>` : nothing}${
 				args.hintSlot ? html`<span slot="hint">${args.hintSlot}</span>` : nothing

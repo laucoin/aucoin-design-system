@@ -55,6 +55,7 @@ export class AdsRadioGroup extends RadioGroupBase {
 		size: { reflect: true },
 		orientation: { reflect: true },
 		lang: { reflect: true },
+		withoutLabel: { type: Boolean, attribute: "without-label", reflect: true },
 	};
 
 	/** @internal */
@@ -120,10 +121,14 @@ export class AdsRadioGroup extends RadioGroupBase {
 	/** Langue des erreurs. Par défaut, celle de la page. */
 	declare lang: string;
 
+	/** Masque le libellé à l'écran ; un lecteur d'écran le lit toujours. */
+	declare withoutLabel: boolean;
+
 	constructor() {
 		super();
 		this.readonly = false;
 		this.addEventListener("click", this.handleChoice);
+		this.withoutLabel = false;
 		rememberDefaults(this);
 	}
 

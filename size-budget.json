@@ -60,7 +60,7 @@
 	"dist/components/select/select.js": 17408,
 	"dist/components/sidebar/sidebar.js": 12288,
 	"dist/components/skeleton/skeleton.js": 1536,
-	"dist/components/slider/slider.js": 12288,
+	"dist/components/slider/slider.js": 13312,
 	"dist/components/spinner/spinner.js": 6144,
 	"dist/components/split-panel/split-panel.js": 10240,
 	"dist/components/stat/stat.js": 8192,
