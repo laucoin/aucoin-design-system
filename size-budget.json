@@ -1,5 +1,5 @@
 {
-	"dist/index.js": 121856,
+	"dist/index.js": 130048,
 	"dist/i18n.js": 5120,
 	"dist/components/accordion-item/accordion-item.js": 5120,
 	"dist/components/accordion/accordion.js": 6144,
@@ -71,6 +71,8 @@
 	"dist/components/toast-item/toast-item.js": 7168,
 	"dist/components/toast/toast.js": 9216,
 	"dist/components/tooltip/tooltip.js": 2048,
+	"dist/components/tree-item/tree-item.js": 9216,
+	"dist/components/tree/tree.js": 11264,
 	"dist/theme/theme.css": 3072,
 	"dist/theme/light.css": 512,
 	"dist/theme/dark.css": 512
