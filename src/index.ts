@@ -40,3 +40,4 @@ export { AdsTextarea, type AdsTextareaResize } from "./components/textarea/texta
 export type { AdsFieldSize } from "./form-field.js";
 export { AdsBreadcrumb } from "./components/breadcrumb/breadcrumb.js";
 export { AdsBreadcrumbItem } from "./components/breadcrumb-item/breadcrumb-item.js";
+export { AdsPagination } from "./components/pagination/pagination.js";
