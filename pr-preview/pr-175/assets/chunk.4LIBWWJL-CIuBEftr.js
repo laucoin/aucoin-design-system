@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";function*t(e=document.activeElement){e!=null&&(yield e,`shadowRoot`in e&&e.shadowRoot&&e.shadowRoot.mode!==`closed`&&(yield*t(e.shadowRoot.activeElement)))}function n(){return[...t()].pop()}function r(){return(r=e((()=>{})))()}export{n,r,t};
