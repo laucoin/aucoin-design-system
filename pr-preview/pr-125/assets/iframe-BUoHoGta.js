@@ -1,1 +1,0 @@
-import{t as e}from"./iframe-BTXL25k5.js";e();
