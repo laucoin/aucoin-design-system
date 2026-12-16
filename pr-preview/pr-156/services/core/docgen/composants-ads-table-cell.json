@@ -1,0 +1,178 @@
+{
+  "components": {
+    "composants-ads-table-cell": {
+      "id": "composants-ads-table-cell",
+      "name": "ads-table-cell",
+      "path": "./src/components/table-cell/table-cell.stories.ts",
+      "description": "Cellule d'une `ads-table-row`. Un en-tête a toujours un texte, même celui du coin du tableau : un lecteur d'écran le lit\navec chaque cellule de sa ligne ou de sa colonne.",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "Contenu : un texte, un lien, un bouton…",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "rowHeader": {
+          "name": "rowHeader",
+          "description": "En-tête de ligne.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "header": {
+          "name": "header",
+          "description": "En-tête de colonne.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "row-header": {
+          "name": "row-header",
+          "description": "En-tête de ligne.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "Alignement : début (`start`), milieu (`center`) ou fin de ligne (`end`), pour des nombres.",
+          "type": {
+            "name": "other",
+            "value": "AdsTableCellAlign"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "AdsTableCellAlign"
+            },
+            "defaultValue": {
+              "summary": "\"start\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsTableCellAttributes = {\n  /** En-tête de colonne. */\n  header?: boolean = false;\n  /** En-tête de ligne. */\n  'row-header'?: boolean = false; // property: rowHeader\n  /** Alignement : début (`start`), milieu (`center`) ou fin de ligne (`end`), pour des nombres. */\n  align?: AdsTableCellAlign = \"start\";\n}\n```\n\n## Slots\n\n- default: Contenu : un texte, un lien, un bouton…",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Cellule d'une `ads-table-row`. Un en-tête a toujours un texte, même celui du coin du tableau : un lecteur d'écran le lit\navec chaque cellule de sa ligne ou de sa colonne.",
+          "name": "AdsTableCell",
+          "slots": [
+            {
+              "description": "Contenu : un texte, un lien, un bouton…",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "header",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "En-tête de colonne.",
+              "default": "false",
+              "attribute": "header",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "rowHeader",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "En-tête de ligne.",
+              "default": "false",
+              "attribute": "row-header",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "AdsTableCellAlign"
+              },
+              "description": "Alignement : début (`start`), milieu (`center`) ou fin de ligne (`end`), pour des nombres.",
+              "default": "\"start\"",
+              "attribute": "align",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "header",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "En-tête de colonne.",
+              "default": "false",
+              "fieldName": "header"
+            },
+            {
+              "name": "row-header",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "En-tête de ligne.",
+              "default": "false",
+              "fieldName": "rowHeader"
+            },
+            {
+              "name": "align",
+              "type": {
+                "text": "AdsTableCellAlign"
+              },
+              "description": "Alignement : début (`start`), milieu (`center`) ou fin de ligne (`end`), pour des nombres.",
+              "default": "\"start\"",
+              "fieldName": "align"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ads-table-cell",
+          "customElement": true
+        }
+      }
+    }
+  }
+}
