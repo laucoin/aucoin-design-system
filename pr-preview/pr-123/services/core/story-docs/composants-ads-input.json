@@ -8,7 +8,7 @@
         "composants-ads-input--playground": {
           "id": "composants-ads-input--playground",
           "name": "Playground",
-          "snippet": "html`<ads-input\n\tlabel=${'Adresse e-mail'}\n\thint=${'Pour recevoir le devis'}\n\terror=${''}\n\tname=${'email' ?? nothing}\n\tvalue=${'' ?? nothing}\n\t?required=${true}\n\t?disabled=${false}\n\t?readonly=${false}\n\tsize=${'medium'}\n\ttype=${'email'}\n\tplaceholder=${''}\n\t?with-clear=${false}\n\t?password-toggle=${false}\n\tmask=${''}\n\tminlength=${undefined ?? nothing}\n\tmaxlength=${undefined ?? nothing}\n\tpattern=${undefined ?? nothing}\n\tautocomplete=${'email' ?? nothing}\n\tinputmode=${undefined ?? nothing}\n\t?autofocus=${false}\n\t?without-label=${false}\n\tlang=${''}\n\t>${'' ? html`<span slot=\"start\">${''}</span>` : nothing}${\n\t\t'' ? html`<span slot=\"end\">${''}</span>` : nothing\n\t}</ads-input\n>`",
+          "snippet": "html`<ads-input\n\tlabel=${'Adresse e-mail'}\n\thint=${'Pour recevoir le devis'}\n\terror=${''}\n\tname=${'email' ?? nothing}\n\tvalue=${'' ?? nothing}\n\t?required=${true}\n\t?disabled=${false}\n\t?readonly=${false}\n\tsize=${'medium'}\n\ttype=${'email'}\n\tplaceholder=${''}\n\t?with-clear=${false}\n\t?password-toggle=${false}\n\tmask=${''}\n\tminlength=${undefined ?? nothing}\n\tmaxlength=${undefined ?? nothing}\n\tpattern=${undefined ?? nothing}\n\tautocomplete=${'email' ?? nothing}\n\tinputmode=${undefined ?? nothing}\n\t?autofocus=${false}\n\t?without-label=${false}\n\tlang=${''}\n\t>${'' ? html`<span slot=\"label\">${''}</span>` : nothing}${\n\t\t'' ? html`<span slot=\"hint\">${''}</span>` : nothing\n\t}${'' ? html`<span slot=\"start\">${''}</span>` : nothing}${\n\t\t'' ? html`<span slot=\"end\">${''}</span>` : nothing\n\t}</ads-input\n>`",
           "template": [
             "html`<ads-input\n\tlabel=${",
             {
@@ -143,6 +143,30 @@
               "text": "''"
             },
             "}\n\t>${",
+            {
+              "kind": "code",
+              "arg": "labelSlot",
+              "text": "''"
+            },
+            " ? html`<span slot=\"label\">${",
+            {
+              "kind": "code",
+              "arg": "labelSlot",
+              "text": "''"
+            },
+            "}</span>` : nothing}${\n\t\t",
+            {
+              "kind": "code",
+              "arg": "hintSlot",
+              "text": "''"
+            },
+            " ? html`<span slot=\"hint\">${",
+            {
+              "kind": "code",
+              "arg": "hintSlot",
+              "text": "''"
+            },
+            "}</span>` : nothing\n\t}${",
             {
               "kind": "code",
               "arg": "start",
