@@ -111,6 +111,34 @@ email.error = "Cette adresse a déjà un devis en cours";
 email.addEventListener("input", () => (email.error = ""), { once: true });
 ```
 
+#### Joindre des fichiers
+
+`ads-file-upload` envoie ses fichiers avec le formulaire, qui porte alors `enctype="multipart/form-data"` :
+
+```html
+<form action="/chantiers" method="post" enctype="multipart/form-data">
+	<ads-file-upload
+		label="Plans"
+		name="plans"
+		hint="PDF ou images, 5 Mo au plus"
+		accept=".pdf, image/*"
+		max-size="5242880"
+		max-files="3"
+		multiple
+	></ads-file-upload>
+	<button>Envoyer</button>
+</form>
+```
+
+Le contrôle fait dans le navigateur aide l'utilisateur, il ne protège pas le serveur :
+
+- le type vient du nom du fichier : un programme renommé en `.pdf` passe ;
+- une requête peut partir sans cette page, avec d'autres types, tailles et nombres ;
+- un nom de fichier est un texte choisi par l'utilisateur : ne jamais en faire un chemin.
+
+Le serveur contrôle donc lui aussi le contenu, la taille et le nombre, et choisit le nom sous lequel il range le
+fichier.
+
 Les règles communes à tous les champs sont dans l'[ADR-008](docs/adr/008-contrat-des-champs.md).
 
 ### Assembler une page
