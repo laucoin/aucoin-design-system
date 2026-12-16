@@ -150,7 +150,10 @@ export class AdsTagInput extends TagInputBase {
 	/** Caractères qui séparent deux mots-clés, à la saisie et au collage. Vide, seule Entrée les sépare. */
 	declare delimiter: string;
 
-	/** Nombre maximal de mots-clés. */
+	/**
+	 * Nombre maximal de mots-clés. Le donner dès que l'utilisateur peut coller du texte : sans lui, un collage de dizaines
+	 * de milliers de mots fige la page.
+	 */
 	declare maxTags: number | undefined;
 
 	/** Nombre minimal de mots-clés, dès qu'il y en a un. */

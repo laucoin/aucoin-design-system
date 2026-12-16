@@ -52,7 +52,7 @@ function renderName(item: AdsFileItem, localize: AdsLocalizeController) {
 	return html`<a
 		class="name"
 		href=${url}
-		download=${item.name}
+		download=${readableName(item.name)}
 		rel="noopener noreferrer"
 		aria-label=${localize.adsTerm("downloadFile", readableName(item.name))}
 		>${readableName(item.name)}</a

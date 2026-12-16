@@ -188,6 +188,50 @@ describe("ads-color-picker", () => {
 		expect(opaque.value).toBe("#0f6466");
 	});
 
+	it.each(["attribut", "propriété"])(
+		"donnée par %s, une valeur qui n'est pas une couleur compte comme vide",
+		async (by) => {
+			// given
+			const { field, sent, submit } = await addForm(createPicker(by === "attribut" ? { value: "bleu-vert" } : {}));
+			// when
+			if (by === "propriété") field.value = "bleu-vert";
+			await field.updateComplete;
+			await submit();
+			// then
+			expect(field.value).toBeNull();
+			expect(sent[0]?.getAll("adresse")).toEqual([""]);
+			await expect.element(trigger()).toHaveAccessibleDescription("Aucune couleur");
+			// when
+			field.required = true;
+			await field.updateComplete;
+			// then
+			expect(field.checkValidity()).toBe(false);
+		},
+	);
+
+	it("donnée en nombre, une valeur compte comme vide", async () => {
+		// given
+		const { field } = await addForm(createPicker({ value: "#0f6466" }));
+		// when
+		Object.assign(field, { value: 123 });
+		await field.updateComplete;
+		// then
+		expect(field.value).toBeNull();
+		await expect.element(trigger()).toHaveAccessibleDescription("Aucune couleur");
+	});
+
+	it("revient à vide à la remise à zéro quand la couleur de départ n'en est pas une", async () => {
+		// given
+		const { field } = await addForm(createPicker({ value: "bleu-vert" }));
+		field.value = "#0f6466";
+		await field.updateComplete;
+		// when
+		field.form?.reset();
+		await field.updateComplete;
+		// then
+		expect(field.value).toBeNull();
+	});
+
 	it("retire le bouton de format avec without-format-toggle", async () => {
 		// when
 		const { field } = await addForm(createPicker({ "without-format-toggle": "" }));
