@@ -11,6 +11,7 @@ interface AdsTerms {
 	copyFailed: string;
 	valueMissing: string;
 	tooLong: (maximum: number) => string;
+	checkboxRequired: string;
 	invalidEmail: string;
 	invalidUrl: string;
 	patternMismatch: string;
@@ -36,6 +37,7 @@ const adsFrench: AdsTerms & Partial<Translation> = {
 	progress: "Progression",
 	valueMissing: "Ce champ est obligatoire",
 	tooLong: (maximum) => `Saisissez au plus ${String(maximum)} ${maximum > 1 ? "caractères" : "caractère"}`,
+	checkboxRequired: "Cochez cette case pour continuer",
 	invalidEmail: "Saisissez une adresse e-mail complète, par exemple nom@exemple.fr",
 	invalidUrl: "Saisissez une adresse web complète, par exemple https://exemple.fr",
 	patternMismatch: "Respectez le format demandé",
@@ -59,6 +61,7 @@ const adsEnglish: AdsTerms & Partial<Translation> = {
 	copyFailed: "Copy failed",
 	valueMissing: "This field is required",
 	tooLong: (maximum) => `Enter at most ${String(maximum)} ${maximum > 1 ? "characters" : "character"}`,
+	checkboxRequired: "Check this box to continue",
 	invalidEmail: "Enter a full email address, for example name@example.com",
 	invalidUrl: "Enter a full web address, for example https://example.com",
 	patternMismatch: "Match the requested format",

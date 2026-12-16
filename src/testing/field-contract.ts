@@ -16,6 +16,8 @@ interface FieldContract {
 	filled: string;
 	/** Attributs et contenu d'un champ déjà rempli, et sa valeur envoyée. */
 	initial: { attributes: Record<string, string>; content?: string; value: string };
+	/** Le libellé est le contenu du champ, et non son attribut « label ». */
+	isLabelledByContent?: boolean;
 	/** Contenu d'un champ vide : les options d'une liste. */
 	content?: string;
 	/** Élément désactivé avec le champ. */
@@ -33,7 +35,8 @@ export function testFieldContract(contract: FieldContract): void {
 		const field = document.createElement(tag) as unknown as ContractField;
 		field.innerHTML = content;
 		for (const [name, value] of Object.entries({ label: "Adresse", name: "adresse", ...attributes })) {
-			field.setAttribute(name, value);
+			if (name === "label" && contract.isLabelledByContent) field.textContent = value;
+			else field.setAttribute(name, value);
 		}
 		return field;
 	}
