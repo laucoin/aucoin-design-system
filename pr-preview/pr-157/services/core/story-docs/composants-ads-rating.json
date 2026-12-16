@@ -1,0 +1,104 @@
+{
+  "components": {
+    "composants-ads-rating": {
+      "id": "composants-ads-rating",
+      "name": "ads-rating",
+      "path": "./src/components/rating/rating.stories.ts",
+      "stories": {
+        "composants-ads-rating--playground": {
+          "id": "composants-ads-rating--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-rating\n\tlabel=${'Qualité de l\\'accueil'}\n\thint=${'De 1 à 5 étoiles'}\n\terror=${''}\n\tname=${'accueil' ?? nothing}\n\tvalue=${3.5}\n\tmax=${5}\n\tprecision=${0.5}\n\t?required=${false}\n\t?disabled=${false}\n\t?readonly=${false}\n\tsize=${'medium'}\n\tlang=${''}\n\t>${'' ? html`<span slot=\"hint\">${''}</span>` : nothing}</ads-rating\n>`",
+          "template": [
+            "html`<ads-rating\n\tlabel=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Qualité de l\\'accueil'"
+            },
+            "}\n\thint=${",
+            {
+              "kind": "code",
+              "arg": "hint",
+              "text": "'De 1 à 5 étoiles'"
+            },
+            "}\n\terror=${",
+            {
+              "kind": "code",
+              "arg": "error",
+              "text": "''"
+            },
+            "}\n\tname=${",
+            {
+              "kind": "code",
+              "arg": "name",
+              "text": "'accueil'"
+            },
+            " ?? nothing}\n\tvalue=${",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "3.5"
+            },
+            "}\n\tmax=${",
+            {
+              "kind": "code",
+              "arg": "max",
+              "text": "5"
+            },
+            "}\n\tprecision=${",
+            {
+              "kind": "code",
+              "arg": "precision",
+              "text": "0.5"
+            },
+            "}\n\t?required=${",
+            {
+              "kind": "code",
+              "arg": "required",
+              "text": "false"
+            },
+            "}\n\t?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n\t?readonly=${",
+            {
+              "kind": "code",
+              "arg": "readonly",
+              "text": "false"
+            },
+            "}\n\tsize=${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'medium'"
+            },
+            "}\n\tlang=${",
+            {
+              "kind": "code",
+              "arg": "lang",
+              "text": "''"
+            },
+            "}\n\t>${",
+            {
+              "kind": "code",
+              "arg": "hintSlot",
+              "text": "''"
+            },
+            " ? html`<span slot=\"hint\">${",
+            {
+              "kind": "code",
+              "arg": "hintSlot",
+              "text": "''"
+            },
+            "}</span>` : nothing}</ads-rating\n>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
