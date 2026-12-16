@@ -23,6 +23,61 @@
         "$ref": "../services/core/story-docs/composants-ads-breadcrumb.json#/components/composants-ads-breadcrumb"
       }
     },
+    "composants-ads-button-group": {
+      "id": "composants-ads-button-group",
+      "name": "ads-button-group",
+      "description": "Boutons liés, réunis en un seul bloc : une barre de mise en forme, une action et ses variantes. Chaque bouton garde\nses propres états et prend le focus à son tour.\n\nLe groupe horizontal reste sur une ligne : au-delà de trois boutons courts, préférez `orientation=\"vertical\"` sur un\npetit écran. Il ne sert pas à\nchoisir une valeur dans un formulaire, c'est le rôle d'`ads-radio-group`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-button-group.json#/components/composants-ads-button-group"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-button-group.json#/components/composants-ads-button-group"
+      }
+    },
+    "composants-ads-button": {
+      "id": "composants-ads-button",
+      "name": "ads-button",
+      "description": "Bouton qui déclenche une action, envoie ou remet à zéro un formulaire, ou ouvre un lien avec `href`. En chargement ou\ndésactivé, il n'émet aucun `click`.\n\nLimite des navigateurs : dans un formulaire de plusieurs champs natifs, la touche Entrée n'envoie rien sans un\n`<button type=\"submit\">` natif.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-button.json#/components/composants-ads-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-button.json#/components/composants-ads-button"
+      }
+    },
+    "composants-ads-copy-button": {
+      "id": "composants-ads-copy-button",
+      "name": "ads-copy-button",
+      "description": "Bouton qui copie un texte en un geste : un lien, un code, un identifiant. L'icône, l'infobulle et l'annonce au\nlecteur d'écran disent ensemble si la copie a réussi. Le bouton ignore les clics pendant ce message, deux à trois\nsecondes, puis revient au repos.\n\nLes navigateurs n'autorisent la copie qu'en HTTPS ou en local ; ailleurs, elle échoue toujours. Ne l'utilisez pas\npour un secret (mot de passe, clé, jeton) : toute application peut lire le presse-papiers, et il peut être conservé.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-copy-button.json#/components/composants-ads-copy-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-copy-button.json#/components/composants-ads-copy-button"
+      }
+    },
+    "composants-ads-icon-button": {
+      "id": "composants-ads-icon-button",
+      "name": "ads-icon-button",
+      "description": "Bouton réduit à une icône, pour une action compacte. `label` lui donne son nom ; `ads-tooltip` peut le montrer à\nl'écran.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-icon-button.json#/components/composants-ads-icon-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-icon-button.json#/components/composants-ads-icon-button"
+      }
+    },
+    "composants-ads-icon": {
+      "id": "composants-ads-icon",
+      "name": "ads-icon",
+      "description": "Pictogramme Font Awesome Free, servi par l'application. Il prend la couleur et la taille du texte qui l'entoure.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-icon.json#/components/composants-ads-icon"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-icon.json#/components/composants-ads-icon"
+      }
+    },
     "composants-ads-nav-group": {
       "id": "composants-ads-nav-group",
       "name": "ads-nav-group",
@@ -54,6 +109,17 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/composants-ads-pagination.json#/components/composants-ads-pagination"
+      }
+    },
+    "composants-ads-spinner": {
+      "id": "composants-ads-spinner",
+      "name": "ads-spinner",
+      "description": "Indicateur d'attente, quand la durée n'est pas connue. Il prend la couleur et la taille du texte qui l'entoure, et\nreste immobile quand l'utilisateur a demandé de réduire les animations.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-spinner.json#/components/composants-ads-spinner"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-spinner.json#/components/composants-ads-spinner"
       }
     },
     "composants-ads-step": {
@@ -109,6 +175,17 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/composants-ads-tab.json#/components/composants-ads-tab"
+      }
+    },
+    "composants-ads-tooltip": {
+      "id": "composants-ads-tooltip",
+      "name": "ads-tooltip",
+      "description": "Texte court qui précise un élément, au survol et au focus. Échap la ferme.\n\nElle peut ne pas s'afficher sur un écran tactile : elle ne porte jamais une information absente ailleurs, et l'élément\ndécrit garde son propre nom. Son contenu n'est pas interactif.",
+      "docgen": {
+        "$ref": "../services/core/docgen/composants-ads-tooltip.json#/components/composants-ads-tooltip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composants-ads-tooltip.json#/components/composants-ads-tooltip"
       }
     }
   },
