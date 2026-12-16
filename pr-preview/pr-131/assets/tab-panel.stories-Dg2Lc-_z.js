@@ -1,5 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{c as t,t as n}from"./lit-C-yi4tJF.js";import{t as r}from"./tab-group-CT7ZnBtc.js";var i,a,o;function s(){return(s=e((()=>{n(),r(),i={title:`Composants/ads-tab-panel`,component:`ads-tab-panel`,args:{content:`Charpente en chêne, 42 m².`,name:`lignes`},argTypes:{content:{control:`text`,description:`Slot par défaut : contenu`,table:{category:`slots`}},name:{control:`select`,options:[`lignes`,`client`]}},render:e=>t`<ads-tab-group label="Devis">
-			<ads-tab panel="lignes">Lignes</ads-tab>
-			<ads-tab panel="client">Client</ads-tab>
-			<ads-tab-panel name=${e.name}>${e.content}</ads-tab-panel>
-		</ads-tab-group>`},a={},o=[`Playground`],a.parameters={...a.parameters,docs:{...a.parameters?.docs,source:{originalSource:`{}`,...a.parameters?.docs?.source}}}})))()}s();export{a as Playground,o as __namedExportsOrder,i as default};
