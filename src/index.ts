@@ -99,3 +99,5 @@ export { AdsDateTimePicker } from "./components/date-time-picker/date-time-picke
 export { AdsDateTimeRangePicker } from "./components/date-time-range-picker/date-time-range-picker.js";
 export { AdsDurationPicker } from "./components/duration-picker/duration-picker.js";
 export { AdsTimeline, type AdsTimelineRange, type AdsTimelineVariant } from "./components/timeline/timeline.js";
+export { AdsTree } from "./components/tree/tree.js";
+export { AdsTreeItem, type AdsTreeSelection } from "./components/tree-item/tree-item.js";
