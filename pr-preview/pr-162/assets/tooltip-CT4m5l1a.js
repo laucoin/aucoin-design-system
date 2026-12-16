@@ -1,0 +1,13 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{h as t,t as n}from"./lit-C-yi4tJF.js";import{n as r}from"./default-options-CATmW9KE.js";import{t as i}from"./chunk.YCAMRFQL-C5VPZ2Ip.js";import{t as a}from"./tooltip-BRGHGfah.js";var o;function s(){return(s=e((()=>{a(),n(),o=class extends i{static properties={for:{reflect:!0},placement:{reflect:!0},open:{type:Boolean,reflect:!0},disabled:{type:Boolean,reflect:!0}};static css=t`
+		${i.css}
+
+		:host {
+			font-family: var(--wa-font-family-body);
+			font-weight: var(--wa-font-weight-body);
+		}
+
+		.body {
+			max-width: min(var(--max-width), calc(100vw - 2 * var(--wa-space-m)));
+			overflow-wrap: anywhere;
+		}
+	`;describedElement=null;focusedControl=null;ownDescription=null;textObserver=new MutationObserver(()=>{this.refreshDescription()});constructor(){super(),this.addEventListener(`wa-show`,e=>{e.stopImmediatePropagation(),this.dispatchEvent(new CustomEvent(`ads-show`))}),this.addEventListener(`wa-hide`,e=>{e.stopImmediatePropagation(),this.dispatchEvent(new CustomEvent(`ads-hide`))});for(let e of[`wa-after-show`,`wa-after-hide`,`wa-reposition`])this.addEventListener(e,e=>{e.stopImmediatePropagation()});r(this)}connectedCallback(){super.connectedCallback(),this.internals.role=`tooltip`,this.textObserver.observe(this,{characterData:!0,childList:!0,subtree:!0})}disconnectedCallback(){super.disconnectedCallback(),this.textObserver.disconnect(),this.describe(null)}handleForChange(){super.handleForChange(),this.describe(this.anchor)}firstUpdated(e){super.firstUpdated(e),this.popup.part.remove(`tooltip`),this.body.part.add(`tooltip`)}handleDisabledChange(){super.handleDisabledChange(),this.refreshDescription()}describe(e){if(this.describedElement?.removeEventListener(`focusin`,this.addDescription),this.describedElement?.removeEventListener(`focusout`,this.removeDescription),this.removeDescription(),this.describedElement=e,!e)return;let t=e.getAttribute(`aria-labelledby`)?.split(/\s+/).filter(e=>e!==this.id)??[];t.length>0?e.setAttribute(`aria-labelledby`,t.join(` `)):e.removeAttribute(`aria-labelledby`),e.addEventListener(`focusin`,this.addDescription),e.addEventListener(`focusout`,this.removeDescription)}addDescription=e=>{let[t]=e.composedPath();t instanceof Element&&(this.focusedControl=t,this.ownDescription=t.ariaDescription,this.refreshDescription())};refreshDescription(){this.focusedControl&&(this.focusedControl.ariaDescription=this.disabled?this.ownDescription:this.textContent.trim())}removeDescription=()=>{this.focusedControl&&(this.focusedControl.ariaDescription=this.ownDescription),this.focusedControl=null}},customElements.define(`ads-tooltip`,o)})))()}export{s as t};

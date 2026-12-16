@@ -1,0 +1,122 @@
+{
+  "components": {
+    "composants-ads-otp-input": {
+      "id": "composants-ads-otp-input",
+      "name": "ads-otp-input",
+      "path": "./src/components/otp-input/otp-input.stories.ts",
+      "stories": {
+        "composants-ads-otp-input--playground": {
+          "id": "composants-ads-otp-input--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-otp-input\n\tlabel=${'Code de connexion'}\n\thint=${'Envoyé par SMS au 06 •• •• •• 42'}\n\terror=${''}\n\tname=${'code' ?? nothing}\n\tvalue=${''}\n\t?required=${true}\n\t?disabled=${false}\n\t?readonly=${false}\n\tsize=${'medium'}\n\tlength=${6}\n\ttype=${'numeric'}\n\t?autosubmit=${false}\n\tlang=${''}\n\t>${'' ? html`<span slot=\"label\">${''}</span>` : nothing}${\n\t\t'' ? html`<span slot=\"hint\">${''}</span>` : nothing\n\t}</ads-otp-input\n>`",
+          "template": [
+            "html`<ads-otp-input\n\tlabel=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Code de connexion'"
+            },
+            "}\n\thint=${",
+            {
+              "kind": "code",
+              "arg": "hint",
+              "text": "'Envoyé par SMS au 06 •• •• •• 42'"
+            },
+            "}\n\terror=${",
+            {
+              "kind": "code",
+              "arg": "error",
+              "text": "''"
+            },
+            "}\n\tname=${",
+            {
+              "kind": "code",
+              "arg": "name",
+              "text": "'code'"
+            },
+            " ?? nothing}\n\tvalue=${",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "''"
+            },
+            "}\n\t?required=${",
+            {
+              "kind": "code",
+              "arg": "required",
+              "text": "true"
+            },
+            "}\n\t?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n\t?readonly=${",
+            {
+              "kind": "code",
+              "arg": "readonly",
+              "text": "false"
+            },
+            "}\n\tsize=${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'medium'"
+            },
+            "}\n\tlength=${",
+            {
+              "kind": "code",
+              "arg": "length",
+              "text": "6"
+            },
+            "}\n\ttype=${",
+            {
+              "kind": "code",
+              "arg": "type",
+              "text": "'numeric'"
+            },
+            "}\n\t?autosubmit=${",
+            {
+              "kind": "code",
+              "arg": "autosubmit",
+              "text": "false"
+            },
+            "}\n\tlang=${",
+            {
+              "kind": "code",
+              "arg": "lang",
+              "text": "''"
+            },
+            "}\n\t>${",
+            {
+              "kind": "code",
+              "arg": "labelSlot",
+              "text": "''"
+            },
+            " ? html`<span slot=\"label\">${",
+            {
+              "kind": "code",
+              "arg": "labelSlot",
+              "text": "''"
+            },
+            "}</span>` : nothing}${\n\t\t",
+            {
+              "kind": "code",
+              "arg": "hintSlot",
+              "text": "''"
+            },
+            " ? html`<span slot=\"hint\">${",
+            {
+              "kind": "code",
+              "arg": "hintSlot",
+              "text": "''"
+            },
+            "}</span>` : nothing\n\t}</ads-otp-input\n>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
