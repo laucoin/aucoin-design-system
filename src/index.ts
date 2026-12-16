@@ -31,5 +31,7 @@ export { AdsCheckboxGroup, type AdsCheckboxGroupOrientation } from "./components
 export { AdsFieldError } from "./components/field-error/field-error.js";
 export { AdsInput, type AdsInputType } from "./components/input/input.js";
 export { AdsNumberInput } from "./components/number-input/number-input.js";
+export { AdsRadio, type AdsRadioAppearance } from "./components/radio/radio.js";
+export { AdsRadioGroup, type AdsRadioGroupOrientation } from "./components/radio-group/radio-group.js";
 export { AdsTextarea, type AdsTextareaResize } from "./components/textarea/textarea.js";
 export type { AdsFieldSize } from "./form-field.js";
