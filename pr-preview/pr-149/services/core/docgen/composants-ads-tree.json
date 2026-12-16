@@ -1,0 +1,379 @@
+{
+  "components": {
+    "composants-ads-tree": {
+      "id": "composants-ads-tree",
+      "name": "ads-tree",
+      "path": "./src/components/tree/tree.stories.ts",
+      "description": "Éléments imbriqués à explorer et à choisir. Au clavier : haut et bas passent d'un élément à l'autre, droite ouvre une\nbranche ou y entre, gauche la ferme ou remonte, Début et Fin vont aux extrémités, Entrée et Espace choisissent.\n\nUn élément désactivé ne change pas quand sa branche est cochée. Sans élément, l'application affiche un texte à la place.",
+      "jsDocTags": {},
+      "argTypes": {
+        "ads-selection-change-event": {
+          "name": "ads-selection-change",
+          "description": "L'utilisateur change son choix ; `selection` donne tous les éléments choisis.",
+          "type": {
+            "name": "other",
+            "value": "{ selection: AdsTreeItem[] }"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "{ selection: AdsTreeItem[] }"
+            },
+            "category": "events"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "Éléments, en `ads-tree-item`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nom de l'arborescence, lu par un lecteur d'écran.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "selection": {
+          "name": "selection",
+          "description": "Choix d'un élément (`single`), de plusieurs (`multiple`), ou d'un élément du dernier niveau (`leaf`).",
+          "type": {
+            "name": "other",
+            "value": "AdsTreeSelection"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "AdsTreeSelection"
+            },
+            "defaultValue": {
+              "summary": "\"single\""
+            },
+            "category": "attributes"
+          }
+        },
+        "lang": {
+          "name": "lang",
+          "description": "Langue des libellés internes. Par défaut, celle de la page.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsTreeAttributes = {\n  /** Nom de l'arborescence, lu par un lecteur d'écran. */\n  label?: string = \"\";\n  /** Choix d'un élément (`single`), de plusieurs (`multiple`), ou d'un élément du dernier niveau (`leaf`). */\n  selection?: AdsTreeSelection = \"single\";\n  /** Langue des libellés internes. Par défaut, celle de la page. */\n  lang?: string;\n}\n```\n\n## Events\n\n```\nexport type AdsTreeEvents = {\n  /** L'utilisateur change son choix ; `selection` donne tous les éléments choisis. */\n  'ads-selection-change': { selection: AdsTreeItem[] };\n}\n```\n\n## Slots\n\n- default: Éléments, en `ads-tree-item`.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Éléments imbriqués à explorer et à choisir. Au clavier : haut et bas passent d'un élément à l'autre, droite ouvre une\nbranche ou y entre, gauche la ferme ou remonte, Début et Fin vont aux extrémités, Entrée et Espace choisissent.\n\nUn élément désactivé ne change pas quand sa branche est cochée. Sans élément, l'application affiche un texte à la place.",
+          "name": "AdsTree",
+          "slots": [
+            {
+              "description": "Éléments, en `ads-tree-item`.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom de l'arborescence, lu par un lecteur d'écran.",
+              "default": "\"\"",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selection",
+              "privacy": "public",
+              "type": {
+                "text": "AdsTreeSelection"
+              },
+              "description": "Choix d'un élément (`single`), de plusieurs (`multiple`), ou d'un élément du dernier niveau (`leaf`).",
+              "default": "\"single\"",
+              "attribute": "selection",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lang",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue des libellés internes. Par défaut, celle de la page.",
+              "attribute": "lang",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new AdsLocalizeController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "currentItem",
+              "type": {
+                "text": "AdsTreeItem | undefined"
+              },
+              "privacy": "private",
+              "description": "Dernier élément à avoir eu le focus, où Tab revient."
+            },
+            {
+              "kind": "field",
+              "name": "itemsObserver",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver((changes) => { const added = new Set(changes.flatMap(({ addedNodes }) => [...addedNodes])); const reselected = new Set( changes.filter(({ attributeName }) => attributeName === \"selected\").map(({ target }) => target), ); this.arrange( (item) => isInside(item, added), (item) => reselected.has(item), ); })"
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "AdsTreeItem[]"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "reachableItems",
+              "type": {
+                "text": "AdsTreeItem[]"
+              },
+              "privacy": "private",
+              "description": "Éléments que le focus peut atteindre : ni désactivés, ni masqués, ni dans une branche fermée.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "arrange",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "isAdded",
+                  "default": "() => false",
+                  "type": {
+                    "text": "(item: AdsTreeItem) => boolean"
+                  }
+                },
+                {
+                  "name": "isReselected",
+                  "default": "() => false",
+                  "type": {
+                    "text": "(item: AdsTreeItem) => boolean"
+                  }
+                }
+              ],
+              "description": "Remet en accord les éléments entre eux après un changement de l'application ou de l'utilisateur."
+            },
+            {
+              "kind": "method",
+              "name": "placeTabStop",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Un seul arrêt pour Tab : l'élément courant, sinon la branche qui le cache, sinon le choix, sinon le premier."
+            },
+            {
+              "kind": "method",
+              "name": "choose",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "AdsTreeItem"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleFocusIn",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeyDown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "keyActions",
+              "type": {
+                "text": "Record<string, (item: AdsTreeItem) => void>"
+              },
+              "privacy": "private",
+              "readonly": true,
+              "default": "{ ArrowDown: (item) => { this.moveFocus(item, 1); }, ArrowUp: (item) => { this.moveFocus(item, -1); }, ArrowRight: (item) => { if (this.isRightToLeft) this.leaveBranch(item); else this.enterBranch(item); }, ArrowLeft: (item) => { if (this.isRightToLeft) this.enterBranch(item); else this.leaveBranch(item); }, Home: () => this.reachableItems.at(0)?.focus(), End: () => this.reachableItems.at(-1)?.focus(), Enter: (item) => { this.choose(item); }, \" \": (item) => { this.choose(item); }, }"
+            },
+            {
+              "kind": "field",
+              "name": "isRightToLeft",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "enterBranch",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "AdsTreeItem"
+                  }
+                }
+              ],
+              "description": "Ouvre la branche ou, déjà ouverte, va à son premier élément."
+            },
+            {
+              "kind": "method",
+              "name": "leaveBranch",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "AdsTreeItem"
+                  }
+                }
+              ],
+              "description": "Ferme la branche ou, déjà fermée, remonte à son parent."
+            },
+            {
+              "kind": "method",
+              "name": "moveFocus",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "from",
+                  "type": {
+                    "text": "AdsTreeItem"
+                  }
+                },
+                {
+                  "name": "step",
+                  "type": {
+                    "text": "1 | -1"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "name": "ads-selection-change",
+              "type": {
+                "text": "{ selection: AdsTreeItem[] }"
+              },
+              "description": "L'utilisateur change son choix ; `selection` donne tous les éléments choisis."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom de l'arborescence, lu par un lecteur d'écran.",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "name": "selection",
+              "type": {
+                "text": "AdsTreeSelection"
+              },
+              "description": "Choix d'un élément (`single`), de plusieurs (`multiple`), ou d'un élément du dernier niveau (`leaf`).",
+              "default": "\"single\"",
+              "fieldName": "selection"
+            },
+            {
+              "name": "lang",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue des libellés internes. Par défaut, celle de la page.",
+              "fieldName": "lang"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ads-tree",
+          "customElement": true
+        }
+      }
+    }
+  }
+}
