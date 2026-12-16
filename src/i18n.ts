@@ -25,6 +25,8 @@ interface AdsTerms {
 	patternMismatch: string;
 	incompleteMask: (example: string) => string;
 	tooShort: (minimum: number) => string;
+	missingDigits: (count: number) => string;
+	missingCharacters: (count: number) => string;
 	invalidNumber: string;
 	numberTooLow: (minimum: string) => string;
 	numberTooHigh: (maximum: string) => string;
@@ -103,6 +105,8 @@ const adsFrench: AdsTerms & Partial<Translation> = {
 	invalidUrl: "Saisissez une adresse web complète, par exemple https://exemple.fr",
 	patternMismatch: "Respectez le format demandé",
 	incompleteMask: (example) => `Complétez la valeur, au format ${example}`,
+	missingDigits: (count) => `Il manque ${String(count)} ${count > 1 ? "chiffres" : "chiffre"}`,
+	missingCharacters: (count) => `Il manque ${String(count)} ${count > 1 ? "caractères" : "caractère"}`,
 	tooShort: (minimum) => `Saisissez au moins ${String(minimum)} ${minimum > 1 ? "caractères" : "caractère"}`,
 	invalidNumber: "Saisissez un nombre",
 	numberTooLow: (minimum) => `Le minimum est ${minimum}`,
@@ -180,6 +184,8 @@ const adsEnglish: AdsTerms & Partial<Translation> = {
 	invalidUrl: "Enter a full web address, for example https://example.com",
 	patternMismatch: "Match the requested format",
 	incompleteMask: (example) => `Complete the value, in the format ${example}`,
+	missingDigits: (count) => `${String(count)} ${count > 1 ? "digits are" : "digit is"} missing`,
+	missingCharacters: (count) => `${String(count)} ${count > 1 ? "characters are" : "character is"} missing`,
 	tooShort: (minimum) => `Enter at least ${String(minimum)} ${minimum > 1 ? "characters" : "character"}`,
 	invalidNumber: "Enter a number",
 	numberTooLow: (minimum) => `The minimum is ${minimum}`,

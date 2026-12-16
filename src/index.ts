@@ -20,6 +20,7 @@ export { AdsDialog, type AdsDialogCloseSource } from "./components/dialog/dialog
 export { AdsDrawer, type AdsDrawerCloseSource, type AdsDrawerPlacement } from "./components/drawer/drawer.js";
 export { AdsMenu, type AdsMenuPlacement, type AdsMenuSize } from "./components/menu/menu.js";
 export { AdsMenuItem, type AdsMenuItemType, type AdsMenuItemVariant } from "./components/menu-item/menu-item.js";
+export { AdsOtpInput, type AdsOtpInputType } from "./components/otp-input/otp-input.js";
 export { AdsPopover, type AdsPopoverPlacement } from "./components/popover/popover.js";
 export { AdsProgressBar, type AdsProgressBarVariant } from "./components/progress-bar/progress-bar.js";
 export { AdsSkeleton, type AdsSkeletonShape } from "./components/skeleton/skeleton.js";
