@@ -20,6 +20,7 @@ export {
 	type AdsRejectionReason,
 	type AdsTrackedFile,
 } from "./components/file-upload/file-upload.js";
+export { AdsDivider, type AdsDividerOrientation } from "./components/divider/divider.js";
 export { AdsIconButton } from "./components/icon-button/icon-button.js";
 export { AdsIcon, type AdsIconVariant } from "./components/icon/icon.js";
 export { AdsSpinner } from "./components/spinner/spinner.js";
