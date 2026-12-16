@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";function t(e,t){return Array.from(e.childNodes).filter(e=>e instanceof Element?e.slot===t:t===``).flatMap(e=>e instanceof HTMLSlotElement?e.assignedNodes({flatten:!0}):[e]).some(e=>e instanceof Element||e instanceof Text&&e.data.trim()!==``)}function n(){return(n=e((()=>{})))()}export{n,t};
