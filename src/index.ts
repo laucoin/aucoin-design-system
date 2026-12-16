@@ -61,3 +61,4 @@ export {
 export { AdsRelativeTime, type AdsRelativeTimeFormat } from "./components/relative-time/relative-time.js";
 export { AdsFormatDuration, type AdsFormatDurationFormat } from "./components/format-duration/format-duration.js";
 export { AdsCalendar } from "./components/calendar/calendar.js";
+export { AdsTimePicker } from "./components/time-picker/time-picker.js";

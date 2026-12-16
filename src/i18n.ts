@@ -49,6 +49,10 @@ interface AdsTerms {
 	secondaryNavigation: string;
 	moreItems: string;
 	back: string;
+	timePlaceholder: string;
+	invalidTime: (example: string) => string;
+	timeTooEarly: (minimum: string) => string;
+	timeTooLate: (maximum: string) => string;
 	stepReached: (position: number, count: number, name: string) => string;
 }
 
@@ -111,6 +115,10 @@ const adsFrench: AdsTerms & Partial<Translation> = {
 	secondaryNavigation: "Navigation secondaire",
 	moreItems: "Plus",
 	back: "Retour",
+	timePlaceholder: "hh:mm",
+	invalidTime: (example) => `Saisissez une heure qui existe, par exemple ${example}`,
+	timeTooEarly: (minimum) => `Saisissez ${minimum} ou une heure plus tardive`,
+	timeTooLate: (maximum) => `Saisissez ${maximum} ou une heure plus tôt`,
 	stepReached: (position, count, name) => `Étape ${String(position)} sur ${String(count)} : ${name}`,
 };
 
@@ -163,6 +171,10 @@ const adsEnglish: AdsTerms & Partial<Translation> = {
 	secondaryNavigation: "Secondary navigation",
 	moreItems: "More",
 	back: "Back",
+	timePlaceholder: "hh:mm",
+	invalidTime: (example) => `Enter a valid time, for example ${example}`,
+	timeTooEarly: (minimum) => `Enter ${minimum} or later`,
+	timeTooLate: (maximum) => `Enter ${maximum} or earlier`,
 	stepReached: (position, count, name) => `Step ${String(position)} of ${String(count)}: ${name}`,
 };
 
