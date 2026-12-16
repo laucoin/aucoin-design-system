@@ -428,6 +428,14 @@ describe("ads-file-upload", () => {
 			expect(shownFiles(field).map((text) => text.replace(/\s/g, " "))).toEqual(expected);
 		});
 
+		it("télécharge un fichier au nom piégé sous le nom lu à l'écran", async () => {
+			// when
+			await addForm(createUpload({}, [{ name: "facture\u202Efdp.exe", href: "/plans/1" }]));
+			// then
+			const link = page.getByRole("link", { name: "Télécharger facturefdp.exe" });
+			await expect.element(link).toHaveAttribute("download", "facturefdp.exe");
+		});
+
 		it("télécharge un fichier déjà envoyé par son nom", async () => {
 			// when
 			await addForm(createUpload({}, [{ name: "a.pdf", href: "/plans/1" }]));

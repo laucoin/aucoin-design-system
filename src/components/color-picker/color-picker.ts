@@ -17,6 +17,7 @@ export type AdsColorSwatch = string | { color: string; label: string };
 /** Ce que le composant utilise de `wa-color-picker`, en partie privé dans ses types. */
 interface ColorPickerBehaviour extends FormFieldElement {
 	value: string | null;
+	defaultValue: string | null;
 	open: boolean;
 	readonly trigger: HTMLElement;
 	readonly internals: ElementInternals;
@@ -175,7 +176,8 @@ export class AdsColorPicker extends ColorPickerBase {
 	];
 
 	/**
-	 * Couleur en cours, écrite dans `format`. L'attribut donne la couleur de départ, reprise à la remise à zéro.
+	 * Couleur en cours, écrite dans `format`. L'attribut donne la couleur de départ, reprise à la remise à zéro. Une valeur
+	 * qui n'est pas une couleur compte comme une absence de couleur.
 	 *
 	 * @attr
 	 */
@@ -239,7 +241,18 @@ export class AdsColorPicker extends ColorPickerBase {
 	protected override willUpdate(changedProperties: PropertyValues<this>): void {
 		if (!Array.isArray(this.swatches)) this.swatches = [];
 		if (this.readonly) this.open = false;
+		this.dropInvalidColors();
 		super.willUpdate(changedProperties);
+	}
+
+	private dropInvalidColors(): void {
+		if (!this.isColorOrEmpty(this.defaultValue)) this.defaultValue = null;
+		if (!this.isColorOrEmpty(this.value)) this.value = null;
+	}
+
+	// Un framework peut donner autre chose qu'un texte
+	private isColorOrEmpty(value: unknown): boolean {
+		return !value || (typeof value === "string" && this.parseColor(value) !== null);
 	}
 
 	override render() {

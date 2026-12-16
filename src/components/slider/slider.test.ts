@@ -313,6 +313,30 @@ describe("ads-slider", () => {
 		expect(field.value).toBe(0);
 	});
 
+	it.each([
+		{ min: 0, max: 999, step: 1, expected: 1000 },
+		{ min: 0, max: 1000, step: 1, expected: 1001 },
+		{ min: 0, max: 1001, step: 1, expected: 0 },
+		{ min: 1.7, max: 2.7, step: 0.001, expected: 1001 },
+		{ min: 1e17, max: 1e17 + 96, step: 1, expected: 0 },
+	])("de $min à $max par pas de $step, dessine $expected repères", async ({ expected, ...scale }) => {
+		// when
+		const { field } = await addForm(createSlider({ withMarkers: true, ...scale }));
+		// then
+		expect(field.shadowRoot?.querySelectorAll(".marker")).toHaveLength(expected);
+		expect(field.withMarkers).toBe(true);
+	});
+
+	it("redessine ses repères quand l'échelle retrouve assez peu de pas", async () => {
+		// given
+		const { field } = await addForm(createSlider({ withMarkers: true, max: 5000 }));
+		// when
+		field.max = 10;
+		await field.updateComplete;
+		// then
+		expect(field.shadowRoot?.querySelectorAll(".marker")).toHaveLength(11);
+	});
+
 	it.each(["small", "medium", "large"] as const)("garde un curseur d'au moins 24 pixels en taille %s", async (size) => {
 		// when
 		const { field } = await addForm(createSlider({ size }));

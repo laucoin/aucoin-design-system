@@ -20,6 +20,12 @@ const SliderBase = formField(WaSlider) as unknown as (new () => SliderBehaviour)
 	validators: FieldValidator[];
 };
 
+/** Au-delà, les repères se touchent, et les dessiner figerait la page. */
+const maximumMarkedSteps = 1000;
+
+/** Une échelle décimale de 1 000 pas en compte un peu plus, à l'arrondi près. */
+const roundingTolerance = 1e-6;
+
 const tooltipEvents = ["wa-show", "wa-after-show", "wa-hide", "wa-after-hide", "wa-reposition"];
 
 /**
@@ -30,7 +36,8 @@ const tooltipEvents = ["wa-show", "wa-after-show", "wa-hide", "wa-after-hide", "
  * le minimum puis le maximum. Pour une valeur précise, préférer `ads-number-input`.
  *
  * La valeur ne s'affiche que dans l'infobulle de `with-tooltip` ; l'application l'écrit aussi dans la page quand elle
- * compte. `with-markers` dessine un repère par pas : le garder pour les échelles de quelques pas.
+ * compte. `with-markers` dessine un repère par pas : le garder pour les échelles de quelques pas. Au-delà de 1 000 pas,
+ * aucun repère ne se dessine.
  *
  * @element ads-slider
  *
@@ -200,7 +207,7 @@ export class AdsSlider extends SliderBase {
 	/** Ce que règle le second curseur, lu après le libellé. Par défaut, « maximum ». */
 	declare maxLabel: string;
 
-	/** Dessine un repère à chaque pas. */
+	/** Dessine un repère à chaque pas, jusqu'à 1 000 pas. */
 	declare withMarkers: boolean;
 
 	/** Affiche la valeur au-dessus du curseur pendant le geste et au focus. */
@@ -241,6 +248,23 @@ export class AdsSlider extends SliderBase {
 		this.minValue = numberOr(this.minValue, this.min);
 		this.maxValue = numberOr(this.maxValue, this.max);
 		if (Number.isNaN(this._value)) this._value = null;
+	}
+
+	private get canDrawMarkers(): boolean {
+		// Sur des bornes immenses, ajouter le pas ne change plus le nombre : les repères se dessineraient sans fin
+		if (this.min + this.step === this.min || this.max - this.step === this.max) return false;
+		return Math.floor((this.max - this.min) / this.step + roundingTolerance) <= maximumMarkedSteps;
+	}
+
+	override render() {
+		if (this.canDrawMarkers) return super.render();
+		// Web Awesome lit l'option pendant le rendu : elle est masquée le temps du rendu, sans changer pour l'application
+		Object.defineProperty(this, "withMarkers", { value: false, configurable: true });
+		try {
+			return super.render();
+		} finally {
+			Reflect.deleteProperty(this, "withMarkers");
+		}
 	}
 
 	protected override updated(changedProperties: PropertyValues<this>): void {
