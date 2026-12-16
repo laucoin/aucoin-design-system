@@ -1,0 +1,1571 @@
+{
+  "components": {
+    "composants-ads-select": {
+      "id": "composants-ads-select",
+      "name": "ads-select",
+      "path": "./src/components/select/select.stories.ts",
+      "description": "Liste déroulante à un ou plusieurs choix, dont les options sont des `ads-option`. Elle s'envoie, se vérifie et se remet à\nzéro avec son formulaire : voir `ads-input` pour les erreurs.\n\nAu clavier, la flèche bas ou Entrée ouvre la liste, les flèches et la première lettre avancent, Entrée choisit, Échap\nferme sans rien changer. Jusqu'à six options à choix unique, préférer `ads-radio-group`, qui les montre toutes.\n\nLes options peuvent arriver après la valeur : elle s'affiche dès que la sienne est là.\n\n`with-search` ajoute un champ qui filtre les options, sans tenir compte des accents ni des majuscules. Pour une liste\ntrop longue à charger, `without-filter` laisse l'application chercher : elle écoute `ads-search`, attend une pause dans\nla frappe, met `loading` pendant la requête, puis remplace les options. Elle garde parmi elles celles déjà choisies,\nsinon leur choix n'est plus envoyé.\n\n```js\nlet pause;\nselect.addEventListener(\"ads-search\", ({ detail }) => {\n\tclearTimeout(pause);\n\tpause = setTimeout(() => loadOptions(detail.query), 300);\n});\n```",
+      "jsDocTags": {},
+      "argTypes": {
+        "ads-search-event": {
+          "name": "ads-search",
+          "description": "Le texte cherché change ; il est vidé après un choix et à la fermeture.",
+          "type": {
+            "name": "other",
+            "value": "{ query: string }"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "{ query: string }"
+            },
+            "category": "events"
+          }
+        },
+        "input-event": {
+          "name": "input",
+          "description": "Un choix change ; `value` est à jour.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "change-event": {
+          "name": "change",
+          "description": "Un choix change ; `value` est à jour.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "focus-event": {
+          "name": "focus",
+          "description": "Le champ prend le focus.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "blur-event": {
+          "name": "blur",
+          "description": "Le champ et sa liste perdent le focus.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "invalid-event": {
+          "name": "invalid",
+          "description": "La vérification du champ a échoué.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "ads-show-event": {
+          "name": "ads-show",
+          "description": "La liste s'ouvre.",
+          "type": {
+            "name": "other",
+            "value": "undefined"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "undefined"
+            },
+            "category": "events"
+          }
+        },
+        "ads-after-show-event": {
+          "name": "ads-after-show",
+          "description": "La liste est ouverte.",
+          "type": {
+            "name": "other",
+            "value": "undefined"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "undefined"
+            },
+            "category": "events"
+          }
+        },
+        "ads-hide-event": {
+          "name": "ads-hide",
+          "description": "La liste va se fermer. Annulable, sauf en lecture seule : elle reste alors ouverte.",
+          "type": {
+            "name": "other",
+            "value": "undefined"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "undefined"
+            },
+            "category": "events"
+          }
+        },
+        "ads-after-hide-event": {
+          "name": "ads-after-hide",
+          "description": "La liste est fermée.",
+          "type": {
+            "name": "other",
+            "value": "undefined"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "undefined"
+            },
+            "category": "events"
+          }
+        },
+        "ads-retry-event": {
+          "name": "ads-retry",
+          "description": "L'utilisateur demande de charger à nouveau les options.",
+          "type": {
+            "name": "other",
+            "value": "undefined"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "undefined"
+            },
+            "category": "events"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "Options de la liste : des `ads-option`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "label-slot": {
+          "name": "label",
+          "description": "Libellé, à la place de l'attribut `label`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "hint-slot": {
+          "name": "hint",
+          "description": "Aide, à la place de l'attribut `hint`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "start-slot": {
+          "name": "start",
+          "description": "Icône ou texte court au début du champ.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "end-slot": {
+          "name": "end",
+          "description": "Icône ou texte court à la fin du champ.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "maxOptionsVisible": {
+          "name": "maxOptionsVisible",
+          "description": "Nombre d'étiquettes affichées avant « +3 » ; `0` les affiche toutes.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "withClear": {
+          "name": "withClear",
+          "description": "Affiche un bouton pour effacer le choix.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "withoutLabel": {
+          "name": "withoutLabel",
+          "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "withSearch": {
+          "name": "withSearch",
+          "description": "Ajoute un champ de recherche en tête de la liste.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "searchLabel": {
+          "name": "searchLabel",
+          "description": "Nom du champ de recherche. Par défaut, « Rechercher dans la liste ».",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "withoutFilter": {
+          "name": "withoutFilter",
+          "description": "Laisse l'application filtrer les options : le composant ne fait qu'émettre `ads-search`.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "loadError": {
+          "name": "loadError",
+          "description": "Échec du chargement, expliqué à la place des options avec un bouton pour réessayer.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "handleDocumentKeyDown": {
+          "name": "handleDocumentKeyDown",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Valeur de l'option choisie, ou tableau de valeurs avec `multiple` ; `null` efface le choix. L'attribut donne l'option\nde départ, reprise à la remise à zéro ; pour plusieurs, donner `selected` aux options. Une option désactivée ne\ncompte pas.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[] | null"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Libellé du champ.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "Aide sous le champ.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Erreur de l'application, affichée à la place de celle de la validation.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Nom de la valeur dans le formulaire envoyé, répété pour chaque choix.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Choix obligatoire.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Champ désactivé : ni modifiable, ni envoyé.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "readonly": {
+          "name": "readonly",
+          "description": "Choix non modifiable, mais envoyé : la liste ne s'ouvre pas.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Taille du champ.",
+          "type": {
+            "name": "other",
+            "value": "AdsFieldSize"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "AdsFieldSize"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "lang": {
+          "name": "lang",
+          "description": "Langue des libellés internes et des erreurs. Par défaut, celle de la page.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "multiple": {
+          "name": "multiple",
+          "description": "Plusieurs choix possibles : la liste reste ouverte, chaque choix est une étiquette.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "max-options-visible": {
+          "name": "max-options-visible",
+          "description": "Nombre d'étiquettes affichées avant « +3 » ; `0` les affiche toutes.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Texte affiché tant que rien n'est choisi. Il ne remplace ni le libellé ni l'aide.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "with-clear": {
+          "name": "with-clear",
+          "description": "Affiche un bouton pour effacer le choix.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Liste ouverte.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "with-search": {
+          "name": "with-search",
+          "description": "Ajoute un champ de recherche en tête de la liste.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "search-label": {
+          "name": "search-label",
+          "description": "Nom du champ de recherche. Par défaut, « Rechercher dans la liste ».",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "without-filter": {
+          "name": "without-filter",
+          "description": "Laisse l'application filtrer les options : le composant ne fait qu'émettre `ads-search`.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Options en cours de chargement : une attente les remplace.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "load-error": {
+          "name": "load-error",
+          "description": "Échec du chargement, expliqué à la place des options avec un bouton pour réessayer.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "without-label": {
+          "name": "without-label",
+          "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsSelectAttributes = {\n  /**\n   * Valeur de l'option choisie, ou tableau de valeurs avec `multiple` ; `null` efface le choix. L'attribut donne l'option\n   * de départ, reprise à la remise à zéro ; pour plusieurs, donner `selected` aux options. Une option désactivée ne\n   * compte pas.\n   */\n  value?: string | string[] | null;\n  /** Libellé du champ. */\n  label?: string;\n  /** Aide sous le champ. */\n  hint?: string;\n  /** Erreur de l'application, affichée à la place de celle de la validation. */\n  error?: string;\n  /** Nom de la valeur dans le formulaire envoyé, répété pour chaque choix. */\n  name?: string | null;\n  /** Choix obligatoire. */\n  required?: boolean;\n  /** Champ désactivé : ni modifiable, ni envoyé. */\n  disabled?: boolean;\n  /** Choix non modifiable, mais envoyé : la liste ne s'ouvre pas. */\n  readonly?: boolean = false;\n  /** Taille du champ. */\n  size?: AdsFieldSize;\n  /** Langue des libellés internes et des erreurs. Par défaut, celle de la page. */\n  lang?: string;\n  /** Plusieurs choix possibles : la liste reste ouverte, chaque choix est une étiquette. */\n  multiple?: boolean;\n  /** Nombre d'étiquettes affichées avant « +3 » ; `0` les affiche toutes. */\n  'max-options-visible'?: number; // property: maxOptionsVisible\n  /** Texte affiché tant que rien n'est choisi. Il ne remplace ni le libellé ni l'aide. */\n  placeholder?: string;\n  /** Affiche un bouton pour effacer le choix. */\n  'with-clear'?: boolean; // property: withClear\n  /** Liste ouverte. */\n  open?: boolean;\n  /** Ajoute un champ de recherche en tête de la liste. */\n  'with-search'?: boolean = false; // property: withSearch\n  /** Nom du champ de recherche. Par défaut, « Rechercher dans la liste ». */\n  'search-label'?: string = \"\"; // property: searchLabel\n  /** Laisse l'application filtrer les options : le composant ne fait qu'émettre `ads-search`. */\n  'without-filter'?: boolean = false; // property: withoutFilter\n  /** Options en cours de chargement : une attente les remplace. */\n  loading?: boolean = false;\n  /** Échec du chargement, expliqué à la place des options avec un bouton pour réessayer. */\n  'load-error'?: string = \"\"; // property: loadError\n  /** Masque le libellé à l'écran ; un lecteur d'écran le lit toujours. */\n  'without-label'?: boolean = false; // property: withoutLabel\n}\n```\n\n## Properties\n\n```\nexport type AdsSelectProperties = {\n  handleDocumentKeyDown?: unknown;\n}\n```\n\n## Events\n\n```\nexport type AdsSelectEvents = {\n  /** Le texte cherché change ; il est vidé après un choix et à la fermeture. */\n  'ads-search': { query: string };\n  /** Un choix change ; `value` est à jour. */\n  input: Event;\n  /** Un choix change ; `value` est à jour. */\n  change: Event;\n  /** Le champ prend le focus. */\n  focus: Event;\n  /** Le champ et sa liste perdent le focus. */\n  blur: Event;\n  /** La vérification du champ a échoué. */\n  invalid: Event;\n  /** La liste s'ouvre. */\n  'ads-show': undefined;\n  /** La liste est ouverte. */\n  'ads-after-show': undefined;\n  /** La liste va se fermer. Annulable, sauf en lecture seule : elle reste alors ouverte. */\n  'ads-hide': undefined;\n  /** La liste est fermée. */\n  'ads-after-hide': undefined;\n  /** L'utilisateur demande de charger à nouveau les options. */\n  'ads-retry': undefined;\n}\n```\n\n## Slots\n\n- default: Options de la liste : des `ads-option`.\n- label: Libellé, à la place de l'attribut `label`.\n- hint: Aide, à la place de l'attribut `hint`.\n- start: Icône ou texte court au début du champ.\n- end: Icône ou texte court à la fin du champ.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Liste déroulante à un ou plusieurs choix, dont les options sont des `ads-option`. Elle s'envoie, se vérifie et se remet à\nzéro avec son formulaire : voir `ads-input` pour les erreurs.\n\nAu clavier, la flèche bas ou Entrée ouvre la liste, les flèches et la première lettre avancent, Entrée choisit, Échap\nferme sans rien changer. Jusqu'à six options à choix unique, préférer `ads-radio-group`, qui les montre toutes.\n\nLes options peuvent arriver après la valeur : elle s'affiche dès que la sienne est là.\n\n`with-search` ajoute un champ qui filtre les options, sans tenir compte des accents ni des majuscules. Pour une liste\ntrop longue à charger, `without-filter` laisse l'application chercher : elle écoute `ads-search`, attend une pause dans\nla frappe, met `loading` pendant la requête, puis remplace les options. Elle garde parmi elles celles déjà choisies,\nsinon leur choix n'est plus envoyé.\n\n```js\nlet pause;\nselect.addEventListener(\"ads-search\", ({ detail }) => {\n\tclearTimeout(pause);\n\tpause = setTimeout(() => loadOptions(detail.query), 300);\n});\n```",
+          "name": "AdsSelect",
+          "slots": [
+            {
+              "description": "Options de la liste : des `ads-option`.",
+              "name": ""
+            },
+            {
+              "description": "Libellé, à la place de l'attribut `label`.",
+              "name": "label"
+            },
+            {
+              "description": "Aide, à la place de l'attribut `hint`.",
+              "name": "hint"
+            },
+            {
+              "description": "Icône ou texte court au début du champ.",
+              "name": "start"
+            },
+            {
+              "description": "Icône ou texte court à la fin du champ.",
+              "name": "end"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Libellé du champ.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hint",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Aide sous le champ.",
+              "attribute": "hint",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Erreur de l'application, affichée à la place de celle de la validation.",
+              "attribute": "error",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Nom de la valeur dans le formulaire envoyé, répété pour chaque choix.",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Choix obligatoire.",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Champ désactivé : ni modifiable, ni envoyé.",
+              "attribute": "disabled"
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Choix non modifiable, mais envoyé : la liste ne s'ouvre pas.",
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "AdsFieldSize"
+              },
+              "description": "Taille du champ.",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lang",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue des libellés internes et des erreurs. Par défaut, celle de la page.",
+              "attribute": "lang",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "multiple",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Plusieurs choix possibles : la liste reste ouverte, chaque choix est une étiquette.",
+              "attribute": "multiple",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "maxOptionsVisible",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Nombre d'étiquettes affichées avant « +3 » ; `0` les affiche toutes.",
+              "attribute": "max-options-visible",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Texte affiché tant que rien n'est choisi. Il ne remplace ni le libellé ni l'aide.",
+              "attribute": "placeholder",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "withClear",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Affiche un bouton pour effacer le choix.",
+              "attribute": "with-clear",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Liste ouverte.",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "withoutLabel",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+              "default": "false",
+              "attribute": "without-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "withSearch",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Ajoute un champ de recherche en tête de la liste.",
+              "default": "false",
+              "attribute": "with-search",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "searchLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom du champ de recherche. Par défaut, « Rechercher dans la liste ».",
+              "default": "\"\"",
+              "attribute": "search-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "withoutFilter",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Laisse l'application filtrer les options : le composant ne fait qu'émettre `ads-search`.",
+              "default": "false",
+              "attribute": "without-filter",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Options en cours de chargement : une attente les remplace.",
+              "default": "false",
+              "attribute": "loading",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loadError",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Échec du chargement, expliqué à la place des options avec un bouton pour réessayer.",
+              "default": "\"\"",
+              "attribute": "load-error",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "isResetting",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "valueBeforeChoice",
+              "type": {
+                "text": "string | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "isMoving",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "isFiltered",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "searchText",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "isAwaitingResults",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "isPressInSearch",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "optionsObserver",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => { this.isAwaitingResults = false; this.replaceRemovedOption(); this.requestUpdate(); })"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string | string[] | null"
+              },
+              "description": "Valeur de l'option choisie, ou tableau de valeurs avec `multiple` ; `null` efface le choix. L'attribut donne l'option\nde départ, reprise à la remise à zéro ; pour plusieurs, donner `selected` aux options. Une option désactivée ne\ncompte pas.",
+              "attribute": "value"
+            },
+            {
+              "kind": "method",
+              "name": "filterOptions",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderPanel",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "lock",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "choiceText",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "leaveOptions",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "query",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "visibleOptions",
+              "type": {
+                "text": "AdsOption[]"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "message",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "announcement",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "renderSearch",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderMessage",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderRetry",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "tagSize",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "renderTag",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "option",
+                  "type": {
+                    "text": "AdsOption"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "clearCurrentOption",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "replaceRemovedOption",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "choose",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "action",
+                  "type": {
+                    "text": "() => void"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "forgetAbsentValues",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "searchInput",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "isSearchKey",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "moveWith",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                },
+                {
+                  "name": "handleKeyDown",
+                  "type": {
+                    "text": "(event: KeyboardEvent) => void"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "setSearchText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "searchText",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleSearch",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "clearSearch",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "notePress",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleRetry",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "isInside",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "EventTarget | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "keepInnerFocus",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleOptionBlur",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "renameEvent",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleDocumentKeyDown"
+            }
+          ],
+          "events": [
+            {
+              "name": "ads-search",
+              "type": {
+                "text": "{ query: string }"
+              },
+              "description": "Le texte cherché change ; il est vidé après un choix et à la fermeture."
+            },
+            {
+              "description": "Un choix change ; `value` est à jour.",
+              "name": "input"
+            },
+            {
+              "description": "Un choix change ; `value` est à jour.",
+              "name": "change"
+            },
+            {
+              "description": "Le champ prend le focus.",
+              "name": "focus"
+            },
+            {
+              "description": "Le champ et sa liste perdent le focus.",
+              "name": "blur"
+            },
+            {
+              "description": "La vérification du champ a échoué.",
+              "name": "invalid"
+            },
+            {
+              "type": {
+                "text": "undefined"
+              },
+              "description": "La liste s'ouvre.",
+              "name": "ads-show"
+            },
+            {
+              "type": {
+                "text": "undefined"
+              },
+              "description": "La liste est ouverte.",
+              "name": "ads-after-show"
+            },
+            {
+              "type": {
+                "text": "undefined"
+              },
+              "description": "La liste va se fermer. Annulable, sauf en lecture seule : elle reste alors ouverte.",
+              "name": "ads-hide"
+            },
+            {
+              "type": {
+                "text": "undefined"
+              },
+              "description": "La liste est fermée.",
+              "name": "ads-after-hide"
+            },
+            {
+              "type": {
+                "text": "undefined"
+              },
+              "description": "L'utilisateur demande de charger à nouveau les options.",
+              "name": "ads-retry"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string | string[] | null"
+              },
+              "description": "Valeur de l'option choisie, ou tableau de valeurs avec `multiple` ; `null` efface le choix. L'attribut donne l'option\nde départ, reprise à la remise à zéro ; pour plusieurs, donner `selected` aux options. Une option désactivée ne\ncompte pas.",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Libellé du champ.",
+              "fieldName": "label"
+            },
+            {
+              "name": "hint",
+              "type": {
+                "text": "string"
+              },
+              "description": "Aide sous le champ.",
+              "fieldName": "hint"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Erreur de l'application, affichée à la place de celle de la validation.",
+              "fieldName": "error"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Nom de la valeur dans le formulaire envoyé, répété pour chaque choix.",
+              "fieldName": "name"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Choix obligatoire.",
+              "fieldName": "required"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Champ désactivé : ni modifiable, ni envoyé.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Choix non modifiable, mais envoyé : la liste ne s'ouvre pas.",
+              "default": "false",
+              "fieldName": "readonly"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "AdsFieldSize"
+              },
+              "description": "Taille du champ.",
+              "fieldName": "size"
+            },
+            {
+              "name": "lang",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue des libellés internes et des erreurs. Par défaut, celle de la page.",
+              "fieldName": "lang"
+            },
+            {
+              "name": "multiple",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Plusieurs choix possibles : la liste reste ouverte, chaque choix est une étiquette.",
+              "fieldName": "multiple"
+            },
+            {
+              "name": "max-options-visible",
+              "type": {
+                "text": "number"
+              },
+              "description": "Nombre d'étiquettes affichées avant « +3 » ; `0` les affiche toutes.",
+              "fieldName": "maxOptionsVisible"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "description": "Texte affiché tant que rien n'est choisi. Il ne remplace ni le libellé ni l'aide.",
+              "fieldName": "placeholder"
+            },
+            {
+              "name": "with-clear",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Affiche un bouton pour effacer le choix.",
+              "fieldName": "withClear"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Liste ouverte.",
+              "fieldName": "open"
+            },
+            {
+              "name": "with-search",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Ajoute un champ de recherche en tête de la liste.",
+              "default": "false",
+              "fieldName": "withSearch"
+            },
+            {
+              "name": "search-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom du champ de recherche. Par défaut, « Rechercher dans la liste ».",
+              "default": "\"\"",
+              "fieldName": "searchLabel"
+            },
+            {
+              "name": "without-filter",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Laisse l'application filtrer les options : le composant ne fait qu'émettre `ads-search`.",
+              "default": "false",
+              "fieldName": "withoutFilter"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Options en cours de chargement : une attente les remplace.",
+              "default": "false",
+              "fieldName": "loading"
+            },
+            {
+              "name": "load-error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Échec du chargement, expliqué à la place des options avec un bouton pour réessayer.",
+              "default": "\"\"",
+              "fieldName": "loadError"
+            },
+            {
+              "name": "without-label",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+              "default": "false",
+              "fieldName": "withoutLabel"
+            }
+          ],
+          "superclass": {
+            "name": "SelectBase",
+            "module": "src/components/select/select.ts"
+          },
+          "tagName": "ads-select",
+          "customElement": true
+        }
+      }
+    }
+  }
+}
