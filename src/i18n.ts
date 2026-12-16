@@ -100,6 +100,10 @@ interface AdsTerms {
 	timeTooEarly: (minimum: string) => string;
 	timeTooLate: (maximum: string) => string;
 	stepReached: (position: number, count: number, name: string) => string;
+	trendUp: string;
+	trendDown: string;
+	trendFlat: string;
+	notAvailable: string;
 }
 
 type TermParameters<Term> = Term extends (...parameters: infer Parameters) => string ? Parameters : [];
@@ -216,6 +220,10 @@ const adsFrench: AdsTerms & Partial<Translation> = {
 	timeTooEarly: (minimum) => `Saisissez ${minimum} ou une heure plus tardive`,
 	timeTooLate: (maximum) => `Saisissez ${maximum} ou une heure plus tôt`,
 	stepReached: (position, count, name) => `Étape ${String(position)} sur ${String(count)} : ${name}`,
+	trendUp: "En hausse",
+	trendDown: "En baisse",
+	trendFlat: "Stable",
+	notAvailable: "Non disponible",
 };
 
 /** Termes propres aux `ads-*`, en anglais, ou qui remplacent celui de Web Awesome. */
@@ -322,6 +330,10 @@ const adsEnglish: AdsTerms & Partial<Translation> = {
 	timeTooEarly: (minimum) => `Enter ${minimum} or later`,
 	timeTooLate: (maximum) => `Enter ${maximum} or earlier`,
 	stepReached: (position, count, name) => `Step ${String(position)} of ${String(count)}: ${name}`,
+	trendUp: "Increasing",
+	trendDown: "Decreasing",
+	trendFlat: "Stable",
+	notAvailable: "Not available",
 };
 
 const frenchTranslation: AdsTranslation = { ...french, ...adsFrench };
