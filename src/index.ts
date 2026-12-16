@@ -109,3 +109,4 @@ export { AdsCarouselItem } from "./components/carousel-item/carousel-item.js";
 export { AdsComparison } from "./components/comparison/comparison.js";
 export { AdsZoomableFrame } from "./components/zoomable-frame/zoomable-frame.js";
 export { AdsQrCode } from "./components/qr-code/qr-code.js";
+export { AdsScroller } from "./components/scroller/scroller.js";

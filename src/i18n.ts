@@ -239,6 +239,7 @@ const adsFrench: AdsTerms & Partial<Translation> = {
 	goToSlide: (slide, count) => `Aller à la vue ${String(slide)} sur ${String(count)}`,
 	zoomIn: "Agrandir",
 	zoomOut: "Réduire",
+	scrollableRegion: "Zone défilante",
 };
 
 /** Termes propres aux `ads-*`, en anglais, ou qui remplacent celui de Web Awesome. */
@@ -354,6 +355,7 @@ const adsEnglish: AdsTerms & Partial<Translation> = {
 	compareImages: "Compare before and after",
 	previewZoom: "Preview zoom",
 	previewFailed: "The preview could not be loaded",
+	scrollableRegion: "Scrollable area",
 };
 
 const frenchTranslation: AdsTranslation = { ...french, ...adsFrench };
