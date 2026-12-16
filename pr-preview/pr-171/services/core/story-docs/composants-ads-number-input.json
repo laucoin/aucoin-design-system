@@ -1,0 +1,140 @@
+{
+  "components": {
+    "composants-ads-number-input": {
+      "id": "composants-ads-number-input",
+      "name": "ads-number-input",
+      "path": "./src/components/number-input/number-input.stories.ts",
+      "stories": {
+        "composants-ads-number-input--playground": {
+          "id": "composants-ads-number-input--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-number-input\n\tlabel=${'Nombre de participants'}\n\thint=${'De 1 à 10'}\n\terror=${''}\n\tname=${'participants' ?? nothing}\n\tvalue=${'3' ?? nothing}\n\t?required=${false}\n\t?disabled=${false}\n\t?readonly=${false}\n\tsize=${'medium'}\n\tplaceholder=${''}\n\tmin=${1 ?? nothing}\n\tmax=${10 ?? nothing}\n\tstep=${1}\n\t?without-steppers=${false}\n\t?without-label=${false}\n\tlang=${''}\n\t>${'' ? html`<span slot=\"start\">${''}</span>` : nothing}${\n\t\t'pers.' ? html`<span slot=\"end\">${'pers.'}</span>` : nothing\n\t}</ads-number-input\n>`",
+          "template": [
+            "html`<ads-number-input\n\tlabel=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Nombre de participants'"
+            },
+            "}\n\thint=${",
+            {
+              "kind": "code",
+              "arg": "hint",
+              "text": "'De 1 à 10'"
+            },
+            "}\n\terror=${",
+            {
+              "kind": "code",
+              "arg": "error",
+              "text": "''"
+            },
+            "}\n\tname=${",
+            {
+              "kind": "code",
+              "arg": "name",
+              "text": "'participants'"
+            },
+            " ?? nothing}\n\tvalue=${",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "'3'"
+            },
+            " ?? nothing}\n\t?required=${",
+            {
+              "kind": "code",
+              "arg": "required",
+              "text": "false"
+            },
+            "}\n\t?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n\t?readonly=${",
+            {
+              "kind": "code",
+              "arg": "readonly",
+              "text": "false"
+            },
+            "}\n\tsize=${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'medium'"
+            },
+            "}\n\tplaceholder=${",
+            {
+              "kind": "code",
+              "arg": "placeholder",
+              "text": "''"
+            },
+            "}\n\tmin=${",
+            {
+              "kind": "code",
+              "arg": "min",
+              "text": "1"
+            },
+            " ?? nothing}\n\tmax=${",
+            {
+              "kind": "code",
+              "arg": "max",
+              "text": "10"
+            },
+            " ?? nothing}\n\tstep=${",
+            {
+              "kind": "code",
+              "arg": "step",
+              "text": "1"
+            },
+            "}\n\t?without-steppers=${",
+            {
+              "kind": "code",
+              "arg": "withoutSteppers",
+              "text": "false"
+            },
+            "}\n\t?without-label=${",
+            {
+              "kind": "code",
+              "arg": "withoutLabel",
+              "text": "false"
+            },
+            "}\n\tlang=${",
+            {
+              "kind": "code",
+              "arg": "lang",
+              "text": "''"
+            },
+            "}\n\t>${",
+            {
+              "kind": "code",
+              "arg": "start",
+              "text": "''"
+            },
+            " ? html`<span slot=\"start\">${",
+            {
+              "kind": "code",
+              "arg": "start",
+              "text": "''"
+            },
+            "}</span>` : nothing}${\n\t\t",
+            {
+              "kind": "code",
+              "arg": "end",
+              "text": "'pers.'"
+            },
+            " ? html`<span slot=\"end\">${",
+            {
+              "kind": "code",
+              "arg": "end",
+              "text": "'pers.'"
+            },
+            "}</span>` : nothing\n\t}</ads-number-input\n>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
