@@ -109,6 +109,10 @@ interface AdsTerms {
 	compareImages: string;
 	previewZoom: string;
 	previewFailed: string;
+	athena: string;
+	hephaestus: string;
+	hermes: string;
+	nemesis: string;
 }
 
 type TermParameters<Term> = Term extends (...parameters: infer Parameters) => string ? Parameters : [];
@@ -240,6 +244,10 @@ const adsFrench: AdsTerms & Partial<Translation> = {
 	zoomIn: "Agrandir",
 	zoomOut: "Réduire",
 	scrollableRegion: "Zone défilante",
+	athena: "Athéna",
+	hephaestus: "Héphaïstos",
+	hermes: "Hermès",
+	nemesis: "Némésis",
 };
 
 /** Termes propres aux `ads-*`, en anglais, ou qui remplacent celui de Web Awesome. */
@@ -356,6 +364,10 @@ const adsEnglish: AdsTerms & Partial<Translation> = {
 	previewZoom: "Preview zoom",
 	previewFailed: "The preview could not be loaded",
 	scrollableRegion: "Scrollable area",
+	athena: "Athena",
+	hephaestus: "Hephaestus",
+	hermes: "Hermes",
+	nemesis: "Nemesis",
 };
 
 const frenchTranslation: AdsTranslation = { ...french, ...adsFrench };

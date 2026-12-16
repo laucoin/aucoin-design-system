@@ -126,9 +126,10 @@ Clean, dumb code: the simplest thing that works, readable by someone who did not
 
 1. Automated checks, blocking: `pnpm format:check`, `pnpm typecheck` (TypeScript strict), `pnpm lint` (ESLint with
    typescript-eslint strict, `lit` and `wc`), `pnpm check-theme` (every `--wa-*` reads a token and exists in Web
-   Awesome, contrast in light and dark), `pnpm build` then `pnpm check-package` (publint, every JS entry imported in
-   Node without a DOM), `pnpm check-size` (gzip budget of every entry, `size-budget.json`), `pnpm test` (Vitest in
-   Chromium: module tests, and every story with axe, any violation fails), `pnpm build-storybook`.
+   Awesome, contrast in light and dark; the drawings of `ads-character` match the tokens, else
+   `pnpm generate-characters`), `pnpm build` then `pnpm check-package` (publint, every JS entry imported in Node without
+   a DOM), `pnpm check-size` (gzip budget of every entry, `size-budget.json`), `pnpm test` (Vitest in Chromium: module
+   tests, and every story with axe, any violation fails), `pnpm build-storybook`.
 2. Every touched component tried in Storybook, light and dark, keyboard only.
 3. Then one AI review of the diff (`review-code` skill). Each blocker cites its rule or ADR.
 4. Epic flagged "attack surface" (user content rendered, files, links, clipboard): `/security-review` on the diff.

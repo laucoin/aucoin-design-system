@@ -25,8 +25,10 @@ Composites :
 
 Tous portent le préfixe `ads-`. `ads-icon` affiche les pictogrammes de Font Awesome Free, embarqués et servis par
 l'application, styles `solid` et `regular`, sans le jeu `brands` des logos de marques. `ads-character` affiche les
-personnages Athéna, Héphaïstos, Hermès et Némésis, depuis les SVG des jetons, en clair et en sombre. Aucun composant n'a
-de variante de bord déchiré.
+personnages Athéna, Héphaïstos, Hermès et Némésis, depuis les SVG des jetons, en clair et en sombre. Ils font leurs
+gestes à leur apparition puis s'arrêtent d'eux-mêmes avant 5 secondes : au-delà, WCAG 2.2.2 demanderait un moyen de les
+arrêter dans la page. Ils sont immobiles dès le départ si l'utilisateur a demandé de réduire les animations. Aucun
+composant n'a de variante de bord déchiré.
 
 ## Conséquences
 

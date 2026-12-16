@@ -259,16 +259,16 @@ menu.addEventListener("ads-hide", () => menuButton.setAttribute("aria-expanded",
 
 ### Vérifier
 
-| Commande             | Vérifie                                                                                              |
-| -------------------- | ---------------------------------------------------------------------------------------------------- |
-| `pnpm format`        | Formate tous les fichiers avec Prettier                                                              |
-| `pnpm typecheck`     | Types TypeScript, en mode strict                                                                     |
-| `pnpm lint`          | ESLint : typescript-eslint strict, règles Lit et web components                                      |
-| `pnpm check-theme`   | Chaque `--wa-*` du thème lit un jeton et existe dans Web Awesome ; contraste par couleur et par mode |
-| `pnpm build`         | Construit le package dans `dist/` : modules et types, thème, icônes, types JSX et Vue                |
-| `pnpm check-package` | Après `pnpm build` : publint, puis chaque entrée JS importée dans Node, sans DOM                     |
-| `pnpm check-size`    | Après `pnpm build` : taille gzip de chaque entrée face à son budget, dans `size-budget.json`         |
-| `pnpm test`          | Vitest dans Chromium : tests des modules, et chaque story Storybook contrôlée par axe                |
+| Commande             | Vérifie                                                                                                                                                                  |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm format`        | Formate tous les fichiers avec Prettier                                                                                                                                  |
+| `pnpm typecheck`     | Types TypeScript, en mode strict                                                                                                                                         |
+| `pnpm lint`          | ESLint : typescript-eslint strict, règles Lit et web components                                                                                                          |
+| `pnpm check-theme`   | Chaque `--wa-*` du thème lit un jeton et existe dans Web Awesome ; contraste par couleur et par mode ; dessins des personnages à jour (sinon `pnpm generate-characters`) |
+| `pnpm build`         | Construit le package dans `dist/` : modules et types, thème, icônes, types JSX et Vue                                                                                    |
+| `pnpm check-package` | Après `pnpm build` : publint, puis chaque entrée JS importée dans Node, sans DOM                                                                                         |
+| `pnpm check-size`    | Après `pnpm build` : taille gzip de chaque entrée face à son budget, dans `size-budget.json`                                                                             |
+| `pnpm test`          | Vitest dans Chromium : tests des modules, et chaque story Storybook contrôlée par axe                                                                                    |
 
 La CI lance `pnpm format:check`, `pnpm typecheck`, `pnpm lint`, `pnpm check-theme`, `pnpm build`, `pnpm check-package`,
 `pnpm check-size`, `pnpm test` et `pnpm build-storybook` sur chaque PR ; une erreur bloque la fusion.
