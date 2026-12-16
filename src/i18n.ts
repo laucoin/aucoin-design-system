@@ -28,6 +28,7 @@ interface AdsTerms {
 	missingDigits: (count: number) => string;
 	missingCharacters: (count: number) => string;
 	invalidNumber: string;
+	tagLimitReached: (maximum: number) => string;
 	ratingValue: (value: string, max: string) => string;
 	minimum: string;
 	maximum: string;
@@ -114,6 +115,10 @@ const adsFrench: AdsTerms & Partial<Translation> = {
 	minimum: "minimum",
 	maximum: "maximum",
 	ratingValue: (value, max) => `${value} sur ${max}`,
+	tagLimitReached: (maximum) =>
+		maximum > 1
+			? `${String(maximum)} étiquettes au plus : retirez-en une pour en ajouter une autre`
+			: "Une seule étiquette : retirez-la pour en ajouter une autre",
 	invalidNumber: "Saisissez un nombre",
 	numberTooLow: (minimum) => `Le minimum est ${minimum}`,
 	numberTooHigh: (maximum) => `Le maximum est ${maximum}`,
@@ -196,6 +201,10 @@ const adsEnglish: AdsTerms & Partial<Translation> = {
 	minimum: "minimum",
 	maximum: "maximum",
 	ratingValue: (value, max) => `${value} out of ${max}`,
+	tagLimitReached: (maximum) =>
+		maximum > 1
+			? `${String(maximum)} tags at most: remove one to add another`
+			: "Only one tag: remove it to add another",
 	invalidNumber: "Enter a number",
 	numberTooLow: (minimum) => `The minimum is ${minimum}`,
 	numberTooHigh: (maximum) => `The maximum is ${maximum}`,

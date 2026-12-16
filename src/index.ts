@@ -27,6 +27,7 @@ export { AdsSlider } from "./components/slider/slider.js";
 export { AdsSkeleton, type AdsSkeletonShape } from "./components/skeleton/skeleton.js";
 export { AdsToast, type AdsToastPlacement } from "./components/toast/toast.js";
 export { AdsToastItem, type AdsToastItemVariant } from "./components/toast-item/toast-item.js";
+export { AdsTagInput } from "./components/tag-input/tag-input.js";
 export { AdsTag, type AdsTagAppearance, type AdsTagSize, type AdsTagVariant } from "./components/tag/tag.js";
 export { AdsCheckbox } from "./components/checkbox/checkbox.js";
 export { AdsCheckboxGroup, type AdsCheckboxGroupOrientation } from "./components/checkbox-group/checkbox-group.js";
