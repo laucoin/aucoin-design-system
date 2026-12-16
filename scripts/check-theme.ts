@@ -146,6 +146,7 @@ const textPairs: [string, string][] = [
 	["--wa-form-control-hint-color", "--wa-form-control-background-color"],
 	["--wa-form-control-placeholder-color", "--wa-form-control-background-color"],
 	["--wa-tooltip-content-color", "--wa-tooltip-background-color"],
+	["--ads-qr-code-fill", "--ads-qr-code-background"],
 ];
 // Seules les bordures qui délimitent un contrôle doivent ressortir du fond (WCAG 1.4.11) ; les autres sont décoratives
 const borderPairs: [string, string][] = [

@@ -49,6 +49,7 @@
 	"dist/components/pagination/pagination.js": 7168,
 	"dist/components/popover/popover.js": 4096,
 	"dist/components/progress-bar/progress-bar.js": 6144,
+	"dist/components/qr-code/qr-code.js": 2048,
 	"dist/components/radio-group/radio-group.js": 13312,
 	"dist/components/radio/radio.js": 2048,
 	"dist/components/rating/rating.js": 13312,
