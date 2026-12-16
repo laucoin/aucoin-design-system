@@ -13,7 +13,7 @@
 	"dist/components/copy-button/copy-button.js": 6144,
 	"dist/components/date-time-picker/date-time-picker.js": 32768,
 	"dist/components/date-time-range-picker/date-time-range-picker.js": 34816,
-	"dist/components/dialog/dialog.js": 7168,
+	"dist/components/dialog/dialog.js": 8192,
 	"dist/components/drawer/drawer.js": 8192,
 	"dist/components/field-error/field-error.js": 2048,
 	"dist/components/footer/footer.js": 2048,

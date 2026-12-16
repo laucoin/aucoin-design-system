@@ -14,9 +14,14 @@ const meta: Meta<AdsDateTimeRangePicker> = {
 		hint: "Début et fin un jour ouvré",
 		error: "",
 		name: "periode",
-		value: "2026-10-12/2026-10-16",
+		value: "2026-10-12T09:00/2026-10-16T17:00",
 		startLabel: "",
 		endLabel: "",
+		withTime: true,
+		timeRequired: false,
+		timeStep: 30,
+		startTimeLabel: "",
+		endTimeLabel: "",
 		min: "2026-10-01",
 		max: "",
 		isDateDisabled: "Week-ends" as unknown as typeof isWeekend,
@@ -36,6 +41,11 @@ const meta: Meta<AdsDateTimeRangePicker> = {
 		value: { control: "text" },
 		startLabel: { control: "text" },
 		endLabel: { control: "text" },
+		withTime: { control: "boolean" },
+		timeRequired: { control: "boolean" },
+		timeStep: { control: { type: "number", min: 5 } },
+		startTimeLabel: { control: "text" },
+		endTimeLabel: { control: "text" },
 		min: { control: "text" },
 		max: { control: "text" },
 		firstDayOfWeek: { control: "select", options: [undefined, 0, 1, 6] },
@@ -61,6 +71,11 @@ const meta: Meta<AdsDateTimeRangePicker> = {
 			value=${args.value}
 			start-label=${args.startLabel}
 			end-label=${args.endLabel}
+			?with-time=${args.withTime}
+			?time-required=${args.timeRequired}
+			time-step=${args.timeStep}
+			start-time-label=${args.startTimeLabel}
+			end-time-label=${args.endTimeLabel}
 			min=${args.min}
 			max=${args.max}
 			first-day-of-week=${args.firstDayOfWeek ?? nothing}
