@@ -1,6 +1,7 @@
 {
 	"dist/index.js": 116736,
 	"dist/i18n.js": 5120,
+	"dist/components/avatar/avatar.js": 3072,
 	"dist/components/badge/badge.js": 1536,
 	"dist/components/breadcrumb-item/breadcrumb-item.js": 3072,
 	"dist/components/breadcrumb/breadcrumb.js": 8192,
