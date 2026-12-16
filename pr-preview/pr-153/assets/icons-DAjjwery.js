@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{i as t,r as n}from"./chunk.NX2QTWKA-6ecqRz9c.js";function r(e){t(e)}function i(){return(i=e((()=>{n(),t(`/icons`)})))()}export{r as n,i as t};
