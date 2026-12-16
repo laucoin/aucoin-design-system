@@ -1,0 +1,72 @@
+{
+  "components": {
+    "composants-ads-skeleton": {
+      "id": "composants-ads-skeleton",
+      "name": "ads-skeleton",
+      "path": "./src/components/skeleton/skeleton.stories.ts",
+      "description": "Place tenue par un contenu qui arrive, à sa forme et à sa taille : celle du CSS de l'application. Un lecteur d'écran\nl'ignore ; la zone en chargement porte `aria-busy=\"true\"` et dit elle-même qu'elle charge.\n\nL'application le remplace par le contenu, ou par un `ads-callout` si le chargement échoue.",
+      "jsDocTags": {},
+      "argTypes": {
+        "shape": {
+          "name": "shape",
+          "description": "Forme : ligne de texte (`text`), bloc (`rectangle`) ou rond (`circle`).",
+          "type": {
+            "name": "other",
+            "value": "AdsSkeletonShape"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "AdsSkeletonShape"
+            },
+            "defaultValue": {
+              "summary": "\"text\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsSkeletonAttributes = {\n  /** Forme : ligne de texte (`text`), bloc (`rectangle`) ou rond (`circle`). */\n  shape?: AdsSkeletonShape = \"text\";\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Place tenue par un contenu qui arrive, à sa forme et à sa taille : celle du CSS de l'application. Un lecteur d'écran\nl'ignore ; la zone en chargement porte `aria-busy=\"true\"` et dit elle-même qu'elle charge.\n\nL'application le remplace par le contenu, ou par un `ads-callout` si le chargement échoue.",
+          "name": "AdsSkeleton",
+          "members": [
+            {
+              "kind": "field",
+              "name": "shape",
+              "privacy": "public",
+              "type": {
+                "text": "AdsSkeletonShape"
+              },
+              "description": "Forme : ligne de texte (`text`), bloc (`rectangle`) ou rond (`circle`).",
+              "default": "\"text\"",
+              "attribute": "shape",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "shape",
+              "type": {
+                "text": "AdsSkeletonShape"
+              },
+              "description": "Forme : ligne de texte (`text`), bloc (`rectangle`) ou rond (`circle`).",
+              "default": "\"text\"",
+              "fieldName": "shape"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ads-skeleton",
+          "customElement": true
+        }
+      }
+    }
+  }
+}
