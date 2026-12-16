@@ -48,6 +48,7 @@ interface AdsTerms {
 	mainNavigation: string;
 	secondaryNavigation: string;
 	moreItems: string;
+	back: string;
 	stepReached: (position: number, count: number, name: string) => string;
 }
 
@@ -109,6 +110,7 @@ const adsFrench: AdsTerms & Partial<Translation> = {
 	mainNavigation: "Navigation principale",
 	secondaryNavigation: "Navigation secondaire",
 	moreItems: "Plus",
+	back: "Retour",
 	stepReached: (position, count, name) => `Étape ${String(position)} sur ${String(count)} : ${name}`,
 };
 
@@ -160,6 +162,7 @@ const adsEnglish: AdsTerms & Partial<Translation> = {
 	mainNavigation: "Main navigation",
 	secondaryNavigation: "Secondary navigation",
 	moreItems: "More",
+	back: "Back",
 	stepReached: (position, count, name) => `Step ${String(position)} of ${String(count)}: ${name}`,
 };
 

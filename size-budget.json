@@ -23,6 +23,7 @@
 	"dist/components/navbar/navbar.js": 11264,
 	"dist/components/number-input/number-input.js": 10240,
 	"dist/components/option/option.js": 2048,
+	"dist/components/page-title/page-title.js": 6144,
 	"dist/components/pagination/pagination.js": 6144,
 	"dist/components/popover/popover.js": 4096,
 	"dist/components/progress-bar/progress-bar.js": 5120,
