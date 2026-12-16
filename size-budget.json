@@ -18,6 +18,8 @@
 	"dist/components/input/input.js": 11264,
 	"dist/components/menu-item/menu-item.js": 4096,
 	"dist/components/menu/menu.js": 5120,
+	"dist/components/nav-group/nav-group.js": 3072,
+	"dist/components/nav-item/nav-item.js": 4096,
 	"dist/components/number-input/number-input.js": 10240,
 	"dist/components/option/option.js": 2048,
 	"dist/components/pagination/pagination.js": 6144,
