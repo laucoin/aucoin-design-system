@@ -1,0 +1,56 @@
+{
+  "components": {
+    "composants-ads-progress-bar": {
+      "id": "composants-ads-progress-bar",
+      "name": "ads-progress-bar",
+      "path": "./src/components/progress-bar/progress-bar.stories.ts",
+      "stories": {
+        "composants-ads-progress-bar--playground": {
+          "id": "composants-ads-progress-bar--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-progress-bar\n\tvalue=${40}\n\t?indeterminate=${false}\n\tlabel=${'Envoi des photos'}\n\tvariant=${'brand'}\n\tlang=${ifDefined(undefined)}\n\t>${'40 %'}</ads-progress-bar\n>`",
+          "template": [
+            "html`<ads-progress-bar\n\tvalue=${",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "40"
+            },
+            "}\n\t?indeterminate=${",
+            {
+              "kind": "code",
+              "arg": "indeterminate",
+              "text": "false"
+            },
+            "}\n\tlabel=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Envoi des photos'"
+            },
+            "}\n\tvariant=${",
+            {
+              "kind": "code",
+              "arg": "variant",
+              "text": "'brand'"
+            },
+            "}\n\tlang=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "lang",
+              "text": "undefined"
+            },
+            ")}\n\t>${",
+            {
+              "kind": "code",
+              "arg": "text",
+              "text": "'40 %'"
+            },
+            "}</ads-progress-bar\n>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
