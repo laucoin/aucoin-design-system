@@ -42,6 +42,7 @@ export { AdsStat, type AdsStatTrend, type AdsStatVariant } from "./components/st
 export { AdsTable, type AdsTableAppearance } from "./components/table/table.js";
 export { AdsTableCell, type AdsTableCellAlign } from "./components/table-cell/table-cell.js";
 export { AdsTableRow } from "./components/table-row/table-row.js";
+export { AdsTile } from "./components/tile/tile.js";
 export { AdsTooltip, type AdsTooltipPlacement } from "./components/tooltip/tooltip.js";
 export { AdsBadge, type AdsBadgeAppearance, type AdsBadgeVariant } from "./components/badge/badge.js";
 export { AdsCallout, type AdsCalloutVariant } from "./components/callout/callout.js";
