@@ -16,4 +16,6 @@ export { AdsSpinner } from "./components/spinner/spinner.js";
 export { AdsTooltip, type AdsTooltipPlacement } from "./components/tooltip/tooltip.js";
 export { AdsBadge, type AdsBadgeAppearance, type AdsBadgeVariant } from "./components/badge/badge.js";
 export { AdsCallout, type AdsCalloutVariant } from "./components/callout/callout.js";
+export { AdsProgressBar, type AdsProgressBarVariant } from "./components/progress-bar/progress-bar.js";
+export { AdsSkeleton, type AdsSkeletonShape } from "./components/skeleton/skeleton.js";
 export { AdsTag, type AdsTagAppearance, type AdsTagSize, type AdsTagVariant } from "./components/tag/tag.js";

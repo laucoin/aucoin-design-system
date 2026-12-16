@@ -32,7 +32,8 @@ function shownParent(element: Element): Element | null {
 	return element.assignedSlot ?? element.parentElement ?? (root instanceof ShadowRoot ? root.host : null);
 }
 
-function backgroundBehind(element: Element | null): Pixel {
+/** Premier fond opaque derrière un élément, sinon celui de la page. */
+export function backgroundBehind(element: Element | null): Pixel {
 	if (!element) {
 		return toPixel(getComputedStyle(document.documentElement).getPropertyValue("--wa-color-surface-default"));
 	}
