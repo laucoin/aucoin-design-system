@@ -1,0 +1,74 @@
+{
+  "components": {
+    "composants-ads-breadcrumb-item": {
+      "id": "composants-ads-breadcrumb-item",
+      "name": "ads-breadcrumb-item",
+      "path": "./src/components/breadcrumb-item/breadcrumb-item.stories.ts",
+      "stories": {
+        "composants-ads-breadcrumb-item--playground": {
+          "id": "composants-ads-breadcrumb-item--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-breadcrumb>\n\t<ads-breadcrumb-item\n\t\thref=${'#chantiers' || nothing}\n\t\ttarget=${'' || nothing}\n\t\trel=${'' || nothing}\n\t\t?current=${false}\n\t\t>${'' ? html`<span slot=\"start\">${''}</span>` : nothing}${'Chantiers'}${\n\t\t\t'' ? html`<span slot=\"end\">${''}</span>` : nothing\n\t\t}</ads-breadcrumb-item\n\t>\n\t<ads-breadcrumb-item>Devis de charpente</ads-breadcrumb-item>\n</ads-breadcrumb>`",
+          "template": [
+            "html`<ads-breadcrumb>\n\t<ads-breadcrumb-item\n\t\thref=${",
+            {
+              "kind": "code",
+              "arg": "href",
+              "text": "'#chantiers'"
+            },
+            " || nothing}\n\t\ttarget=${",
+            {
+              "kind": "code",
+              "arg": "target",
+              "text": "''"
+            },
+            " || nothing}\n\t\trel=${",
+            {
+              "kind": "code",
+              "arg": "rel",
+              "text": "''"
+            },
+            " || nothing}\n\t\t?current=${",
+            {
+              "kind": "code",
+              "arg": "current",
+              "text": "false"
+            },
+            "}\n\t\t>${",
+            {
+              "kind": "code",
+              "arg": "start",
+              "text": "''"
+            },
+            " ? html`<span slot=\"start\">${",
+            {
+              "kind": "code",
+              "arg": "start",
+              "text": "''"
+            },
+            "}</span>` : nothing}${",
+            {
+              "kind": "code",
+              "arg": "content",
+              "text": "'Chantiers'"
+            },
+            "}${\n\t\t\t",
+            {
+              "kind": "code",
+              "arg": "end",
+              "text": "''"
+            },
+            " ? html`<span slot=\"end\">${",
+            {
+              "kind": "code",
+              "arg": "end",
+              "text": "''"
+            },
+            "}</span>` : nothing\n\t\t}</ads-breadcrumb-item\n\t>\n\t<ads-breadcrumb-item>Devis de charpente</ads-breadcrumb-item>\n</ads-breadcrumb>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
