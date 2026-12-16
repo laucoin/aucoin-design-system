@@ -4,6 +4,7 @@ import { type CSSResultGroup, html, LitElement, type PropertyDeclarations, type 
 import { ifDefined } from "lit/directives/if-defined.js";
 
 import { AdsLocalizeController } from "../../i18n.js";
+import { protectedRel } from "../../link.js";
 import { visuallyHidden } from "../../styles/visually-hidden.js";
 import { buttonStyles } from "./button.styles.js";
 
@@ -21,17 +22,6 @@ export type AdsButtonType = "button" | "submit" | "reset";
 
 const webAwesomeAppearances: Record<string, WaButton["appearance"]> = { outlined: "outlined", text: "plain" };
 const webAwesomeSizes: Record<string, WaButton["size"]> = { small: "s", large: "l" };
-
-/** Un lien ouvert dans un nouvel onglet n'y donne jamais accès à la page d'origine. */
-const newTabProtection = ["noopener", "noreferrer"];
-
-/** Toute autre cible, `_blank` ou un nom choisi par l'application, peut ouvrir un onglet. */
-const targetsInSameTab = ["", "_self", "_parent", "_top"];
-
-function protectedRel(rel: string | undefined, target: string | undefined): string {
-	if (targetsInSameTab.includes((target ?? "").toLowerCase())) return rel ?? "";
-	return [...new Set([...(rel ?? "").split(/\s+/).filter(Boolean), ...newTabProtection])].join(" ");
-}
 
 function presentText(option: string | null | undefined): string {
 	return option ?? "";

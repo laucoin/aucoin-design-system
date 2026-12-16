@@ -32,6 +32,7 @@ interface AdsTerms {
 	required: string;
 	tooFewChoices: (minimum: number) => string;
 	tooManyChoices: (maximum: number) => string;
+	breadcrumb: string;
 }
 
 type TermParameters<Term> = Term extends (...parameters: infer Parameters) => string ? Parameters : [];
@@ -76,6 +77,7 @@ const adsFrench: AdsTerms & Partial<Translation> = {
 	required: "Obligatoire",
 	tooFewChoices: (minimum) => `Cochez au moins ${minimum > 1 ? `${String(minimum)} options` : "une option"}`,
 	tooManyChoices: (maximum) => `Cochez au plus ${maximum > 1 ? `${String(maximum)} options` : "une option"}`,
+	breadcrumb: "Fil d'Ariane",
 };
 
 /** Termes propres aux `ads-*`, en anglais, ou qui remplacent celui de Web Awesome. */
@@ -110,6 +112,7 @@ const adsEnglish: AdsTerms & Partial<Translation> = {
 	required: "Required",
 	tooFewChoices: (minimum) => `Check at least ${minimum > 1 ? `${String(minimum)} options` : "one option"}`,
 	tooManyChoices: (maximum) => `Check at most ${maximum > 1 ? `${String(maximum)} options` : "one option"}`,
+	breadcrumb: "Breadcrumb",
 };
 
 const frenchTranslation: AdsTranslation = { ...french, ...adsFrench };

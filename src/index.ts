@@ -38,3 +38,5 @@ export { AdsRadioGroup, type AdsRadioGroupOrientation } from "./components/radio
 export { AdsSwitch } from "./components/switch/switch.js";
 export { AdsTextarea, type AdsTextareaResize } from "./components/textarea/textarea.js";
 export type { AdsFieldSize } from "./form-field.js";
+export { AdsBreadcrumb } from "./components/breadcrumb/breadcrumb.js";
+export { AdsBreadcrumbItem } from "./components/breadcrumb-item/breadcrumb-item.js";
