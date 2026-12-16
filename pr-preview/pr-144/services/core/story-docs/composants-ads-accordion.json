@@ -1,0 +1,44 @@
+{
+  "components": {
+    "composants-ads-accordion": {
+      "id": "composants-ads-accordion",
+      "name": "ads-accordion",
+      "path": "./src/components/accordion/accordion.stories.ts",
+      "stories": {
+        "composants-ads-accordion--playground": {
+          "id": "composants-ads-accordion--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-accordion\n\tmode=${'multiple'}\n\theading-level=${3}\n\tappearance=${'outlined'}\n\ticon-placement=${'end'}\n>\n\t<ads-accordion-item title=\"Combien coûte un devis ?\" expanded\n\t\t>Le devis est gratuit, sous 48 heures.</ads-accordion-item\n\t>\n\t<ads-accordion-item title=\"Quelle garantie ?\">Les travaux ont une garantie de dix ans.</ads-accordion-item>\n\t<ads-accordion-item title=\"Quand commencez-vous ?\">Deux semaines après la signature.</ads-accordion-item>\n</ads-accordion>`",
+          "template": [
+            "html`<ads-accordion\n\tmode=${",
+            {
+              "kind": "code",
+              "arg": "mode",
+              "text": "'multiple'"
+            },
+            "}\n\theading-level=${",
+            {
+              "kind": "code",
+              "arg": "headingLevel",
+              "text": "3"
+            },
+            "}\n\tappearance=${",
+            {
+              "kind": "code",
+              "arg": "appearance",
+              "text": "'outlined'"
+            },
+            "}\n\ticon-placement=${",
+            {
+              "kind": "code",
+              "arg": "iconPlacement",
+              "text": "'end'"
+            },
+            "}\n>\n\t<ads-accordion-item title=\"Combien coûte un devis ?\" expanded\n\t\t>Le devis est gratuit, sous 48 heures.</ads-accordion-item\n\t>\n\t<ads-accordion-item title=\"Quelle garantie ?\">Les travaux ont une garantie de dix ans.</ads-accordion-item>\n\t<ads-accordion-item title=\"Quand commencez-vous ?\">Deux semaines après la signature.</ads-accordion-item>\n</ads-accordion>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
