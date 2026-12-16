@@ -28,6 +28,16 @@ interface AdsTerms {
 	missingDigits: (count: number) => string;
 	missingCharacters: (count: number) => string;
 	invalidNumber: string;
+	chooseFile: string;
+	chooseFiles: string;
+	dropFiles: string;
+	chosenFiles: string;
+	fileTypeRejected: (name: string, types: string) => string;
+	fileTooLarge: (name: string, maximum: string) => string;
+	tooManyFiles: (name: string, maximum: number) => string;
+	imageFiles: string;
+	videoFiles: string;
+	audioFiles: string;
 	noColor: string;
 	colorShade: string;
 	colorShadeValue: (saturation: number, brightness: number) => string;
@@ -129,6 +139,17 @@ const adsFrench: AdsTerms & Partial<Translation> = {
 	colorShadeValue: (saturation, brightness) => `saturation ${String(saturation)} %, luminosité ${String(brightness)} %`,
 	colorHue: "Teinte",
 	colorOpacity: "Opacité",
+	chooseFile: "Choisir un fichier",
+	chooseFiles: "Choisir des fichiers",
+	dropFiles: "ou glisser-déposer ici",
+	chosenFiles: "Fichiers choisis",
+	fileTypeRejected: (name, types) => `${name} n'est pas accepté. Types acceptés : ${types}`,
+	fileTooLarge: (name, maximum) => `${name} est trop lourd : ${maximum} au plus`,
+	tooManyFiles: (name, maximum) =>
+		`${name} n'est pas ajouté : ${maximum > 1 ? `${String(maximum)} fichiers` : "un seul fichier"} au plus`,
+	imageFiles: "images",
+	videoFiles: "vidéos",
+	audioFiles: "sons",
 	invalidNumber: "Saisissez un nombre",
 	numberTooLow: (minimum) => `Le minimum est ${minimum}`,
 	numberTooHigh: (maximum) => `Le maximum est ${maximum}`,
@@ -220,6 +241,17 @@ const adsEnglish: AdsTerms & Partial<Translation> = {
 	colorShadeValue: (saturation, brightness) => `saturation ${String(saturation)}%, brightness ${String(brightness)}%`,
 	colorHue: "Hue",
 	colorOpacity: "Opacity",
+	chooseFile: "Choose a file",
+	chooseFiles: "Choose files",
+	dropFiles: "or drag and drop here",
+	chosenFiles: "Chosen files",
+	fileTypeRejected: (name, types) => `${name} is not accepted. Accepted types: ${types}`,
+	fileTooLarge: (name, maximum) => `${name} is too large: ${maximum} at most`,
+	tooManyFiles: (name, maximum) =>
+		`${name} was not added: ${maximum > 1 ? `${String(maximum)} files` : "one file"} at most`,
+	imageFiles: "images",
+	videoFiles: "videos",
+	audioFiles: "audio files",
 	invalidNumber: "Enter a number",
 	numberTooLow: (minimum) => `The minimum is ${minimum}`,
 	numberTooHigh: (maximum) => `The maximum is ${maximum}`,

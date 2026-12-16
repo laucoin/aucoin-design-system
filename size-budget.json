@@ -18,6 +18,7 @@
 	"dist/components/drawer/drawer.js": 8192,
 	"dist/components/duration-picker/duration-picker.js": 17408,
 	"dist/components/field-error/field-error.js": 2048,
+	"dist/components/file-upload/file-upload.js": 14336,
 	"dist/components/footer/footer.js": 2048,
 	"dist/components/format-date/format-date.js": 6144,
 	"dist/components/format-duration/format-duration.js": 7168,

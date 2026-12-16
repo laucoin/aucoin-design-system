@@ -1,0 +1,114 @@
+import { css } from "lit";
+
+/** Styles de la zone de dépôt et de la liste des fichiers. */
+export const fileUploadStyles = css`
+	.zone {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--wa-space-2xs) var(--wa-space-xs);
+		box-sizing: border-box;
+		inline-size: 100%;
+		padding: var(--wa-space-m);
+		border: var(--wa-border-width-s) dashed var(--wa-form-control-border-color);
+		border-radius: var(--wa-border-radius-s);
+		background-color: var(--wa-form-control-background-color);
+		color: var(--wa-form-control-value-color);
+		cursor: pointer;
+	}
+
+	@media (hover: hover) {
+		.zone:hover {
+			border-color: var(--wa-color-text-normal);
+		}
+	}
+
+	.zone:has(:focus-visible) {
+		outline: var(--wa-focus-ring);
+		outline-offset: var(--wa-focus-ring-offset);
+	}
+
+	/* Le contour de sélection, plein et épais, ne dépend pas de la couleur */
+	.zone.is-dragging {
+		outline: var(--wa-border-width-m) solid var(--wa-color-brand-border-loud);
+		background-color: var(--wa-color-brand-fill-quiet);
+	}
+
+	:host(:is(:state(user-invalid), [error]:not([error=""]))) .zone {
+		border-color: var(--wa-color-danger-fill-loud);
+		border-width: var(--wa-border-width-m);
+	}
+
+	:host(:disabled) .zone {
+		border-color: var(--ads-disabled-border);
+		background-color: var(--ads-disabled-fill);
+		color: var(--ads-disabled-content);
+		cursor: not-allowed;
+	}
+
+	.prompt {
+		font-weight: var(--wa-font-weight-semibold);
+		text-decoration: underline;
+	}
+
+	.hidden {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		margin: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.files {
+		display: grid;
+		gap: var(--wa-space-2xs);
+		box-sizing: border-box;
+		inline-size: 100%;
+		margin: var(--wa-space-xs) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.file {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		align-items: center;
+		gap: 0 var(--wa-space-xs);
+		padding: var(--wa-space-2xs) var(--wa-space-xs);
+		border: var(--wa-border-width-s) solid var(--wa-color-surface-border);
+		border-radius: var(--wa-border-radius-s);
+	}
+
+	.name {
+		overflow-wrap: anywhere;
+	}
+
+	.size {
+		color: var(--wa-color-text-quiet);
+		font-size: var(--wa-font-size-xs);
+		white-space: nowrap;
+	}
+
+	.file wa-button::part(button) {
+		inline-size: var(--wa-space-l);
+		block-size: var(--wa-space-l);
+		padding: 0;
+	}
+
+	#rejections div + div {
+		margin-block-start: var(--wa-space-2xs);
+	}
+
+	@media (forced-colors: active) {
+		:host(:disabled) .zone {
+			border-color: GrayText;
+			color: GrayText;
+		}
+
+		.zone.is-dragging {
+			outline-color: Highlight;
+		}
+	}
+`;
