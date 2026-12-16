@@ -1,0 +1,816 @@
+{
+  "components": {
+    "composants-ads-calendar": {
+      "id": "composants-ads-calendar",
+      "name": "ads-calendar",
+      "path": "./src/components/calendar/calendar.stories.ts",
+      "description": "Mois où choisir un jour, à la souris, au doigt ou au clavier. Seul, ou dans un champ : pour saisir une date dans un\nformulaire, prendre `ads-date-time-picker`.\n\nAu clavier, Tab entre dans le mois par un seul jour. Les flèches changent de jour et de semaine, Début et Fin vont\naux bornes de la semaine, Page précédente et Page suivante changent de mois, ou d'année avec Maj. Entrée ou Espace\nchoisit.\n\nUn jour interdit reste atteint au clavier et se dit indisponible : l'application explique pourquoi à côté.",
+      "jsDocTags": {},
+      "argTypes": {
+        "ads-month-change-event": {
+          "name": "ads-month-change",
+          "description": "L'utilisateur a changé de mois.",
+          "type": {
+            "name": "other",
+            "value": "{ month: string }"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "{ month: string }"
+            },
+            "category": "events"
+          }
+        },
+        "change-event": {
+          "name": "change",
+          "description": "Un jour est choisi. `value` le donne.",
+          "type": {
+            "name": "other",
+            "value": "Event"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "Event"
+            },
+            "category": "events"
+          }
+        },
+        "focus-method": {
+          "name": "focus",
+          "description": "Place le focus sur le dernier jour atteint ; au départ, le jour choisi, le jour courant ou le premier du mois.",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(options?: FocusOptions) => void"
+            },
+            "category": "methods"
+          }
+        },
+        "rangeStart": {
+          "name": "rangeStart",
+          "description": "Premier jour d'une période mise en valeur, `AAAA-MM-JJ`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "rangeEnd": {
+          "name": "rangeEnd",
+          "description": "Dernier jour de cette période, `AAAA-MM-JJ`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "isDateDisabled": {
+          "name": "isDateDisabled",
+          "description": "Interdit un jour, en plus de `min` et `max` : reçoit `AAAA-MM-JJ`, répond `true` pour un jour interdit.",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "((day: string) => boolean) | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Jour choisi, `AAAA-MM-JJ`. Vide, aucun.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "Premier jour permis, `AAAA-MM-JJ`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "Dernier jour permis, `AAAA-MM-JJ`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "month": {
+          "name": "month",
+          "description": "Mois affiché, `AAAA-MM`. Par défaut, celui du jour choisi, sinon du début de la période, sinon le mois courant.\nIl suit ensuite l'utilisateur.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "range-start": {
+          "name": "range-start",
+          "description": "Premier jour d'une période mise en valeur, `AAAA-MM-JJ`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "range-end": {
+          "name": "range-end",
+          "description": "Dernier jour de cette période, `AAAA-MM-JJ`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "firstDayOfWeek": {
+          "name": "firstDayOfWeek",
+          "description": "Premier jour de la semaine, de 0 pour dimanche à 6 pour samedi. Par défaut, celui de la langue.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Désactive tout le calendrier : il se lit, mais rien ne se choisit.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "lang": {
+          "name": "lang",
+          "description": "Langue des mois, des jours et des libellés. Par défaut, celle de la page.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsCalendarAttributes = {\n  /** Jour choisi, `AAAA-MM-JJ`. Vide, aucun. */\n  value?: string = \"\";\n  /** Premier jour permis, `AAAA-MM-JJ`. */\n  min?: string = \"\";\n  /** Dernier jour permis, `AAAA-MM-JJ`. */\n  max?: string = \"\";\n  /**\n   * Mois affiché, `AAAA-MM`. Par défaut, celui du jour choisi, sinon du début de la période, sinon le mois courant.\n   * Il suit ensuite l'utilisateur.\n   */\n  month?: string = \"\";\n  /** Premier jour d'une période mise en valeur, `AAAA-MM-JJ`. */\n  'range-start'?: string = \"\"; // property: rangeStart\n  /** Dernier jour de cette période, `AAAA-MM-JJ`. */\n  'range-end'?: string = \"\"; // property: rangeEnd\n  /** Premier jour de la semaine, de 0 pour dimanche à 6 pour samedi. Par défaut, celui de la langue. */\n  firstDayOfWeek?: number | undefined;\n  /** Désactive tout le calendrier : il se lit, mais rien ne se choisit. */\n  disabled?: boolean = false;\n  /** Langue des mois, des jours et des libellés. Par défaut, celle de la page. */\n  lang?: string;\n}\n```\n\n## Properties\n\n```\nexport type AdsCalendarProperties = {\n  /** Interdit un jour, en plus de `min` et `max` : reçoit `AAAA-MM-JJ`, répond `true` pour un jour interdit. */\n  isDateDisabled?: ((day: string) => boolean) | undefined;\n}\n```\n\n## Events\n\n```\nexport type AdsCalendarEvents = {\n  /** L'utilisateur a changé de mois. */\n  'ads-month-change': { month: string };\n  /** Un jour est choisi. `value` le donne. */\n  change: Event;\n}\n```\n\n## Methods\n\n```\nexport type AdsCalendarMethods = {\n  /** Place le focus sur le dernier jour atteint ; au départ, le jour choisi, le jour courant ou le premier du mois. */\n  focus(options?: FocusOptions): void;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Mois où choisir un jour, à la souris, au doigt ou au clavier. Seul, ou dans un champ : pour saisir une date dans un\nformulaire, prendre `ads-date-time-picker`.\n\nAu clavier, Tab entre dans le mois par un seul jour. Les flèches changent de jour et de semaine, Début et Fin vont\naux bornes de la semaine, Page précédente et Page suivante changent de mois, ou d'année avec Maj. Entrée ou Espace\nchoisit.\n\nUn jour interdit reste atteint au clavier et se dit indisponible : l'application explique pourquoi à côté.",
+          "name": "AdsCalendar",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Jour choisi, `AAAA-MM-JJ`. Vide, aucun.",
+              "default": "\"\"",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Premier jour permis, `AAAA-MM-JJ`.",
+              "default": "\"\"",
+              "attribute": "min",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Dernier jour permis, `AAAA-MM-JJ`.",
+              "default": "\"\"",
+              "attribute": "max",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "month",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Mois affiché, `AAAA-MM`. Par défaut, celui du jour choisi, sinon du début de la période, sinon le mois courant.\nIl suit ensuite l'utilisateur.",
+              "default": "\"\"",
+              "attribute": "month",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "rangeStart",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Premier jour d'une période mise en valeur, `AAAA-MM-JJ`.",
+              "default": "\"\"",
+              "attribute": "range-start",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "rangeEnd",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Dernier jour de cette période, `AAAA-MM-JJ`.",
+              "default": "\"\"",
+              "attribute": "range-end",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "firstDayOfWeek",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Premier jour de la semaine, de 0 pour dimanche à 6 pour samedi. Par défaut, celui de la langue.",
+              "attribute": "firstDayOfWeek"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Désactive tout le calendrier : il se lit, mais rien ne se choisit.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "isDateDisabled",
+              "privacy": "public",
+              "type": {
+                "text": "((day: string) => boolean) | undefined"
+              },
+              "description": "Interdit un jour, en plus de `min` et `max` : reçoit `AAAA-MM-JJ`, répond `true` pour un jour interdit."
+            },
+            {
+              "kind": "field",
+              "name": "lang",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue des mois, des jours et des libellés. Par défaut, celle de la page.",
+              "attribute": "lang",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "reachedDay",
+              "privacy": "private",
+              "type": {
+                "text": "Day"
+              },
+              "description": "Seul jour dans l'ordre de tabulation.",
+              "default": "\"\"",
+              "attribute": "reachedDay"
+            },
+            {
+              "kind": "field",
+              "name": "hadDayFocus",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new AdsLocalizeController(this)"
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Place le focus sur le dernier jour atteint ; au départ, le jour choisi, le jour courant ou le premier du mois."
+            },
+            {
+              "kind": "method",
+              "name": "settleMonth",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "isMonthChanged",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Donne un mois à afficher et, dans ce mois, le jour atteint par Tab."
+            },
+            {
+              "kind": "field",
+              "name": "weeks",
+              "type": {
+                "text": "(Day | undefined)[][]"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "focusedDay",
+              "type": {
+                "text": "Day | undefined"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focusReachedDay",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderMonthButton",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "direction",
+                  "type": {
+                    "text": "1 | -1"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderWeekday",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "day",
+                  "type": {
+                    "text": "Day"
+                  }
+                },
+                {
+                  "name": "language",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderDay",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "day",
+                  "type": {
+                    "text": "Day | undefined"
+                  }
+                },
+                {
+                  "name": "language",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "weekStart",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "range",
+              "type": {
+                "text": "[start: Day, end: Day]"
+              },
+              "privacy": "private",
+              "description": "Bornes de la période, vides si elles ne sont pas données.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "isForbidden",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "day",
+                  "type": {
+                    "text": "Day"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "limits",
+              "type": {
+                "text": "{ min: Day; max: Day }"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "keepInLimits",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Day"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "day",
+                  "type": {
+                    "text": "Day"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "hasMonth",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "direction",
+                  "type": {
+                    "text": "1 | -1"
+                  }
+                }
+              ],
+              "description": "Reste-t-il un jour permis par `min` et `max` dans cette direction ?"
+            },
+            {
+              "kind": "method",
+              "name": "reach",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "day",
+                  "type": {
+                    "text": "Day"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "turnMonth",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "direction",
+                  "type": {
+                    "text": "1 | -1"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "choose",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "day",
+                  "type": {
+                    "text": "Day"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleFocus",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Un clic ou un lecteur d'écran peut placer le focus sur un autre jour : le clavier repart de lui."
+            },
+            {
+              "kind": "method",
+              "name": "dayReachedWith",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Day | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "{ key, shiftKey }",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "name": "ads-month-change",
+              "type": {
+                "text": "{ month: string }"
+              },
+              "description": "L'utilisateur a changé de mois."
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "Un jour est choisi. `value` le donne."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Jour choisi, `AAAA-MM-JJ`. Vide, aucun.",
+              "default": "\"\"",
+              "fieldName": "value"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "Premier jour permis, `AAAA-MM-JJ`.",
+              "default": "\"\"",
+              "fieldName": "min"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Dernier jour permis, `AAAA-MM-JJ`.",
+              "default": "\"\"",
+              "fieldName": "max"
+            },
+            {
+              "name": "month",
+              "type": {
+                "text": "string"
+              },
+              "description": "Mois affiché, `AAAA-MM`. Par défaut, celui du jour choisi, sinon du début de la période, sinon le mois courant.\nIl suit ensuite l'utilisateur.",
+              "default": "\"\"",
+              "fieldName": "month"
+            },
+            {
+              "name": "range-start",
+              "type": {
+                "text": "string"
+              },
+              "description": "Premier jour d'une période mise en valeur, `AAAA-MM-JJ`.",
+              "default": "\"\"",
+              "fieldName": "rangeStart"
+            },
+            {
+              "name": "range-end",
+              "type": {
+                "text": "string"
+              },
+              "description": "Dernier jour de cette période, `AAAA-MM-JJ`.",
+              "default": "\"\"",
+              "fieldName": "rangeEnd"
+            },
+            {
+              "name": "firstDayOfWeek",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Premier jour de la semaine, de 0 pour dimanche à 6 pour samedi. Par défaut, celui de la langue.",
+              "fieldName": "firstDayOfWeek"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Désactive tout le calendrier : il se lit, mais rien ne se choisit.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "lang",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue des mois, des jours et des libellés. Par défaut, celle de la page.",
+              "fieldName": "lang"
+            },
+            {
+              "name": "reachedDay",
+              "type": {
+                "text": "Day"
+              },
+              "description": "Seul jour dans l'ordre de tabulation.",
+              "default": "\"\"",
+              "fieldName": "reachedDay"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ads-calendar",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

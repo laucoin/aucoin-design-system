@@ -1,0 +1,486 @@
+{
+  "components": {
+    "composants-ads-tree-item": {
+      "id": "composants-ads-tree-item",
+      "name": "ads-tree-item",
+      "path": "./src/components/tree-item/tree-item.stories.ts",
+      "description": "Élément d'un `ads-tree`. Il devient une branche quand il contient d'autres `ads-tree-item`.\n\nAvec `lazy`, l'application charge le contenu à l'ouverture : elle écoute `ads-lazy-load`, puis ajoute les éléments. Si la\nbranche est vide, elle retire `lazy` ; si la requête échoue, elle retire `expanded` et l'utilisateur peut la rouvrir.",
+      "jsDocTags": {},
+      "argTypes": {
+        "ads-lazy-load-event": {
+          "name": "ads-lazy-load",
+          "description": "Une branche `lazy` encore vide s'ouvre : son contenu est attendu.",
+          "type": {
+            "name": "other",
+            "value": "undefined"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "undefined"
+            },
+            "category": "events"
+          }
+        },
+        "ads-expand-event": {
+          "name": "ads-expand",
+          "description": "L'utilisateur ouvre la branche.",
+          "type": {
+            "name": "other",
+            "value": "undefined"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "undefined"
+            },
+            "category": "events"
+          }
+        },
+        "ads-collapse-event": {
+          "name": "ads-collapse",
+          "description": "L'utilisateur ferme la branche.",
+          "type": {
+            "name": "other",
+            "value": "undefined"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "undefined"
+            },
+            "category": "events"
+          }
+        },
+        "focus-method": {
+          "name": "focus",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(options?: FocusOptions) => void"
+            },
+            "category": "methods"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "Texte, puis les `ads-tree-item` de la branche.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "selection": {
+          "name": "selection",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"single\""
+            },
+            "category": "properties"
+          }
+        },
+        "treeLanguage": {
+          "name": "treeLanguage",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "isMixed": {
+          "name": "isMixed",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "isTabStop": {
+          "name": "isTabStop",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "expanded": {
+          "name": "expanded",
+          "description": "Branche ouverte.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "selected": {
+          "name": "selected",
+          "description": "Élément choisi.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Élément que l'utilisateur ne peut ni choisir, ni ouvrir, ni fermer.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "lazy": {
+          "name": "lazy",
+          "description": "Branche dont le contenu est chargé à l'ouverture.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "lang": {
+          "name": "lang",
+          "description": "Langue des libellés internes. Par défaut, celle de l'arborescence.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsTreeItemAttributes = {\n  /** Branche ouverte. */\n  expanded?: boolean = false;\n  /** Élément choisi. */\n  selected?: boolean = false;\n  /** Élément que l'utilisateur ne peut ni choisir, ni ouvrir, ni fermer. */\n  disabled?: boolean = false;\n  /** Branche dont le contenu est chargé à l'ouverture. */\n  lazy?: boolean = false;\n  /** Langue des libellés internes. Par défaut, celle de l'arborescence. */\n  lang?: string;\n}\n```\n\n## Properties\n\n```\nexport type AdsTreeItemProperties = {\n  selection?: string = \"single\";\n  treeLanguage?: string = \"\";\n  isMixed?: boolean = false;\n  isTabStop?: boolean = false;\n}\n```\n\n## Events\n\n```\nexport type AdsTreeItemEvents = {\n  /** Une branche `lazy` encore vide s'ouvre : son contenu est attendu. */\n  'ads-lazy-load': undefined;\n  /** L'utilisateur ouvre la branche. */\n  'ads-expand': undefined;\n  /** L'utilisateur ferme la branche. */\n  'ads-collapse': undefined;\n}\n```\n\n## Methods\n\n```\nexport type AdsTreeItemMethods = {\n  focus(options?: FocusOptions): void;\n}\n```\n\n## Slots\n\n- default: Texte, puis les `ads-tree-item` de la branche.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Élément d'un `ads-tree`. Il devient une branche quand il contient d'autres `ads-tree-item`.\n\nAvec `lazy`, l'application charge le contenu à l'ouverture : elle écoute `ads-lazy-load`, puis ajoute les éléments. Si la\nbranche est vide, elle retire `lazy` ; si la requête échoue, elle retire `expanded` et l'utilisateur peut la rouvrir.",
+          "name": "AdsTreeItem",
+          "slots": [
+            {
+              "description": "Texte, puis les `ads-tree-item` de la branche.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "expanded",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Branche ouverte.",
+              "default": "false",
+              "attribute": "expanded",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Élément choisi.",
+              "default": "false",
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Élément que l'utilisateur ne peut ni choisir, ni ouvrir, ni fermer.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lazy",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Branche dont le contenu est chargé à l'ouverture.",
+              "default": "false",
+              "attribute": "lazy",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lang",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue des libellés internes. Par défaut, celle de l'arborescence.",
+              "attribute": "lang",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new TreeItemLocalizeController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "wasLoading",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "isLoading",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderStatus",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderToggle",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderCheckbox",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "description": "Dessin seul : l'élément porte lui-même l'état coché, le focus et le clic."
+            },
+            {
+              "kind": "field",
+              "name": "handleChildrenChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "selection",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"single\""
+            },
+            {
+              "kind": "field",
+              "name": "treeLanguage",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "isMixed",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "isTabStop",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            }
+          ],
+          "events": [
+            {
+              "name": "ads-lazy-load",
+              "type": {
+                "text": "undefined"
+              },
+              "description": "Une branche `lazy` encore vide s'ouvre : son contenu est attendu."
+            },
+            {
+              "type": {
+                "text": "undefined"
+              },
+              "description": "L'utilisateur ouvre la branche.",
+              "name": "ads-expand"
+            },
+            {
+              "type": {
+                "text": "undefined"
+              },
+              "description": "L'utilisateur ferme la branche.",
+              "name": "ads-collapse"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "expanded",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Branche ouverte.",
+              "default": "false",
+              "fieldName": "expanded"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Élément choisi.",
+              "default": "false",
+              "fieldName": "selected"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Élément que l'utilisateur ne peut ni choisir, ni ouvrir, ni fermer.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "lazy",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Branche dont le contenu est chargé à l'ouverture.",
+              "default": "false",
+              "fieldName": "lazy"
+            },
+            {
+              "name": "lang",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue des libellés internes. Par défaut, celle de l'arborescence.",
+              "fieldName": "lang"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ads-tree-item",
+          "customElement": true
+        }
+      }
+    }
+  }
+}
