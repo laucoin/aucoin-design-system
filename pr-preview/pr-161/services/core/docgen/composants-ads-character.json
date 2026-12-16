@@ -1,0 +1,159 @@
+{
+  "components": {
+    "composants-ads-character": {
+      "id": "composants-ads-character",
+      "name": "ads-character",
+      "path": "./src/components/character/character.stories.ts",
+      "description": "Personnage de la charte, toujours animé. Il n'est immobile que si l'utilisateur a demandé de réduire les animations.",
+      "jsDocTags": {},
+      "argTypes": {
+        "--ads-character-size": {
+          "name": "--ads-character-size",
+          "description": "Côté du dessin.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "css custom properties"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Personnage affiché.",
+          "type": {
+            "name": "other",
+            "value": "AdsCharacterName"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "AdsCharacterName"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Texte lu à la place du nom du personnage. Vide (`label=\"\"`), le personnage est décoratif et ignoré.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "lang": {
+          "name": "lang",
+          "description": "Langue du nom lu. Par défaut, celle de la page.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsCharacterAttributes = {\n  /** Personnage affiché. */\n  name?: AdsCharacterName;\n  /** Texte lu à la place du nom du personnage. Vide (`label=\"\"`), le personnage est décoratif et ignoré. */\n  label?: string | null | undefined;\n  /** Langue du nom lu. Par défaut, celle de la page. */\n  lang?: string;\n}\n```\n\n## CSS Custom Properties\n\n- --ads-character-size: Côté du dessin.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Personnage de la charte, toujours animé. Il n'est immobile que si l'utilisateur a demandé de réduire les animations.",
+          "name": "AdsCharacter",
+          "cssProperties": [
+            {
+              "description": "Côté du dessin.",
+              "name": "--ads-character-size"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "AdsCharacterName"
+              },
+              "description": "Personnage affiché.",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | null | undefined"
+              },
+              "description": "Texte lu à la place du nom du personnage. Vide (`label=\"\"`), le personnage est décoratif et ignoré.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lang",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue du nom lu. Par défaut, celle de la page.",
+              "attribute": "lang",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new AdsLocalizeController(this)"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "AdsCharacterName"
+              },
+              "description": "Personnage affiché.",
+              "fieldName": "name"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | null | undefined"
+              },
+              "description": "Texte lu à la place du nom du personnage. Vide (`label=\"\"`), le personnage est décoratif et ignoré.",
+              "fieldName": "label"
+            },
+            {
+              "name": "lang",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue du nom lu. Par défaut, celle de la page.",
+              "fieldName": "lang"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ads-character",
+          "customElement": true
+        }
+      }
+    }
+  }
+}
