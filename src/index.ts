@@ -36,6 +36,7 @@ export { AdsNumberInput } from "./components/number-input/number-input.js";
 export { AdsOption } from "./components/option/option.js";
 export { AdsSelect } from "./components/select/select.js";
 export { AdsRadio, type AdsRadioAppearance } from "./components/radio/radio.js";
+export { AdsRating } from "./components/rating/rating.js";
 export { AdsRadioGroup, type AdsRadioGroupOrientation } from "./components/radio-group/radio-group.js";
 export { AdsSwitch } from "./components/switch/switch.js";
 export { AdsTextarea, type AdsTextareaResize } from "./components/textarea/textarea.js";

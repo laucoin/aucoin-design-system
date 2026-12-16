@@ -28,6 +28,7 @@ interface AdsTerms {
 	missingDigits: (count: number) => string;
 	missingCharacters: (count: number) => string;
 	invalidNumber: string;
+	ratingValue: (value: string, max: string) => string;
 	minimum: string;
 	maximum: string;
 	numberTooLow: (minimum: string) => string;
@@ -112,6 +113,7 @@ const adsFrench: AdsTerms & Partial<Translation> = {
 	tooShort: (minimum) => `Saisissez au moins ${String(minimum)} ${minimum > 1 ? "caractères" : "caractère"}`,
 	minimum: "minimum",
 	maximum: "maximum",
+	ratingValue: (value, max) => `${value} sur ${max}`,
 	invalidNumber: "Saisissez un nombre",
 	numberTooLow: (minimum) => `Le minimum est ${minimum}`,
 	numberTooHigh: (maximum) => `Le maximum est ${maximum}`,
@@ -193,6 +195,7 @@ const adsEnglish: AdsTerms & Partial<Translation> = {
 	tooShort: (minimum) => `Enter at least ${String(minimum)} ${minimum > 1 ? "characters" : "character"}`,
 	minimum: "minimum",
 	maximum: "maximum",
+	ratingValue: (value, max) => `${value} out of ${max}`,
 	invalidNumber: "Enter a number",
 	numberTooLow: (minimum) => `The minimum is ${minimum}`,
 	numberTooHigh: (maximum) => `The maximum is ${maximum}`,
