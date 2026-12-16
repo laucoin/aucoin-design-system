@@ -28,6 +28,8 @@ interface AdsTerms {
 	missingDigits: (count: number) => string;
 	missingCharacters: (count: number) => string;
 	invalidNumber: string;
+	minimum: string;
+	maximum: string;
 	numberTooLow: (minimum: string) => string;
 	numberTooHigh: (maximum: string) => string;
 	numberStep: (nearest: string[]) => string;
@@ -108,6 +110,8 @@ const adsFrench: AdsTerms & Partial<Translation> = {
 	missingDigits: (count) => `Il manque ${String(count)} ${count > 1 ? "chiffres" : "chiffre"}`,
 	missingCharacters: (count) => `Il manque ${String(count)} ${count > 1 ? "caractères" : "caractère"}`,
 	tooShort: (minimum) => `Saisissez au moins ${String(minimum)} ${minimum > 1 ? "caractères" : "caractère"}`,
+	minimum: "minimum",
+	maximum: "maximum",
 	invalidNumber: "Saisissez un nombre",
 	numberTooLow: (minimum) => `Le minimum est ${minimum}`,
 	numberTooHigh: (maximum) => `Le maximum est ${maximum}`,
@@ -187,6 +191,8 @@ const adsEnglish: AdsTerms & Partial<Translation> = {
 	missingDigits: (count) => `${String(count)} ${count > 1 ? "digits are" : "digit is"} missing`,
 	missingCharacters: (count) => `${String(count)} ${count > 1 ? "characters are" : "character is"} missing`,
 	tooShort: (minimum) => `Enter at least ${String(minimum)} ${minimum > 1 ? "characters" : "character"}`,
+	minimum: "minimum",
+	maximum: "maximum",
 	invalidNumber: "Enter a number",
 	numberTooLow: (minimum) => `The minimum is ${minimum}`,
 	numberTooHigh: (maximum) => `The maximum is ${maximum}`,

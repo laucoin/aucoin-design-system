@@ -23,6 +23,7 @@ export { AdsMenuItem, type AdsMenuItemType, type AdsMenuItemVariant } from "./co
 export { AdsOtpInput, type AdsOtpInputType } from "./components/otp-input/otp-input.js";
 export { AdsPopover, type AdsPopoverPlacement } from "./components/popover/popover.js";
 export { AdsProgressBar, type AdsProgressBarVariant } from "./components/progress-bar/progress-bar.js";
+export { AdsSlider } from "./components/slider/slider.js";
 export { AdsSkeleton, type AdsSkeletonShape } from "./components/skeleton/skeleton.js";
 export { AdsToast, type AdsToastPlacement } from "./components/toast/toast.js";
 export { AdsToastItem, type AdsToastItemVariant } from "./components/toast-item/toast-item.js";

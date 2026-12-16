@@ -41,6 +41,7 @@
 	"dist/components/select/select.js": 16384,
 	"dist/components/sidebar/sidebar.js": 11264,
 	"dist/components/skeleton/skeleton.js": 1536,
+	"dist/components/slider/slider.js": 11264,
 	"dist/components/spinner/spinner.js": 5120,
 	"dist/components/step/step.js": 5120,
 	"dist/components/stepper/stepper.js": 9216,
