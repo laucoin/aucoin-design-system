@@ -1,0 +1,332 @@
+{
+  "components": {
+    "composants-ads-tag": {
+      "id": "composants-ads-tag",
+      "name": "ads-tag",
+      "path": "./src/components/tag/tag.stories.ts",
+      "description": "Étiquette qui range un élément dans une catégorie ou rappelle un choix. Avec `removable`, sa croix demande à\nl'application de la retirer : l'étiquette ne disparaît jamais seule, et l'application choisit où va alors le focus. Pour un état ou un nombre, prenez `ads-badge`.",
+      "jsDocTags": {},
+      "argTypes": {
+        "ads-remove-event": {
+          "name": "ads-remove",
+          "description": "L'utilisateur demande à retirer l'étiquette.",
+          "type": {
+            "name": "other",
+            "value": "undefined"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "undefined"
+            },
+            "category": "events"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "Texte de l'étiquette.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "removeLabel": {
+          "name": "removeLabel",
+          "description": "Nom de la croix. Par défaut, « Retirer » suivi du texte de l'étiquette.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Sens de l'étiquette.",
+          "type": {
+            "name": "other",
+            "value": "AdsTagVariant"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "AdsTagVariant"
+            },
+            "defaultValue": {
+              "summary": "\"neutral\""
+            },
+            "category": "attributes"
+          }
+        },
+        "appearance": {
+          "name": "appearance",
+          "description": "Apparence : fond plein (`solid`), fond doux (`soft`) ou contour (`outlined`).",
+          "type": {
+            "name": "other",
+            "value": "AdsTagAppearance"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "AdsTagAppearance"
+            },
+            "defaultValue": {
+              "summary": "\"soft\""
+            },
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Taille de l'étiquette.",
+          "type": {
+            "name": "other",
+            "value": "AdsTagSize"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "AdsTagSize"
+            },
+            "defaultValue": {
+              "summary": "\"medium\""
+            },
+            "category": "attributes"
+          }
+        },
+        "removable": {
+          "name": "removable",
+          "description": "Ajoute une croix qui demande à retirer l'étiquette.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "remove-label": {
+          "name": "remove-label",
+          "description": "Nom de la croix. Par défaut, « Retirer » suivi du texte de l'étiquette.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "lang": {
+          "name": "lang",
+          "description": "Langue du nom de la croix. Par défaut, celle de la page.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsTagAttributes = {\n  /** Sens de l'étiquette. */\n  variant?: AdsTagVariant = \"neutral\";\n  /** Apparence : fond plein (`solid`), fond doux (`soft`) ou contour (`outlined`). */\n  appearance?: AdsTagAppearance = \"soft\";\n  /** Taille de l'étiquette. */\n  size?: AdsTagSize = \"medium\";\n  /** Ajoute une croix qui demande à retirer l'étiquette. */\n  removable?: boolean = false;\n  /** Nom de la croix. Par défaut, « Retirer » suivi du texte de l'étiquette. */\n  'remove-label'?: string | undefined; // property: removeLabel\n  /** Langue du nom de la croix. Par défaut, celle de la page. */\n  lang?: string;\n}\n```\n\n## Events\n\n```\nexport type AdsTagEvents = {\n  /** L'utilisateur demande à retirer l'étiquette. */\n  'ads-remove': undefined;\n}\n```\n\n## Slots\n\n- default: Texte de l'étiquette.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Étiquette qui range un élément dans une catégorie ou rappelle un choix. Avec `removable`, sa croix demande à\nl'application de la retirer : l'étiquette ne disparaît jamais seule, et l'application choisit où va alors le focus. Pour un état ou un nombre, prenez `ads-badge`.",
+          "name": "AdsTag",
+          "slots": [
+            {
+              "description": "Texte de l'étiquette.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "AdsTagVariant"
+              },
+              "description": "Sens de l'étiquette.",
+              "default": "\"neutral\"",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "appearance",
+              "privacy": "public",
+              "type": {
+                "text": "AdsTagAppearance"
+              },
+              "description": "Apparence : fond plein (`solid`), fond doux (`soft`) ou contour (`outlined`).",
+              "default": "\"soft\"",
+              "attribute": "appearance",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "AdsTagSize"
+              },
+              "description": "Taille de l'étiquette.",
+              "default": "\"medium\"",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "removable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Ajoute une croix qui demande à retirer l'étiquette.",
+              "default": "false",
+              "attribute": "removable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "removeLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Nom de la croix. Par défaut, « Retirer » suivi du texte de l'étiquette.",
+              "attribute": "remove-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lang",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue du nom de la croix. Par défaut, celle de la page.",
+              "attribute": "lang",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new AdsLocalizeController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "textObserver",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => { this.requestUpdate(); })"
+            },
+            {
+              "kind": "method",
+              "name": "renderCross",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "emitRemove",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "undefined"
+              },
+              "description": "L'utilisateur demande à retirer l'étiquette.",
+              "name": "ads-remove"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "AdsTagVariant"
+              },
+              "description": "Sens de l'étiquette.",
+              "default": "\"neutral\"",
+              "fieldName": "variant"
+            },
+            {
+              "name": "appearance",
+              "type": {
+                "text": "AdsTagAppearance"
+              },
+              "description": "Apparence : fond plein (`solid`), fond doux (`soft`) ou contour (`outlined`).",
+              "default": "\"soft\"",
+              "fieldName": "appearance"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "AdsTagSize"
+              },
+              "description": "Taille de l'étiquette.",
+              "default": "\"medium\"",
+              "fieldName": "size"
+            },
+            {
+              "name": "removable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Ajoute une croix qui demande à retirer l'étiquette.",
+              "default": "false",
+              "fieldName": "removable"
+            },
+            {
+              "name": "remove-label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Nom de la croix. Par défaut, « Retirer » suivi du texte de l'étiquette.",
+              "fieldName": "removeLabel"
+            },
+            {
+              "name": "lang",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue du nom de la croix. Par défaut, celle de la page.",
+              "fieldName": "lang"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ads-tag",
+          "customElement": true
+        }
+      }
+    }
+  }
+}
