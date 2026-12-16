@@ -1,6 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{c as t,t as n}from"./lit-C-yi4tJF.js";import{n as r,t as i}from"./radio-group-CNshHjvz.js";var a,o,s;function c(){return(c=e((()=>{n(),i(),r(),a={title:`Composants/ads-radio`,component:`ads-radio`,args:{content:`Retrait en agence`,value:`retrait`,disabled:!1,appearance:`default`},argTypes:{content:{control:`text`,description:`Slot par défaut : libellé`,table:{category:`slots`}},value:{control:`text`},disabled:{control:`boolean`},appearance:{control:`select`,options:[`default`,`button`]}},render:e=>t`<ads-radio-group label="Livraison" name="livraison">
-			<ads-radio value=${e.value} ?disabled=${e.disabled} appearance=${e.appearance}
-				>${e.content}</ads-radio
-			>
-			<ads-radio value="domicile" appearance=${e.appearance}>À domicile</ads-radio>
-		</ads-radio-group>`},o={},s=[`Playground`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{}`,...o.parameters?.docs?.source}}}})))()}c();export{o as Playground,s as __namedExportsOrder,a as default};
