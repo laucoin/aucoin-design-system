@@ -48,6 +48,8 @@ export { AdsBadge, type AdsBadgeAppearance, type AdsBadgeVariant } from "./compo
 export { AdsCallout, type AdsCalloutVariant } from "./components/callout/callout.js";
 export { AdsDialog, type AdsDialogCloseSource } from "./components/dialog/dialog.js";
 export { AdsDrawer, type AdsDrawerCloseSource, type AdsDrawerPlacement } from "./components/drawer/drawer.js";
+export { AdsList, type AdsListAppearance } from "./components/list/list.js";
+export { AdsListItem, type AdsListItemSize } from "./components/list-item/list-item.js";
 export { AdsMenu, type AdsMenuPlacement, type AdsMenuSize } from "./components/menu/menu.js";
 export { AdsMenuItem, type AdsMenuItemType, type AdsMenuItemVariant } from "./components/menu-item/menu-item.js";
 export { AdsOtpInput, type AdsOtpInputType } from "./components/otp-input/otp-input.js";

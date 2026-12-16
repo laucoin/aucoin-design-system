@@ -32,6 +32,8 @@
 	"dist/components/icon-button/icon-button.js": 8192,
 	"dist/components/icon/icon.js": 1536,
 	"dist/components/input/input.js": 13312,
+	"dist/components/list-item/list-item.js": 4096,
+	"dist/components/list/list.js": 4096,
 	"dist/components/menu-item/menu-item.js": 4096,
 	"dist/components/menu/menu.js": 5120,
 	"dist/components/nav-group/nav-group.js": 3072,
