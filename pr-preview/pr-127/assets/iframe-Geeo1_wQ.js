@@ -1,1 +1,0 @@
-import{t as e}from"./iframe-Bip5ORg8.js";e();
