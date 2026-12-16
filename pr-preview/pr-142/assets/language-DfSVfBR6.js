@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{M as t,b as n,j as r,o as i,s as a}from"./blocks-Cc6I4o_r.js";import{t as o}from"./copy-button-CyaNxYyf.js";function s(e){let n={code:`code`,h1:`h1`,h2:`h2`,li:`li`,ol:`ol`,p:`p`,pre:`pre`,...t(),...e.components};return(0,l.jsxs)(l.Fragment,{children:[(0,l.jsx)(i,{title:`Documentation/Langue`}),`
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{M as t,b as n,j as r,o as i,s as a}from"./blocks-DuSLz_e3.js";import{t as o}from"./copy-button-DpOjRrO-.js";function s(e){let n={code:`code`,h1:`h1`,h2:`h2`,li:`li`,ol:`ol`,p:`p`,pre:`pre`,...t(),...e.components};return(0,l.jsxs)(l.Fragment,{children:[(0,l.jsx)(i,{title:`Documentation/Langue`}),`
 `,(0,l.jsx)(n.h1,{id:`langue`,children:`Langue`}),`
 `,(0,l.jsx)(n.p,{children:`Les libellés internes des composants (fermer, copier, page précédente…) existent en français et en anglais. Le français
 est la langue par défaut.`}),`

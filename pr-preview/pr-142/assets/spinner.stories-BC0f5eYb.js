@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{l as t,o as n,s as r,u as i}from"./iframe-CBOpNKaw.js";import{c as a,h as o,n as s,t as c}from"./lit-C-yi4tJF.js";import{r as l}from"./chunk.AOKMSJXD-eeYQWnWh.js";import{r as u,t as d}from"./if-defined-BWhk_Lh8.js";import{n as f,t as p}from"./chunk.F5GCMWEA-CBmuPNa5.js";function m(){return(m=e((()=>{p(),f(),t(),i(),l()})))()}var h;function g(){return(g=e((()=>{m(),c(),r(),h=class extends s{static properties={label:{reflect:!0},lang:{reflect:!0}};static styles=o`
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{l as t,o as n,s as r,u as i}from"./iframe-3s47YQVR.js";import{c as a,h as o,n as s,t as c}from"./lit-C-yi4tJF.js";import{r as l}from"./chunk.AOKMSJXD-eeYQWnWh.js";import{r as u,t as d}from"./if-defined-BWhk_Lh8.js";import{n as f,t as p}from"./chunk.F5GCMWEA-DGFQkzDm.js";function m(){return(m=e((()=>{p(),f(),t(),i(),l()})))()}var h;function g(){return(g=e((()=>{m(),c(),r(),h=class extends s{static properties={label:{reflect:!0},lang:{reflect:!0}};static styles=o`
 		:host {
 			display: inline-flex;
 			vertical-align: -0.125em;

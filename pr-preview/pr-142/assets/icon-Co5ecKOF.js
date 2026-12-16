@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t}from"./iframe-CBOpNKaw.js";import{c as n,h as r,n as i,t as a}from"./lit-C-yi4tJF.js";import{r as o}from"./chunk.AOKMSJXD-eeYQWnWh.js";import{i as s,t as c}from"./chunk.GLCHG5AS-ClNzCeX9.js";function l(){return(l=e((()=>{c(),s(),o()})))()}function u(e){e.stopPropagation()}var d;function f(){return(f=e((()=>{l(),a(),t(),d=class extends i{static properties={name:{reflect:!0},variant:{reflect:!0},label:{reflect:!0}};static styles=r`
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t}from"./iframe-3s47YQVR.js";import{c as n,h as r,n as i,t as a}from"./lit-C-yi4tJF.js";import{r as o}from"./chunk.AOKMSJXD-eeYQWnWh.js";import{i as s,t as c}from"./chunk.GLCHG5AS-CXMmrCwP.js";function l(){return(l=e((()=>{c(),s(),o()})))()}function u(e){e.stopPropagation()}var d;function f(){return(f=e((()=>{l(),a(),t(),d=class extends i{static properties={name:{reflect:!0},variant:{reflect:!0},label:{reflect:!0}};static styles=r`
 		:host {
 			display: inline-flex;
 			vertical-align: -0.125em;
