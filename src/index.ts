@@ -10,6 +10,7 @@ export {
 } from "./components/button/button.js";
 export { AdsButtonGroup, type AdsButtonGroupOrientation } from "./components/button-group/button-group.js";
 export { AdsColorPicker, type AdsColorFormat, type AdsColorSwatch } from "./components/color-picker/color-picker.js";
+export { AdsCard, type AdsCardAppearance, type AdsCardOrientation } from "./components/card/card.js";
 export { AdsCopyButton } from "./components/copy-button/copy-button.js";
 export {
 	AdsFileUpload,
@@ -19,6 +20,7 @@ export {
 	type AdsRejectionReason,
 	type AdsTrackedFile,
 } from "./components/file-upload/file-upload.js";
+export { AdsDivider, type AdsDividerOrientation } from "./components/divider/divider.js";
 export { AdsIconButton } from "./components/icon-button/icon-button.js";
 export { AdsIcon, type AdsIconVariant } from "./components/icon/icon.js";
 export { AdsSpinner } from "./components/spinner/spinner.js";
