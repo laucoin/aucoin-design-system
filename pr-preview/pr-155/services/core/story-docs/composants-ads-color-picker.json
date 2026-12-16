@@ -1,0 +1,134 @@
+{
+  "components": {
+    "composants-ads-color-picker": {
+      "id": "composants-ads-color-picker",
+      "name": "ads-color-picker",
+      "path": "./src/components/color-picker/color-picker.stories.ts",
+      "stories": {
+        "composants-ads-color-picker--playground": {
+          "id": "composants-ads-color-picker--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-color-picker\n\tlabel=${'Couleur de l\\'étiquette'}\n\thint=${'Visible dans la liste des chantiers'}\n\terror=${''}\n\tname=${'couleur' ?? nothing}\n\tvalue=${'#0f6466' ?? \"\"}\n\t?required=${false}\n\t?disabled=${false}\n\t?readonly=${false}\n\tsize=${'medium'}\n\tlang=${''}\n\tformat=${'hex'}\n\t?opacity=${false}\n\t?open=${false}\n\t?without-format-toggle=${false}\n\t.swatches=${[{ color: '#0f6466', label: 'Pétrole' }, { color: '#b4532a', label: 'Terre cuite' }, { color: '#3d4a9e', label: 'Indigo' }]}\n\t>${'' ? html`<span slot=\"label\">${''}</span>` : nothing}${\n\t\t'' ? html`<span slot=\"hint\">${''}</span>` : nothing\n\t}</ads-color-picker\n>`",
+          "template": [
+            "html`<ads-color-picker\n\tlabel=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Couleur de l\\'étiquette'"
+            },
+            "}\n\thint=${",
+            {
+              "kind": "code",
+              "arg": "hint",
+              "text": "'Visible dans la liste des chantiers'"
+            },
+            "}\n\terror=${",
+            {
+              "kind": "code",
+              "arg": "error",
+              "text": "''"
+            },
+            "}\n\tname=${",
+            {
+              "kind": "code",
+              "arg": "name",
+              "text": "'couleur'"
+            },
+            " ?? nothing}\n\tvalue=${",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "'#0f6466'"
+            },
+            " ?? \"\"}\n\t?required=${",
+            {
+              "kind": "code",
+              "arg": "required",
+              "text": "false"
+            },
+            "}\n\t?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n\t?readonly=${",
+            {
+              "kind": "code",
+              "arg": "readonly",
+              "text": "false"
+            },
+            "}\n\tsize=${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'medium'"
+            },
+            "}\n\tlang=${",
+            {
+              "kind": "code",
+              "arg": "lang",
+              "text": "''"
+            },
+            "}\n\tformat=${",
+            {
+              "kind": "code",
+              "arg": "format",
+              "text": "'hex'"
+            },
+            "}\n\t?opacity=${",
+            {
+              "kind": "code",
+              "arg": "opacity",
+              "text": "false"
+            },
+            "}\n\t?open=${",
+            {
+              "kind": "code",
+              "arg": "open",
+              "text": "false"
+            },
+            "}\n\t?without-format-toggle=${",
+            {
+              "kind": "code",
+              "arg": "withoutFormatToggle",
+              "text": "false"
+            },
+            "}\n\t.swatches=${",
+            {
+              "kind": "code",
+              "arg": "swatches",
+              "text": "[{ color: '#0f6466', label: 'Pétrole' }, { color: '#b4532a', label: 'Terre cuite' }, { color: '#3d4a9e', label: 'Indigo' }]"
+            },
+            "}\n\t>${",
+            {
+              "kind": "code",
+              "arg": "labelSlot",
+              "text": "''"
+            },
+            " ? html`<span slot=\"label\">${",
+            {
+              "kind": "code",
+              "arg": "labelSlot",
+              "text": "''"
+            },
+            "}</span>` : nothing}${\n\t\t",
+            {
+              "kind": "code",
+              "arg": "hintSlot",
+              "text": "''"
+            },
+            " ? html`<span slot=\"hint\">${",
+            {
+              "kind": "code",
+              "arg": "hintSlot",
+              "text": "''"
+            },
+            "}</span>` : nothing\n\t}</ads-color-picker\n>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

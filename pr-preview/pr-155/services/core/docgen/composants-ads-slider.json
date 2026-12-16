@@ -1,0 +1,995 @@
+{
+  "components": {
+    "composants-ads-slider": {
+      "id": "composants-ads-slider",
+      "name": "ads-slider",
+      "path": "./src/components/slider/slider.stories.ts",
+      "description": "Curseur pour régler une valeur à vue, ou un intervalle avec `range`. Il se déplace au glisser, au clic sur l'échelle et au\nclavier : flèches, Début, Fin, Page précédente et Page suivante.\n\nIl a toujours une valeur : `required` n'a pas d'effet sur l'envoi. Un intervalle s'envoie en deux valeurs sous le même nom,\nle minimum puis le maximum. Pour une valeur précise, préférer `ads-number-input`.\n\nLa valeur ne s'affiche que dans l'infobulle de `with-tooltip` ; l'application l'écrit aussi dans la page quand elle\ncompte. `with-markers` dessine un repère par pas : le garder pour les échelles de quelques pas.",
+      "jsDocTags": {},
+      "argTypes": {
+        "input-event": {
+          "name": "input",
+          "description": "La valeur change, pendant le geste.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "change-event": {
+          "name": "change",
+          "description": "La valeur a changé, à la fin du geste ou à chaque touche.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "focus-event": {
+          "name": "focus",
+          "description": "Le curseur prend le focus.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "blur-event": {
+          "name": "blur",
+          "description": "Le curseur perd le focus.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "invalid-event": {
+          "name": "invalid",
+          "description": "La vérification du champ a échoué.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "label-slot": {
+          "name": "label",
+          "description": "Libellé, à la place de l'attribut `label`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "hint-slot": {
+          "name": "hint",
+          "description": "Aide, à la place de l'attribut `hint`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "reference-slot": {
+          "name": "reference",
+          "description": "Repères écrits sous l'échelle, du minimum au maximum. Un lecteur d'écran ne les lit pas.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "minValue": {
+          "name": "minValue",
+          "description": "Début de l'intervalle. L'attribut donne la valeur de départ. Par défaut, `min`.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "maxValue": {
+          "name": "maxValue",
+          "description": "Fin de l'intervalle. L'attribut donne la valeur de départ. Par défaut, `max` au premier affichage.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "minLabel": {
+          "name": "minLabel",
+          "description": "Ce que règle le premier curseur, lu après le libellé. Par défaut, « minimum ».",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "maxLabel": {
+          "name": "maxLabel",
+          "description": "Ce que règle le second curseur, lu après le libellé. Par défaut, « maximum ».",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "withMarkers": {
+          "name": "withMarkers",
+          "description": "Dessine un repère à chaque pas.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "withTooltip": {
+          "name": "withTooltip",
+          "description": "Affiche la valeur au-dessus du curseur pendant le geste et au focus.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "valueFormatter": {
+          "name": "valueFormatter",
+          "description": "Écrit une valeur pour l'infobulle et le lecteur d'écran : « 12 km ».",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "((value: number) => string) | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Valeur en cours. L'attribut donne la valeur de départ, reprise à la remise à zéro. Par défaut, `min`.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Libellé du champ.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "Aide sous le champ.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Erreur de l'application.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Nom de la valeur dans le formulaire envoyé.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Présent pour le contrat commun des champs : un curseur a toujours une valeur.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Champ désactivé : ni modifiable, ni envoyé.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "readonly": {
+          "name": "readonly",
+          "description": "Valeur non modifiable, mais envoyée.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Taille du champ.",
+          "type": {
+            "name": "other",
+            "value": "AdsFieldSize"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "AdsFieldSize"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "lang": {
+          "name": "lang",
+          "description": "Langue des libellés internes et des nombres. Par défaut, celle de la page.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "Plus petite valeur de l'échelle.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "Plus grande valeur de l'échelle.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "step": {
+          "name": "step",
+          "description": "Écart entre deux valeurs possibles.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "range": {
+          "name": "range",
+          "description": "Règle un intervalle, avec deux curseurs : `min-value` et `max-value` remplacent `value`.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "min-value": {
+          "name": "min-value",
+          "description": "Début de l'intervalle. L'attribut donne la valeur de départ. Par défaut, `min`.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "max-value": {
+          "name": "max-value",
+          "description": "Fin de l'intervalle. L'attribut donne la valeur de départ. Par défaut, `max` au premier affichage.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "min-label": {
+          "name": "min-label",
+          "description": "Ce que règle le premier curseur, lu après le libellé. Par défaut, « minimum ».",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "max-label": {
+          "name": "max-label",
+          "description": "Ce que règle le second curseur, lu après le libellé. Par défaut, « maximum ».",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "with-markers": {
+          "name": "with-markers",
+          "description": "Dessine un repère à chaque pas.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "with-tooltip": {
+          "name": "with-tooltip",
+          "description": "Affiche la valeur au-dessus du curseur pendant le geste et au focus.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsSliderAttributes = {\n  /** Valeur en cours. L'attribut donne la valeur de départ, reprise à la remise à zéro. Par défaut, `min`. */\n  value?: number;\n  /** Libellé du champ. */\n  label?: string;\n  /** Aide sous le champ. */\n  hint?: string;\n  /** Erreur de l'application. */\n  error?: string;\n  /** Nom de la valeur dans le formulaire envoyé. */\n  name?: string | null;\n  /** Présent pour le contrat commun des champs : un curseur a toujours une valeur. */\n  required?: boolean;\n  /** Champ désactivé : ni modifiable, ni envoyé. */\n  disabled?: boolean;\n  /** Valeur non modifiable, mais envoyée. */\n  readonly?: boolean;\n  /** Taille du champ. */\n  size?: AdsFieldSize;\n  /** Langue des libellés internes et des nombres. Par défaut, celle de la page. */\n  lang?: string;\n  /** Plus petite valeur de l'échelle. */\n  min?: number;\n  /** Plus grande valeur de l'échelle. */\n  max?: number;\n  /** Écart entre deux valeurs possibles. */\n  step?: number;\n  /** Règle un intervalle, avec deux curseurs : `min-value` et `max-value` remplacent `value`. */\n  range?: boolean;\n  /** Début de l'intervalle. L'attribut donne la valeur de départ. Par défaut, `min`. */\n  'min-value'?: number; // property: minValue\n  /** Fin de l'intervalle. L'attribut donne la valeur de départ. Par défaut, `max` au premier affichage. */\n  'max-value'?: number; // property: maxValue\n  /** Ce que règle le premier curseur, lu après le libellé. Par défaut, « minimum ». */\n  'min-label'?: string = \"\"; // property: minLabel\n  /** Ce que règle le second curseur, lu après le libellé. Par défaut, « maximum ». */\n  'max-label'?: string = \"\"; // property: maxLabel\n  /** Dessine un repère à chaque pas. */\n  'with-markers'?: boolean; // property: withMarkers\n  /** Affiche la valeur au-dessus du curseur pendant le geste et au focus. */\n  'with-tooltip'?: boolean; // property: withTooltip\n}\n```\n\n## Properties\n\n```\nexport type AdsSliderProperties = {\n  /** Écrit une valeur pour l'infobulle et le lecteur d'écran : « 12 km ». */\n  valueFormatter?: ((value: number) => string) | undefined;\n}\n```\n\n## Events\n\n```\nexport type AdsSliderEvents = {\n  /** La valeur change, pendant le geste. */\n  input: Event;\n  /** La valeur a changé, à la fin du geste ou à chaque touche. */\n  change: Event;\n  /** Le curseur prend le focus. */\n  focus: Event;\n  /** Le curseur perd le focus. */\n  blur: Event;\n  /** La vérification du champ a échoué. */\n  invalid: Event;\n}\n```\n\n## Slots\n\n- label: Libellé, à la place de l'attribut `label`.\n- hint: Aide, à la place de l'attribut `hint`.\n- reference: Repères écrits sous l'échelle, du minimum au maximum. Un lecteur d'écran ne les lit pas.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Curseur pour régler une valeur à vue, ou un intervalle avec `range`. Il se déplace au glisser, au clic sur l'échelle et au\nclavier : flèches, Début, Fin, Page précédente et Page suivante.\n\nIl a toujours une valeur : `required` n'a pas d'effet sur l'envoi. Un intervalle s'envoie en deux valeurs sous le même nom,\nle minimum puis le maximum. Pour une valeur précise, préférer `ads-number-input`.\n\nLa valeur ne s'affiche que dans l'infobulle de `with-tooltip` ; l'application l'écrit aussi dans la page quand elle\ncompte. `with-markers` dessine un repère par pas : le garder pour les échelles de quelques pas.",
+          "name": "AdsSlider",
+          "slots": [
+            {
+              "description": "Libellé, à la place de l'attribut `label`.",
+              "name": "label"
+            },
+            {
+              "description": "Aide, à la place de l'attribut `hint`.",
+              "name": "hint"
+            },
+            {
+              "description": "Repères écrits sous l'échelle, du minimum au maximum. Un lecteur d'écran ne les lit pas.",
+              "name": "reference"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "number"
+              },
+              "description": "Valeur en cours. L'attribut donne la valeur de départ, reprise à la remise à zéro. Par défaut, `min`.",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Libellé du champ.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hint",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Aide sous le champ.",
+              "attribute": "hint",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Erreur de l'application.",
+              "attribute": "error",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Nom de la valeur dans le formulaire envoyé.",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Présent pour le contrat commun des champs : un curseur a toujours une valeur.",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Champ désactivé : ni modifiable, ni envoyé.",
+              "attribute": "disabled"
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Valeur non modifiable, mais envoyée.",
+              "attribute": "readonly",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "AdsFieldSize"
+              },
+              "description": "Taille du champ.",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lang",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue des libellés internes et des nombres. Par défaut, celle de la page.",
+              "attribute": "lang",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Plus petite valeur de l'échelle.",
+              "attribute": "min",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Plus grande valeur de l'échelle.",
+              "attribute": "max",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "step",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Écart entre deux valeurs possibles.",
+              "attribute": "step",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "range",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Règle un intervalle, avec deux curseurs : `min-value` et `max-value` remplacent `value`.",
+              "attribute": "range",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "minValue",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Début de l'intervalle. L'attribut donne la valeur de départ. Par défaut, `min`.",
+              "attribute": "min-value"
+            },
+            {
+              "kind": "field",
+              "name": "maxValue",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Fin de l'intervalle. L'attribut donne la valeur de départ. Par défaut, `max` au premier affichage.",
+              "attribute": "max-value"
+            },
+            {
+              "kind": "field",
+              "name": "minLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Ce que règle le premier curseur, lu après le libellé. Par défaut, « minimum ».",
+              "default": "\"\"",
+              "attribute": "min-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "maxLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Ce que règle le second curseur, lu après le libellé. Par défaut, « maximum ».",
+              "default": "\"\"",
+              "attribute": "max-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "withMarkers",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Dessine un repère à chaque pas.",
+              "attribute": "with-markers",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "withTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Affiche la valeur au-dessus du curseur pendant le geste et au focus.",
+              "attribute": "with-tooltip",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "valueFormatter",
+              "privacy": "public",
+              "type": {
+                "text": "((value: number) => string) | undefined"
+              },
+              "description": "Écrit une valeur pour l'infobulle et le lecteur d'écran : « 12 km »."
+            },
+            {
+              "kind": "method",
+              "name": "normalizeScale",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "thumbs",
+              "type": {
+                "text": "HTMLElement[]"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "describeThumbs",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "nameThumbs",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "keepValueOnHint",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "La valeur change, pendant le geste.",
+              "name": "input"
+            },
+            {
+              "description": "La valeur a changé, à la fin du geste ou à chaque touche.",
+              "name": "change"
+            },
+            {
+              "description": "Le curseur prend le focus.",
+              "name": "focus"
+            },
+            {
+              "description": "Le curseur perd le focus.",
+              "name": "blur"
+            },
+            {
+              "description": "La vérification du champ a échoué.",
+              "name": "invalid"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              },
+              "description": "Valeur en cours. L'attribut donne la valeur de départ, reprise à la remise à zéro. Par défaut, `min`.",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Libellé du champ.",
+              "fieldName": "label"
+            },
+            {
+              "name": "hint",
+              "type": {
+                "text": "string"
+              },
+              "description": "Aide sous le champ.",
+              "fieldName": "hint"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Erreur de l'application.",
+              "fieldName": "error"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Nom de la valeur dans le formulaire envoyé.",
+              "fieldName": "name"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Présent pour le contrat commun des champs : un curseur a toujours une valeur.",
+              "fieldName": "required"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Champ désactivé : ni modifiable, ni envoyé.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Valeur non modifiable, mais envoyée.",
+              "fieldName": "readonly"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "AdsFieldSize"
+              },
+              "description": "Taille du champ.",
+              "fieldName": "size"
+            },
+            {
+              "name": "lang",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue des libellés internes et des nombres. Par défaut, celle de la page.",
+              "fieldName": "lang"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "number"
+              },
+              "description": "Plus petite valeur de l'échelle.",
+              "fieldName": "min"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "description": "Plus grande valeur de l'échelle.",
+              "fieldName": "max"
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "number"
+              },
+              "description": "Écart entre deux valeurs possibles.",
+              "fieldName": "step"
+            },
+            {
+              "name": "range",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Règle un intervalle, avec deux curseurs : `min-value` et `max-value` remplacent `value`.",
+              "fieldName": "range"
+            },
+            {
+              "name": "min-value",
+              "type": {
+                "text": "number"
+              },
+              "description": "Début de l'intervalle. L'attribut donne la valeur de départ. Par défaut, `min`.",
+              "fieldName": "minValue"
+            },
+            {
+              "name": "max-value",
+              "type": {
+                "text": "number"
+              },
+              "description": "Fin de l'intervalle. L'attribut donne la valeur de départ. Par défaut, `max` au premier affichage.",
+              "fieldName": "maxValue"
+            },
+            {
+              "name": "min-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Ce que règle le premier curseur, lu après le libellé. Par défaut, « minimum ».",
+              "default": "\"\"",
+              "fieldName": "minLabel"
+            },
+            {
+              "name": "max-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Ce que règle le second curseur, lu après le libellé. Par défaut, « maximum ».",
+              "default": "\"\"",
+              "fieldName": "maxLabel"
+            },
+            {
+              "name": "with-markers",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Dessine un repère à chaque pas.",
+              "fieldName": "withMarkers"
+            },
+            {
+              "name": "with-tooltip",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Affiche la valeur au-dessus du curseur pendant le geste et au focus.",
+              "fieldName": "withTooltip"
+            }
+          ],
+          "superclass": {
+            "name": "SliderBase",
+            "module": "src/components/slider/slider.ts"
+          },
+          "tagName": "ads-slider",
+          "customElement": true
+        }
+      }
+    }
+  }
+}
