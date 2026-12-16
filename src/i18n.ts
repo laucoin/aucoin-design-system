@@ -212,8 +212,9 @@ export class AdsLocalizeController extends LocalizeController {
 		return customLabel ? this.contentLang : this.lang();
 	}
 
+	// fr_FR, écrit ainsi par bien des serveurs, n'est pas une langue pour le navigateur
 	private get contentLang(): string {
-		return (this.host.lang || document.documentElement.lang || defaultLanguage).toLowerCase();
+		return (this.host.lang || document.documentElement.lang || defaultLanguage).replaceAll("_", "-").toLowerCase();
 	}
 
 	// Le sens peut venir d'un parent, et pas seulement du composant ou de la page
