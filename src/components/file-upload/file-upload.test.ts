@@ -6,7 +6,7 @@ import { addForm } from "../../testing/form.js";
 import "../../testing/theme.js";
 import { droppedFiles } from "./file-selection.js";
 import "./file-upload.js";
-import type { AdsFileUpload, AdsRejectedFile } from "./file-upload.js";
+import type { AdsFileItem, AdsFileUpload, AdsRejectedFile } from "./file-upload.js";
 
 const megabyte = 1024 * 1024;
 
@@ -14,7 +14,7 @@ function createFile(name: string, size = 3, type = ""): File {
 	return new File([new Uint8Array(size)], name, { type, lastModified: 0 });
 }
 
-function createUpload(attributes: Record<string, string> = {}, files: File[] = []): AdsFileUpload {
+function createUpload(attributes: Record<string, string> = {}, files: AdsFileItem[] = []): AdsFileUpload {
 	const field = document.createElement("ads-file-upload");
 	for (const [name, value] of Object.entries({ label: "Plans", name: "plans", ...attributes })) {
 		field.setAttribute(name, value);
@@ -61,8 +61,8 @@ describe("ads-file-upload", () => {
 	});
 
 	it.each([
-		{ lang: "fr", size: "2 Mo", added: "plan.pdf ajouté" },
-		{ lang: "en", size: "2 MB", added: "plan.pdf added" },
+		{ lang: "fr", size: "2 Mo À envoyer", added: "plan.pdf ajouté" },
+		{ lang: "en", size: "2 MB To be sent", added: "plan.pdf added" },
 	])("liste le fichier choisi avec sa taille, et l'annonce ($lang)", async ({ lang, size, added }) => {
 		// given
 		document.documentElement.lang = lang;
@@ -405,5 +405,234 @@ describe("ads-file-upload", () => {
 		await field.updateComplete;
 		// then
 		expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320);
+	});
+
+	describe("avec des fichiers suivis par l'application", () => {
+		it.each([
+			{ lang: "fr", expected: ["a.pdf 2 ko Envoyé", "b.pdf Envoyé"] },
+			{ lang: "en", expected: ["a.pdf 2 kB Uploaded", "b.pdf Uploaded"] },
+		])("liste ceux déjà envoyés ($lang)", async ({ lang, expected }) => {
+			// given
+			document.documentElement.lang = lang;
+			// when
+			const { field } = await addForm(createUpload({}, [{ name: "a.pdf", size: 2048 }, { name: "b.pdf" }]));
+			// then
+			expect(shownFiles(field).map((text) => text.replace(/\s/g, " "))).toEqual(expected);
+		});
+
+		it("télécharge un fichier déjà envoyé par son nom", async () => {
+			// when
+			await addForm(createUpload({}, [{ name: "a.pdf", href: "/plans/1" }]));
+			// then
+			const link = page.getByRole("link", { name: "Télécharger a.pdf" });
+			await expect.element(link).toHaveAttribute("href", new URL("/plans/1", document.baseURI).href);
+			await expect.element(link).toHaveAttribute("download", "a.pdf");
+		});
+
+		it.each([
+			"javascript:alert(1)",
+			" JavaScript:alert(1)",
+			"java\nscript:alert(1)",
+			"data:text/html,<script>alert(1)</script>",
+			"vbscript:alert(1)",
+			"http://",
+		])("ne fait pas un lien de l'adresse %j", async (href) => {
+			// when
+			const { field } = await addForm(createUpload({}, [{ name: "a.pdf", href }]));
+			// then
+			expect(field.shadowRoot?.querySelector("a")).toBeNull();
+			expect(shownFiles(field)[0]).toContain("a.pdf");
+		});
+
+		it("montre et lit l'avancement d'un envoi", async () => {
+			// when
+			const { field } = await addForm(
+				createUpload({ multiple: "" }, [
+					{ name: "a.pdf", status: "uploading", progress: 40 },
+					{ name: "b.pdf", status: "uploading" },
+				]),
+			);
+			// then
+			expect(shownFiles(field)).toEqual(["a.pdf Envoi en cours", "b.pdf Envoi en cours"]);
+			const progress = (name: string) => page.getByRole("progressbar", { name });
+			await expect.element(progress("a.pdf")).toHaveAttribute("aria-valuenow", "40");
+			await expect.element(progress("b.pdf")).not.toHaveAttribute("aria-valuenow");
+		});
+
+		it.each([
+			{ end: { status: "uploaded" as const }, expected: "a.pdf, Envoyé" },
+			{ end: { status: "failed" as const }, expected: "a.pdf, Échec de l'envoi" },
+			{ end: { status: "failed" as const, error: "Réseau coupé" }, expected: "a.pdf, Réseau coupé" },
+		])("annonce la fin d'un envoi : $expected", async ({ end, expected }) => {
+			// given
+			const { field } = await addForm(createUpload({}, [{ name: "a.pdf", status: "uploading", progress: 40 }]));
+			expect(textOf(field, '[role="status"]')).toBe("");
+			// when
+			field.files = [{ name: "a.pdf", ...end }];
+			await field.updateComplete;
+			// then
+			expect(textOf(field, '[role="status"]')).toBe(expected);
+			expect(field.shadowRoot?.querySelector("ads-progress-bar")).toBeNull();
+		});
+
+		it("annonce la fin d'un envoi dans un objet modifié, même avec un autre fichier du même nom", async () => {
+			// given
+			const uploading: AdsFileItem = { name: "a.pdf", status: "uploading" };
+			const { field } = await addForm(createUpload({ multiple: "" }, [{ name: "a.pdf" }, uploading]));
+			// when
+			uploading.status = "uploaded";
+			field.files = [...field.files];
+			await field.updateComplete;
+			// then
+			expect(textOf(field, '[role="status"]')).toBe("a.pdf, Envoyé");
+		});
+
+		it("garde le focus sur le fichier quand « Réessayer » disparaît", async () => {
+			// given
+			const { field } = await addForm(createUpload({}, [{ name: "a.pdf", status: "failed" }]));
+			field.addEventListener("ads-retry", () => {
+				field.files = [{ name: "a.pdf", status: "uploading" }];
+			});
+			field.shadowRoot?.querySelector<HTMLElement>(".retry")?.focus();
+			// when
+			await userEvent.keyboard("{Enter}");
+			await field.updateComplete;
+			// then
+			expect(field.shadowRoot?.activeElement?.querySelector("wa-icon")?.getAttribute("label")).toBe("Retirer a.pdf");
+		});
+
+		it("annonce un fichier retiré plus tard par l'application, sans perdre le focus", async () => {
+			// given
+			const { field } = await addForm(createUpload({ multiple: "" }, [{ name: "a.pdf" }, { name: "b.pdf" }]));
+			field.addEventListener("ads-remove", (event) => {
+				event.preventDefault();
+			});
+			field.shadowRoot?.querySelectorAll<HTMLElement>(".file wa-button")[1]?.focus();
+			await userEvent.keyboard("{Enter}");
+			// when
+			field.files = field.files.slice(0, 1);
+			await field.updateComplete;
+			// then
+			expect(textOf(field, '[role="status"]')).toBe("b.pdf retiré");
+			expect(field.shadowRoot?.activeElement?.querySelector("wa-icon")?.getAttribute("label")).toBe("Retirer a.pdf");
+		});
+
+		it("se lit sans taille ni avancement connus", async () => {
+			// when
+			const item: AdsFileItem = { name: "a.pdf", size: null, status: "uploading", progress: null };
+			const { field } = await addForm(createUpload({}, [item]));
+			// then
+			expect(shownFiles(field)).toEqual(["a.pdf Envoi en cours"]);
+			await expect.element(page.getByRole("progressbar")).not.toHaveAttribute("aria-valuenow");
+		});
+
+		it("retrouve les fichiers du navigateur avec le bouton Précédent", async () => {
+			// given
+			const { field } = await addForm(createUpload({ multiple: "" }, [{ name: "a.pdf" }]));
+			const state = new FormData();
+			state.append("files", createFile("b.pdf"));
+			// when
+			field.formStateRestoreCallback(state);
+			await field.updateComplete;
+			// then
+			expect(namesOf(field)).toEqual(["a.pdf", "b.pdf"]);
+		});
+
+		it("propose un nouvel essai après un échec", async () => {
+			// given
+			const failed = { name: "a.pdf", status: "failed" as const, error: "Réseau coupé" };
+			const { field } = await addForm(createUpload({}, [failed]));
+			const retried: unknown[] = [];
+			field.addEventListener("ads-retry", (event) => retried.push((event as CustomEvent).detail));
+			expect(shownFiles(field)[0]).toContain("Réseau coupé");
+			// when
+			await userEvent.click(page.getByRole("button", { name: "Réessayer a.pdf" }));
+			// then
+			expect(retried).toEqual([{ file: failed }]);
+		});
+
+		it.each([
+			{ isCanceled: true, expected: ["a.pdf"] },
+			{ isCanceled: false, expected: [] },
+		])("laisse l'application garder un fichier retiré (annulé : $isCanceled)", async ({ isCanceled, expected }) => {
+			// given
+			const uploaded = { name: "a.pdf" };
+			const { field } = await addForm(createUpload({}, [uploaded]));
+			const removed: unknown[] = [];
+			field.addEventListener("ads-remove", (event) => {
+				removed.push((event as CustomEvent).detail);
+				if (isCanceled) event.preventDefault();
+			});
+			// when
+			await userEvent.click(page.getByRole("button", { name: "Retirer a.pdf" }));
+			await field.updateComplete;
+			// then
+			expect(removed).toEqual([{ file: uploaded }]);
+			expect(namesOf(field)).toEqual(expected);
+		});
+
+		it.each([
+			{ isCanceled: true, expected: ["a.pdf"] },
+			{ isCanceled: false, expected: ["b.pdf"] },
+		])("demande aussi avant d'en remplacer un (annulé : $isCanceled)", async ({ isCanceled, expected }) => {
+			// given
+			const { field } = await addForm(createUpload({}, [{ name: "a.pdf" }]));
+			field.addEventListener("ads-remove", (event) => {
+				if (isCanceled) event.preventDefault();
+			});
+			// when
+			drag(field, "drop", [createFile("b.pdf")]);
+			await field.updateComplete;
+			// then
+			expect(namesOf(field)).toEqual(expected);
+		});
+
+		it.each([
+			{ status: "uploaded" as const, count: 1 },
+			{ status: "failed" as const, count: 0 },
+		])("obligatoire, compte un fichier $status : $count envoi", async ({ status, count }) => {
+			// given
+			const { sent, submit } = await addForm(createUpload({ required: "" }, [{ name: "a.pdf", status }]));
+			// when
+			await submit();
+			// then
+			expect(sent).toHaveLength(count);
+		});
+
+		it("n'envoie avec le formulaire que les fichiers en attente, et garde les autres à la remise à zéro", async () => {
+			// given
+			const { field, form, sent, submit } = await addForm(
+				createUpload({ multiple: "" }, [
+					{ name: "a.pdf" },
+					createFile("b.pdf"),
+					{ name: "c.pdf", status: "pending", file: createFile("c.pdf") },
+					{ name: "d.pdf", status: "uploading", file: createFile("d.pdf") },
+				]),
+			);
+			// when
+			await submit();
+			form.reset();
+			await field.updateComplete;
+			// then
+			expect(sent[0]?.getAll("plans").map((file) => (file as File).name)).toEqual(["b.pdf", "c.pdf"]);
+			expect(namesOf(field)).toEqual(["a.pdf", "d.pdf"]);
+		});
+
+		it.each(modes)("garde des états lisibles : %s", async (mode) => {
+			// given
+			setMode(mode);
+			// when
+			const { field } = await addForm(
+				createUpload({ multiple: "" }, [
+					{ name: "a.pdf", href: "/a" },
+					{ name: "b.pdf", status: "uploading" },
+					{ name: "c.pdf", status: "failed" },
+				]),
+			);
+			// then
+			for (const element of field.shadowRoot?.querySelectorAll(".name, .status, .retry") ?? []) {
+				expect(textContrast(element), element.className).toBeGreaterThanOrEqual(4.5);
+			}
+		});
 	});
 });

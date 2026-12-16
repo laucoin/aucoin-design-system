@@ -4,12 +4,25 @@ import { html, type PropertyValues } from "lit";
 import { classMap } from "lit/directives/class-map.js";
 
 import { rememberDefaults } from "../../default-options.js";
+import "../progress-bar/progress-bar.js";
 import { numberOr } from "../../number-or.js";
 import { OwnField, ownFieldStyles } from "../../own-field.js";
+import {
+	type AdsFileItem,
+	browserFile,
+	type FileSnapshot,
+	fileToSend,
+	justFinished,
+	removedNames,
+	snapshotOf,
+	statusOf,
+} from "./file-item.js";
 import { type AdsRejectedFile, droppedFiles, sortFiles } from "./file-selection.js";
-import { describeRejection, formatFileSize, readableName } from "./file-terms.js";
+import { describeRejection, readableName } from "./file-terms.js";
 import { fileUploadStyles } from "./file-upload-styles.js";
+import { describeStatus, renderFile } from "./render-file.js";
 
+export type { AdsFileItem, AdsFileStatus, AdsTrackedFile } from "./file-item.js";
 export type { AdsRejectedFile, AdsRejectionReason } from "./file-selection.js";
 
 /**
@@ -17,6 +30,11 @@ export type { AdsRejectedFile, AdsRejectionReason } from "./file-selection.js";
  * raison. Sans `multiple`, un nouveau fichier remplace le précédent.
  *
  * Il s'envoie, se vérifie et se remet à zéro avec son formulaire, en `multipart/form-data` : voir `ads-input`.
+ *
+ * Le champ n'envoie rien lui-même : seuls les fichiers du navigateur partent, avec le formulaire. Une application qui envoie
+ * elle-même un fichier le remplace dans `files` par un objet `{ name, size, file, status, progress }`, et le met à jour ; ceux
+ * déjà sur le serveur s'y ajoutent avec `{ name, size, href }`. Ces objets ne partent pas avec le formulaire, et restent à la
+ * remise à zéro, sauf avec `status: "pending"` : leur `file` part alors comme un fichier du navigateur.
  *
  * `accept`, `max-size` et `max-files` aident l'utilisateur, sans rien garantir : le type vient du nom du fichier, et une
  * requête peut se faire sans cette page. Le serveur contrôle le type, la taille et le nombre, lui aussi.
@@ -33,6 +51,8 @@ export type { AdsRejectedFile, AdsRejectionReason } from "./file-selection.js";
  * @fires invalid - La vérification du champ a échoué.
  * @fires {{ files: AdsRejectedFile[] }} ads-reject - Des fichiers sont refusés, chacun avec sa raison : `type`, `size`,
  * `count` ou `duplicate`.
+ * @fires {{ file: AdsFileItem }} ads-remove - Un fichier va être retiré, ou remplacé par un autre. Annulable : il reste alors.
+ * @fires {{ file: AdsFileItem }} ads-retry - L'utilisateur demande un nouvel essai après un échec.
  */
 export class AdsFileUpload extends OwnField {
 	static properties = {
@@ -88,13 +108,16 @@ export class AdsFileUpload extends OwnField {
 	/** Langue des libellés internes et des erreurs. Par défaut, celle de la page. */
 	declare lang: string;
 
-	/** Fichiers choisis. Pour les changer, donner une nouvelle liste. */
-	declare files: File[];
+	/**
+	 * Fichiers de la liste : ceux du navigateur, et ceux que l'application suit. Pour les changer, donner une nouvelle liste.
+	 */
+	declare files: AdsFileItem[];
 
 	declare private rejections: AdsRejectedFile[];
 	declare private announcement: string;
 	declare private isDragging: boolean;
 	private focusedRow = -1;
+	private knownFiles: FileSnapshot = new Map();
 
 	constructor() {
 		super();
@@ -128,6 +151,7 @@ export class AdsFileUpload extends OwnField {
 		this.maxFiles = numberOr(this.maxFiles, 0);
 		if (typeof this.accept !== "string") this.accept = "";
 		if (!Array.isArray(this.files)) this.files = [];
+		if (changedProperties.has("files")) this.announceChanges();
 		this.focusedRow = this.rows.findIndex((row) => row.matches(":focus-within"));
 		super.willUpdate(changedProperties);
 	}
@@ -136,6 +160,17 @@ export class AdsFileUpload extends OwnField {
 		super.updated(changedProperties);
 		// Le bouton qui avait le focus peut disparaître avec son fichier
 		if (this.focusedRow >= 0 && !this.shadowRoot?.activeElement) this.focusRow(this.focusedRow);
+	}
+
+	/** Ce que l'application change elle-même : un envoi fini, un fichier retiré après coup. */
+	private announceChanges(): void {
+		const { files, knownFiles, localize } = this;
+		const removed = removedNames(files, knownFiles).map((name) => localize.term("tagRemoved", readableName(name)));
+		const finished = justFinished(files, knownFiles).map(
+			(item) => `${readableName(item.name)}, ${describeStatus(localize, item)}`,
+		);
+		if (removed.length + finished.length > 0) this.announcement = [...removed, ...finished].join(". ");
+		this.knownFiles = snapshotOf(files);
 	}
 
 	private get rows(): HTMLElement[] {
@@ -175,7 +210,7 @@ export class AdsFileUpload extends OwnField {
 				accept=${this.accept}
 				?multiple=${this.multiple}
 				?disabled=${this.disabled}
-				?required=${this.required && this.files.length === 0}
+				?required=${this.required && !this.hasFile}
 				@input=${stopEvent}
 				@change=${this.handleChoice}
 			/>
@@ -191,37 +226,22 @@ export class AdsFileUpload extends OwnField {
 	}
 
 	private renderFiles() {
+		const actions = {
+			localize: this.localize,
+			isDisabled: this.disabled,
+			remove: (item: AdsFileItem) => void this.removeFile(item),
+			retry: (item: AdsFileItem) => {
+				this.dispatchEvent(new CustomEvent("ads-retry", { detail: { file: item }, bubbles: true }));
+			},
+		};
 		return html`<ul
 			class="files"
 			role="list"
 			lang=${this.localize.lang()}
 			aria-label=${this.localize.adsTerm("chosenFiles")}
 		>
-			${this.files.map((file) => this.renderFile(file))}
+			${this.files.map((item) => renderFile(item, actions))}
 		</ul>`;
-	}
-
-	private renderFile(file: File) {
-		return html`<li class="file">
-			<wa-icon library="system" name="file" variant="solid"></wa-icon>
-			<span
-				><span class="name">${readableName(file.name)}</span>
-				<span class="size">${formatFileSize(this.localize, file.size)}</span></span
-			>
-			<wa-button
-				appearance="plain"
-				?disabled=${this.disabled}
-				@click=${() => {
-					void this.removeFile(file);
-				}}
-				><wa-icon
-					library="system"
-					name="xmark"
-					variant="solid"
-					label=${this.localize.adsTerm("removeOption", readableName(file.name))}
-				></wa-icon
-			></wa-button>
-		</li>`;
 	}
 
 	/** @internal */
@@ -241,10 +261,11 @@ export class AdsFileUpload extends OwnField {
 			accept: this.accept,
 			maxSize: this.maxSize,
 			remaining: this.fileLimit - kept.length,
-			chosen: kept,
+			chosen: kept.map(browserFile).filter((file) => file !== undefined),
 		});
 		this.rejections = rejected;
-		if (accepted.length > 0) {
+		const isReplacing = !this.multiple && accepted.length > 0;
+		if (accepted.length > 0 && (!isReplacing || this.files.every((item) => this.isRemovalAllowed(item)))) {
 			const names = accepted.map(({ name }) => readableName(name)).join(", ");
 			await this.changeFiles([...kept, ...accepted], this.localize.term("tagAdded", names));
 		}
@@ -253,7 +274,13 @@ export class AdsFileUpload extends OwnField {
 		}
 	}
 
-	private async removeFile(file: File): Promise<void> {
+	private isRemovalAllowed(item: AdsFileItem): boolean {
+		const remove = new CustomEvent("ads-remove", { detail: { file: item }, bubbles: true, cancelable: true });
+		return this.dispatchEvent(remove);
+	}
+
+	private async removeFile(file: AdsFileItem): Promise<void> {
+		if (!this.isRemovalAllowed(file)) return;
 		this.rejections = [];
 		await this.changeFiles(
 			this.files.filter((other) => other !== file),
@@ -261,8 +288,9 @@ export class AdsFileUpload extends OwnField {
 		);
 	}
 
-	private async changeFiles(files: File[], announcement: string): Promise<void> {
+	private async changeFiles(files: AdsFileItem[], announcement: string): Promise<void> {
 		this.files = files;
+		this.knownFiles = snapshotOf(files);
 		this.announcement = announcement;
 		// L'application peut envoyer le formulaire dès l'événement
 		await this.updateComplete;
@@ -297,33 +325,48 @@ export class AdsFileUpload extends OwnField {
 		void this.addFiles(droppedFiles(event.dataTransfer?.items ?? []));
 	};
 
+	private get filesToSend(): File[] {
+		return this.files.map(fileToSend).filter((file) => file !== undefined);
+	}
+
+	private get trackedFiles(): AdsFileItem[] {
+		return this.files.filter((item) => !fileToSend(item));
+	}
+
 	/** @internal */
 	groupFormValue(): FormData {
 		const formData = new FormData();
-		for (const file of this.name ? this.files : []) formData.append(this.name ?? "", file);
+		for (const file of this.name ? this.filesToSend : []) formData.append(this.name ?? "", file);
 		return formData;
 	}
 
 	/** @internal */
 	groupState(): FormData {
 		const state = new FormData();
-		for (const file of this.files) state.append("files", file);
+		for (const file of this.filesToSend) state.append("files", file);
 		return state;
 	}
 
 	/** @internal */
 	formStateRestoreCallback(state: FormData): void {
-		this.files = state.getAll("files").filter((file) => file instanceof File);
+		const restored = state.getAll("files").filter((file) => file instanceof File);
+		this.files = [...this.trackedFiles, ...restored];
+	}
+
+	// Un fichier en échec n'est pas arrivé : il ne suffit pas
+	private get hasFile(): boolean {
+		return this.files.some((item) => statusOf(item) !== "failed");
 	}
 
 	/** @internal */
 	groupValidity(): ValidityStateFlags {
-		return this.required && this.files.length === 0 ? { valueMissing: true } : {};
+		return this.required && !this.hasFile ? { valueMissing: true } : {};
 	}
 
 	/** @internal */
 	override formResetCallback(): void {
-		this.files = [];
+		this.files = this.trackedFiles;
+		this.knownFiles = snapshotOf(this.files);
 		this.rejections = [];
 		this.announcement = "";
 		super.formResetCallback();

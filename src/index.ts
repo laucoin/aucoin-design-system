@@ -11,7 +11,14 @@ export {
 export { AdsButtonGroup, type AdsButtonGroupOrientation } from "./components/button-group/button-group.js";
 export { AdsColorPicker, type AdsColorFormat, type AdsColorSwatch } from "./components/color-picker/color-picker.js";
 export { AdsCopyButton } from "./components/copy-button/copy-button.js";
-export { AdsFileUpload, type AdsRejectedFile, type AdsRejectionReason } from "./components/file-upload/file-upload.js";
+export {
+	AdsFileUpload,
+	type AdsFileItem,
+	type AdsFileStatus,
+	type AdsRejectedFile,
+	type AdsRejectionReason,
+	type AdsTrackedFile,
+} from "./components/file-upload/file-upload.js";
 export { AdsIconButton } from "./components/icon-button/icon-button.js";
 export { AdsIcon, type AdsIconVariant } from "./components/icon/icon.js";
 export { AdsSpinner } from "./components/spinner/spinner.js";
