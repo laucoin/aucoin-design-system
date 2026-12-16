@@ -58,6 +58,14 @@ interface AdsTerms {
 	dateUnavailable: string;
 	dateMissing: string;
 	timeMissing: string;
+	periodStart: string;
+	periodEnd: string;
+	startMissing: string;
+	endMissing: string;
+	endBeforeStart: string;
+	chooseStart: string;
+	chooseEnd: (start: string) => string;
+	boundProblem: (bound: string, message: string) => string;
 	timePlaceholder: string;
 	invalidTime: (example: string) => string;
 	timeTooEarly: (minimum: string) => string;
@@ -133,6 +141,14 @@ const adsFrench: AdsTerms & Partial<Translation> = {
 	dateUnavailable: "Cette date n'est pas disponible, choisissez-en une autre",
 	dateMissing: "Saisissez aussi la date",
 	timeMissing: "Saisissez aussi l'heure",
+	periodStart: "Début",
+	periodEnd: "Fin",
+	startMissing: "Saisissez aussi le début de la période",
+	endMissing: "Saisissez aussi la fin de la période",
+	endBeforeStart: "La fin précède le début : corrigez l'un des deux",
+	chooseStart: "Choisissez le début",
+	chooseEnd: (start) => `Début le ${start}. Choisissez la fin`,
+	boundProblem: (bound, message) => `${bound} : ${message}`,
 	timePlaceholder: "hh:mm",
 	invalidTime: (example) => `Saisissez une heure qui existe, par exemple ${example}`,
 	timeTooEarly: (minimum) => `Saisissez ${minimum} ou une heure plus tardive`,
@@ -198,6 +214,14 @@ const adsEnglish: AdsTerms & Partial<Translation> = {
 	dateUnavailable: "This date is not available, choose another one",
 	dateMissing: "Enter the date too",
 	timeMissing: "Enter the time too",
+	periodStart: "Start",
+	periodEnd: "End",
+	startMissing: "Enter the start of the period too",
+	endMissing: "Enter the end of the period too",
+	endBeforeStart: "The end is before the start: correct one of them",
+	chooseStart: "Choose the start",
+	chooseEnd: (start) => `Starts on ${start}. Choose the end`,
+	boundProblem: (bound, message) => `${bound}: ${message}`,
 	timePlaceholder: "hh:mm",
 	invalidTime: (example) => `Enter a valid time, for example ${example}`,
 	timeTooEarly: (minimum) => `Enter ${minimum} or later`,
