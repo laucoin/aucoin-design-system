@@ -1,0 +1,5 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{c as t,i as n,t as r}from"./lit-C-yi4tJF.js";import{n as i}from"./nav-item-CyAOnvLn.js";import{n as a}from"./nav-group-DWCw2JoZ.js";var o,s,c;function l(){return(l=e((()=>{r(),i(),a(),o={title:`Composants/ads-nav-group`,component:`ads-nav-group`,args:{title:`Chantiers`,collapsible:!0,expanded:!0,titleSlot:``},argTypes:{title:{control:`text`},collapsible:{control:`boolean`},expanded:{control:`boolean`},titleSlot:{control:`text`,name:`title`,description:`Slot title`,table:{category:`slots`}}},render:e=>t`<ads-nav-group title=${e.title} ?collapsible=${e.collapsible} ?expanded=${e.expanded}>
+			${e.titleSlot?t`<em slot="title">${e.titleSlot}</em>`:n}
+			<ads-nav-item href="#lilas" current>Rue des Lilas</ads-nav-item>
+			<ads-nav-item href="#gare">Place de la Gare</ads-nav-item>
+		</ads-nav-group>`},s={},c=[`Playground`],s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`{}`,...s.parameters?.docs?.source}}}})))()}l();export{s as Playground,c as __namedExportsOrder,o as default};
