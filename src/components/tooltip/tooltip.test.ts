@@ -50,6 +50,20 @@ describe("ads-tooltip", () => {
 		await userEvent.unhover(document.body);
 	});
 
+	it("retrouve ses options par défaut quand l'application les retire", async () => {
+		// given
+		const { tooltip } = await renderPage();
+		const { placement, disabled } = document.createElement("ads-tooltip");
+		Object.assign(tooltip, { placement: "bottom", disabled: true });
+		await tooltip.updateComplete;
+		// when
+		Object.assign(tooltip, { placement: undefined, disabled: undefined });
+		await tooltip.updateComplete;
+		// then
+		expect(tooltip.placement).toBe(placement);
+		expect(tooltip.disabled).toBe(disabled);
+	});
+
 	it("s'affiche au survol du bouton et reste ouverte sur l'infobulle, puis se ferme", async () => {
 		// given
 		const { tooltip, button, events } = await renderPage();
