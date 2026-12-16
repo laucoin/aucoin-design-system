@@ -1,0 +1,38 @@
+{
+  "components": {
+    "composants-ads-icon": {
+      "id": "composants-ads-icon",
+      "name": "ads-icon",
+      "path": "./src/components/icon/icon.stories.ts",
+      "stories": {
+        "composants-ads-icon--playground": {
+          "id": "composants-ads-icon--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-icon name=${'house'} variant=${'solid'} label=${''}></ads-icon>`",
+          "template": [
+            "html`<ads-icon name=${",
+            {
+              "kind": "code",
+              "arg": "name",
+              "text": "'house'"
+            },
+            "} variant=${",
+            {
+              "kind": "code",
+              "arg": "variant",
+              "text": "'solid'"
+            },
+            "} label=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "''"
+            },
+            "}></ads-icon>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
