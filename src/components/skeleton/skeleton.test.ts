@@ -2,14 +2,9 @@ import { html, render, type TemplateResult } from "lit";
 import { afterEach, describe, expect, it } from "vitest";
 import { page } from "vitest/browser";
 
-import "@awesome.me/webawesome/dist/styles/themes/default.css";
-import "@laucoin/aucoin-design-tokens/css/dark.css";
-import "@laucoin/aucoin-design-tokens/css/tokens.css";
+import "../../testing/theme.js";
 import { backgroundBehind, modes, setMode } from "../../testing/contrast.js";
 import { emulateMedia } from "../../testing/media.js";
-import "../../theme/dark.css";
-import "../../theme/light.css";
-import "../../theme/theme.css";
 import "./skeleton.js";
 
 async function renderSkeleton(content: TemplateResult): Promise<HTMLElement> {

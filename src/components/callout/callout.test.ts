@@ -2,14 +2,9 @@ import { html, render, type TemplateResult } from "lit";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import "@awesome.me/webawesome/dist/styles/themes/default.css";
-import "@laucoin/aucoin-design-tokens/css/dark.css";
-import "@laucoin/aucoin-design-tokens/css/tokens.css";
+import "../../testing/theme.js";
 import { setIconBasePath } from "../../icons.js";
 import { modes, setMode, textContrast } from "../../testing/contrast.js";
-import "../../theme/dark.css";
-import "../../theme/light.css";
-import "../../theme/theme.css";
 import { AdsCallout } from "./callout.js";
 
 setIconBasePath("/node_modules/@fortawesome/fontawesome-free/svgs");
