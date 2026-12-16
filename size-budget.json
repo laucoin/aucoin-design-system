@@ -1,5 +1,5 @@
 {
-	"dist/index.js": 69632,
+	"dist/index.js": 71680,
 	"dist/i18n.js": 3072,
 	"dist/components/badge/badge.js": 1536,
 	"dist/components/breadcrumb-item/breadcrumb-item.js": 3072,
@@ -15,6 +15,7 @@
 	"dist/components/field-error/field-error.js": 2048,
 	"dist/components/footer/footer.js": 2048,
 	"dist/components/format-date/format-date.js": 5120,
+	"dist/components/format-duration/format-duration.js": 6144,
 	"dist/components/icon-button/icon-button.js": 7168,
 	"dist/components/icon/icon.js": 1536,
 	"dist/components/input/input.js": 11264,

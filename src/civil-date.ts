@@ -26,3 +26,11 @@ export function parseInstant(text: string): Date | undefined {
 	const instant = new Date(text);
 	return Number.isNaN(instant.getTime()) ? undefined : instant;
 }
+
+/** Ajoute des mois. Un mois après le 31 janvier : le dernier jour de février. */
+export function addMonths(moment: Date, count: number): Date {
+	const moved = new Date(moment);
+	moved.setUTCMonth(moved.getUTCMonth() + count);
+	if (moved.getUTCDate() !== moment.getUTCDate()) moved.setUTCDate(0);
+	return moved;
+}
