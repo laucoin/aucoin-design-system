@@ -34,6 +34,7 @@ jobs:
       - run: pnpm build
       - run: pnpm check-package
       - run: pnpm check-size
-      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm exec playwright install --with-deps chromium firefox
       - run: pnpm test
+      - run: pnpm test:firefox
       - run: pnpm build-storybook

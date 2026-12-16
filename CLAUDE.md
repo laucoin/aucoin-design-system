@@ -129,7 +129,8 @@ Clean, dumb code: the simplest thing that works, readable by someone who did not
    Awesome, contrast in light and dark; the drawings of `ads-character` match the tokens, else
    `pnpm generate-characters`), `pnpm build` then `pnpm check-package` (publint, every JS entry imported in Node without
    a DOM), `pnpm check-size` (gzip budget of every entry, `size-budget.json`), `pnpm test` (Vitest in Chromium: module
-   tests, and every story with axe, any violation fails), `pnpm build-storybook`.
+   tests, and every story with axe, any violation fails), `pnpm build-storybook`. CI also runs `pnpm test:firefox`
+   (every story with axe in the Firefox of Playwright, not installed by default).
 2. Every touched component tried in Storybook, light and dark, keyboard only.
 3. Then one AI review of the diff (`review-code` skill). Each blocker cites its rule or ADR.
 4. Epic flagged "attack surface" (user content rendered, files, links, clipboard): `/security-review` on the diff.

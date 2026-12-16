@@ -15,7 +15,8 @@
 		"check-theme": "node scripts/check-theme.ts && node scripts/generate-characters.ts --check",
 		"build": "rm -rf dist && pnpm analyze && tsc -p tsconfig.build.json && node scripts/copy-assets.ts",
 		"check-package": "publint && node scripts/check-imports.ts",
-		"test": "vitest run",
+		"test": "vitest run --project modules --project storybook",
+		"test:firefox": "vitest run --project storybook-firefox",
 		"check-size": "node scripts/check-size.ts"
 	},
 	"devDependencies": {
