@@ -1,4 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{a as t,o as n,s as r}from"./blocks-DTcTAPf7.js";import{i,r as a}from"./react-8OPoRgPO.js";import{s as o}from"./chunk-242VQQM5-DW0Ul9wx.js";import{n as s,t as c}from"./github-links-Bh34lSt8.js";var l;function u(){return(u=e((()=>{l=`# Notes de version
-`})))()}function d(e){let r={code:`code`,p:`p`,...i(),...e.components};return(0,p.jsxs)(p.Fragment,{children:[(0,p.jsx)(n,{title:`Documentation/Notes de version`}),`
-`,(0,p.jsxs)(r.p,{children:[`Chaque version est publiée à la main par le propriétaire du dépôt, depuis `,(0,p.jsx)(r.code,{children:`main`}),`.`]}),`
-`,(0,p.jsx)(t,{children:s(l,``)})]})}function f(e={}){let{wrapper:t}={...i(),...e.components};return t?(0,p.jsx)(t,{...e,children:(0,p.jsx)(d,{...e})}):d(e)}var p;function m(){return(m=e((()=>{p=o(),a(),r(),u(),c()})))()}m();export{f as default};
