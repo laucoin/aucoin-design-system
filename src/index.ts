@@ -28,5 +28,6 @@ export { AdsToastItem, type AdsToastItemVariant } from "./components/toast-item/
 export { AdsTag, type AdsTagAppearance, type AdsTagSize, type AdsTagVariant } from "./components/tag/tag.js";
 export { AdsFieldError } from "./components/field-error/field-error.js";
 export { AdsInput, type AdsInputType } from "./components/input/input.js";
+export { AdsNumberInput } from "./components/number-input/number-input.js";
 export { AdsTextarea, type AdsTextareaResize } from "./components/textarea/textarea.js";
 export type { AdsFieldSize } from "./form-field.js";
