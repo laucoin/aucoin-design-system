@@ -1,5 +1,6 @@
 import WaTooltip from "@awesome.me/webawesome/dist/components/tooltip/tooltip.js";
 import { css, type PropertyValues } from "lit";
+import { rememberDefaults } from "../../default-options.js";
 
 /** Côté préféré de l'infobulle ; elle passe de l'autre côté quand la place manque. */
 export type AdsTooltipPlacement = "top" | "right" | "bottom" | "left";
@@ -80,6 +81,7 @@ export class AdsTooltip extends WaTooltip {
 				event.stopImmediatePropagation();
 			});
 		}
+		rememberDefaults(this);
 	}
 
 	override connectedCallback(): void {

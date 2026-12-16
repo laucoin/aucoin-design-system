@@ -28,9 +28,9 @@ const newTabProtection = ["noopener", "noreferrer"];
 /** Toute autre cible, `_blank` ou un nom choisi par l'application, peut ouvrir un onglet. */
 const targetsInSameTab = ["", "_self", "_parent", "_top"];
 
-function protectedRel(rel: string, target: string): string {
-	if (targetsInSameTab.includes(target.toLowerCase())) return rel;
-	return [...new Set([...rel.split(/\s+/).filter(Boolean), ...newTabProtection])].join(" ");
+function protectedRel(rel: string | undefined, target: string | undefined): string {
+	if (targetsInSameTab.includes((target ?? "").toLowerCase())) return rel ?? "";
+	return [...new Set([...(rel ?? "").split(/\s+/).filter(Boolean), ...newTabProtection])].join(" ");
 }
 
 /** Comme pour un bouton natif : un `fieldset` désactivé désactive son contenu, sauf sa légende. */
