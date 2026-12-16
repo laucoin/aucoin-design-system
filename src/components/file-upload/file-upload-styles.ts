@@ -85,6 +85,69 @@ export const fileUploadStyles = css`
 		overflow-wrap: anywhere;
 	}
 
+	a.name {
+		color: var(--wa-color-text-link);
+	}
+
+	a.name:focus-visible,
+	.retry:focus-visible {
+		outline: var(--wa-focus-ring);
+		outline-offset: var(--wa-focus-ring-offset);
+	}
+
+	.description {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0 var(--wa-space-xs);
+		min-inline-size: 0;
+	}
+
+	.description ads-progress-bar {
+		flex-basis: 100%;
+		margin-block: var(--wa-space-2xs);
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: flex-end;
+		gap: var(--wa-space-2xs);
+	}
+
+	.retry {
+		min-block-size: var(--wa-space-l);
+		padding: 0 var(--wa-space-2xs);
+		border: none;
+		border-radius: var(--wa-border-radius-s);
+		background: none;
+		color: var(--wa-color-text-link);
+		font: inherit;
+		font-size: var(--wa-font-size-xs);
+		text-decoration: underline;
+		cursor: pointer;
+	}
+
+	.retry:disabled {
+		color: var(--ads-disabled-content);
+		cursor: not-allowed;
+	}
+
+	.status {
+		color: var(--wa-color-text-quiet);
+		font-size: var(--wa-font-size-xs);
+		overflow-wrap: anywhere;
+	}
+
+	.uploaded {
+		color: var(--wa-color-success-on-quiet);
+	}
+
+	.failed {
+		color: var(--wa-color-danger-on-quiet);
+	}
+
 	.size {
 		color: var(--wa-color-text-quiet);
 		font-size: var(--wa-font-size-xs);

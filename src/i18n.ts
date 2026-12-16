@@ -36,6 +36,11 @@ interface AdsTerms {
 	fileTooLarge: (name: string, maximum: string) => string;
 	tooManyFiles: (name: string, maximum: number) => string;
 	imageFiles: string;
+	filePending: string;
+	fileUploading: string;
+	fileUploaded: string;
+	fileFailed: string;
+	downloadFile: (name: string) => string;
 	videoFiles: string;
 	audioFiles: string;
 	noColor: string;
@@ -147,6 +152,11 @@ const adsFrench: AdsTerms & Partial<Translation> = {
 	fileTooLarge: (name, maximum) => `${name} est trop lourd : ${maximum} au plus`,
 	tooManyFiles: (name, maximum) =>
 		`${name} n'est pas ajouté : ${maximum > 1 ? `${String(maximum)} fichiers` : "un seul fichier"} au plus`,
+	filePending: "À envoyer",
+	fileUploading: "Envoi en cours",
+	fileUploaded: "Envoyé",
+	fileFailed: "Échec de l'envoi",
+	downloadFile: (name) => `Télécharger ${name}`,
 	imageFiles: "images",
 	videoFiles: "vidéos",
 	audioFiles: "sons",
@@ -249,6 +259,11 @@ const adsEnglish: AdsTerms & Partial<Translation> = {
 	fileTooLarge: (name, maximum) => `${name} is too large: ${maximum} at most`,
 	tooManyFiles: (name, maximum) =>
 		`${name} was not added: ${maximum > 1 ? `${String(maximum)} files` : "one file"} at most`,
+	filePending: "To be sent",
+	fileUploading: "Uploading",
+	fileUploaded: "Uploaded",
+	fileFailed: "Upload failed",
+	downloadFile: (name) => `Download ${name}`,
 	imageFiles: "images",
 	videoFiles: "videos",
 	audioFiles: "audio files",
