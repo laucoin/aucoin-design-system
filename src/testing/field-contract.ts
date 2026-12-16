@@ -10,7 +10,7 @@ type ContractField = FormFieldElement & { disabled: boolean; required: boolean }
 
 interface FieldContract {
 	tag: keyof HTMLElementTagNameMap;
-	role: "textbox" | "spinbutton" | "checkbox" | "switch" | "radiogroup" | "group" | "combobox";
+	role: "textbox" | "slider" | "button" | "spinbutton" | "checkbox" | "switch" | "radiogroup" | "group" | "combobox";
 	/** Ce que l'utilisateur fait pour remplir le champ, et la valeur alors envoyée. */
 	fill: (field: HTMLElement) => Promise<void>;
 	filled: string;
@@ -20,16 +20,19 @@ interface FieldContract {
 	isLabelledByContent?: boolean;
 	/** Contenu d'un champ vide : les options d'une liste. */
 	content?: string;
+	/** Ce qu'un champ vide lit avant son aide. */
+	emptyDescription?: string;
 	/** Élément désactivé avec le champ, en lui ou dans son contenu. */
 	control: string;
-	requiredMessage: { fr: string; en: string };
+	/** Absent quand le champ a toujours une valeur : `required` n'a alors pas d'effet. */
+	requiredMessage?: { fr: string; en: string };
 	/** Textes dont le contraste est mesuré, dans le champ. */
 	texts: string[];
 }
 
 /** Rejoue sur un champ les tests du contrat commun (ADR-008). */
 export function testFieldContract(contract: FieldContract): void {
-	const { tag, role, fill, filled, initial, control, requiredMessage } = contract;
+	const { tag, role, fill, filled, initial, control } = contract;
 
 	function create(attributes: Record<string, string> = {}, content = contract.content ?? ""): ContractField {
 		const field = document.createElement(tag) as unknown as ContractField;
@@ -42,6 +45,7 @@ export function testFieldContract(contract: FieldContract): void {
 	}
 	const createFilled = (attributes: Record<string, string> = {}) =>
 		create({ ...initial.attributes, ...attributes }, initial.content);
+	const read = contract.emptyDescription ? `${contract.emptyDescription} ` : "";
 	const named = () => page.getByRole(role, { name: "Adresse", exact: true });
 	const isDisabled = (field: HTMLElement) =>
 		(field.shadowRoot?.querySelector(control) ?? field.querySelector(control))?.matches(
@@ -63,7 +67,7 @@ export function testFieldContract(contract: FieldContract): void {
 			// when
 			await addForm(create({ hint: "Rue et numéro" }));
 			// then
-			await expect.element(named()).toHaveAccessibleDescription("Rue et numéro");
+			await expect.element(named()).toHaveAccessibleDescription(`${read}Rue et numéro`);
 		});
 
 		it("affiche l'erreur de l'application, reliée au champ, sans bloquer l'envoi", async () => {
@@ -71,12 +75,125 @@ export function testFieldContract(contract: FieldContract): void {
 			const { field, sent, submit } = await addForm(create({ hint: "Rue et numéro", error: "Valeur refusée" }));
 			// then
 			expect(shownError(field)).toBe("Valeur refusée");
-			await expect.element(named()).toHaveAccessibleDescription("Rue et numéro Valeur refusée");
+			await expect.element(named()).toHaveAccessibleDescription(`${read}Rue et numéro Valeur refusée`);
 			// when
 			await submit();
 			// then
 			expect(sent).toHaveLength(1);
 		});
+
+		it("envoie sa valeur sous son nom", async () => {
+			// given
+			const { field, sent, submit } = await addForm(create());
+			// when
+			await fill(field);
+			await submit();
+			// then
+			expect(sent[0]?.getAll("adresse")).toEqual([filled]);
+		});
+
+		it("revient à sa valeur de départ, sans erreur, à la remise à zéro", async () => {
+			// given
+			const { field, form, sent, submit } = await addForm(createFilled({ required: "" }));
+			await fill(field);
+			field.reportValidity();
+			const input = vi.fn();
+			field.addEventListener("input", input);
+			// when
+			form.reset();
+			await field.updateComplete;
+			await submit();
+			// then
+			expect(sent[0]?.getAll("adresse")).toEqual([initial.value]);
+			expect(input).not.toHaveBeenCalled();
+		});
+
+		it.each(["field", "fieldset"])("désactivé par $0, ne s'envoie pas, et redevient modifiable", async (source) => {
+			// given
+			const { field, form, sent, submit } = await addForm(createFilled());
+			const fieldset = document.createElement("fieldset");
+			form.prepend(fieldset);
+			fieldset.append(field);
+			const target = source === "field" ? field : fieldset;
+			// when
+			target.disabled = true;
+			await field.updateComplete;
+			// then
+			expect(isDisabled(field)).toBe(true);
+			await submit();
+			expect(sent[0]?.has("adresse")).toBe(false);
+			// when
+			target.disabled = false;
+			await field.updateComplete;
+			// then
+			expect(isDisabled(field)).toBe(false);
+		});
+
+		it("désactivé par l'application, le reste quand son fieldset ne l'est plus", async () => {
+			// given
+			const { field, form } = await addForm(create());
+			const fieldset = form.appendChild(document.createElement("fieldset"));
+			fieldset.disabled = true;
+			fieldset.append(field);
+			await field.updateComplete;
+			// when
+			field.disabled = true;
+			await field.updateComplete;
+			fieldset.disabled = false;
+			await field.updateComplete;
+			// then
+			expect(isDisabled(field)).toBe(true);
+		});
+
+		it("réactivé par l'application dans un fieldset désactivé, reste désactivé", async () => {
+			// given
+			const { field, form } = await addForm(create({ disabled: "" }));
+			const fieldset = form.appendChild(document.createElement("fieldset"));
+			fieldset.disabled = true;
+			fieldset.append(field);
+			await field.updateComplete;
+			// when
+			field.disabled = false;
+			await field.updateComplete;
+			// then
+			expect(isDisabled(field)).toBe(true);
+		});
+
+		it("avertit sans libellé", async () => {
+			// given
+			const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+			await addForm(create());
+			expect(warn).not.toHaveBeenCalled();
+			// when
+			await addForm(create({ label: "" }));
+			// then
+			expect(warn).toHaveBeenCalledOnce();
+		});
+
+		it("tient dans un écran de 320 px avec un long libellé", async () => {
+			// given
+			await page.viewport(320, 640);
+			// when
+			await addForm(create({ required: "", label: "Anticonstitutionnellement".repeat(3) }));
+			// then
+			expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320);
+		});
+
+		it.each(modes)("reste lisible : %s", async (mode) => {
+			// given
+			setMode(mode);
+			// when
+			const { field } = await addForm(createFilled({ hint: "Rue", error: "Refusée" }));
+			// then
+			for (const selector of [...contract.texts, "ads-field-error"]) {
+				const element = field.shadowRoot?.querySelector(selector);
+				if (!element) throw new Error(`Élément absent : ${selector}`);
+				expect(textContrast(element), selector).toBeGreaterThanOrEqual(4.5);
+			}
+		});
+
+		if (!contract.requiredMessage) return;
+		const { requiredMessage } = contract;
 
 		it("montre l'erreur de l'application avant celle de la validation", async () => {
 			// given
@@ -198,32 +315,6 @@ export function testFieldContract(contract: FieldContract): void {
 			expect(second.matches(":focus-within")).toBe(true);
 		});
 
-		it("envoie sa valeur sous son nom", async () => {
-			// given
-			const { field, sent, submit } = await addForm(create());
-			// when
-			await fill(field);
-			await submit();
-			// then
-			expect(sent[0]?.getAll("adresse")).toEqual([filled]);
-		});
-
-		it("revient à sa valeur de départ, sans erreur, à la remise à zéro", async () => {
-			// given
-			const { field, form, sent, submit } = await addForm(createFilled({ required: "" }));
-			await fill(field);
-			field.reportValidity();
-			const input = vi.fn();
-			field.addEventListener("input", input);
-			// when
-			form.reset();
-			await field.updateComplete;
-			await submit();
-			// then
-			expect(sent[0]?.getAll("adresse")).toEqual([initial.value]);
-			expect(input).not.toHaveBeenCalled();
-		});
-
 		it("oublie son erreur de validation à la remise à zéro", async () => {
 			// given
 			const { field, form, submit } = await addForm(create({ required: "" }));
@@ -233,57 +324,6 @@ export function testFieldContract(contract: FieldContract): void {
 			form.reset();
 			// then
 			await expect.poll(() => shownError(field)).toBe("");
-		});
-
-		it.each(["field", "fieldset"])("désactivé par $0, ne s'envoie pas, et redevient modifiable", async (source) => {
-			// given
-			const { field, form, sent, submit } = await addForm(createFilled());
-			const fieldset = document.createElement("fieldset");
-			form.prepend(fieldset);
-			fieldset.append(field);
-			const target = source === "field" ? field : fieldset;
-			// when
-			target.disabled = true;
-			await field.updateComplete;
-			// then
-			expect(isDisabled(field)).toBe(true);
-			await submit();
-			expect(sent[0]?.has("adresse")).toBe(false);
-			// when
-			target.disabled = false;
-			await field.updateComplete;
-			// then
-			expect(isDisabled(field)).toBe(false);
-		});
-
-		it("désactivé par l'application, le reste quand son fieldset ne l'est plus", async () => {
-			// given
-			const { field, form } = await addForm(create());
-			const fieldset = form.appendChild(document.createElement("fieldset"));
-			fieldset.disabled = true;
-			fieldset.append(field);
-			await field.updateComplete;
-			// when
-			field.disabled = true;
-			await field.updateComplete;
-			fieldset.disabled = false;
-			await field.updateComplete;
-			// then
-			expect(isDisabled(field)).toBe(true);
-		});
-
-		it("réactivé par l'application dans un fieldset désactivé, reste désactivé", async () => {
-			// given
-			const { field, form } = await addForm(create({ disabled: "" }));
-			const fieldset = form.appendChild(document.createElement("fieldset"));
-			fieldset.disabled = true;
-			fieldset.append(field);
-			await field.updateComplete;
-			// when
-			field.disabled = false;
-			await field.updateComplete;
-			// then
-			expect(isDisabled(field)).toBe(true);
 		});
 
 		it.each([
@@ -298,39 +338,6 @@ export function testFieldContract(contract: FieldContract): void {
 			field.reportValidity();
 			// then
 			await expect.poll(() => shownError(field)).toBe(languages.expected);
-		});
-
-		it("avertit sans libellé", async () => {
-			// given
-			const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
-			await addForm(create());
-			expect(warn).not.toHaveBeenCalled();
-			// when
-			await addForm(create({ label: "" }));
-			// then
-			expect(warn).toHaveBeenCalledOnce();
-		});
-
-		it("tient dans un écran de 320 px avec un long libellé", async () => {
-			// given
-			await page.viewport(320, 640);
-			// when
-			await addForm(create({ required: "", label: "Anticonstitutionnellement".repeat(3) }));
-			// then
-			expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320);
-		});
-
-		it.each(modes)("reste lisible : %s", async (mode) => {
-			// given
-			setMode(mode);
-			// when
-			const { field } = await addForm(createFilled({ hint: "Rue", error: "Refusée" }));
-			// then
-			for (const selector of [...contract.texts, "ads-field-error"]) {
-				const element = field.shadowRoot?.querySelector(selector);
-				if (!element) throw new Error(`Élément absent : ${selector}`);
-				expect(textContrast(element), selector).toBeGreaterThanOrEqual(4.5);
-			}
 		});
 	});
 }
