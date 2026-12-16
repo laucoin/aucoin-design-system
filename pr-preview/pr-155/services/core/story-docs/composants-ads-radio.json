@@ -1,0 +1,50 @@
+{
+  "components": {
+    "composants-ads-radio": {
+      "id": "composants-ads-radio",
+      "name": "ads-radio",
+      "path": "./src/components/radio/radio.stories.ts",
+      "stories": {
+        "composants-ads-radio--playground": {
+          "id": "composants-ads-radio--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-radio-group label=\"Livraison\" name=\"livraison\">\n\t<ads-radio value=${'retrait'} ?disabled=${false} appearance=${'default'}\n\t\t>${'Retrait en agence'}</ads-radio\n\t>\n\t<ads-radio value=\"domicile\" appearance=${'default'}>À domicile</ads-radio>\n</ads-radio-group>`",
+          "template": [
+            "html`<ads-radio-group label=\"Livraison\" name=\"livraison\">\n\t<ads-radio value=${",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "'retrait'"
+            },
+            "} ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "} appearance=${",
+            {
+              "kind": "code",
+              "arg": "appearance",
+              "text": "'default'"
+            },
+            "}\n\t\t>${",
+            {
+              "kind": "code",
+              "arg": "content",
+              "text": "'Retrait en agence'"
+            },
+            "}</ads-radio\n\t>\n\t<ads-radio value=\"domicile\" appearance=${",
+            {
+              "kind": "code",
+              "arg": "appearance",
+              "text": "'default'"
+            },
+            "}>À domicile</ads-radio>\n</ads-radio-group>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
