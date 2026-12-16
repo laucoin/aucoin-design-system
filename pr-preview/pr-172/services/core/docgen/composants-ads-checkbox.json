@@ -1,0 +1,487 @@
+{
+  "components": {
+    "composants-ads-checkbox": {
+      "id": "composants-ads-checkbox",
+      "name": "ads-checkbox",
+      "path": "./src/components/checkbox/checkbox.stories.ts",
+      "description": "Case à cocher avec son libellé : accepter une condition, retenir une option. Elle s'envoie, se vérifie et se remet à\nzéro avec son formulaire, comme un `<input type=\"checkbox\">` : voir `ads-input` pour les erreurs.\n\nUn réglage qui prend effet aussitôt se présente avec `ads-switch` ; plusieurs cases liées, avec `ads-checkbox-group`.\nÉcrire le libellé à l'affirmative : « Recevoir la lettre », pas « Ne pas recevoir ».",
+      "jsDocTags": {},
+      "argTypes": {
+        "input-event": {
+          "name": "input",
+          "description": "La case est cochée ou décochée.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "change-event": {
+          "name": "change",
+          "description": "La case est cochée ou décochée.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "focus-event": {
+          "name": "focus",
+          "description": "La case prend le focus.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "blur-event": {
+          "name": "blur",
+          "description": "La case perd le focus.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "invalid-event": {
+          "name": "invalid",
+          "description": "La vérification de la case a échoué.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "Libellé. Un lien y reste utilisable : le suivre ne coche pas la case.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "hint-slot": {
+          "name": "hint",
+          "description": "Aide, à la place de l'attribut `hint`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "checked": {
+          "name": "checked",
+          "description": "Case cochée. L'attribut donne l'état de départ, repris à la remise à zéro.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Valeur envoyée quand la case est cochée.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "indeterminate": {
+          "name": "indeterminate",
+          "description": "État mixte, ni coché ni décoché : une partie seulement de ce que la case représente. Un clic y met fin.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Nom de la valeur dans le formulaire envoyé.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Case à cocher obligatoirement pour envoyer le formulaire.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Case désactivée : ni modifiable, ni envoyée.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "Aide sous la case.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Erreur de l'application, affichée à la place de celle de la validation.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Taille de la case et de son libellé.",
+          "type": {
+            "name": "other",
+            "value": "AdsFieldSize"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "AdsFieldSize"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "lang": {
+          "name": "lang",
+          "description": "Langue des erreurs. Par défaut, celle de la page.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsCheckboxAttributes = {\n  /** Case cochée. L'attribut donne l'état de départ, repris à la remise à zéro. */\n  checked?: boolean;\n  /** Valeur envoyée quand la case est cochée. */\n  value?: string;\n  /** État mixte, ni coché ni décoché : une partie seulement de ce que la case représente. Un clic y met fin. */\n  indeterminate?: boolean;\n  /** Nom de la valeur dans le formulaire envoyé. */\n  name?: string | null;\n  /** Case à cocher obligatoirement pour envoyer le formulaire. */\n  required?: boolean;\n  /** Case désactivée : ni modifiable, ni envoyée. */\n  disabled?: boolean;\n  /** Aide sous la case. */\n  hint?: string;\n  /** Erreur de l'application, affichée à la place de celle de la validation. */\n  error?: string;\n  /** Taille de la case et de son libellé. */\n  size?: AdsFieldSize;\n  /** Langue des erreurs. Par défaut, celle de la page. */\n  lang?: string;\n}\n```\n\n## Events\n\n```\nexport type AdsCheckboxEvents = {\n  /** La case est cochée ou décochée. */\n  input: Event;\n  /** La case est cochée ou décochée. */\n  change: Event;\n  /** La case prend le focus. */\n  focus: Event;\n  /** La case perd le focus. */\n  blur: Event;\n  /** La vérification de la case a échoué. */\n  invalid: Event;\n}\n```\n\n## Slots\n\n- default: Libellé. Un lien y reste utilisable : le suivre ne coche pas la case.\n- hint: Aide, à la place de l'attribut `hint`.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Case à cocher avec son libellé : accepter une condition, retenir une option. Elle s'envoie, se vérifie et se remet à\nzéro avec son formulaire, comme un `<input type=\"checkbox\">` : voir `ads-input` pour les erreurs.\n\nUn réglage qui prend effet aussitôt se présente avec `ads-switch` ; plusieurs cases liées, avec `ads-checkbox-group`.\nÉcrire le libellé à l'affirmative : « Recevoir la lettre », pas « Ne pas recevoir ».",
+          "name": "AdsCheckbox",
+          "slots": [
+            {
+              "description": "Libellé. Un lien y reste utilisable : le suivre ne coche pas la case.",
+              "name": ""
+            },
+            {
+              "description": "Aide, à la place de l'attribut `hint`.",
+              "name": "hint"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Case cochée. L'attribut donne l'état de départ, repris à la remise à zéro.",
+              "attribute": "checked"
+            },
+            {
+              "kind": "field",
+              "name": "indeterminate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "État mixte, ni coché ni décoché : une partie seulement de ce que la case représente. Un clic y met fin.",
+              "attribute": "indeterminate",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Nom de la valeur dans le formulaire envoyé.",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Valeur envoyée quand la case est cochée.",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Case à cocher obligatoirement pour envoyer le formulaire.",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Case désactivée : ni modifiable, ni envoyée.",
+              "attribute": "disabled"
+            },
+            {
+              "kind": "field",
+              "name": "hint",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Aide sous la case.",
+              "attribute": "hint",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Erreur de l'application, affichée à la place de celle de la validation.",
+              "attribute": "error",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "AdsFieldSize"
+              },
+              "description": "Taille de la case et de son libellé.",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lang",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue des erreurs. Par défaut, celle de la page.",
+              "attribute": "lang",
+              "reflects": true
+            }
+          ],
+          "events": [
+            {
+              "description": "La case est cochée ou décochée.",
+              "name": "input"
+            },
+            {
+              "description": "La case est cochée ou décochée.",
+              "name": "change"
+            },
+            {
+              "description": "La case prend le focus.",
+              "name": "focus"
+            },
+            {
+              "description": "La case perd le focus.",
+              "name": "blur"
+            },
+            {
+              "description": "La vérification de la case a échoué.",
+              "name": "invalid"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Case cochée. L'attribut donne l'état de départ, repris à la remise à zéro.",
+              "fieldName": "checked"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Valeur envoyée quand la case est cochée.",
+              "fieldName": "value"
+            },
+            {
+              "name": "indeterminate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "État mixte, ni coché ni décoché : une partie seulement de ce que la case représente. Un clic y met fin.",
+              "fieldName": "indeterminate"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Nom de la valeur dans le formulaire envoyé.",
+              "fieldName": "name"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Case à cocher obligatoirement pour envoyer le formulaire.",
+              "fieldName": "required"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Case désactivée : ni modifiable, ni envoyée.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "hint",
+              "type": {
+                "text": "string"
+              },
+              "description": "Aide sous la case.",
+              "fieldName": "hint"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Erreur de l'application, affichée à la place de celle de la validation.",
+              "fieldName": "error"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "AdsFieldSize"
+              },
+              "description": "Taille de la case et de son libellé.",
+              "fieldName": "size"
+            },
+            {
+              "name": "lang",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue des erreurs. Par défaut, celle de la page.",
+              "fieldName": "lang"
+            }
+          ],
+          "superclass": {
+            "name": "CheckboxBase",
+            "module": "src/components/checkbox/checkbox.ts"
+          },
+          "tagName": "ads-checkbox",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

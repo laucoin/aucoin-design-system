@@ -1,0 +1,92 @@
+{
+  "components": {
+    "composants-ads-checkbox-group": {
+      "id": "composants-ads-checkbox-group",
+      "name": "ads-checkbox-group",
+      "path": "./src/components/checkbox-group/checkbox-group.stories.ts",
+      "stories": {
+        "composants-ads-checkbox-group--playground": {
+          "id": "composants-ads-checkbox-group--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-checkbox-group\n\tlabel=${'Corps de métier'}\n\thint=${'Deux au plus'}\n\terror=${''}\n\tname=${'metiers' ?? nothing}\n\t.value=${[]}\n\t?required=${true}\n\tmin=${undefined ?? nothing}\n\tmax=${2 ?? nothing}\n\t?disabled=${false}\n\torientation=${'vertical'}\n\tsize=${'medium'}\n\tlang=${''}\n>\n\t<ads-checkbox value=\"charpente\">Charpente</ads-checkbox>\n\t<ads-checkbox value=\"plomberie\">Plomberie</ads-checkbox>\n\t<ads-checkbox value=\"electricite\">Électricité</ads-checkbox>\n</ads-checkbox-group>`",
+          "template": [
+            "html`<ads-checkbox-group\n\tlabel=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Corps de métier'"
+            },
+            "}\n\thint=${",
+            {
+              "kind": "code",
+              "arg": "hint",
+              "text": "'Deux au plus'"
+            },
+            "}\n\terror=${",
+            {
+              "kind": "code",
+              "arg": "error",
+              "text": "''"
+            },
+            "}\n\tname=${",
+            {
+              "kind": "code",
+              "arg": "name",
+              "text": "'metiers'"
+            },
+            " ?? nothing}\n\t.value=${",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "[]"
+            },
+            "}\n\t?required=${",
+            {
+              "kind": "code",
+              "arg": "required",
+              "text": "true"
+            },
+            "}\n\tmin=${",
+            {
+              "kind": "code",
+              "arg": "min",
+              "text": "undefined"
+            },
+            " ?? nothing}\n\tmax=${",
+            {
+              "kind": "code",
+              "arg": "max",
+              "text": "2"
+            },
+            " ?? nothing}\n\t?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n\torientation=${",
+            {
+              "kind": "code",
+              "arg": "orientation",
+              "text": "'vertical'"
+            },
+            "}\n\tsize=${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'medium'"
+            },
+            "}\n\tlang=${",
+            {
+              "kind": "code",
+              "arg": "lang",
+              "text": "''"
+            },
+            "}\n>\n\t<ads-checkbox value=\"charpente\">Charpente</ads-checkbox>\n\t<ads-checkbox value=\"plomberie\">Plomberie</ads-checkbox>\n\t<ads-checkbox value=\"electricite\">Électricité</ads-checkbox>\n</ads-checkbox-group>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
