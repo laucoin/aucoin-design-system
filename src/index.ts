@@ -15,4 +15,5 @@ export { AdsIcon, type AdsIconVariant } from "./components/icon/icon.js";
 export { AdsSpinner } from "./components/spinner/spinner.js";
 export { AdsTooltip, type AdsTooltipPlacement } from "./components/tooltip/tooltip.js";
 export { AdsBadge, type AdsBadgeAppearance, type AdsBadgeVariant } from "./components/badge/badge.js";
+export { AdsCallout, type AdsCalloutVariant } from "./components/callout/callout.js";
 export { AdsTag, type AdsTagAppearance, type AdsTagSize, type AdsTagVariant } from "./components/tag/tag.js";
