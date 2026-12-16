@@ -104,6 +104,8 @@ interface AdsTerms {
 	trendDown: string;
 	trendFlat: string;
 	notAvailable: string;
+	slide: string;
+	chooseSlide: string;
 }
 
 type TermParameters<Term> = Term extends (...parameters: infer Parameters) => string ? Parameters : [];
@@ -224,6 +226,11 @@ const adsFrench: AdsTerms & Partial<Translation> = {
 	trendDown: "En baisse",
 	trendFlat: "Stable",
 	notAvailable: "Non disponible",
+	slide: "vue",
+	chooseSlide: "Choisir une vue",
+	previousSlide: "Vue précédente",
+	nextSlide: "Vue suivante",
+	goToSlide: (slide, count) => `Aller à la vue ${String(slide)} sur ${String(count)}`,
 };
 
 /** Termes propres aux `ads-*`, en anglais, ou qui remplacent celui de Web Awesome. */
@@ -334,6 +341,8 @@ const adsEnglish: AdsTerms & Partial<Translation> = {
 	trendDown: "Decreasing",
 	trendFlat: "Stable",
 	notAvailable: "Not available",
+	slide: "slide",
+	chooseSlide: "Choose a slide",
 };
 
 const frenchTranslation: AdsTranslation = { ...french, ...adsFrench };
