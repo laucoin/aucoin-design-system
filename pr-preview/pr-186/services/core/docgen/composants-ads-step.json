@@ -1,0 +1,378 @@
+{
+  "components": {
+    "composants-ads-step": {
+      "id": "composants-ads-step",
+      "name": "ads-step",
+      "path": "./src/components/step/step.stories.ts",
+      "description": "Étape d'un `ads-stepper`. Elle ne s'utilise pas hors d'un parcours.\n\nSon rond montre son état : numéro, coche une fois faite, cadenas, interdiction, erreur ou attente. Un lecteur d'écran\nlit le même état, dans la langue du parcours.",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "Titre de l'étape.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "description-slot": {
+          "name": "description",
+          "description": "Précision courte sous le titre.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "icon-slot": {
+          "name": "icon",
+          "description": "Icône à la place du numéro, tant que l'étape est à venir ou en cours.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Nom de l'étape, repris par l'attribut `active` du parcours.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "completed": {
+          "name": "completed",
+          "description": "Étape faite.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Étape en cours d'enregistrement ou de chargement.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Étape désactivée : visible, mais pas disponible.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "`danger` quand l'étape est en erreur ; sa description dit laquelle.",
+          "type": {
+            "name": "other",
+            "value": "AdsStepVariant"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "AdsStepVariant"
+            },
+            "defaultValue": {
+              "summary": "\"brand\""
+            },
+            "category": "attributes"
+          }
+        },
+        "hidden": {
+          "name": "hidden",
+          "description": "Étape masquée, comme si elle n'était pas dans le parcours.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsStepAttributes = {\n  /** Nom de l'étape, repris par l'attribut `active` du parcours. */\n  name?: string = \"\";\n  /** Étape faite. */\n  completed?: boolean = false;\n  /** Étape en cours d'enregistrement ou de chargement. */\n  loading?: boolean = false;\n  /** Étape désactivée : visible, mais pas disponible. */\n  disabled?: boolean = false;\n  /** `danger` quand l'étape est en erreur ; sa description dit laquelle. */\n  variant?: AdsStepVariant = \"brand\";\n  /** Étape masquée, comme si elle n'était pas dans le parcours. */\n  hidden?: boolean = false;\n}\n```\n\n## Slots\n\n- default: Titre de l'étape.\n- description: Précision courte sous le titre.\n- icon: Icône à la place du numéro, tant que l'étape est à venir ou en cours.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Étape d'un `ads-stepper`. Elle ne s'utilise pas hors d'un parcours.\n\nSon rond montre son état : numéro, coche une fois faite, cadenas, interdiction, erreur ou attente. Un lecteur d'écran\nlit le même état, dans la langue du parcours.",
+          "name": "AdsStep",
+          "slots": [
+            {
+              "description": "Titre de l'étape.",
+              "name": ""
+            },
+            {
+              "description": "Précision courte sous le titre.",
+              "name": "description"
+            },
+            {
+              "description": "Icône à la place du numéro, tant que l'étape est à venir ou en cours.",
+              "name": "icon"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom de l'étape, repris par l'attribut `active` du parcours.",
+              "default": "\"\"",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "completed",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Étape faite.",
+              "default": "false",
+              "attribute": "completed",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Étape en cours d'enregistrement ou de chargement.",
+              "default": "false",
+              "attribute": "loading",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Étape désactivée : visible, mais pas disponible.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "AdsStepVariant"
+              },
+              "description": "`danger` quand l'étape est en erreur ; sa description dit laquelle.",
+              "default": "\"brand\"",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hidden",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Étape masquée, comme si elle n'était pas dans le parcours.",
+              "default": "false",
+              "attribute": "hidden",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "place",
+              "type": {
+                "text": "StepPlace | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "isFailed",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "progressTerm",
+              "type": {
+                "text": "\"stepLoading\" | \"stepFailed\" | \"stepDone\" | undefined"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "accessTerm",
+              "type": {
+                "text": "\"stepDisabled\" | \"stepLocked\" | undefined"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "renderContent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "{ position, count, isActive, localize, lang }",
+                  "type": {
+                    "text": "StepPlace"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderMarker",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "position",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom de l'étape, repris par l'attribut `active` du parcours.",
+              "default": "\"\"",
+              "fieldName": "name"
+            },
+            {
+              "name": "completed",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Étape faite.",
+              "default": "false",
+              "fieldName": "completed"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Étape en cours d'enregistrement ou de chargement.",
+              "default": "false",
+              "fieldName": "loading"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Étape désactivée : visible, mais pas disponible.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "AdsStepVariant"
+              },
+              "description": "`danger` quand l'étape est en erreur ; sa description dit laquelle.",
+              "default": "\"brand\"",
+              "fieldName": "variant"
+            },
+            {
+              "name": "hidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Étape masquée, comme si elle n'était pas dans le parcours.",
+              "default": "false",
+              "fieldName": "hidden"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ads-step",
+          "customElement": true
+        }
+      }
+    }
+  }
+}
