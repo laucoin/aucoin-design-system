@@ -392,7 +392,7 @@
         },
         "mask": {
           "name": "mask",
-          "description": "Met la saisie en forme : `9` un chiffre, `a` une lettre, `*` une lettre ou un chiffre ; tout autre caractère est un\nséparateur, ajouté seul et envoyé avec la valeur, et ne peut pas être `9`, `a` ou `*`. Un préfixe se tape en entier ou pas du tout. Une valeur incomplète est invalide. Exemple : `99 99 99 99 99`.",
+          "description": "Met la saisie en forme : `9` un chiffre, `a` une lettre, `*` une lettre ou un chiffre ; tout autre caractère est un\nséparateur, ajouté seul et envoyé avec la valeur, et ne peut pas être `9`, `a` ou `*`. Un préfixe se tape en entier\nou pas du tout. Une valeur incomplète est invalide. Exemple : `99 99 99 99 99`.",
           "type": {
             "name": "string"
           },
@@ -493,7 +493,7 @@
           }
         }
       },
-      "apiDescription": "## Attributes\n\n```\nexport type AdsInputAttributes = {\n  /** Valeur en cours. L'attribut donne la valeur de départ, reprise à la remise à zéro. */\n  value?: string | null;\n  /** Le champ prend le focus à l'affichage de la page. */\n  autofocus?: boolean;\n  /** Libellé du champ. */\n  label?: string;\n  /** Aide sous le champ : ce qui est attendu, dans quel format. */\n  hint?: string;\n  /** Erreur de l'application, affichée à la place de celle de la validation. */\n  error?: string;\n  /** Nom de la valeur dans le formulaire envoyé. */\n  name?: string | null;\n  /** Valeur obligatoire. */\n  required?: boolean;\n  /** Champ désactivé : ni modifiable, ni envoyé. */\n  disabled?: boolean;\n  /** Valeur non modifiable, mais copiable et envoyée. */\n  readonly?: boolean;\n  /** Taille du champ. */\n  size?: AdsFieldSize;\n  /** Langue des libellés internes et des erreurs. Par défaut, celle de la page. */\n  lang?: string;\n  /** Genre de la valeur. */\n  type?: AdsInputType;\n  /** Exemple affiché dans le champ vide. Il ne remplace ni le libellé ni l'aide. */\n  placeholder?: string;\n  /** Affiche un bouton pour effacer la valeur. */\n  'with-clear'?: boolean; // property: withClear\n  /** Affiche un bouton pour lire le mot de passe, avec `type=\"password\"`. */\n  'password-toggle'?: boolean; // property: passwordToggle\n  /**\n   * Met la saisie en forme : `9` un chiffre, `a` une lettre, `*` une lettre ou un chiffre ; tout autre caractère est un\n   * séparateur, ajouté seul et envoyé avec la valeur, et ne peut pas être `9`, `a` ou `*`. Un préfixe se tape en entier ou pas du tout. Une valeur incomplète est invalide. Exemple : `99 99 99 99 99`.\n   */\n  mask?: string = \"\";\n  /** Nombre minimal de caractères. */\n  minlength?: number | undefined;\n  /** Nombre maximal de caractères : la saisie s'y arrête. */\n  maxlength?: number | undefined;\n  /** Expression régulière que toute la valeur doit respecter. */\n  pattern?: string | undefined;\n  /** Donnée attendue, pour le remplissage automatique : `email`, `given-name`… */\n  autocomplete?: string | undefined;\n  /** Clavier à l'écran d'un téléphone : `numeric`, `decimal`… Par défaut, celui de `type`. */\n  inputmode?: string | undefined;\n  /** Masque le libellé à l'écran ; un lecteur d'écran le lit toujours. */\n  'without-label'?: boolean = false; // property: withoutLabel\n}\n```\n\n## Events\n\n```\nexport type AdsInputEvents = {\n  /** La valeur change, à chaque frappe. */\n  input: Event;\n  /** La valeur a changé, une fois le champ quitté. */\n  change: Event;\n  /** Le champ prend le focus. */\n  focus: Event;\n  /** Le champ perd le focus. */\n  blur: Event;\n  /** La vérification du champ a échoué. */\n  invalid: Event;\n}\n```\n\n## Slots\n\n- label: Libellé, à la place de l'attribut `label`.\n- hint: Aide, à la place de l'attribut `hint`.\n- start: Icône ou texte court au début du champ.\n- end: Icône ou texte court à la fin du champ, une unité par exemple.\n\n## CSS Parts\n\n- input: Le champ natif.",
+      "apiDescription": "## Attributes\n\n```\nexport type AdsInputAttributes = {\n  /** Valeur en cours. L'attribut donne la valeur de départ, reprise à la remise à zéro. */\n  value?: string | null;\n  /** Le champ prend le focus à l'affichage de la page. */\n  autofocus?: boolean;\n  /** Libellé du champ. */\n  label?: string;\n  /** Aide sous le champ : ce qui est attendu, dans quel format. */\n  hint?: string;\n  /** Erreur de l'application, affichée à la place de celle de la validation. */\n  error?: string;\n  /** Nom de la valeur dans le formulaire envoyé. */\n  name?: string | null;\n  /** Valeur obligatoire. */\n  required?: boolean;\n  /** Champ désactivé : ni modifiable, ni envoyé. */\n  disabled?: boolean;\n  /** Valeur non modifiable, mais copiable et envoyée. */\n  readonly?: boolean;\n  /** Taille du champ. */\n  size?: AdsFieldSize;\n  /** Langue des libellés internes et des erreurs. Par défaut, celle de la page. */\n  lang?: string;\n  /** Genre de la valeur. */\n  type?: AdsInputType;\n  /** Exemple affiché dans le champ vide. Il ne remplace ni le libellé ni l'aide. */\n  placeholder?: string;\n  /** Affiche un bouton pour effacer la valeur. */\n  'with-clear'?: boolean; // property: withClear\n  /** Affiche un bouton pour lire le mot de passe, avec `type=\"password\"`. */\n  'password-toggle'?: boolean; // property: passwordToggle\n  /**\n   * Met la saisie en forme : `9` un chiffre, `a` une lettre, `*` une lettre ou un chiffre ; tout autre caractère est un\n   * séparateur, ajouté seul et envoyé avec la valeur, et ne peut pas être `9`, `a` ou `*`. Un préfixe se tape en entier\n   * ou pas du tout. Une valeur incomplète est invalide. Exemple : `99 99 99 99 99`.\n   */\n  mask?: string = \"\";\n  /** Nombre minimal de caractères. */\n  minlength?: number | undefined;\n  /** Nombre maximal de caractères : la saisie s'y arrête. */\n  maxlength?: number | undefined;\n  /** Expression régulière que toute la valeur doit respecter. */\n  pattern?: string | undefined;\n  /** Donnée attendue, pour le remplissage automatique : `email`, `given-name`… */\n  autocomplete?: string | undefined;\n  /** Clavier à l'écran d'un téléphone : `numeric`, `decimal`… Par défaut, celui de `type`. */\n  inputmode?: string | undefined;\n  /** Masque le libellé à l'écran ; un lecteur d'écran le lit toujours. */\n  'without-label'?: boolean = false; // property: withoutLabel\n}\n```\n\n## Events\n\n```\nexport type AdsInputEvents = {\n  /** La valeur change, à chaque frappe. */\n  input: Event;\n  /** La valeur a changé, une fois le champ quitté. */\n  change: Event;\n  /** Le champ prend le focus. */\n  focus: Event;\n  /** Le champ perd le focus. */\n  blur: Event;\n  /** La vérification du champ a échoué. */\n  invalid: Event;\n}\n```\n\n## Slots\n\n- label: Libellé, à la place de l'attribut `label`.\n- hint: Aide, à la place de l'attribut `hint`.\n- start: Icône ou texte court au début du champ.\n- end: Icône ou texte court à la fin du champ, une unité par exemple.\n\n## CSS Parts\n\n- input: Le champ natif.",
       "renderer": "web-components",
       "customElementsManifest": {
         "manifestPath": "custom-elements.json",
@@ -693,7 +693,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Met la saisie en forme : `9` un chiffre, `a` une lettre, `*` une lettre ou un chiffre ; tout autre caractère est un\nséparateur, ajouté seul et envoyé avec la valeur, et ne peut pas être `9`, `a` ou `*`. Un préfixe se tape en entier ou pas du tout. Une valeur incomplète est invalide. Exemple : `99 99 99 99 99`.",
+              "description": "Met la saisie en forme : `9` un chiffre, `a` une lettre, `*` une lettre ou un chiffre ; tout autre caractère est un\nséparateur, ajouté seul et envoyé avec la valeur, et ne peut pas être `9`, `a` ou `*`. Un préfixe se tape en entier\nou pas du tout. Une valeur incomplète est invalide. Exemple : `99 99 99 99 99`.",
               "default": "\"\"",
               "attribute": "mask",
               "reflects": true
@@ -775,6 +775,15 @@
               "default": "false"
             },
             {
+              "kind": "field",
+              "name": "typedValue",
+              "type": {
+                "text": "string | undefined"
+              },
+              "privacy": "private",
+              "description": "Dernière valeur saisie : déjà en forme, parfois sans le séparateur final que l'utilisateur vient d'effacer."
+            },
+            {
               "kind": "method",
               "name": "formatValue",
               "privacy": "private",
@@ -811,9 +820,9 @@
               },
               "parameters": [
                 {
-                  "name": "isForwardDeletion",
+                  "name": "inputType",
                   "type": {
-                    "text": "boolean"
+                    "text": "string"
                   }
                 }
               ]
@@ -967,7 +976,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Met la saisie en forme : `9` un chiffre, `a` une lettre, `*` une lettre ou un chiffre ; tout autre caractère est un\nséparateur, ajouté seul et envoyé avec la valeur, et ne peut pas être `9`, `a` ou `*`. Un préfixe se tape en entier ou pas du tout. Une valeur incomplète est invalide. Exemple : `99 99 99 99 99`.",
+              "description": "Met la saisie en forme : `9` un chiffre, `a` une lettre, `*` une lettre ou un chiffre ; tout autre caractère est un\nséparateur, ajouté seul et envoyé avec la valeur, et ne peut pas être `9`, `a` ou `*`. Un préfixe se tape en entier\nou pas du tout. Une valeur incomplète est invalide. Exemple : `99 99 99 99 99`.",
               "default": "\"\"",
               "fieldName": "mask"
             },
