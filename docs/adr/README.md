@@ -13,3 +13,4 @@ Une décision et son pourquoi par fichier. Une décision remplacée reste, avec 
 | [ADR-007](007-edition-web-awesome.md)      | Édition gratuite de Web Awesome, épinglée en version exacte |
 | [ADR-008](008-contrat-des-champs.md)       | Contrat commun des champs de formulaire                     |
 | [ADR-009](009-navigation-et-routeur.md)    | Événement `ads-navigate`, pour laisser l'application router |
+| [ADR-011](011-dates-et-durees.md)          | Format des dates, des heures et des durées échangées        |

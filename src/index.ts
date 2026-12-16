@@ -52,3 +52,11 @@ export { AdsTabGroup } from "./components/tab-group/tab-group.js";
 export { AdsTabPanel } from "./components/tab-panel/tab-panel.js";
 export { AdsStep } from "./components/step/step.js";
 export { AdsStepper } from "./components/stepper/stepper.js";
+export {
+	AdsFormatDate,
+	type AdsFormatDateMonth,
+	type AdsFormatDateNumber,
+	type AdsFormatDateWeekday,
+} from "./components/format-date/format-date.js";
+export { AdsRelativeTime, type AdsRelativeTimeFormat } from "./components/relative-time/relative-time.js";
+export { AdsFormatDuration, type AdsFormatDurationFormat } from "./components/format-duration/format-duration.js";
