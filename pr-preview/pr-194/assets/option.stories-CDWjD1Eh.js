@@ -1,6 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{c as t,i as n,t as r}from"./lit-C-yi4tJF.js";import{n as i,t as a}from"./select-6BjToke3.js";var o,s,c;function l(){return(l=e((()=>{r(),a(),i(),o={title:`Composants/ads-option`,component:`ads-option`,args:{content:`Charpente`,value:`charpente`,disabled:!1,selected:!0,start:``,end:``},argTypes:{content:{control:`text`,description:`Slot par défaut : texte`,table:{category:`slots`}},value:{control:`text`},disabled:{control:`boolean`},selected:{control:`boolean`},start:{control:`text`,description:`Slot start`,table:{category:`slots`}},end:{control:`text`,description:`Slot end`,table:{category:`slots`}}},render:e=>t`<ads-select label="Métier" name="metier" open>
-			<ads-option value=${e.value} ?disabled=${e.disabled} ?selected=${e.selected}
-				>${e.start?t`<span slot="start">${e.start}</span>`:n}${e.content}${e.end?t`<span slot="end">${e.end}</span>`:n}</ads-option
-			>
-			<ads-option value="plomberie">Plomberie</ads-option>
-		</ads-select>`},s={},c=[`Playground`],s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`{}`,...s.parameters?.docs?.source}}}})))()}l();export{s as Playground,c as __namedExportsOrder,o as default};
