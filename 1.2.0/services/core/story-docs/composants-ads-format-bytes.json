@@ -1,0 +1,44 @@
+{
+  "components": {
+    "composants-ads-format-bytes": {
+      "id": "composants-ads-format-bytes",
+      "name": "ads-format-bytes",
+      "path": "./src/components/format-bytes/format-bytes.stories.ts",
+      "stories": {
+        "composants-ads-format-bytes--playground": {
+          "id": "composants-ads-format-bytes--playground",
+          "name": "Playground",
+          "snippet": "html`Taille du fichier :\n<ads-format-bytes\n\tvalue=${ifDefined(5000000)}\n\tunit=${'byte'}\n\tdisplay=${'short'}\n\tlang=${''}\n></ads-format-bytes>`",
+          "template": [
+            "html`Taille du fichier :\n<ads-format-bytes\n\tvalue=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "5000000"
+            },
+            ")}\n\tunit=${",
+            {
+              "kind": "code",
+              "arg": "unit",
+              "text": "'byte'"
+            },
+            "}\n\tdisplay=${",
+            {
+              "kind": "code",
+              "arg": "display",
+              "text": "'short'"
+            },
+            "}\n\tlang=${",
+            {
+              "kind": "code",
+              "arg": "lang",
+              "text": "''"
+            },
+            "}\n></ads-format-bytes>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
