@@ -52,7 +52,7 @@
 	},
 	"dependencies": {
 		"@fortawesome/fontawesome-free": "7.3.1",
-		"@laucoin/aucoin-design-tokens": "1.2.0",
+		"@laucoin/aucoin-design-tokens": "1.3.0",
 		"lit": "3.3.3"
 	},
 	"peerDependencies": {
