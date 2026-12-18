@@ -25,8 +25,8 @@ configuration: `dotfiles/ai/AGENTS.md` of `laucoin/Ponos`. This file only adds w
 - One component = one custom element `ads-<name>`, one folder `src/components/<name>/`, its story, its tests: one test
   per acceptance criterion, no coverage threshold. Built on the closest Web Awesome element when one exists; a Lit
   element of its own only when Web Awesome has nothing close.
-- Tokens reach a component through CSS custom properties only: `--wa-*` fed by `src/theme/`, `--ads-*` for what Web
-  Awesome does not cover.
+- No colour, size, font, radius, shadow or duration written in a component: tokens through CSS custom properties only,
+  `--wa-*` fed by `src/theme/`, `--ads-*` for what Web Awesome does not cover.
 - Public API, each item documented in French JSDoc for the custom elements manifest: attributes reflecting properties,
   events prefixed `ads-`, slots, CSS parts, custom properties. Removing or renaming any of them is a breaking change.
 - The ARIA Authoring Practices pattern of the component; form controls associated with their form; labels and errors
@@ -56,6 +56,8 @@ configuration: `dotfiles/ai/AGENTS.md` of `laucoin/Ponos`. This file only adds w
   `main` at the root, the 5 latest versions under `/X.Y.Z/`, one preview per PR under `/pr-preview/pr-N/`.
 - Unlike the general rule, a story that needs a newer dependency bumps it itself; a tokens, Lit or Web Awesome bump is
   never mixed with a component change.
+- `pnpm install` needs `NODE_AUTH_TOKEN`, a GitHub token with `read:packages`, in the environment. `@laucoin/*` is the
+  only scope exempt from the minimum release age (`pnpm-workspace.yaml`).
 - TypeScript stays on 6.0 while typescript-eslint does not support TypeScript 7; Dependabot ignores its majors.
 
 ## Checks
