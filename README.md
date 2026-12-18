@@ -45,7 +45,8 @@ Ce qu'il exporte, à importer un par un :
 
 Web Awesome est une dépendance pair, épinglée : l'application l'installe à la même version. La couleur du logiciel se
 choisit avec `data-brand` (`teal` par défaut, `blue`, `indigo`, `terracotta`), le mode avec `data-theme="dark"`, la
-langue avec `lang` sur `<html>` ; les pages Thème, Icônes et Langue de Storybook détaillent chaque réglage.
+langue avec `lang` sur `<html>` ; les pages Thème, Icônes et Langue de Storybook détaillent chaque réglage. La page Logo
+dit où et comment afficher le logo Aucoin.
 
 Un premier écran, une fois le package installé et les icônes servies sous `/icons` (page Icônes de Storybook) :
 

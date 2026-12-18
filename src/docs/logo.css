@@ -1,0 +1,28 @@
+:root {
+	--logo: url("@laucoin/aucoin-design-tokens/svg/light/aucoin.svg");
+}
+
+[data-theme="dark"] {
+	--logo: url("@laucoin/aucoin-design-tokens/svg/dark/aucoin.svg");
+}
+
+.logo {
+	display: inline-block;
+	box-sizing: content-box;
+	flex: none;
+	inline-size: var(--wa-space-xl);
+	aspect-ratio: 1;
+	/* Espace libre : un quart du côté */
+	padding: calc(var(--wa-space-xl) / 4);
+	background: var(--logo) center / contain no-repeat content-box;
+	print-color-adjust: exact;
+}
+
+/* Le système remplace les fonds de la page : le logo garde le sien */
+@media (forced-colors: active) {
+	.logo {
+		background-color: var(--wa-color-surface-default);
+		background-clip: border-box;
+		forced-color-adjust: none;
+	}
+}
