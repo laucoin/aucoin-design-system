@@ -1,0 +1,80 @@
+{
+  "components": {
+    "composants-ads-calendar": {
+      "id": "composants-ads-calendar",
+      "name": "ads-calendar",
+      "path": "./src/components/calendar/calendar.stories.ts",
+      "stories": {
+        "composants-ads-calendar--playground": {
+          "id": "composants-ads-calendar--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-calendar\n\tvalue=${''}\n\tmonth=${'2026-10'}\n\tmin=${'2026-10-05'}\n\tmax=${''}\n\trange-start=${'2026-10-13'}\n\trange-end=${'2026-10-16'}\n\tfirst-day-of-week=${undefined ?? nothing}\n\t?disabled=${false}\n\t.isDateDisabled=${'Week-ends'}\n\tlang=${''}\n></ads-calendar>`",
+          "template": [
+            "html`<ads-calendar\n\tvalue=${",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "''"
+            },
+            "}\n\tmonth=${",
+            {
+              "kind": "code",
+              "arg": "month",
+              "text": "'2026-10'"
+            },
+            "}\n\tmin=${",
+            {
+              "kind": "code",
+              "arg": "min",
+              "text": "'2026-10-05'"
+            },
+            "}\n\tmax=${",
+            {
+              "kind": "code",
+              "arg": "max",
+              "text": "''"
+            },
+            "}\n\trange-start=${",
+            {
+              "kind": "code",
+              "arg": "rangeStart",
+              "text": "'2026-10-13'"
+            },
+            "}\n\trange-end=${",
+            {
+              "kind": "code",
+              "arg": "rangeEnd",
+              "text": "'2026-10-16'"
+            },
+            "}\n\tfirst-day-of-week=${",
+            {
+              "kind": "code",
+              "arg": "firstDayOfWeek",
+              "text": "undefined"
+            },
+            " ?? nothing}\n\t?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n\t.isDateDisabled=${",
+            {
+              "kind": "code",
+              "arg": "isDateDisabled",
+              "text": "'Week-ends'"
+            },
+            "}\n\tlang=${",
+            {
+              "kind": "code",
+              "arg": "lang",
+              "text": "''"
+            },
+            "}\n></ads-calendar>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

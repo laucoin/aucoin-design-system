@@ -10359,11 +10359,11 @@ export type AdsTagInputAttributes = {
   /** Caractères qui séparent deux mots-clés, à la saisie et au collage. Vide, seule Entrée les sépare. */
   delimiter?: string;
   /**
-   * Nombre maximal de mots-clés. Le donner dès que l&#39;utilisateur peut coller du texte : sans lui, un collage de dizaines
-   * de milliers de mots fige la page.
+   * Nombre maximal de mots-clés, 100 par défaut. Relevé à des dizaines de milliers, il laisserait un collage aussi long
+   * figer la page.
    */
-  &#39;max-tags&#39;?: number | undefined; // property: maxTags
-  /** Nombre minimal de mots-clés, dès qu&#39;il y en a un. */
+  &#39;max-tags&#39;?: number = 100; // property: maxTags
+  /** Nombre minimal de mots-clés, dès qu&#39;il y en a un. Au-delà de 100, relever aussi `max-tags`. */
   &#39;min-tags&#39;?: number | undefined; // property: minTags
   /** Accepte deux fois le même mot-clé. */
   &#39;allow-duplicates&#39;?: boolean; // property: allowDuplicates
@@ -10424,7 +10424,7 @@ export type AdsTagInputEvents = {
 	lang=${&#39;&#39;}
 	placeholder=${&#39;Ajouter un mot-clé&#39;}
 	delimiter=${&#39;,&#39;}
-	max-tags=${5 ?? nothing}
+	max-tags=${5}
 	min-tags=${0 ?? nothing}
 	?allow-duplicates=${false}
 	?with-clear=${true}
