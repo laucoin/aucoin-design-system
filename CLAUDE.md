@@ -6,6 +6,9 @@ exact version. Plain web components, usable from any framework or none; no wrapp
 
 The target catalogue is ADR-003, delivered epic by epic. `src/components/` holds those delivered.
 
+The general rules (languages, posture, code, tests, workflow, git, bans) are written once, in the user's global
+configuration: `dotfiles/ai/AGENTS.md` of `laucoin/Ponos`. This file only adds what is specific to this repository.
+
 ## Open decisions
 
 Not decided yet; never assume an answer. Each one is settled with the user, then recorded by `write-adr`.
@@ -14,15 +17,8 @@ Not decided yet; never assume an answer. Each one is settled with the user, then
 
 ## Languages
 
-| What                                                                   | Language                     |
-| ---------------------------------------------------------------------- | ---------------------------- |
-| Code: tags, files, attributes, events, CSS parts and custom properties | English                      |
-| Anything read by an AI: CLAUDE.md, skills, agents, prompts             | English                      |
-| Talking with the user                                                  | French                       |
-| README, ADRs, issues, PRs, commit summaries, comments and JSDoc        | French                       |
-| Storybook: stories, descriptions, documentation pages                  | French                       |
-| Labels inside a component (close, copy, previous page…)                | French first, English always |
-| Technical terms inside French text (commit, slot, PR…)                 | English                      |
+- Storybook (stories, descriptions, documentation pages) and JSDoc: French.
+- Labels inside a component (close, copy, previous page…): French first, English always.
 
 ## Structure
 
@@ -72,31 +68,16 @@ Not decided yet; never assume an answer. Each one is settled with the user, then
   from the `gh-pages` branch: `main` at the root, the 5 latest versions under `/X.Y.Z/`, one preview per PR under
   `/pr-preview/pr-N/` (removed when the PR closes). Both are published by CI only.
 - Tokens, Lit, Web Awesome, npm and GitHub Actions bumps usually come from Dependabot PRs; the user merges them by hand,
-  never an automatic merge. Dependabot PRs are exempt from the issue, branch and commit naming rules below. A story that
-  needs a newer version bumps it itself; a tokens, Lit or Web Awesome bump is never mixed with a component change.
+  never an automatic merge. Dependabot PRs are exempt from the issue, branch and commit naming rules. A story that needs
+  a newer version bumps it itself; a tokens, Lit or Web Awesome bump is never mixed with a component change.
 - TypeScript stays on 6.0 while typescript-eslint does not support TypeScript 7; Dependabot ignores its majors.
 
 ## Way of working
 
-Entries: a raw need → `refine-need`; an existing issue → `check-issue`; then `deliver-issue`.
-
 - Epic = one group of related components (forms, navigation, feedback…) or one cross-component change; story = one
-  component or one tool, usable in Storybook on its own, 200 to 400 lines excluding generated files; task = one commit,
-  a checkbox in its story. A small fix is a single issue, from `story.yml` without its epic.
+  component or one tool, usable in Storybook on its own. A small fix uses `story.yml` without its epic.
 - Acceptance criteria are testable in Storybook and cover light and dark, keyboard only, French and English labels.
-- The AI proposes the epic, then each story; the user validates each one before any code.
-- One issue = one branch `<owner>/<type>/<issue number>` (`feat`, `fix`, `refactor`, `docs`, `chore`…): owner `claude`
-  for the AI (`claude/feat/4`), the user's git login for the user (`laucoin/feat/4`), no slug, based on `main`, and one
-  PR into `main` titled like a commit, `<type>(#<issue>): <summary in French>` (`feat(#4): ajoute le bouton`), whose
-  summary starts with `Closes #<issue>`. No stacked PRs.
-- Conventional Commits with the issue number: `feat(#15): …`, plus the task number: `feat(#15-2): …`. At most 5 commits
-  per PR, each one builds. Review feedback fixes the faulty commit (`git commit --fixup`, then
-  `git rebase --autosquash main`). The commits of a PR follow the same convention; only its title and summary reach
-  `main`.
-- `.github/` templates for PRs, epics, stories and bugs; never an improvised format.
-- Design: the AI proposes and takes initiative; the `ui-designer` and `web-components` agents challenge every component
-  before it is written. Implementation: what the issue requires, nothing more.
-- The AI refuses "everything at once" and brings the user back to one issue at a time.
+- The `ui-designer` and `web-components` agents challenge every component before it is written.
 
 | Agent            | Use                                                                             |
 | ---------------- | ------------------------------------------------------------------------------- |
@@ -104,23 +85,15 @@ Entries: a raw need → `refine-need`; an existing issue → `check-issue`; then
 | `web-components` | Challenges the public API, the Web Awesome reuse and the cost in size           |
 | `reviewer`       | Fresh-context review of a diff, from `review-code`                              |
 
-The skills `refine-need`, `write-epic`, `write-stories`, `check-issue`, `deliver-issue`, `review-code` and `write-adr`
-come from the user's global configuration (`dotfiles/ai/` of `laucoin/Ponos`), not from this repository. The checklist
-of `review-code` is `.claude/skills/review-code/checklist.md`.
-
 ## Expected code
-
-Clean, dumb code: the simplest thing that works, readable by someone who did not write it. KISS, YAGNI.
 
 - Web Awesome and the tokens first; custom code only when neither fits.
 - Small components with one job; shared behaviour in a plain function before a mixin or a base class.
-- Names say what things are; no abbreviation outside the `ads-` prefix.
+- No abbreviation in a name, except the `ads-` prefix. No `any`.
 - Shell scripts and workflow steps fail on error and quote every variable; workflows never interpolate `${{ }}` inside
   `run:` and declare the fewest `permissions:` they need.
 - User content never rendered as HTML (`unsafeHTML`, `innerHTML`); a link opened in a new tab carries
   `rel="noopener noreferrer"`.
-- No magic values, no dead code, no commented-out code, no `any`; comments only in French, only for a why the code
-  cannot say.
 
 ## Review before PR
 
@@ -132,12 +105,11 @@ Clean, dumb code: the simplest thing that works, readable by someone who did not
    tests, and every story with axe, any violation fails), `pnpm build-storybook`. CI also runs `pnpm test:firefox`
    (every story with axe in the Firefox of Playwright, not installed by default).
 2. Every touched component tried in Storybook, light and dark, keyboard only.
-3. Then one AI review of the diff (`review-code` skill). Each blocker cites its rule or ADR.
-4. Epic flagged "attack surface" (user content rendered, files, links, clipboard): `/security-review` on the diff.
+3. Then `review-code`, with the checklist `.claude/skills/review-code/checklist.md`.
+4. "Attack surface" epics: user content rendered, files, links, clipboard.
 
 ## Setup
 
-- Node through NVM (`.nvmrc`), pnpm installed globally (it then follows `packageManager`).
 - `@laucoin/*` packages come from GitHub Packages: the repository `.npmrc` maps the scope, with no credential (pnpm
   ignores credentials of a repository `.npmrc`). Authentication: `//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}`
   in the user's `~/.npmrc`, then `NODE_AUTH_TOKEN=$(gh auth token) pnpm install` with a `read:packages` scope; in CI,
@@ -145,38 +117,11 @@ Clean, dumb code: the simplest thing that works, readable by someone who did not
   secret, a classic PAT with `read:packages` set by the owner; without it, every npm update fails.
 - pnpm refuses any version published less than a day ago. Only `@laucoin/*`, published by our own CI, is exempt
   (`pnpm-workspace.yaml`); never add another exemption, even one pnpm writes by itself: pin an older version instead.
-- Line length: 120 everywhere, set once in `.editorconfig` and mirrored by Prettier (`proseWrap: always` for Markdown);
-  only tables may exceed it. Tabs, except YAML whose specification forbids them.
-- Formatted by Prettier: `pnpm format`; the `pre-commit` hook checks the staged content of each file.
-- `git config core.hooksPath .githooks`: enables the hooks. `commit-msg` enforces Conventional Commits, fills
-  `<type>(#<issue>)` from the branch name and keeps the body; `pre-push` asks for confirmation before pushing to `main`,
-  force pushing (except on `claude/` branches) or deleting a remote branch or tag, and aborts without a terminal.
 
 ## AI permissions
 
-Allowed without asking: create, edit, move and close issues and sub-issues; create `claude/` branches, write code,
-commit and push on them, force push with `--force-with-lease` on them only (never `main`, a user's branch or a tag);
-open and update pull requests; answer and resolve review threads; read `laucoin/aucoin-design-tokens`,
-`laucoin/aucoin-habitat` and `laucoin/aucoin-keycloak` for reference.
-
-Forbidden, unless the user asks explicitly in the conversation:
-
-- Reading or writing outside this repository on the local machine.
-- Merging a pull request.
-- Changing repository settings (branches, rules, merge options, secrets, webhooks, Pages, packages): say what to change,
-  the user does it.
-- Writing to any other repository.
-- Touching the user's account settings (GitHub, npm, any service).
-- Creating, editing, moving or deleting a release, a tag or a published package version.
-
-`.claude/settings.json` enforces what a tool can block; this section is the rule for the rest.
+Also allowed: read `laucoin/aucoin-design-tokens`, `laucoin/aucoin-habitat` and `laucoin/aucoin-keycloak` for reference.
 
 ## Forbidden
 
-- Pushing to `main` outside a PR, for Claude and the user alike. Only CI pushes to `main` directly: the Release workflow
-  commits `CHANGELOG.md` there (ADR-004).
-- Publishing the package or Storybook by hand.
 - Copying a component from another design system instead of writing it to these rules.
-- Settling an open decision without the user.
-- Adding a dependency, component or abstraction for an assumed need.
-- Committing a secret, `.env` or `.npmrc` with a token.
