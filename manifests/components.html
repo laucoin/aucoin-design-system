@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">84 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">84/84 infos</a><span class="filter-pill ok" aria-disabled="true">84 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">7 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">84 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">84/84 infos</a><span class="filter-pill ok" aria-disabled="true">84 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">8 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -12093,10 +12093,244 @@ Une variante régionale, `en-GB` par exemple, prend ses termes absents de sa lan
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Documentation/Logo</h2>
+      <div class="badges">
+        
+        <label for="doc-3-documentation-logo-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./src/docs/logo.mdx">documentation-logo--docs · ./src/docs/logo.mdx</div>
+    <div>export const LogoSample = () =&gt; ( ); # Logo Le logo d&#39;Aucoin : les initiales « LA » imbriq...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-3-documentation-logo-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta, Source } from &quot;@storybook/addon-docs/blocks&quot;;
+
+import darkTokens from &quot;@laucoin/aucoin-design-tokens/json/dark.json&quot;;
+import lightTokens from &quot;@laucoin/aucoin-design-tokens/json/tokens.json&quot;;
+import aucoinOnDark from &quot;@laucoin/aucoin-design-tokens/svg/dark/aucoin.svg&quot;;
+import singleColorInk from &quot;@laucoin/aucoin-design-tokens/svg/dark/aucoin-on-fill.svg&quot;;
+import aucoinOnLight from &quot;@laucoin/aucoin-design-tokens/svg/light/aucoin.svg&quot;;
+import singleColorWhite from &quot;@laucoin/aucoin-design-tokens/svg/light/aucoin-on-fill.svg&quot;;
+
+import &quot;../components/navbar/navbar.js&quot;;
+import &quot;../components/nav-item/nav-item.js&quot;;
+
+import &quot;./logo.css&quot;;
+import logoStyles from &quot;./logo.css?raw&quot;;
+
+&lt;Meta title=&quot;Documentation/Logo&quot; /&gt;
+
+export const LogoSample = ({ background, color, src, children }) =&gt; (
+	&lt;figure className=&quot;logo-sample&quot; style={{ background, color }}&gt;
+		&lt;img src={src} alt=&quot;Aucoin&quot; /&gt;
+		&lt;figcaption&gt;{children}&lt;/figcaption&gt;
+	&lt;/figure&gt;
+);
+
+# Logo
+
+Le logo d&#39;Aucoin : les initiales « LA » imbriquées autour d&#39;un point. Ses dessins viennent du package de jetons, dans
+`svg/light/` et `svg/dark/`. Celui d&#39;un produit, comme Aucoin Habitat, reste dans le dépôt du produit.
+
+## Choisir la version
+
+- **Fond neutre**, la page ou un panneau : `aucoin.svg`, trait de la couleur du texte et point framboise.
+- **Tout autre fond**, couleur, photo ou dégradé : `aucoin-on-fill.svg`, d&#39;une seule couleur, blanc ou encre.
+
+Sur un fond neutre ou une couleur de logiciel, le dossier `light` sert au mode clair, `dark` au mode sombre. Les autres
+fonds se jugent au cas par cas, plus bas.
+
+### Sur un fond neutre
+
+&lt;div className=&quot;sb-unstyled logo-samples&quot;&gt;
+	&lt;LogoSample
+		background={lightTokens.color.background.default}
+		color={lightTokens.color.text.primary}
+		src={aucoinOnLight}
+	&gt;
+		Page, clair
+	&lt;/LogoSample&gt;
+	&lt;LogoSample
+		background={lightTokens.color.background.panel}
+		color={lightTokens.color.text.primary}
+		src={aucoinOnLight}
+	&gt;
+		Panneau, clair
+	&lt;/LogoSample&gt;
+	&lt;LogoSample background={darkTokens.color.background.default} color={darkTokens.color.text.primary} src={aucoinOnDark}&gt;
+		Page, sombre
+	&lt;/LogoSample&gt;
+	&lt;LogoSample background={darkTokens.color.background.panel} color={darkTokens.color.text.primary} src={aucoinOnDark}&gt;
+		Panneau, sombre
+	&lt;/LogoSample&gt;
+&lt;/div&gt;
+
+### Sur une couleur de logiciel
+
+&lt;div className=&quot;sb-unstyled logo-samples&quot;&gt;
+	&lt;LogoSample
+		background={lightTokens.color.role.teal.fill}
+		color={lightTokens.color.role[&quot;on-fill&quot;]}
+		src={singleColorWhite}
+	&gt;
+		Sarcelle, clair
+	&lt;/LogoSample&gt;
+	&lt;LogoSample
+		background={lightTokens.color.role.blue.fill}
+		color={lightTokens.color.role[&quot;on-fill&quot;]}
+		src={singleColorWhite}
+	&gt;
+		Bleu, clair
+	&lt;/LogoSample&gt;
+	&lt;LogoSample
+		background={lightTokens.color.role.indigo.fill}
+		color={lightTokens.color.role[&quot;on-fill&quot;]}
+		src={singleColorWhite}
+	&gt;
+		Indigo, clair
+	&lt;/LogoSample&gt;
+	&lt;LogoSample
+		background={lightTokens.color.role.terracotta.fill}
+		color={lightTokens.color.role[&quot;on-fill&quot;]}
+		src={singleColorWhite}
+	&gt;
+		Terre cuite, clair
+	&lt;/LogoSample&gt;
+	&lt;LogoSample
+		background={darkTokens.color.role.teal.fill}
+		color={darkTokens.color.role[&quot;on-fill&quot;]}
+		src={singleColorInk}
+	&gt;
+		Sarcelle, sombre
+	&lt;/LogoSample&gt;
+	&lt;LogoSample
+		background={darkTokens.color.role.blue.fill}
+		color={darkTokens.color.role[&quot;on-fill&quot;]}
+		src={singleColorInk}
+	&gt;
+		Bleu, sombre
+	&lt;/LogoSample&gt;
+	&lt;LogoSample
+		background={darkTokens.color.role.indigo.fill}
+		color={darkTokens.color.role[&quot;on-fill&quot;]}
+		src={singleColorInk}
+	&gt;
+		Indigo, sombre
+	&lt;/LogoSample&gt;
+	&lt;LogoSample
+		background={darkTokens.color.role.terracotta.fill}
+		color={darkTokens.color.role[&quot;on-fill&quot;]}
+		src={singleColorInk}
+	&gt;
+		Terre cuite, sombre
+	&lt;/LogoSample&gt;
+&lt;/div&gt;
+
+### Dans les barres
+
+- `ads-navbar`, `ads-sidebar` et `ads-footer` en `appearance=&quot;soft&quot;` : `aucoin.svg`. C&#39;est l&#39;apparence par défaut de
+  `ads-sidebar` et de `ads-footer`.
+- Les mêmes en `appearance=&quot;solid&quot;` : `aucoin-on-fill.svg`. C&#39;est l&#39;apparence par défaut de `ads-navbar`.
+
+## Juger un fond
+
+Le trait garde au moins **3:1** de contraste avec le fond, mesuré à l&#39;endroit le moins favorable sous le logo. C&#39;est le
+seuil des éléments graphiques de WCAG 2.2 (critère 1.4.11). WCAG en exempte les logos : c&#39;est une exigence d&#39;Aucoin.
+
+- **Déjà vérifiés**, avec le fichier du mode : la page, les panneaux, les couleurs de logiciel et les couleurs pleines
+  de succès, d&#39;avertissement et d&#39;erreur.
+- **Autre couleur unie**, dont les fonds pâles d&#39;un encart : prendre le blanc (`light/aucoin-on-fill.svg`) ou l&#39;encre
+  (`dark/aucoin-on-fill.svg`), le plus contrasté des deux, quel que soit le mode. L&#39;un des deux passe toujours.
+- **Photo ou dégradé** : prendre celui des deux qui passe le seuil. Si aucun ne le passe partout, poser le logo sur un
+  aplat de couleur.
+
+**Exception** : sur un panneau sombre, le point framboise n&#39;est qu&#39;à 2,92:1. Il y est accepté, car le trait y est à
+14,13:1 et suffit à reconnaître le logo.
+
+## Taille et espace
+
+- Au moins **20 px** de côté.
+- Un espace libre d&#39;au moins **un quart de son côté** tout autour : 8 px pour un logo de 32 px.
+
+## Ne pas faire
+
+- **Mettre le point framboise sur une couleur** : le logo s&#39;y perd.
+- **Recolorer** le logo, même à la couleur du logiciel : il ne serait plus celui d&#39;Aucoin.
+- **Étirer, tourner, rogner, ombrer ou animer** le logo : son dessin doit rester le même partout.
+- **S&#39;en servir comme d&#39;une icône** d&#39;action ou de rubrique : il dit qui parle, pas ce que fait un bouton.
+- **L&#39;utiliser pour un produit** qui a son propre logo : on ne saurait plus quel produit parle. Pour en créer un, suivre
+  [les règles d&#39;une variante](https://github.com/laucoin/aucoin-design-tokens#créer-une-variante), dans les jetons.
+
+&lt;div className=&quot;sb-unstyled logo-samples&quot;&gt;
+	&lt;LogoSample
+		background={lightTokens.color.role.teal.fill}
+		color={lightTokens.color.role[&quot;on-fill&quot;]}
+		src={aucoinOnLight}
+	&gt;
+		À ne pas faire : point framboise sur une couleur
+	&lt;/LogoSample&gt;
+&lt;/div&gt;
+
+## Texte lu par un lecteur d&#39;écran
+
+- **Logo seul** : « Aucoin ».
+- **Logo seul dans un lien** : la destination aussi, « Aucoin, accueil ».
+- **À côté du nom « Aucoin » déjà écrit** : aucun texte, `alt=&quot;&quot;`, sinon le nom est lu deux fois.
+
+## Intégrer le logo
+
+Ce logo suit `data-theme`, sur la page ou sur un conteneur, et reste visible quand le système force ses couleurs.
+Changer le mode dans la barre d&#39;outils pour l&#39;essayer.
+
+&lt;div className=&quot;sb-unstyled docs-example&quot;&gt;
+	&lt;ads-navbar appearance=&quot;soft&quot; label=&quot;Exemple&quot;&gt;
+		&lt;a slot=&quot;brand&quot; href=&quot;#intégrer-le-logo&quot;&gt;
+			&lt;span className=&quot;logo&quot; role=&quot;img&quot; aria-label=&quot;Aucoin, accueil&quot;&gt;&lt;/span&gt;
+		&lt;/a&gt;
+		&lt;ads-nav-item href=&quot;#intégrer-le-logo&quot;&gt;Devis&lt;/ads-nav-item&gt;
+	&lt;/ads-navbar&gt;
+&lt;/div&gt;
+
+```html
+&lt;ads-navbar appearance=&quot;soft&quot;&gt;
+	&lt;a slot=&quot;brand&quot; href=&quot;/&quot;&gt;&lt;span class=&quot;logo&quot; role=&quot;img&quot; aria-label=&quot;Aucoin, accueil&quot;&gt;&lt;/span&gt;&lt;/a&gt;
+&lt;/ads-navbar&gt;
+```
+
+&lt;Source language=&quot;css&quot; code={logoStyles} /&gt;
+
+- Sur la couleur du logiciel : prendre les fichiers `aucoin-on-fill.svg`, et remplacer `--wa-color-surface-default` par
+  `--wa-color-brand-fill-loud`.
+- Sur un panneau : remplacer `--wa-color-surface-default` par `--wa-color-surface-lowered`.
+- Sur un autre fond : remplacer `--wa-color-surface-default` par la couleur de ce fond.
+- À côté du nom « Aucoin » déjà écrit : retirer `role` et `aria-label`, le logo n&#39;est alors pas lu.
+- Sans outil de construction, copier les SVG dans les fichiers statiques de l&#39;application et donner leur adresse.
+
+**Dans un email** : beaucoup de messageries n&#39;affichent pas le SVG, et les jetons ne fournissent pas de PNG.
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> Documentation/README</h2>
       <div class="badges">
         
-        <label for="doc-3-documentation-readme-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-4-documentation-readme-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/docs/readme.mdx">documentation-readme--docs · ./src/docs/readme.mdx</div>
@@ -12105,7 +12339,7 @@ Une variante régionale, `en-GB` par exemple, prend ses termes absents de sa lan
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-3-documentation-readme-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-4-documentation-readme-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -12134,7 +12368,7 @@ import { withGitHubLinks } from &quot;./github-links.ts&quot;;
       <h2><span class="status-dot dot-ok"></span> Documentation/Notes de version</h2>
       <div class="badges">
         
-        <label for="doc-4-documentation-notes-de-version-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-5-documentation-notes-de-version-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/docs/release-notes.mdx">documentation-notes-de-version--docs · ./src/docs/release-notes.mdx</div>
@@ -12143,7 +12377,7 @@ import { withGitHubLinks } from &quot;./github-links.ts&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-4-documentation-notes-de-version-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-5-documentation-notes-de-version-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -12174,7 +12408,7 @@ Chaque version est publiée à la main par le propriétaire du dépôt, depuis `
       <h2><span class="status-dot dot-ok"></span> Documentation/Thème</h2>
       <div class="badges">
         
-        <label for="doc-5-documentation-th-me-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-6-documentation-th-me-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/docs/theme.mdx">documentation-thème--docs · ./src/docs/theme.mdx</div>
@@ -12183,7 +12417,7 @@ Chaque version est publiée à la main par le propriétaire du dépôt, depuis `
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-5-documentation-th-me-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-6-documentation-th-me-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -12312,7 +12546,7 @@ ombre et focus vers un jeton.
       <h2><span class="status-dot dot-ok"></span> Introduction</h2>
       <div class="badges">
         
-        <label for="doc-6-introduction-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-7-introduction-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/introduction.mdx">introduction--docs · ./src/introduction.mdx</div>
@@ -12321,7 +12555,7 @@ ombre et focus vers un jeton.
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-6-introduction-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-7-introduction-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     

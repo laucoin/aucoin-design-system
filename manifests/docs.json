@@ -28,6 +28,15 @@
       "title": "Documentation/Langue",
       "summary": "registerTranslation(); ``` Le nom de chaque terme vient du type `AdsTranslation`, que l'éd..."
     },
+    "documentation-logo--docs": {
+      "id": "documentation-logo--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/documentation-logo--docs.json#/components/documentation-logo--docs/docs/documentation-logo--docs"
+      },
+      "title": "Documentation/Logo",
+      "summary": "export const LogoSample = () => ( ); # Logo Le logo d'Aucoin : les initiales « LA » imbriq..."
+    },
     "documentation-readme--docs": {
       "id": "documentation-readme--docs",
       "name": "Docs",
