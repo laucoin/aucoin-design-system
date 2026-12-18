@@ -1,0 +1,92 @@
+{
+  "components": {
+    "composants-ads-radio-group": {
+      "id": "composants-ads-radio-group",
+      "name": "ads-radio-group",
+      "path": "./src/components/radio-group/radio-group.stories.ts",
+      "stories": {
+        "composants-ads-radio-group--playground": {
+          "id": "composants-ads-radio-group--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-radio-group\n\tlabel=${'Livraison'}\n\thint=${'Gratuite en agence'}\n\terror=${''}\n\tname=${'livraison' ?? nothing}\n\tvalue=${null ?? nothing}\n\t?required=${true}\n\t?disabled=${false}\n\t?readonly=${false}\n\tsize=${'medium'}\n\torientation=${'vertical'}\n\t?without-label=${false}\n\tlang=${''}\n>\n\t<ads-radio value=\"agence\">En agence</ads-radio>\n\t<ads-radio value=\"domicile\">À domicile</ads-radio>\n\t<ads-radio value=\"relais\">En point relais</ads-radio>\n</ads-radio-group>`",
+          "template": [
+            "html`<ads-radio-group\n\tlabel=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Livraison'"
+            },
+            "}\n\thint=${",
+            {
+              "kind": "code",
+              "arg": "hint",
+              "text": "'Gratuite en agence'"
+            },
+            "}\n\terror=${",
+            {
+              "kind": "code",
+              "arg": "error",
+              "text": "''"
+            },
+            "}\n\tname=${",
+            {
+              "kind": "code",
+              "arg": "name",
+              "text": "'livraison'"
+            },
+            " ?? nothing}\n\tvalue=${",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "null"
+            },
+            " ?? nothing}\n\t?required=${",
+            {
+              "kind": "code",
+              "arg": "required",
+              "text": "true"
+            },
+            "}\n\t?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n\t?readonly=${",
+            {
+              "kind": "code",
+              "arg": "readonly",
+              "text": "false"
+            },
+            "}\n\tsize=${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'medium'"
+            },
+            "}\n\torientation=${",
+            {
+              "kind": "code",
+              "arg": "orientation",
+              "text": "'vertical'"
+            },
+            "}\n\t?without-label=${",
+            {
+              "kind": "code",
+              "arg": "withoutLabel",
+              "text": "false"
+            },
+            "}\n\tlang=${",
+            {
+              "kind": "code",
+              "arg": "lang",
+              "text": "''"
+            },
+            "}\n>\n\t<ads-radio value=\"agence\">En agence</ads-radio>\n\t<ads-radio value=\"domicile\">À domicile</ads-radio>\n\t<ads-radio value=\"relais\">En point relais</ads-radio>\n</ads-radio-group>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
