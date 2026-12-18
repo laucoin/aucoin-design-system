@@ -1,5 +1,15 @@
 # Notes de version
 
+## [1.1.0](https://github.com/laucoin/aucoin-design-system/compare/1.0.0...1.1.0) (2026-12-18)
+
+### Features
+
+* **#195:** passe les jetons en 1.3.0, qui apportent le logo Aucoin ([#197](https://github.com/laucoin/aucoin-design-system/issues/197)) ([65a13f6](https://github.com/laucoin/aucoin-design-system/commit/65a13f679dcc648be8c6d1c1e8d760aeb7557087)), closes [#195](https://github.com/laucoin/aucoin-design-system/issues/195), references [#195](https://github.com/laucoin/aucoin-design-system/issues/195) [#150](https://github.com/laucoin/aucoin-design-system/issues/150) [#196](https://github.com/laucoin/aucoin-design-system/issues/196)
+
+### Bug Fixes
+
+* **#193:** limite les mots-clés à 100 par défaut ([#194](https://github.com/laucoin/aucoin-design-system/issues/194)) ([491b44d](https://github.com/laucoin/aucoin-design-system/commit/491b44db8c93b8a23364e353f69e720cec19a46f)), closes [#193](https://github.com/laucoin/aucoin-design-system/issues/193), references [#193](https://github.com/laucoin/aucoin-design-system/issues/193)
+
 ## 1.0.0 (2026-12-18)
 
 ### Features
