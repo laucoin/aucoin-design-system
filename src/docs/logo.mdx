@@ -1,0 +1,204 @@
+import { Meta, Source } from "@storybook/addon-docs/blocks";
+
+import darkTokens from "@laucoin/aucoin-design-tokens/json/dark.json";
+import lightTokens from "@laucoin/aucoin-design-tokens/json/tokens.json";
+import aucoinOnDark from "@laucoin/aucoin-design-tokens/svg/dark/aucoin.svg";
+import singleColorInk from "@laucoin/aucoin-design-tokens/svg/dark/aucoin-on-fill.svg";
+import aucoinOnLight from "@laucoin/aucoin-design-tokens/svg/light/aucoin.svg";
+import singleColorWhite from "@laucoin/aucoin-design-tokens/svg/light/aucoin-on-fill.svg";
+
+import "../components/navbar/navbar.js";
+import "../components/nav-item/nav-item.js";
+
+import "./logo.css";
+import logoStyles from "./logo.css?raw";
+
+<Meta title="Documentation/Logo" />
+
+export const LogoSample = ({ background, color, src, children }) => (
+	<figure className="logo-sample" style={{ background, color }}>
+		<img src={src} alt="Aucoin" />
+		<figcaption>{children}</figcaption>
+	</figure>
+);
+
+# Logo
+
+Le logo d'Aucoin : les initiales « LA » imbriquées autour d'un point. Ses dessins viennent du package de jetons, dans
+`svg/light/` et `svg/dark/`. Celui d'un produit, comme Aucoin Habitat, reste dans le dépôt du produit.
+
+## Choisir la version
+
+- **Fond neutre**, la page ou un panneau : `aucoin.svg`, trait de la couleur du texte et point framboise.
+- **Tout autre fond**, couleur, photo ou dégradé : `aucoin-on-fill.svg`, d'une seule couleur, blanc ou encre.
+
+Sur un fond neutre ou une couleur de logiciel, le dossier `light` sert au mode clair, `dark` au mode sombre. Les autres
+fonds se jugent au cas par cas, plus bas.
+
+### Sur un fond neutre
+
+<div className="sb-unstyled logo-samples">
+	<LogoSample
+		background={lightTokens.color.background.default}
+		color={lightTokens.color.text.primary}
+		src={aucoinOnLight}
+	>
+		Page, clair
+	</LogoSample>
+	<LogoSample
+		background={lightTokens.color.background.panel}
+		color={lightTokens.color.text.primary}
+		src={aucoinOnLight}
+	>
+		Panneau, clair
+	</LogoSample>
+	<LogoSample background={darkTokens.color.background.default} color={darkTokens.color.text.primary} src={aucoinOnDark}>
+		Page, sombre
+	</LogoSample>
+	<LogoSample background={darkTokens.color.background.panel} color={darkTokens.color.text.primary} src={aucoinOnDark}>
+		Panneau, sombre
+	</LogoSample>
+</div>
+
+### Sur une couleur de logiciel
+
+<div className="sb-unstyled logo-samples">
+	<LogoSample
+		background={lightTokens.color.role.teal.fill}
+		color={lightTokens.color.role["on-fill"]}
+		src={singleColorWhite}
+	>
+		Sarcelle, clair
+	</LogoSample>
+	<LogoSample
+		background={lightTokens.color.role.blue.fill}
+		color={lightTokens.color.role["on-fill"]}
+		src={singleColorWhite}
+	>
+		Bleu, clair
+	</LogoSample>
+	<LogoSample
+		background={lightTokens.color.role.indigo.fill}
+		color={lightTokens.color.role["on-fill"]}
+		src={singleColorWhite}
+	>
+		Indigo, clair
+	</LogoSample>
+	<LogoSample
+		background={lightTokens.color.role.terracotta.fill}
+		color={lightTokens.color.role["on-fill"]}
+		src={singleColorWhite}
+	>
+		Terre cuite, clair
+	</LogoSample>
+	<LogoSample
+		background={darkTokens.color.role.teal.fill}
+		color={darkTokens.color.role["on-fill"]}
+		src={singleColorInk}
+	>
+		Sarcelle, sombre
+	</LogoSample>
+	<LogoSample
+		background={darkTokens.color.role.blue.fill}
+		color={darkTokens.color.role["on-fill"]}
+		src={singleColorInk}
+	>
+		Bleu, sombre
+	</LogoSample>
+	<LogoSample
+		background={darkTokens.color.role.indigo.fill}
+		color={darkTokens.color.role["on-fill"]}
+		src={singleColorInk}
+	>
+		Indigo, sombre
+	</LogoSample>
+	<LogoSample
+		background={darkTokens.color.role.terracotta.fill}
+		color={darkTokens.color.role["on-fill"]}
+		src={singleColorInk}
+	>
+		Terre cuite, sombre
+	</LogoSample>
+</div>
+
+### Dans les barres
+
+- `ads-navbar`, `ads-sidebar` et `ads-footer` en `appearance="soft"` : `aucoin.svg`. C'est l'apparence par défaut de
+  `ads-sidebar` et de `ads-footer`.
+- Les mêmes en `appearance="solid"` : `aucoin-on-fill.svg`. C'est l'apparence par défaut de `ads-navbar`.
+
+## Juger un fond
+
+Le trait garde au moins **3:1** de contraste avec le fond, mesuré à l'endroit le moins favorable sous le logo. C'est le
+seuil des éléments graphiques de WCAG 2.2 (critère 1.4.11). WCAG en exempte les logos : c'est une exigence d'Aucoin.
+
+- **Déjà vérifiés**, avec le fichier du mode : la page, les panneaux, les couleurs de logiciel et les couleurs pleines
+  de succès, d'avertissement et d'erreur.
+- **Autre couleur unie**, dont les fonds pâles d'un encart : prendre le blanc (`light/aucoin-on-fill.svg`) ou l'encre
+  (`dark/aucoin-on-fill.svg`), le plus contrasté des deux, quel que soit le mode. L'un des deux passe toujours.
+- **Photo ou dégradé** : prendre celui des deux qui passe le seuil. Si aucun ne le passe partout, poser le logo sur un
+  aplat de couleur.
+
+**Exception** : sur un panneau sombre, le point framboise n'est qu'à 2,92:1. Il y est accepté, car le trait y est à
+14,13:1 et suffit à reconnaître le logo.
+
+## Taille et espace
+
+- Au moins **20 px** de côté.
+- Un espace libre d'au moins **un quart de son côté** tout autour : 8 px pour un logo de 32 px.
+
+## Ne pas faire
+
+- **Mettre le point framboise sur une couleur** : le logo s'y perd.
+- **Recolorer** le logo, même à la couleur du logiciel : il ne serait plus celui d'Aucoin.
+- **Étirer, tourner, rogner, ombrer ou animer** le logo : son dessin doit rester le même partout.
+- **S'en servir comme d'une icône** d'action ou de rubrique : il dit qui parle, pas ce que fait un bouton.
+- **L'utiliser pour un produit** qui a son propre logo : on ne saurait plus quel produit parle. Pour en créer un, partir
+  de la [famille de marques décrite dans les jetons](https://github.com/laucoin/aucoin-design-tokens#logo).
+
+<div className="sb-unstyled logo-samples">
+	<LogoSample
+		background={lightTokens.color.role.teal.fill}
+		color={lightTokens.color.role["on-fill"]}
+		src={aucoinOnLight}
+	>
+		À ne pas faire : point framboise sur une couleur
+	</LogoSample>
+</div>
+
+## Texte lu par un lecteur d'écran
+
+- **Logo seul** : « Aucoin ».
+- **Logo seul dans un lien** : la destination aussi, « Aucoin, accueil ».
+- **À côté du nom « Aucoin » déjà écrit** : aucun texte, `alt=""`, sinon le nom est lu deux fois.
+
+## Intégrer le logo
+
+Ce logo suit `data-theme`, sur la page ou sur un conteneur, et reste visible quand le système force ses couleurs.
+Changer le mode dans la barre d'outils pour l'essayer.
+
+<div className="sb-unstyled docs-example">
+	<ads-navbar appearance="soft" label="Exemple">
+		<a slot="brand" href="#intégrer-le-logo">
+			<span className="logo" role="img" aria-label="Aucoin, accueil"></span>
+		</a>
+		<ads-nav-item href="#intégrer-le-logo">Devis</ads-nav-item>
+	</ads-navbar>
+</div>
+
+```html
+<ads-navbar appearance="soft">
+	<a slot="brand" href="/"><span class="logo" role="img" aria-label="Aucoin, accueil"></span></a>
+</ads-navbar>
+```
+
+<Source language="css" code={logoStyles} />
+
+- Sur la couleur du logiciel : prendre les fichiers `aucoin-on-fill.svg`, et remplacer `--wa-color-surface-default` par
+  `--wa-color-brand-fill-loud`.
+- Sur un panneau : remplacer `--wa-color-surface-default` par `--wa-color-surface-lowered`.
+- Sur un autre fond : remplacer `--wa-color-surface-default` par la couleur de ce fond.
+- À côté du nom « Aucoin » déjà écrit : retirer `role` et `aria-label`, le logo n'est alors pas lu.
+- Sans outil de construction, copier les SVG dans les fichiers statiques de l'application et donner leur adresse.
+
+**Dans un email** : beaucoup de messageries n'affichent pas le SVG, et les jetons ne fournissent pas de PNG.
