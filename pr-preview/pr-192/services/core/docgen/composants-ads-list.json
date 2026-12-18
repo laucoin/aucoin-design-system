@@ -1,0 +1,125 @@
+{
+  "components": {
+    "composants-ads-list": {
+      "id": "composants-ads-list",
+      "name": "ads-list",
+      "path": "./src/components/list/list.stories.ts",
+      "description": "Liste d'éléments semblables, à parcourir : des chantiers, des devis. Elle reste lisible sur un téléphone, là où un\n`ads-table` défile.\n\nVide, en chargement ou en échec, l'application affiche autre chose à sa place :\n\n```html\n<!-- Vide -->\n<p>Aucun chantier pour l'instant.</p>\n\n<!-- En chargement -->\n<p role=\"status\">Chargement des chantiers…</p>\n<div aria-busy=\"true\">\n\t<ads-skeleton></ads-skeleton>\n\t<ads-skeleton></ads-skeleton>\n</div>\n\n<!-- En échec -->\n<ads-callout variant=\"danger\">\n\tLes chantiers ne se chargent pas. <ads-button>Réessayer</ads-button>\n</ads-callout>\n```",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "Éléments, en `ads-list-item`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nom de la liste, lu par un lecteur d'écran. Un titre visible au-dessus ne le remplace pas.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "appearance": {
+          "name": "appearance",
+          "description": "Apparence : cadre (`outlined`), fond doux (`soft`) ou ni cadre ni fond (`text`).",
+          "type": {
+            "name": "other",
+            "value": "AdsListAppearance"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "AdsListAppearance"
+            },
+            "defaultValue": {
+              "summary": "\"outlined\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsListAttributes = {\n  /** Nom de la liste, lu par un lecteur d'écran. Un titre visible au-dessus ne le remplace pas. */\n  label?: string = \"\";\n  /** Apparence : cadre (`outlined`), fond doux (`soft`) ou ni cadre ni fond (`text`). */\n  appearance?: AdsListAppearance = \"outlined\";\n}\n```\n\n## Slots\n\n- default: Éléments, en `ads-list-item`.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Liste d'éléments semblables, à parcourir : des chantiers, des devis. Elle reste lisible sur un téléphone, là où un\n`ads-table` défile.\n\nVide, en chargement ou en échec, l'application affiche autre chose à sa place :\n\n```html\n<!-- Vide -->\n<p>Aucun chantier pour l'instant.</p>\n\n<!-- En chargement -->\n<p role=\"status\">Chargement des chantiers…</p>\n<div aria-busy=\"true\">\n\t<ads-skeleton></ads-skeleton>\n\t<ads-skeleton></ads-skeleton>\n</div>\n\n<!-- En échec -->\n<ads-callout variant=\"danger\">\n\tLes chantiers ne se chargent pas. <ads-button>Réessayer</ads-button>\n</ads-callout>\n```",
+          "name": "AdsList",
+          "slots": [
+            {
+              "description": "Éléments, en `ads-list-item`.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom de la liste, lu par un lecteur d'écran. Un titre visible au-dessus ne le remplace pas.",
+              "default": "\"\"",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "appearance",
+              "privacy": "public",
+              "type": {
+                "text": "AdsListAppearance"
+              },
+              "description": "Apparence : cadre (`outlined`), fond doux (`soft`) ou ni cadre ni fond (`text`).",
+              "default": "\"outlined\"",
+              "attribute": "appearance",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom de la liste, lu par un lecteur d'écran. Un titre visible au-dessus ne le remplace pas.",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "name": "appearance",
+              "type": {
+                "text": "AdsListAppearance"
+              },
+              "description": "Apparence : cadre (`outlined`), fond doux (`soft`) ou ni cadre ni fond (`text`).",
+              "default": "\"outlined\"",
+              "fieldName": "appearance"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ads-list",
+          "customElement": true
+        }
+      }
+    }
+  }
+}
