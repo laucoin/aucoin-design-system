@@ -48,14 +48,13 @@ configuration: `dotfiles/ai/AGENTS.md` of `laucoin/Ponos`. This file only adds w
 
 ## Versions
 
-- Breaking: any public API removed or renamed, with a `BREAKING CHANGE:` paragraph, last in the PR summary, saying what
-  to change. `feat`: a component or an option added. `fix`, `perf`, `revert`: a behaviour or a rendering fixed.
-- The repository allows squash only, with `PR_TITLE` as commit title and `PR_BODY` as commit message: the release notes
-  depend on it (ADR-005).
+- The type of the PR title sets the version. Breaking: any public API removed or renamed, with a `BREAKING CHANGE:`
+  paragraph, last in the PR summary, saying what to change. `feat`: a component or an option added. `fix`, `perf`,
+  `revert`: a behaviour or a rendering fixed.
 - Package `@laucoin/aucoin-design-system` on GitHub Packages, its 5 latest versions kept; Storybook on GitHub Pages:
   `main` at the root, the 5 latest versions under `/X.Y.Z/`, one preview per PR under `/pr-preview/pr-N/`.
-- Unlike the general rule, a story that needs a newer dependency bumps it itself; a tokens, Lit or Web Awesome bump is
-  never mixed with a component change.
+- A story that needs a newer dependency bumps it itself; a tokens, Lit or Web Awesome bump is never mixed with a
+  component change.
 - `pnpm install` needs `NODE_AUTH_TOKEN`, a GitHub token with `read:packages`, in the environment. `@laucoin/*` is the
   only scope exempt from the minimum release age (`pnpm-workspace.yaml`).
 - TypeScript stays on 6.0 while typescript-eslint does not support TypeScript 7; Dependabot ignores its majors.
