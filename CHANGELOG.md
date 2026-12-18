@@ -1,5 +1,11 @@
 # Notes de version
 
+## [1.2.0](https://github.com/laucoin/aucoin-design-system/compare/1.1.0...1.2.0) (2026-12-18)
+
+### Features
+
+* **#200:** passe les jetons en 1.4.0, qui apportent le logo en PNG ([#201](https://github.com/laucoin/aucoin-design-system/issues/201)) ([529329f](https://github.com/laucoin/aucoin-design-system/commit/529329f265cb7efbee56816757e50b2d1f463bf1)), closes [#200](https://github.com/laucoin/aucoin-design-system/issues/200), references [#200](https://github.com/laucoin/aucoin-design-system/issues/200) [#195](https://github.com/laucoin/aucoin-design-system/issues/195)
+
 ## [1.1.0](https://github.com/laucoin/aucoin-design-system/compare/1.0.0...1.1.0) (2026-12-18)
 
 ### Features
