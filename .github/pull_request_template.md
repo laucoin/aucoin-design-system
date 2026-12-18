@@ -29,7 +29,7 @@ Closes #
 - [ ] Aucune valeur visuelle en dur : tout vient des jetons
 - [ ] Libellés internes en français et en anglais
 - [ ] API publique documentée pour le manifest
-- [ ] Relecture IA sans blocage ni nit
+- [ ] Relecture IA sans blocage, chaque axe à 90/100 minimum
 - [ ] 5 commits au plus, chacun construit
 
 ## 💬️ Notes pour les relecteurs

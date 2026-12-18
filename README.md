@@ -296,12 +296,12 @@ préfixe, posé par [semantic-release](https://semantic-release.gitbook.io) à p
 > **Attention :** tout développement doit être fait sur une branche séparée : chaque changement atteint `main` via une
 > pull request, fusionnée en squash : son titre devient le commit qui décide de la version.
 
-| Élément | Nommage                                                                   | Exemple                      |
-| ------- | ------------------------------------------------------------------------- | ---------------------------- |
-| Branche | `<pseudo>/<type>/<n° issue>`, `claude/…` pour l'IA                        | `laucoin/feat/4`             |
-| Commit  | [Conventional Commits](https://www.conventionalcommits.org/) + n° d'issue | `feat(#4): ajoute le bouton` |
-| PR      | Vers `main`, titrée comme un commit, avec le niveau de version attendu    | `feat(#4): ajoute le bouton` |
-| Version | Tag [semver](https://semver.org/lang/fr/) `X.Y.Z` posé par la CI          | `1.2.0`                      |
+| Élément | Nommage                                                                                                       | Exemple                      |
+| ------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| Branche | `<pseudo>/<type>/<n° issue>`, `ai/…` pour l'IA                                                                | `laucoin/feat/4`             |
+| Commit  | [Conventional Commits](https://www.conventionalcommits.org/) + n° d'issue                                     | `feat(#4): ajoute le bouton` |
+| PR      | Vers `main`, ou la branche de la story précédente ; titrée comme un commit, avec le niveau de version attendu | `feat(#4): ajoute le bouton` |
+| Version | Tag [semver](https://semver.org/lang/fr/) `X.Y.Z` posé par la CI                                              | `1.2.0`                      |
 
 | Changement                                                                   | Titre de PR                                                  | Version   |
 | ---------------------------------------------------------------------------- | ------------------------------------------------------------ | --------- |
