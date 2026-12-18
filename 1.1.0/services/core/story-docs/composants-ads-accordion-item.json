@@ -1,0 +1,38 @@
+{
+  "components": {
+    "composants-ads-accordion-item": {
+      "id": "composants-ads-accordion-item",
+      "name": "ads-accordion-item",
+      "path": "./src/components/accordion-item/accordion-item.stories.ts",
+      "stories": {
+        "composants-ads-accordion-item--playground": {
+          "id": "composants-ads-accordion-item--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-accordion>\n\t<ads-accordion-item title=${'Quelle garantie ?'} ?expanded=${false} ?disabled=${false}>\n\t\tLes travaux ont une garantie de dix ans.\n\t</ads-accordion-item>\n</ads-accordion>`",
+          "template": [
+            "html`<ads-accordion>\n\t<ads-accordion-item title=${",
+            {
+              "kind": "code",
+              "arg": "title",
+              "text": "'Quelle garantie ?'"
+            },
+            "} ?expanded=${",
+            {
+              "kind": "code",
+              "arg": "expanded",
+              "text": "false"
+            },
+            "} ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}>\n\t\tLes travaux ont une garantie de dix ans.\n\t</ads-accordion-item>\n</ads-accordion>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

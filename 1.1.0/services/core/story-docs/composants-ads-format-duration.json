@@ -1,0 +1,56 @@
+{
+  "components": {
+    "composants-ads-format-duration": {
+      "id": "composants-ads-format-duration",
+      "name": "ads-format-duration",
+      "path": "./src/components/format-duration/format-duration.stories.ts",
+      "stories": {
+        "composants-ads-format-duration--playground": {
+          "id": "composants-ads-format-duration--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-format-duration\n\tvalue=${'PT1H30M'}\n\tstart=${''}\n\tend=${''}\n\tformat=${'long'}\n\t?with-weeks=${false}\n\tlang=${''}\n></ads-format-duration>`",
+          "template": [
+            "html`<ads-format-duration\n\tvalue=${",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "'PT1H30M'"
+            },
+            "}\n\tstart=${",
+            {
+              "kind": "code",
+              "arg": "start",
+              "text": "''"
+            },
+            "}\n\tend=${",
+            {
+              "kind": "code",
+              "arg": "end",
+              "text": "''"
+            },
+            "}\n\tformat=${",
+            {
+              "kind": "code",
+              "arg": "format",
+              "text": "'long'"
+            },
+            "}\n\t?with-weeks=${",
+            {
+              "kind": "code",
+              "arg": "withWeeks",
+              "text": "false"
+            },
+            "}\n\tlang=${",
+            {
+              "kind": "code",
+              "arg": "lang",
+              "text": "''"
+            },
+            "}\n></ads-format-duration>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
