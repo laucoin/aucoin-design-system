@@ -140,6 +140,43 @@ describe("ads-tag-input", () => {
 	});
 
 	it.each([
+		{ attributes: {}, pasted: 101, added: 100, notice: /^100 étiquettes au plus/ },
+		{ attributes: {}, pasted: 100, added: 100, notice: /^$/ },
+		{ attributes: { "max-tags": "101" }, pasted: 101, added: 101, notice: /^$/ },
+	])("avec $attributes, garde $added des $pasted mots-clés collés", async ({ attributes, pasted, added, notice }) => {
+		// given
+		const { field } = await addForm(createTagInput(attributes));
+		await userEvent.click(textbox());
+		// when
+		pasteInto(field, Array.from({ length: pasted }, (_, index) => `mot${String(index)}`).join(","));
+		// then
+		expect(field.value).toHaveLength(added);
+		await expect.poll(() => shownNotice(field)).toMatch(notice);
+	});
+
+	it("retrouve la limite par défaut quand l'application retire max-tags", async () => {
+		// given
+		const { field } = await addForm(createTagInput({ "max-tags": "2" }));
+		// when
+		field.removeAttribute("max-tags");
+		await field.updateComplete;
+		// then
+		expect(field.maxTags).toBe(100);
+	});
+
+	it("garde affichés les mots-clés donnés au-delà de la limite par défaut, et bloque l'envoi", async () => {
+		// given
+		const value = Array.from({ length: 101 }, (_, index) => `mot${String(index)}`).join(",");
+		const { field, sent, submit } = await addForm(createTagInput({ value }));
+		// when
+		await submit();
+		// then
+		expect(shownTags(field)).toHaveLength(101);
+		expect(sent).toHaveLength(0);
+		await expect.poll(() => shownError(field)).toBe("Ajoutez au plus 100 étiquettes");
+	});
+
+	it.each([
 		{ attributes: { "min-tags": "2", value: "a" }, expected: "Ajoutez au moins 2 étiquettes" },
 		{ attributes: { "max-tags": "1", value: "a,b" }, expected: "Ajoutez au plus 1 étiquette" },
 	])("bloque l'envoi hors des limites : $expected", async ({ attributes, expected }) => {

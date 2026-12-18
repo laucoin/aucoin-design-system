@@ -5,6 +5,7 @@ import { css, html, type PropertyValues } from "lit";
 import { rememberDefaults } from "../../default-options.js";
 import { type AdsFieldSize, formField, type FormFieldElement } from "../../form-field.js";
 import { fieldBoxStyles, formFieldStyles } from "../../form-field-styles.js";
+import { numberOr } from "../../number-or.js";
 
 /** Ce que le composant utilise de `wa-tag-input`, en partie privé dans ses types. */
 interface TagInputBehaviour extends FormFieldElement {
@@ -20,6 +21,8 @@ interface TagInputBehaviour extends FormFieldElement {
 	handleKeyDown(event: KeyboardEvent): void;
 	handleInputBlur(): void;
 }
+
+const defaultMaxTags = 100;
 
 const TagInputBase = formField(WaTagInput) as unknown as new () => TagInputBehaviour;
 
@@ -151,12 +154,12 @@ export class AdsTagInput extends TagInputBase {
 	declare delimiter: string;
 
 	/**
-	 * Nombre maximal de mots-clés. Le donner dès que l'utilisateur peut coller du texte : sans lui, un collage de dizaines
-	 * de milliers de mots fige la page.
+	 * Nombre maximal de mots-clés, 100 par défaut. Relevé à des dizaines de milliers, il laisserait un collage aussi long
+	 * figer la page.
 	 */
-	declare maxTags: number | undefined;
+	declare maxTags: number;
 
-	/** Nombre minimal de mots-clés, dès qu'il y en a un. */
+	/** Nombre minimal de mots-clés, dès qu'il y en a un. Au-delà de 100, relever aussi `max-tags`. */
 	declare minTags: number | undefined;
 
 	/** Accepte deux fois le même mot-clé. */
@@ -173,6 +176,7 @@ export class AdsTagInput extends TagInputBase {
 		this.notice = "";
 		this.addEventListener("wa-create", this.relayCreate);
 		this.withoutLabel = false;
+		this.maxTags = defaultMaxTags;
 		rememberDefaults(this);
 	}
 
@@ -198,7 +202,7 @@ export class AdsTagInput extends TagInputBase {
 
 	private refusalOf(tag: string): string {
 		const { maxTags, value } = this;
-		if (maxTags && value.length >= maxTags) return this.localize.adsTerm("tagLimitReached", maxTags);
+		if (value.length >= maxTags) return this.localize.adsTerm("tagLimitReached", maxTags);
 		return !this.allowDuplicates && value.includes(tag) ? this.localize.term("tagAlreadyAdded", tag) : "";
 	}
 
@@ -240,7 +244,7 @@ export class AdsTagInput extends TagInputBase {
 
 	protected override willUpdate(changedProperties: PropertyValues<this>): void {
 		// Un framework peut donner des textes, et un attribut retiré vaut null
-		this.maxTags = Number(this.maxTags) || undefined;
+		this.maxTags = numberOr(this.maxTags, 0) || defaultMaxTags;
 		this.minTags = Number(this.minTags) || undefined;
 		// La raison d'un refus ne vaut plus quand la liste change
 		if (changedProperties.has("value") && !(changedProperties as Map<PropertyKey, unknown>).has("notice"))
