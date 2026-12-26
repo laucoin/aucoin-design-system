@@ -85,7 +85,7 @@ export const carouselStyles = css`
 	.dot {
 		min-inline-size: var(--wa-space-l);
 		block-size: var(--wa-space-l);
-		border-radius: var(--wa-border-radius-s);
+		border-radius: var(--wa-border-radius-pill);
 	}
 
 	.dot::before {

@@ -40,6 +40,7 @@ export class AdsBadge extends LitElement {
 		/* Un texte long passe à la ligne au lieu de déborder (WCAG 1.4.10) */
 		wa-badge {
 			min-width: 0;
+			border-radius: var(--ads-border-radius-chip);
 			line-height: var(--wa-line-height-condensed);
 			white-space: normal;
 			overflow-wrap: anywhere;

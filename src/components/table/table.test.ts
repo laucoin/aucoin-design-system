@@ -72,7 +72,7 @@ describe("ads-table", () => {
 
 	it("aligne les nombres à droite, avec des chiffres de même largeur", async () => {
 		// given
-		await document.fonts.load('1em "Atkinson Hyperlegible"');
+		await document.fonts.load('1em "Inter"');
 		// when
 		const table = await renderTable(
 			html`<ads-table-row

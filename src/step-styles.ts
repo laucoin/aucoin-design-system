@@ -58,7 +58,7 @@ export const stepStyles = css`
 
 	.vertical .content {
 		grid-area: 1 / 2 / -1 / auto;
-		padding-block: var(--wa-space-2xs) var(--wa-space-m);
+		padding-block: var(--wa-space-2xs) var(--wa-space-l);
 	}
 
 	.vertical .line {

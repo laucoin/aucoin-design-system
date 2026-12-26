@@ -63,7 +63,7 @@ export class AdsCallout extends LitElement {
 		slot[name="title"] {
 			display: block;
 			font-family: var(--wa-font-family-heading);
-			font-weight: var(--wa-font-weight-heading);
+			font-weight: var(--wa-font-weight-bold);
 		}
 	`;
 

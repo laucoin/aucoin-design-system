@@ -128,6 +128,10 @@ export class AdsColorPicker extends ColorPickerBase {
 				grid-template-columns: repeat(auto-fill, minmax(var(--wa-space-l), 1fr));
 			}
 
+			.swatch {
+				border-radius: var(--ads-border-radius-inner);
+			}
+
 			.swatch[aria-pressed="true"] {
 				outline: var(--wa-border-style) var(--wa-border-width-m) var(--wa-color-text-normal);
 				outline-offset: var(--wa-border-width-s);

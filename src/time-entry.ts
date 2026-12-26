@@ -282,9 +282,10 @@ export const timeEntryStyles = css`
 		display: flex;
 		align-items: center;
 		gap: var(--wa-space-xs);
-		min-block-size: var(--wa-space-l);
+		box-sizing: border-box;
+		min-block-size: var(--wa-form-control-height);
 		padding: var(--wa-space-2xs) var(--wa-space-xs);
-		border-radius: var(--wa-border-radius-s);
+		border-radius: var(--ads-border-radius-option);
 		cursor: pointer;
 	}
 

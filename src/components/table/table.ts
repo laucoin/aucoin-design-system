@@ -48,7 +48,7 @@ export class AdsTable extends LitElement {
 			border-radius: var(--wa-panel-border-radius);
 			background: var(--wa-color-surface-default);
 			color: var(--wa-color-text-normal);
-			font-size: var(--wa-font-size-s);
+			font-size: var(--wa-font-size-m);
 		}
 
 		:host([appearance="soft"]) .frame {

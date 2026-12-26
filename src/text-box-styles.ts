@@ -57,7 +57,7 @@ export const textBoxStyles = css`
 		margin-inline-end: var(--wa-space-2xs);
 		padding: 0;
 		border: none;
-		border-radius: var(--wa-border-radius-s);
+		border-radius: var(--ads-border-radius-inner);
 		background: none;
 		color: var(--wa-color-text-quiet);
 		font: inherit;
@@ -84,7 +84,7 @@ export const textBoxStyles = css`
 	.popup::part(popup) {
 		box-sizing: border-box;
 		border: var(--wa-border-width-s) var(--wa-border-style) var(--wa-color-surface-border);
-		border-radius: var(--wa-border-radius-s);
+		border-radius: var(--wa-border-radius-m);
 		background: var(--wa-color-surface-raised);
 		box-shadow: var(--wa-shadow-s);
 	}

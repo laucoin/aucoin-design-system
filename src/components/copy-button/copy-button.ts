@@ -48,6 +48,10 @@ export class AdsCopyButton extends LitElement {
 			overflow-wrap: anywhere;
 		}
 
+		wa-copy-button::part(button) {
+			block-size: var(--wa-form-control-height);
+		}
+
 		wa-copy-button:state(success) {
 			color: var(--wa-color-success-on-quiet);
 		}

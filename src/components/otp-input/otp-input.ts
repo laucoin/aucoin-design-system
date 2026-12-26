@@ -91,10 +91,14 @@ export class AdsOtpInput extends OtpInputBase {
 			/* Les cases rétrécissent avant de défiler sur un petit écran */
 			.segments {
 				display: flex;
+				/* La place de l'anneau de focus, à droite, élargirait la page quand les cases la remplissent */
+				max-inline-size: calc(100% + var(--focus-ring-bleed));
 			}
 
 			.segment {
-				flex: 0 1 var(--segment-size, 2.5em);
+				flex: 0 1 var(--segment-size, var(--wa-form-control-height));
+				inline-size: var(--segment-size, var(--wa-form-control-height));
+				block-size: var(--segment-size, var(--wa-form-control-height));
 				min-inline-size: var(--wa-space-l);
 				color: var(--wa-form-control-value-color);
 			}

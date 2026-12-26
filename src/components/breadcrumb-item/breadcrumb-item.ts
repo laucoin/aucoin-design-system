@@ -57,7 +57,7 @@ export class AdsBreadcrumbItem extends LitElement {
 		}
 
 		a.level {
-			border-radius: var(--wa-border-radius-s);
+			border-radius: var(--ads-border-radius-inner);
 			color: var(--wa-color-text-link);
 			text-decoration-line: underline;
 			text-decoration-thickness: var(--wa-border-width-s);

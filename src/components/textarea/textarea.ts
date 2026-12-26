@@ -69,6 +69,8 @@ export class AdsTextarea extends TextareaBase {
 		fieldBoxStyles,
 		css`
 			textarea {
+				box-sizing: border-box;
+				min-block-size: calc(var(--wa-form-control-height) - 2 * var(--wa-form-control-border-width));
 				color: var(--wa-form-control-value-color);
 			}
 

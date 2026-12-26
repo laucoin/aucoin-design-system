@@ -74,6 +74,8 @@ export class AdsPagination extends PaginationBase {
 			}
 
 			.button {
+				min-inline-size: var(--wa-form-control-height);
+				min-block-size: var(--wa-form-control-height);
 				border-color: var(--wa-form-control-border-color);
 				border-radius: var(--wa-border-radius-s);
 			}

@@ -58,6 +58,11 @@ export class AdsCheckboxGroup extends CheckboxGroupBase {
 			.form-control {
 				min-inline-size: 0;
 			}
+
+			/* Chaque case porte déjà sa marge verticale */
+			[part~="form-control-input"] {
+				row-gap: 0;
+			}
 		`,
 	];
 

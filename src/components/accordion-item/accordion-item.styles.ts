@@ -25,7 +25,7 @@ export const accordionItemStyles = css`
 		background: none;
 		color: inherit;
 		font-family: var(--wa-font-family-heading);
-		font-size: var(--wa-font-size-m);
+		font-size: var(--wa-font-size-l);
 		font-weight: var(--wa-font-weight-bold);
 		line-height: var(--wa-line-height-condensed);
 		text-align: start;
@@ -110,7 +110,7 @@ export const accordionItemStyles = css`
 
 	.content {
 		padding: 0 var(--wa-space-m) var(--wa-space-m);
-		font-size: var(--wa-font-size-s);
+		font-size: var(--wa-font-size-m);
 		overflow-wrap: anywhere;
 	}
 `;

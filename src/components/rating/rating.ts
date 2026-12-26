@@ -48,21 +48,24 @@ export class AdsRating extends OwnField {
 		ownFieldStyles,
 		css`
 			:host {
-				--star-size: var(--wa-font-size-xl);
+				--star-size: var(--wa-font-size-2xl);
 			}
 
 			:host([size="small"]) {
-				--star-size: var(--wa-font-size-l);
+				--star-size: var(--wa-font-size-xl);
 			}
 
 			:host([size="large"]) {
-				--star-size: var(--wa-font-size-2xl);
+				--star-size: var(--wa-font-size-3xl);
 			}
 
 			wa-rating {
 				--symbol-color: var(--wa-form-control-border-color);
 				--symbol-color-active: var(--wa-color-warning-fill-loud);
 				--star-width: 1.625;
+
+				align-items: center;
+				min-block-size: var(--ads-touch-minimum);
 
 				/* Les étoiles rétrécissent plutôt que de sortir d'un petit écran */
 				font-size: min(var(--star-size), (100vw - 2 * var(--wa-space-m)) / (var(--star-count) * var(--star-width)));

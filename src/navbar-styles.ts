@@ -169,6 +169,7 @@ export const navbarStyles = css`
 		--ads-nav-current-fill: initial;
 		--ads-nav-current-text: initial;
 		--ads-nav-focus-ring: initial;
+		--ads-nav-item-radius: calc(var(--wa-border-radius-m) - var(--wa-space-xs));
 
 		box-sizing: border-box;
 		max-inline-size: 100vw;
@@ -177,7 +178,7 @@ export const navbarStyles = css`
 		padding: var(--wa-space-xs);
 		overflow-y: auto;
 		border: var(--wa-border-width-s) solid var(--wa-color-surface-border);
-		border-radius: var(--wa-border-radius-s);
+		border-radius: var(--wa-border-radius-m);
 		background-color: var(--wa-color-surface-raised);
 		box-shadow: var(--wa-shadow-s);
 		color: var(--wa-color-text-normal);

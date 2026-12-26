@@ -82,7 +82,7 @@ export class AdsPageTitle extends LitElement {
 
 		.heading {
 			font-family: var(--wa-font-family-heading);
-			font-size: var(--wa-font-size-xl);
+			font-size: var(--wa-font-size-2xl);
 			font-weight: var(--wa-font-weight-heading);
 			line-height: var(--wa-line-height-condensed);
 		}

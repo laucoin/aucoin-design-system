@@ -96,6 +96,10 @@ export class AdsSlider extends SliderBase {
 				background: var(--wa-form-control-border-color);
 			}
 
+			#references ::slotted(*) {
+				font-size: var(--wa-font-size-smaller);
+			}
+
 			:host([readonly]) {
 				--wa-form-control-activated-color: var(--wa-color-text-quiet);
 			}

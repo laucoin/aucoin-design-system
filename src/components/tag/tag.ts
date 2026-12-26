@@ -57,8 +57,8 @@ export class AdsTag extends LitElement {
 		wa-tag {
 			min-width: 0;
 			height: auto;
-			min-height: calc(var(--wa-form-control-height) * 0.8);
-			border-radius: var(--wa-border-radius-s);
+			min-height: calc(1lh + 2 * var(--wa-space-xs));
+			border-radius: var(--ads-border-radius-chip);
 			line-height: var(--wa-line-height-condensed);
 			white-space: normal;
 			overflow-wrap: anywhere;
@@ -67,7 +67,7 @@ export class AdsTag extends LitElement {
 		/* Web Awesome descend sous la plus petite taille de la charte */
 		wa-tag::part(content) {
 			padding-block: var(--wa-space-2xs);
-			font-size: max(var(--wa-font-size-xs), var(--wa-font-size-smaller));
+			font-size: var(--wa-font-size-smaller);
 		}
 
 		wa-button {
@@ -78,6 +78,7 @@ export class AdsTag extends LitElement {
 			width: var(--wa-space-l);
 			height: var(--wa-space-l);
 			padding: 0;
+			border-radius: var(--wa-border-radius-pill);
 			background-color: transparent;
 			color: currentColor;
 		}

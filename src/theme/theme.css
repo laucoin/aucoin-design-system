@@ -155,24 +155,30 @@
 	--wa-font-family-heading: var(--font-family-display);
 	--wa-font-family-longform: var(--font-family-text);
 
-	/* La charte ne descend jamais sous x-small : les petites tailles de Web Awesome s'y arrêtent */
+	/*
+	 * Par rôle : m est le texte courant, s le texte secondaire, l un titre de section, xl de feuille, 2xl de page.
+	 * La charte ne descend jamais sous x-small : les petites tailles de Web Awesome s'y arrêtent
+	 */
 	--wa-font-size-3xs: var(--font-size-x-small);
 	--wa-font-size-2xs: var(--font-size-x-small);
 	--wa-font-size-xs: var(--font-size-x-small);
-	--wa-font-size-s: var(--font-size-small);
-	--wa-font-size-m: var(--font-size-medium);
-	--wa-font-size-l: var(--font-size-large);
-	--wa-font-size-xl: var(--font-size-x-large);
-	--wa-font-size-2xl: var(--font-size-xx-large);
+	--wa-font-size-smaller: max(var(--font-size-x-small), round(calc(1em / 1.125), 1px));
+	--wa-font-size-s: var(--font-size-x-small);
+	--wa-font-size-m: var(--font-size-small);
+	--wa-font-size-l: var(--font-size-medium);
+	--wa-font-size-xl: var(--font-size-large);
+	--wa-font-size-2xl: var(--font-size-x-large);
 	--wa-font-size-3xl: var(--font-size-xx-large);
 	--wa-font-size-4xl: var(--font-size-xx-large);
 	--wa-font-size-5xl: var(--font-size-xx-large);
 
-	/* Les polices d'Aucoin n'ont que le normal, le gras et l'extra-gras */
+	/* Mêmes graisses que Web Awesome, où semibold vaut 500 et bold 600 ; 700 est réservé aux titres */
 	--wa-font-weight-light: var(--font-weight-regular);
 	--wa-font-weight-normal: var(--font-weight-regular);
-	--wa-font-weight-semibold: var(--font-weight-bold);
-	--wa-font-weight-bold: var(--font-weight-bold);
+	--wa-font-weight-semibold: var(--font-weight-medium);
+	--wa-font-weight-bold: var(--font-weight-semibold);
+	--wa-font-weight-heading: var(--font-weight-bold);
+	--wa-form-control-label-font-weight: var(--wa-font-weight-bold);
 
 	--wa-line-height-condensed: var(--font-line-height-tight);
 	--wa-line-height-normal: var(--font-line-height-normal);
@@ -195,6 +201,24 @@
 	--wa-border-radius-m: var(--radius-medium);
 	--wa-border-radius-l: var(--radius-large);
 	--wa-border-radius-pill: var(--radius-full);
+
+	/* Boutons et champs, puis cartes */
+	--wa-form-control-border-radius: var(--wa-border-radius-s);
+	--wa-panel-border-radius: var(--wa-border-radius-m);
+
+	/* Arrondis concentriques : celui du cadre moins sa marge, pour une ligne de menu et un élément dans un champ */
+	--ads-border-radius-option: calc(var(--wa-border-radius-m) - var(--wa-space-2xs));
+	--ads-border-radius-inner: calc(var(--wa-border-radius-s) - var(--wa-space-2xs));
+
+	/* Puce : borné, l'arrondi complet couperait les coins d'un texte sur plusieurs lignes */
+	--ads-border-radius-chip: min(var(--wa-border-radius-pill), var(--wa-space-l));
+
+	/* Tout ce qui se touche atteint la hauteur minimale de la charte, et grandit avec son texte */
+	--ads-touch-minimum: var(--size-touch-minimum);
+	--wa-form-control-height: max(
+		var(--ads-touch-minimum),
+		calc(2 * var(--wa-form-control-padding-block) + 1em * var(--wa-form-control-value-line-height))
+	);
 
 	/* Focus */
 	--wa-focus-ring-width: var(--focus-ring-width);

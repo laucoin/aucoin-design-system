@@ -155,8 +155,9 @@ describe("ads-checkbox-group", () => {
 	it("horizontal, passe à la ligne sur un petit écran", async () => {
 		// given
 		await page.viewport(320, 640);
+		const content = trades.replace("Électricité", "Électricité et éclairage");
 		// when
-		const { field } = await addForm(createGroup({ orientation: "horizontal" }));
+		const { field } = await addForm(createGroup({ orientation: "horizontal" }, content));
 		// then
 		const [first, second, third] = Array.from(field.querySelectorAll("ads-checkbox"), (box) => box.offsetTop);
 		expect(second).toBe(first);

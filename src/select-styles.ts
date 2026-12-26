@@ -7,7 +7,7 @@ export const selectStyles = css`
 		box-sizing: border-box;
 		max-block-size: var(--auto-size-available-height);
 		border: var(--wa-border-width-s) var(--wa-border-style) var(--wa-color-surface-border);
-		border-radius: var(--wa-border-radius-s);
+		border-radius: var(--wa-border-radius-m);
 		background: var(--wa-color-surface-raised);
 		box-shadow: var(--wa-shadow-s);
 	}
@@ -37,7 +37,7 @@ export const selectStyles = css`
 		margin: var(--wa-space-2xs);
 		padding: 0 var(--wa-form-control-padding-inline);
 		border: var(--wa-form-control-border-width) var(--wa-form-control-border-style) var(--wa-form-control-border-color);
-		border-radius: var(--wa-border-radius-s);
+		border-radius: var(--ads-border-radius-option);
 		background: var(--wa-form-control-background-color);
 		color: var(--wa-form-control-value-color);
 		font: inherit;
@@ -84,7 +84,7 @@ export const selectStyles = css`
 	}
 
 	[part~="clear-button"]:focus-visible {
-		border-radius: var(--wa-border-radius-s);
+		border-radius: var(--ads-border-radius-inner);
 		outline: var(--wa-focus-ring);
 		outline-offset: calc(-1 * var(--wa-focus-ring-width));
 	}
@@ -112,6 +112,10 @@ export const selectStyles = css`
 	.tags wa-tag {
 		min-inline-size: 0;
 		max-inline-size: 100%;
+	}
+
+	.tags wa-tag:not([pill]) {
+		border-radius: var(--ads-border-radius-chip);
 	}
 
 	.tag-label {

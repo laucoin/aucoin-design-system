@@ -112,10 +112,10 @@ export const momentStyles = css`
 	}
 
 	.moment .date {
-		flex: 2 1 12em;
+		flex: 2 1 14em;
 	}
 
 	.moment .time {
-		flex: 1 1 8em;
+		flex: 1 1 9em;
 	}
 `;

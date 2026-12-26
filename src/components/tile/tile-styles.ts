@@ -50,7 +50,7 @@ export const tileStyles = css`
 		border-radius: var(--wa-border-radius-s);
 		background: var(--wa-color-brand-fill-quiet);
 		color: var(--wa-color-brand-on-quiet);
-		font-size: var(--wa-font-size-l);
+		font-size: var(--wa-font-size-xl);
 	}
 
 	.texts {
