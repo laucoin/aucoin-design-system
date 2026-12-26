@@ -1,0 +1,26 @@
+{
+  "components": {
+    "composants-ads-toast": {
+      "id": "composants-ads-toast",
+      "name": "ads-toast",
+      "path": "./src/components/toast/toast.stories.ts",
+      "stories": {
+        "composants-ads-toast--playground": {
+          "id": "composants-ads-toast--playground",
+          "name": "Playground",
+          "snippet": "html`<div>\n\t<wa-button @click=${notify}>Envoyer le devis</wa-button>\n\t<ads-toast placement=${'bottom-end'}></ads-toast>\n</div>`",
+          "template": [
+            "html`<div>\n\t<wa-button @click=${notify}>Envoyer le devis</wa-button>\n\t<ads-toast placement=${",
+            {
+              "kind": "code",
+              "arg": "placement",
+              "text": "'bottom-end'"
+            },
+            "}></ads-toast>\n</div>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

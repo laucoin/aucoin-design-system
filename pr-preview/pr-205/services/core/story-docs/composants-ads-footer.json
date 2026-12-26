@@ -1,0 +1,56 @@
+{
+  "components": {
+    "composants-ads-footer": {
+      "id": "composants-ads-footer",
+      "name": "ads-footer",
+      "path": "./src/components/footer/footer.stories.ts",
+      "stories": {
+        "composants-ads-footer--playground": {
+          "id": "composants-ads-footer--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-footer appearance=${'soft'}>\n\t${'Atelier' ? html`<strong slot=\"brand\">${'Atelier'}</strong>` : nothing}\n\t${(['Contact', 'Aide']).map((link) => html`<a href=\"#lien\">${link}</a>`)}\n\t${'Mentions légales' ? html`<a slot=\"legal\" href=\"#mentions\">${'Mentions légales'}</a>` : nothing}\n</ads-footer>`",
+          "template": [
+            "html`<ads-footer appearance=${",
+            {
+              "kind": "code",
+              "arg": "appearance",
+              "text": "'soft'"
+            },
+            "}>\n\t${",
+            {
+              "kind": "code",
+              "arg": "brand",
+              "text": "'Atelier'"
+            },
+            " ? html`<strong slot=\"brand\">${",
+            {
+              "kind": "code",
+              "arg": "brand",
+              "text": "'Atelier'"
+            },
+            "}</strong>` : nothing}\n\t${(",
+            {
+              "kind": "code",
+              "arg": "links",
+              "text": "['Contact', 'Aide']"
+            },
+            ").map((link) => html`<a href=\"#lien\">${link}</a>`)}\n\t${",
+            {
+              "kind": "code",
+              "arg": "legal",
+              "text": "'Mentions légales'"
+            },
+            " ? html`<a slot=\"legal\" href=\"#mentions\">${",
+            {
+              "kind": "code",
+              "arg": "legal",
+              "text": "'Mentions légales'"
+            },
+            "}</a>` : nothing}\n</ads-footer>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

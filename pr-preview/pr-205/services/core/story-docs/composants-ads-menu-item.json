@@ -1,0 +1,104 @@
+{
+  "components": {
+    "composants-ads-menu-item": {
+      "id": "composants-ads-menu-item",
+      "name": "ads-menu-item",
+      "path": "./src/components/menu-item/menu-item.stories.ts",
+      "stories": {
+        "composants-ads-menu-item--playground": {
+          "id": "composants-ads-menu-item--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-menu open>\n\t<wa-button slot=\"trigger\">Actions</wa-button>\n\t<ads-menu-item\n\t\tvalue=${'duplicate' ?? nothing}\n\t\tvariant=${'neutral'}\n\t\ttype=${'normal'}\n\t\t?checked=${false}\n\t\t?disabled=${false}\n\t\thref=${'' ?? nothing}\n\t\ttarget=${'' ?? nothing}\n\t\trel=${'' ?? nothing}\n\t\t>${'Copier'}${'Dupliquer'}${\n\t\t\t'⌘D' ? html`<span slot=\"details\">${'⌘D'}</span>` : nothing\n\t\t}${'' ? html`<ads-menu-item slot=\"submenu\">${''}</ads-menu-item>` : nothing}</ads-menu-item\n\t>\n</ads-menu>`",
+          "template": [
+            "html`<ads-menu open>\n\t<wa-button slot=\"trigger\">Actions</wa-button>\n\t<ads-menu-item\n\t\tvalue=${",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "'duplicate'"
+            },
+            " ?? nothing}\n\t\tvariant=${",
+            {
+              "kind": "code",
+              "arg": "variant",
+              "text": "'neutral'"
+            },
+            "}\n\t\ttype=${",
+            {
+              "kind": "code",
+              "arg": "type",
+              "text": "'normal'"
+            },
+            "}\n\t\t?checked=${",
+            {
+              "kind": "code",
+              "arg": "checked",
+              "text": "false"
+            },
+            "}\n\t\t?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n\t\thref=${",
+            {
+              "kind": "code",
+              "arg": "href",
+              "text": "''"
+            },
+            " ?? nothing}\n\t\ttarget=${",
+            {
+              "kind": "code",
+              "arg": "target",
+              "text": "''"
+            },
+            " ?? nothing}\n\t\trel=${",
+            {
+              "kind": "code",
+              "arg": "rel",
+              "text": "''"
+            },
+            " ?? nothing}\n\t\t>${",
+            {
+              "kind": "code",
+              "arg": "icon",
+              "text": "'Copier'"
+            },
+            "}${",
+            {
+              "kind": "code",
+              "arg": "content",
+              "text": "'Dupliquer'"
+            },
+            "}${\n\t\t\t",
+            {
+              "kind": "code",
+              "arg": "details",
+              "text": "'⌘D'"
+            },
+            " ? html`<span slot=\"details\">${",
+            {
+              "kind": "code",
+              "arg": "details",
+              "text": "'⌘D'"
+            },
+            "}</span>` : nothing\n\t\t}${",
+            {
+              "kind": "code",
+              "arg": "submenu",
+              "text": "''"
+            },
+            " ? html`<ads-menu-item slot=\"submenu\">${",
+            {
+              "kind": "code",
+              "arg": "submenu",
+              "text": "''"
+            },
+            "}</ads-menu-item>` : nothing}</ads-menu-item\n\t>\n</ads-menu>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

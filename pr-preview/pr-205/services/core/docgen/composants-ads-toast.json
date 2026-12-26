@@ -1,0 +1,122 @@
+{
+  "components": {
+    "composants-ads-toast": {
+      "id": "composants-ads-toast",
+      "name": "ads-toast",
+      "path": "./src/components/toast/toast.stories.ts",
+      "description": "Pile de notifications, par-dessus la page et sans la bloquer. La placer une fois dans la page, vide ; y ajouter un\n`ads-toast-item` affiche la notification et la fait lire par un lecteur d'écran, sans déplacer le focus.\n\nUne fenêtre ouverte passe devant la pile et la rend muette : notifier après l'avoir fermée.",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "Les `ads-toast-item`, du plus ancien au plus récent.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "placement": {
+          "name": "placement",
+          "description": "Coin ou bord de l'écran.",
+          "type": {
+            "name": "other",
+            "value": "AdsToastPlacement"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "AdsToastPlacement"
+            },
+            "defaultValue": {
+              "summary": "\"bottom-end\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsToastAttributes = {\n  /** Coin ou bord de l'écran. */\n  placement?: AdsToastPlacement = \"bottom-end\";\n}\n```\n\n## Slots\n\n- default: Les `ads-toast-item`, du plus ancien au plus récent.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Pile de notifications, par-dessus la page et sans la bloquer. La placer une fois dans la page, vide ; y ajouter un\n`ads-toast-item` affiche la notification et la fait lire par un lecteur d'écran, sans déplacer le focus.\n\nUne fenêtre ouverte passe devant la pile et la rend muette : notifier après l'avoir fermée.",
+          "name": "AdsToast",
+          "slots": [
+            {
+              "description": "Les `ads-toast-item`, du plus ancien au plus récent.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "AdsToastPlacement"
+              },
+              "description": "Coin ou bord de l'écran.",
+              "default": "\"bottom-end\"",
+              "attribute": "placement",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "pathToOrigin",
+              "type": {
+                "text": "EventTarget[]"
+              },
+              "privacy": "private",
+              "default": "[]",
+              "description": "Élément qui avait le focus avant la pile, puis ses ancêtres."
+            },
+            {
+              "kind": "field",
+              "name": "showNewest",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "rememberOrigin",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "moveFocus",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "stopAfterHide",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "placement",
+              "type": {
+                "text": "AdsToastPlacement"
+              },
+              "description": "Coin ou bord de l'écran.",
+              "default": "\"bottom-end\"",
+              "fieldName": "placement"
+            }
+          ],
+          "superclass": {
+            "name": "ToastStackBase",
+            "module": "src/components/toast/toast.ts"
+          },
+          "tagName": "ads-toast",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

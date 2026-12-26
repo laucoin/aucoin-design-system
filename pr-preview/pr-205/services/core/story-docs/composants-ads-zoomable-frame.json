@@ -1,0 +1,92 @@
+{
+  "components": {
+    "composants-ads-zoomable-frame": {
+      "id": "composants-ads-zoomable-frame",
+      "name": "ads-zoomable-frame",
+      "path": "./src/components/zoomable-frame/zoomable-frame.stories.ts",
+      "stories": {
+        "composants-ads-zoomable-frame--playground": {
+          "id": "composants-ads-zoomable-frame--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-zoomable-frame\n\tsrc=${ifGiven('')}\n\tsrcdoc=${ifGiven('<!doctype html><html lang=\"fr\"><title>Devis n° 12</title><h1>Devis n° 12</h1><p>Peinture de la façade : 1 200 €</p>')}\n\tlabel=${'Devis n° 12'}\n\tsandbox=${''}\n\tallow=${ifGiven('')}\n\treferrerpolicy=${'no-referrer'}\n\tzoom=${1}\n\tzoom-levels=${'25% 50% 75% 100% 125% 150% 175% 200%'}\n\t?without-controls=${false}\n\t?without-interaction=${false}\n\tloading=${'eager'}\n\tlang=${''}\n></ads-zoomable-frame>`",
+          "template": [
+            "html`<ads-zoomable-frame\n\tsrc=${ifGiven(",
+            {
+              "kind": "code",
+              "arg": "src",
+              "text": "''"
+            },
+            ")}\n\tsrcdoc=${ifGiven(",
+            {
+              "kind": "code",
+              "arg": "srcdoc",
+              "text": "'<!doctype html><html lang=\"fr\"><title>Devis n° 12</title><h1>Devis n° 12</h1><p>Peinture de la façade : 1 200 €</p>'"
+            },
+            ")}\n\tlabel=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Devis n° 12'"
+            },
+            "}\n\tsandbox=${",
+            {
+              "kind": "code",
+              "arg": "sandbox",
+              "text": "''"
+            },
+            "}\n\tallow=${ifGiven(",
+            {
+              "kind": "code",
+              "arg": "allow",
+              "text": "''"
+            },
+            ")}\n\treferrerpolicy=${",
+            {
+              "kind": "code",
+              "arg": "referrerpolicy",
+              "text": "'no-referrer'"
+            },
+            "}\n\tzoom=${",
+            {
+              "kind": "code",
+              "arg": "zoom",
+              "text": "1"
+            },
+            "}\n\tzoom-levels=${",
+            {
+              "kind": "code",
+              "arg": "zoomLevels",
+              "text": "'25% 50% 75% 100% 125% 150% 175% 200%'"
+            },
+            "}\n\t?without-controls=${",
+            {
+              "kind": "code",
+              "arg": "withoutControls",
+              "text": "false"
+            },
+            "}\n\t?without-interaction=${",
+            {
+              "kind": "code",
+              "arg": "withoutInteraction",
+              "text": "false"
+            },
+            "}\n\tloading=${",
+            {
+              "kind": "code",
+              "arg": "loading",
+              "text": "'eager'"
+            },
+            "}\n\tlang=${",
+            {
+              "kind": "code",
+              "arg": "lang",
+              "text": "''"
+            },
+            "}\n></ads-zoomable-frame>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

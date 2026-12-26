@@ -1,0 +1,38 @@
+{
+  "components": {
+    "composants-ads-tree": {
+      "id": "composants-ads-tree",
+      "name": "ads-tree",
+      "path": "./src/components/tree/tree.stories.ts",
+      "stories": {
+        "composants-ads-tree--playground": {
+          "id": "composants-ads-tree--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-tree label=${'Documents du chantier'} selection=${'single'} lang=${'fr'}>\n\t<ads-tree-item expanded\n\t\t>Devis\n\t\t<ads-tree-item>Cuisine</ads-tree-item>\n\t\t<ads-tree-item>Salle de bain</ads-tree-item>\n\t</ads-tree-item>\n\t<ads-tree-item\n\t\t>Factures\n\t\t<ads-tree-item>Mars</ads-tree-item>\n\t</ads-tree-item>\n\t<ads-tree-item disabled>Archives</ads-tree-item>\n</ads-tree>`",
+          "template": [
+            "html`<ads-tree label=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Documents du chantier'"
+            },
+            "} selection=${",
+            {
+              "kind": "code",
+              "arg": "selection",
+              "text": "'single'"
+            },
+            "} lang=${",
+            {
+              "kind": "code",
+              "arg": "lang",
+              "text": "'fr'"
+            },
+            "}>\n\t<ads-tree-item expanded\n\t\t>Devis\n\t\t<ads-tree-item>Cuisine</ads-tree-item>\n\t\t<ads-tree-item>Salle de bain</ads-tree-item>\n\t</ads-tree-item>\n\t<ads-tree-item\n\t\t>Factures\n\t\t<ads-tree-item>Mars</ads-tree-item>\n\t</ads-tree-item>\n\t<ads-tree-item disabled>Archives</ads-tree-item>\n</ads-tree>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

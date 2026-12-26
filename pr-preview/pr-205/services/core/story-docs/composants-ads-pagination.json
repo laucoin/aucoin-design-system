@@ -1,0 +1,80 @@
+{
+  "components": {
+    "composants-ads-pagination": {
+      "id": "composants-ads-pagination",
+      "name": "ads-pagination",
+      "path": "./src/components/pagination/pagination.stories.ts",
+      "stories": {
+        "composants-ads-pagination--playground": {
+          "id": "composants-ads-pagination--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-pagination\n\ttotal=${95}\n\tpage=${1}\n\tpage-size=${10}\n\tsibling-count=${2}\n\t?with-edges=${false}\n\t?with-summary=${false}\n\t?hide-single-page=${false}\n\tlabel=${''}\n\t?disabled=${false}\n\tlang=${''}\n></ads-pagination>`",
+          "template": [
+            "html`<ads-pagination\n\ttotal=${",
+            {
+              "kind": "code",
+              "arg": "total",
+              "text": "95"
+            },
+            "}\n\tpage=${",
+            {
+              "kind": "code",
+              "arg": "page",
+              "text": "1"
+            },
+            "}\n\tpage-size=${",
+            {
+              "kind": "code",
+              "arg": "pageSize",
+              "text": "10"
+            },
+            "}\n\tsibling-count=${",
+            {
+              "kind": "code",
+              "arg": "siblingCount",
+              "text": "2"
+            },
+            "}\n\t?with-edges=${",
+            {
+              "kind": "code",
+              "arg": "withEdges",
+              "text": "false"
+            },
+            "}\n\t?with-summary=${",
+            {
+              "kind": "code",
+              "arg": "withSummary",
+              "text": "false"
+            },
+            "}\n\t?hide-single-page=${",
+            {
+              "kind": "code",
+              "arg": "hideSinglePage",
+              "text": "false"
+            },
+            "}\n\tlabel=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "''"
+            },
+            "}\n\t?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n\tlang=${",
+            {
+              "kind": "code",
+              "arg": "lang",
+              "text": "''"
+            },
+            "}\n></ads-pagination>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

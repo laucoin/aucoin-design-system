@@ -1,0 +1,177 @@
+{
+  "components": {
+    "composants-ads-breadcrumb": {
+      "id": "composants-ads-breadcrumb",
+      "name": "ads-breadcrumb",
+      "path": "./src/components/breadcrumb/breadcrumb.stories.ts",
+      "description": "Chemin de la page dans l'application, du plus général au plus précis, pour se repérer et remonter. Ses niveaux sont des\n`ads-breadcrumb-item` ; le dernier, la page affichée, porte `current` et peut se passer de lien.\n\nUn seul fil d'Ariane par page, avant son titre. Trop long, il passe à la ligne.",
+      "jsDocTags": {},
+      "argTypes": {
+        "ads-navigate-event": {
+          "name": "ads-navigate",
+          "description": "Le lien d'un niveau va être suivi dans la page. Annulable : l'application route alors elle-même.",
+          "type": {
+            "name": "other",
+            "value": "{ href: string }"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "{ href: string }"
+            },
+            "category": "events"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "Niveaux du chemin : des `ads-breadcrumb-item`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "separator-slot": {
+          "name": "separator",
+          "description": "Séparateur à la place du chevron : une icône ou un caractère, dans un seul élément. Chaque niveau en affiche une copie, où les classes CSS de la page ne s'appliquent pas : un style se met sur l'élément lui-même.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nom de la navigation pour un lecteur d'écran. Par défaut, « Fil d'Ariane ».",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "lang": {
+          "name": "lang",
+          "description": "Langue du nom par défaut. Par défaut, celle de la page.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsBreadcrumbAttributes = {\n  /** Nom de la navigation pour un lecteur d'écran. Par défaut, « Fil d'Ariane ». */\n  label?: string = \"\";\n  /** Langue du nom par défaut. Par défaut, celle de la page. */\n  lang?: string;\n}\n```\n\n## Events\n\n```\nexport type AdsBreadcrumbEvents = {\n  /** Le lien d'un niveau va être suivi dans la page. Annulable : l'application route alors elle-même. */\n  'ads-navigate': { href: string };\n}\n```\n\n## Slots\n\n- default: Niveaux du chemin : des `ads-breadcrumb-item`.\n- separator: Séparateur à la place du chevron : une icône ou un caractère, dans un seul élément. Chaque niveau en affiche une copie, où les classes CSS de la page ne s'appliquent pas : un style se met sur l'élément lui-même.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Chemin de la page dans l'application, du plus général au plus précis, pour se repérer et remonter. Ses niveaux sont des\n`ads-breadcrumb-item` ; le dernier, la page affichée, porte `current` et peut se passer de lien.\n\nUn seul fil d'Ariane par page, avant son titre. Trop long, il passe à la ligne.",
+          "name": "AdsBreadcrumb",
+          "slots": [
+            {
+              "description": "Niveaux du chemin : des `ads-breadcrumb-item`.",
+              "name": ""
+            },
+            {
+              "description": "Séparateur à la place du chevron : une icône ou un caractère, dans un seul élément. Chaque niveau en affiche une copie, où les classes CSS de la page ne s'appliquent pas : un style se met sur l'élément lui-même.",
+              "name": "separator"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom de la navigation pour un lecteur d'écran. Par défaut, « Fil d'Ariane ».",
+              "default": "\"\"",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lang",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue du nom par défaut. Par défaut, celle de la page.",
+              "attribute": "lang",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new AdsLocalizeController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "levelsObserver",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => { this.separateLevels(); })"
+            },
+            {
+              "kind": "field",
+              "name": "separateLevels",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "{ href: string }"
+              },
+              "description": "Le lien d'un niveau va être suivi dans la page. Annulable : l'application route alors elle-même.",
+              "name": "ads-navigate"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom de la navigation pour un lecteur d'écran. Par défaut, « Fil d'Ariane ».",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "name": "lang",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue du nom par défaut. Par défaut, celle de la page.",
+              "fieldName": "lang"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ads-breadcrumb",
+          "customElement": true
+        }
+      }
+    }
+  }
+}
