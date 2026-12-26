@@ -62,7 +62,7 @@ export class AdsAvatar extends AvatarBase {
 			:host([size="large"]) {
 				--size: calc(var(--wa-space-3xl) + var(--wa-space-xs));
 
-				font-size: var(--wa-font-size-l);
+				font-size: var(--wa-font-size-xl);
 			}
 
 			.avatar {

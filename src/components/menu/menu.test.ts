@@ -412,7 +412,11 @@ describe("ads-menu", () => {
 		expectInsideScreen(panel(scene.menu));
 	});
 
-	it.each(["small", "medium", "large"] as const)("transmet sa taille à ses actions : %s", async (size) => {
+	it.each([
+		{ size: "small", token: "--font-size-x-small" },
+		{ size: "medium", token: "--font-size-small" },
+		{ size: "large", token: "--font-size-medium" },
+	] as const)("transmet sa taille à ses actions : $size", async ({ size, token }) => {
 		// given
 		const warn = vi.spyOn(console, "warn");
 		const scene = await addMenu();
@@ -420,7 +424,7 @@ describe("ads-menu", () => {
 		scene.menu.size = size;
 		await open(scene);
 		// then
-		const expected = getComputedStyle(document.documentElement).getPropertyValue(`--font-size-${size}`);
+		const expected = getComputedStyle(document.documentElement).getPropertyValue(token);
 		const reference = document.body.appendChild(document.createElement("p"));
 		reference.style.fontSize = expected;
 		expect(getComputedStyle(item(scene.menu, "delete")).fontSize).toBe(getComputedStyle(reference).fontSize);

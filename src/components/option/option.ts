@@ -30,6 +30,12 @@ export class AdsOption extends OptionBase {
 	static css = [
 		WaOption.css,
 		css`
+			:host {
+				box-sizing: border-box;
+				min-block-size: var(--wa-form-control-height);
+				border-radius: var(--ads-border-radius-option);
+			}
+
 			:host([hidden]) {
 				display: none;
 			}

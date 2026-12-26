@@ -46,6 +46,7 @@ export class AdsDialog extends modalWindow(WaDialog) {
 		.dialog {
 			width: var(--ads-dialog-width, var(--width));
 			border: var(--wa-panel-border-width) solid var(--wa-color-surface-border);
+			border-radius: var(--wa-border-radius-l);
 		}
 	`;
 

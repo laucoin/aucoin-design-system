@@ -31,12 +31,16 @@ export class AdsRadio extends RadioBase {
 	static css = [
 		WaRadio.css,
 		css`
-			/* Avec son libellé, la cible fait au moins 24 pixels de haut (WCAG 2.5.8) */
 			:host {
 				min-inline-size: 0;
-				min-block-size: var(--wa-space-l);
 				font-family: var(--wa-font-family-body);
 				line-height: var(--wa-line-height-normal);
+			}
+
+			/* Avec son libellé, la cible atteint la hauteur d'un contrôle ; le libellé reste aligné sur sa première ligne */
+			:host(:not([appearance="button"])) {
+				margin-block: 0;
+				padding-block: calc((var(--wa-form-control-height) - 1lh) / 2);
 			}
 
 			:host([hidden]) {

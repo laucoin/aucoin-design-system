@@ -2,16 +2,22 @@ import { css } from "lit";
 
 /** Styles communs à la case, au bouton radio et à l'interrupteur, après ceux du cadre. */
 export const toggleFieldStyles = css`
-	/* Avec son libellé, la cible fait au moins 24 pixels de haut (WCAG 2.5.8) */
+	/* Avec son libellé, la cible atteint la hauteur d'un contrôle ; le libellé reste aligné sur sa première ligne */
 	[part~="base"] {
 		align-items: flex-start;
-		min-block-size: var(--wa-space-l);
+		padding-block: calc((var(--wa-form-control-height) - 1lh) / 2);
 		line-height: var(--wa-line-height-normal);
 	}
 
 	/* Le contrôle se centre sur la première ligne d'un libellé qui en a plusieurs */
 	[part~="control"] {
 		margin-block-start: calc((1lh - var(--wa-form-control-toggle-size)) / 2);
+	}
+
+	/* Dans un groupe, l'aide et l'erreur restent plus près de leur case que de la suivante */
+	[part~="hint"],
+	ads-field-error:not(:empty) {
+		margin-block: 0 var(--wa-space-s);
 	}
 
 	[part~="label"] {

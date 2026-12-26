@@ -42,7 +42,7 @@ export class AdsSkeleton extends LitElement {
 		}
 
 		wa-skeleton::part(indicator) {
-			border-radius: var(--wa-border-radius-s);
+			border-radius: var(--wa-border-radius-pill);
 		}
 
 		:host([shape="rectangle"]) wa-skeleton::part(indicator) {

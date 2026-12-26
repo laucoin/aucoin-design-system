@@ -34,13 +34,13 @@ export const statStyles = css`
 
 	.value {
 		font-family: var(--wa-font-family-heading);
-		font-size: var(--wa-font-size-2xl);
-		font-weight: var(--wa-font-weight-bold);
+		font-size: var(--wa-font-size-3xl);
+		font-weight: var(--wa-font-weight-heading);
 		line-height: var(--wa-line-height-condensed);
 	}
 
 	.unit {
-		font-size: var(--wa-font-size-l);
+		font-size: var(--wa-font-size-xl);
 	}
 
 	/* La hauteur d'une ligne de la valeur : rien ne bouge quand elle arrive */

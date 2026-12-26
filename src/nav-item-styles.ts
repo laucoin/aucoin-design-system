@@ -25,7 +25,7 @@ export const navItemStyles = css`
 		box-sizing: border-box;
 		min-block-size: var(--wa-form-control-height);
 		padding: var(--wa-space-xs) var(--wa-space-s);
-		border-radius: var(--wa-border-radius-s);
+		border-radius: var(--ads-nav-item-radius, var(--wa-border-radius-s));
 		color: var(--ads-nav-text, var(--wa-color-text-normal));
 		overflow-wrap: anywhere;
 		text-decoration-line: none;

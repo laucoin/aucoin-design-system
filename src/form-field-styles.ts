@@ -40,10 +40,6 @@ export const formFieldStyles = css`
 
 /** Styles du cadre d'un champ de saisie : survol, lecture seule, désactivé et erreur. */
 export const fieldBoxStyles = css`
-	:is([part~="base"], [part~="combobox"], [part~="segments"], [part~="tag-input"]) {
-		--wa-form-control-border-radius: var(--wa-border-radius-s);
-	}
-
 	@media (hover: hover) {
 		:is([part~="base"], [part~="combobox"], [part~="segments"], [part~="tag-input"]):hover {
 			--wa-form-control-border-color: var(--wa-color-text-normal);

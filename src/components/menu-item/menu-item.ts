@@ -60,6 +60,9 @@ export class AdsMenuItem extends MenuItemBase {
 		${WaDropdownItem.css}
 
 		:host {
+			box-sizing: border-box;
+			min-block-size: var(--wa-form-control-height);
+			border-radius: var(--ads-border-radius-option);
 			overflow-wrap: anywhere;
 		}
 

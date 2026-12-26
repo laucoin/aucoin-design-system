@@ -35,6 +35,16 @@ export const modalWindowStyles = css`
 	.title {
 		min-width: 0;
 		font-family: var(--wa-font-family-heading);
+		font-size: var(--wa-font-size-xl);
+		font-weight: var(--wa-font-weight-bold);
+		/* Aligne la première ligne d'un long titre sur la croix, sans la coller au bord */
+		padding-block: var(--wa-space-s);
+	}
+
+	/* Garde la croix, dans son bouton de 48 pixels, alignée sur le contenu */
+	.header {
+		padding-block-start: calc(var(--spacing) - var(--wa-space-m));
+		padding-inline-end: calc(var(--spacing) - var(--wa-space-m));
 	}
 
 	@media (max-width: 420px) {

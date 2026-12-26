@@ -78,9 +78,13 @@ export class AdsTagInput extends TagInputBase {
 				min-block-size: calc(var(--wa-form-control-height) * 0.8);
 			}
 
+			wa-tag:not([pill]) {
+				border-radius: var(--ads-border-radius-chip);
+			}
+
 			wa-tag::part(content) {
 				padding-block: var(--wa-space-2xs);
-				font-size: max(var(--wa-font-size-xs), var(--wa-font-size-smaller));
+				font-size: var(--wa-font-size-smaller);
 				line-height: var(--wa-line-height-condensed);
 				white-space: normal;
 				overflow-wrap: anywhere;

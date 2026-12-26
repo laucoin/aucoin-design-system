@@ -72,7 +72,7 @@ export class AdsToastItem extends LitElement {
 		slot[name="title"] {
 			display: block;
 			font-family: var(--wa-font-family-heading);
-			font-weight: var(--wa-font-weight-heading);
+			font-weight: var(--wa-font-weight-bold);
 		}
 
 		/* L'anneau du délai bouge en continu (WCAG 2.2.2) */

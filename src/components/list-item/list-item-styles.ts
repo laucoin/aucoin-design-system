@@ -60,7 +60,7 @@ export const listItemStyles = css`
 	}
 
 	.title {
-		font-weight: var(--wa-font-weight-semibold);
+		font-weight: var(--wa-font-weight-bold);
 	}
 
 	.description {

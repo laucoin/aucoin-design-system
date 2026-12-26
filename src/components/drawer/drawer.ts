@@ -65,18 +65,26 @@ export class AdsDrawer extends modalWindow(WaDrawer) {
 		/* Seul le bord qui touche la page a un contour, visible en sombre où l'ombre ne l'est pas */
 		.start {
 			border-inline-end: var(--wa-panel-border-width) solid var(--wa-color-surface-border);
+			border-start-end-radius: var(--wa-border-radius-l);
+			border-end-end-radius: var(--wa-border-radius-l);
 		}
 
 		.end {
 			border-inline-start: var(--wa-panel-border-width) solid var(--wa-color-surface-border);
+			border-start-start-radius: var(--wa-border-radius-l);
+			border-end-start-radius: var(--wa-border-radius-l);
 		}
 
 		.top {
 			border-block-end: var(--wa-panel-border-width) solid var(--wa-color-surface-border);
+			border-end-start-radius: var(--wa-border-radius-l);
+			border-end-end-radius: var(--wa-border-radius-l);
 		}
 
 		.bottom {
 			border-block-start: var(--wa-panel-border-width) solid var(--wa-color-surface-border);
+			border-start-start-radius: var(--wa-border-radius-l);
+			border-start-end-radius: var(--wa-border-radius-l);
 		}
 	`;
 

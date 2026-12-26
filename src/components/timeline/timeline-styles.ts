@@ -33,7 +33,7 @@ export const timelineStyles = css`
 		block-size: 1.5lh;
 		/* Sépare deux périodes qui se suivent, et les dessine quand le système impose ses couleurs */
 		border: var(--wa-border-width-s) solid transparent;
-		border-radius: var(--wa-border-radius-s);
+		border-radius: var(--ads-border-radius-inner);
 		background-clip: padding-box;
 		align-content: center;
 		overflow: hidden;
@@ -96,7 +96,7 @@ export const timelineStyles = css`
 		block-size: 1em;
 		margin-block-start: calc((1lh - 1em) / 2);
 		border: var(--wa-border-width-s) solid transparent;
-		border-radius: var(--wa-border-radius-s);
+		border-radius: var(--ads-border-radius-inner);
 	}
 
 	.neutral {

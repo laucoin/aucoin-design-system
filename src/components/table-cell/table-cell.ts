@@ -38,6 +38,8 @@ export class AdsTableCell extends LitElement {
 		/* Des chiffres de même largeur : les unités tombent sous les unités */
 		:host([align="end"]) {
 			font-variant-numeric: tabular-nums;
+			/* Sous Linux, Chromium arrondit au pixel la largeur de chaque chiffre : un 1 et un 0 n'auraient plus la même */
+			text-rendering: geometricPrecision;
 			text-align: end;
 		}
 

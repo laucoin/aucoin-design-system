@@ -47,7 +47,7 @@ export const fileUploadStyles = css`
 	}
 
 	.prompt {
-		font-weight: var(--wa-font-weight-semibold);
+		font-weight: var(--wa-font-weight-bold);
 		text-decoration: underline;
 	}
 
@@ -120,7 +120,7 @@ export const fileUploadStyles = css`
 		min-block-size: var(--wa-space-l);
 		padding: 0 var(--wa-space-2xs);
 		border: none;
-		border-radius: var(--wa-border-radius-s);
+		border-radius: var(--ads-border-radius-inner);
 		background: none;
 		color: var(--wa-color-text-link);
 		font: inherit;
@@ -158,6 +158,7 @@ export const fileUploadStyles = css`
 		inline-size: var(--wa-space-l);
 		block-size: var(--wa-space-l);
 		padding: 0;
+		border-radius: var(--ads-border-radius-inner);
 	}
 
 	#rejections div + div {
