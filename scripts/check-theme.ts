@@ -48,7 +48,6 @@ const keptFromWebAwesome = new Set([
 	"--wa-color-mix-active",
 	"--wa-font-family-code",
 	"--wa-font-size-scale",
-	"--wa-font-size-smaller",
 	"--wa-font-size-larger",
 	"--wa-border-radius-scale",
 	"--wa-border-radius-circle",
