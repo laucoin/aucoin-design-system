@@ -1,0 +1,56 @@
+{
+  "components": {
+    "composants-ads-copy-button": {
+      "id": "composants-ads-copy-button",
+      "name": "ads-copy-button",
+      "path": "./src/components/copy-button/copy-button.stories.ts",
+      "stories": {
+        "composants-ads-copy-button--playground": {
+          "id": "composants-ads-copy-button--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-copy-button\n\tvalue=${'https://aucoin.fr/invitation/4821'}\n\tcopy-label=${''}\n\tsuccess-label=${''}\n\terror-label=${''}\n\t?disabled=${false}\n\tlang=${ifDefined(undefined)}\n></ads-copy-button>`",
+          "template": [
+            "html`<ads-copy-button\n\tvalue=${",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "'https://aucoin.fr/invitation/4821'"
+            },
+            "}\n\tcopy-label=${",
+            {
+              "kind": "code",
+              "arg": "copyLabel",
+              "text": "''"
+            },
+            "}\n\tsuccess-label=${",
+            {
+              "kind": "code",
+              "arg": "successLabel",
+              "text": "''"
+            },
+            "}\n\terror-label=${",
+            {
+              "kind": "code",
+              "arg": "errorLabel",
+              "text": "''"
+            },
+            "}\n\t?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n\tlang=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "lang",
+              "text": "undefined"
+            },
+            ")}\n></ads-copy-button>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

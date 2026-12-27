@@ -1,0 +1,122 @@
+{
+  "components": {
+    "composants-ads-textarea": {
+      "id": "composants-ads-textarea",
+      "name": "ads-textarea",
+      "path": "./src/components/textarea/textarea.stories.ts",
+      "stories": {
+        "composants-ads-textarea--playground": {
+          "id": "composants-ads-textarea--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-textarea\n\tlabel=${'Votre demande'}\n\thint=${'Lieu, dates et nombre de personnes'}\n\terror=${''}\n\tname=${'demande' ?? nothing}\n\tvalue=${'' ?? nothing}\n\t?required=${false}\n\t?disabled=${false}\n\t?readonly=${false}\n\tsize=${'medium'}\n\tplaceholder=${''}\n\trows=${3}\n\tresize=${'auto'}\n\tminlength=${undefined ?? nothing}\n\tmaxlength=${200 ?? nothing}\n\t?with-count=${true}\n\t?without-label=${false}\n\tlang=${''}\n></ads-textarea>`",
+          "template": [
+            "html`<ads-textarea\n\tlabel=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Votre demande'"
+            },
+            "}\n\thint=${",
+            {
+              "kind": "code",
+              "arg": "hint",
+              "text": "'Lieu, dates et nombre de personnes'"
+            },
+            "}\n\terror=${",
+            {
+              "kind": "code",
+              "arg": "error",
+              "text": "''"
+            },
+            "}\n\tname=${",
+            {
+              "kind": "code",
+              "arg": "name",
+              "text": "'demande'"
+            },
+            " ?? nothing}\n\tvalue=${",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "''"
+            },
+            " ?? nothing}\n\t?required=${",
+            {
+              "kind": "code",
+              "arg": "required",
+              "text": "false"
+            },
+            "}\n\t?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n\t?readonly=${",
+            {
+              "kind": "code",
+              "arg": "readonly",
+              "text": "false"
+            },
+            "}\n\tsize=${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'medium'"
+            },
+            "}\n\tplaceholder=${",
+            {
+              "kind": "code",
+              "arg": "placeholder",
+              "text": "''"
+            },
+            "}\n\trows=${",
+            {
+              "kind": "code",
+              "arg": "rows",
+              "text": "3"
+            },
+            "}\n\tresize=${",
+            {
+              "kind": "code",
+              "arg": "resize",
+              "text": "'auto'"
+            },
+            "}\n\tminlength=${",
+            {
+              "kind": "code",
+              "arg": "minlength",
+              "text": "undefined"
+            },
+            " ?? nothing}\n\tmaxlength=${",
+            {
+              "kind": "code",
+              "arg": "maxlength",
+              "text": "200"
+            },
+            " ?? nothing}\n\t?with-count=${",
+            {
+              "kind": "code",
+              "arg": "withCount",
+              "text": "true"
+            },
+            "}\n\t?without-label=${",
+            {
+              "kind": "code",
+              "arg": "withoutLabel",
+              "text": "false"
+            },
+            "}\n\tlang=${",
+            {
+              "kind": "code",
+              "arg": "lang",
+              "text": "''"
+            },
+            "}\n></ads-textarea>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

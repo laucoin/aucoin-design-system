@@ -1,0 +1,68 @@
+{
+  "components": {
+    "composants-ads-option": {
+      "id": "composants-ads-option",
+      "name": "ads-option",
+      "path": "./src/components/option/option.stories.ts",
+      "stories": {
+        "composants-ads-option--playground": {
+          "id": "composants-ads-option--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-select label=\"Métier\" name=\"metier\" open>\n\t<ads-option value=${'charpente'} ?disabled=${false} ?selected=${true}\n\t\t>${'' ? html`<span slot=\"start\">${''}</span>` : nothing}${'Charpente'}${\n\t\t\t'' ? html`<span slot=\"end\">${''}</span>` : nothing\n\t\t}</ads-option\n\t>\n\t<ads-option value=\"plomberie\">Plomberie</ads-option>\n</ads-select>`",
+          "template": [
+            "html`<ads-select label=\"Métier\" name=\"metier\" open>\n\t<ads-option value=${",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "'charpente'"
+            },
+            "} ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "} ?selected=${",
+            {
+              "kind": "code",
+              "arg": "selected",
+              "text": "true"
+            },
+            "}\n\t\t>${",
+            {
+              "kind": "code",
+              "arg": "start",
+              "text": "''"
+            },
+            " ? html`<span slot=\"start\">${",
+            {
+              "kind": "code",
+              "arg": "start",
+              "text": "''"
+            },
+            "}</span>` : nothing}${",
+            {
+              "kind": "code",
+              "arg": "content",
+              "text": "'Charpente'"
+            },
+            "}${\n\t\t\t",
+            {
+              "kind": "code",
+              "arg": "end",
+              "text": "''"
+            },
+            " ? html`<span slot=\"end\">${",
+            {
+              "kind": "code",
+              "arg": "end",
+              "text": "''"
+            },
+            "}</span>` : nothing\n\t\t}</ads-option\n\t>\n\t<ads-option value=\"plomberie\">Plomberie</ads-option>\n</ads-select>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

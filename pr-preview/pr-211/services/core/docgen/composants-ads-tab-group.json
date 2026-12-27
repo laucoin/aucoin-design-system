@@ -1,0 +1,664 @@
+{
+  "components": {
+    "composants-ads-tab-group": {
+      "id": "composants-ads-tab-group",
+      "name": "ads-tab-group",
+      "path": "./src/components/tab-group/tab-group.stories.ts",
+      "description": "Plusieurs contenus au même endroit, un seul visible à la fois. Chaque `ads-tab` montre l'`ads-tab-panel` du même nom.\n\nAu clavier, les flèches, Début et Fin passent d'un onglet à l'autre, Tab entre dans le panneau. Quand un panneau est long\nà charger, préférer `activation=\"manual\"`. Pour aller vers d'autres pages, utiliser `ads-navbar` : ses liens s'ouvrent\ndans un nouvel onglet du navigateur et se partagent.\n\n```html\n<ads-tab-group label=\"Devis\">\n\t<ads-tab panel=\"lignes\">Lignes</ads-tab>\n\t<ads-tab panel=\"client\">Client</ads-tab>\n\t<ads-tab-panel name=\"lignes\">…</ads-tab-panel>\n\t<ads-tab-panel name=\"client\">…</ads-tab-panel>\n</ads-tab-group>\n```",
+      "jsDocTags": {},
+      "argTypes": {
+        "ads-tab-hide-event": {
+          "name": "ads-tab-hide",
+          "description": "Un panneau se masque ; `name` est le sien.",
+          "type": {
+            "name": "other",
+            "value": "{ name: string }"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "{ name: string }"
+            },
+            "category": "events"
+          }
+        },
+        "ads-tab-show-event": {
+          "name": "ads-tab-show",
+          "description": "Un panneau s'affiche ; `name` est le sien.",
+          "type": {
+            "name": "other",
+            "value": "{ name: string }"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "{ name: string }"
+            },
+            "category": "events"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "Panneaux : des `ads-tab-panel`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "nav-slot": {
+          "name": "nav",
+          "description": "Onglets : des `ads-tab`, qui s'y placent seuls.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "active": {
+          "name": "active",
+          "description": "Nom du panneau affiché. Un onglet demandé avant d'être dans la page est affiché à son arrivée ; un onglet actif\nretiré, désactivé ou masqué laisse la place au suivant.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "placement": {
+          "name": "placement",
+          "description": "Côté des onglets. Quand la place manque, `start` et `end` les placent au-dessus du panneau.",
+          "type": {
+            "name": "other",
+            "value": "AdsTabGroupPlacement"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "AdsTabGroupPlacement"
+            },
+            "defaultValue": {
+              "summary": "\"top\""
+            },
+            "category": "attributes"
+          }
+        },
+        "activation": {
+          "name": "activation",
+          "description": "Moment où le panneau change au clavier : dès que l'onglet a le focus, ou avec Entrée.",
+          "type": {
+            "name": "other",
+            "value": "AdsTabGroupActivation"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "AdsTabGroupActivation"
+            },
+            "defaultValue": {
+              "summary": "\"auto\""
+            },
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nom du groupe d'onglets pour un lecteur d'écran.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "lang": {
+          "name": "lang",
+          "description": "Langue des libellés internes. Par défaut, celle de la page.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsTabGroupAttributes = {\n  /**\n   * Nom du panneau affiché. Un onglet demandé avant d'être dans la page est affiché à son arrivée ; un onglet actif\n   * retiré, désactivé ou masqué laisse la place au suivant.\n   */\n  active?: string = \"\";\n  /** Côté des onglets. Quand la place manque, `start` et `end` les placent au-dessus du panneau. */\n  placement?: AdsTabGroupPlacement = \"top\";\n  /** Moment où le panneau change au clavier : dès que l'onglet a le focus, ou avec Entrée. */\n  activation?: AdsTabGroupActivation = \"auto\";\n  /** Nom du groupe d'onglets pour un lecteur d'écran. */\n  label?: string = \"\";\n  /** Langue des libellés internes. Par défaut, celle de la page. */\n  lang?: string;\n}\n```\n\n## Events\n\n```\nexport type AdsTabGroupEvents = {\n  /** Un panneau se masque ; `name` est le sien. */\n  'ads-tab-hide': { name: string };\n  /** Un panneau s'affiche ; `name` est le sien. */\n  'ads-tab-show': { name: string };\n}\n```\n\n## Slots\n\n- default: Panneaux : des `ads-tab-panel`.\n- nav: Onglets : des `ads-tab`, qui s'y placent seuls.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Plusieurs contenus au même endroit, un seul visible à la fois. Chaque `ads-tab` montre l'`ads-tab-panel` du même nom.\n\nAu clavier, les flèches, Début et Fin passent d'un onglet à l'autre, Tab entre dans le panneau. Quand un panneau est long\nà charger, préférer `activation=\"manual\"`. Pour aller vers d'autres pages, utiliser `ads-navbar` : ses liens s'ouvrent\ndans un nouvel onglet du navigateur et se partagent.\n\n```html\n<ads-tab-group label=\"Devis\">\n\t<ads-tab panel=\"lignes\">Lignes</ads-tab>\n\t<ads-tab panel=\"client\">Client</ads-tab>\n\t<ads-tab-panel name=\"lignes\">…</ads-tab-panel>\n\t<ads-tab-panel name=\"client\">…</ads-tab-panel>\n</ads-tab-group>\n```",
+          "name": "AdsTabGroup",
+          "slots": [
+            {
+              "description": "Panneaux : des `ads-tab-panel`.",
+              "name": ""
+            },
+            {
+              "description": "Onglets : des `ads-tab`, qui s'y placent seuls.",
+              "name": "nav"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "active",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom du panneau affiché. Un onglet demandé avant d'être dans la page est affiché à son arrivée ; un onglet actif\nretiré, désactivé ou masqué laisse la place au suivant.",
+              "default": "\"\"",
+              "attribute": "active",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "AdsTabGroupPlacement"
+              },
+              "description": "Côté des onglets. Quand la place manque, `start` et `end` les placent au-dessus du panneau.",
+              "default": "\"top\"",
+              "attribute": "placement",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "activation",
+              "privacy": "public",
+              "type": {
+                "text": "AdsTabGroupActivation"
+              },
+              "description": "Moment où le panneau change au clavier : dès que l'onglet a le focus, ou avec Entrée.",
+              "default": "\"auto\"",
+              "attribute": "activation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom du groupe d'onglets pour un lecteur d'écran.",
+              "default": "\"\"",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lang",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue des libellés internes. Par défaut, celle de la page.",
+              "attribute": "lang",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new AdsLocalizeController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "idPrefix",
+              "privacy": "private",
+              "readonly": true,
+              "default": "`ads-tab-group-${String(++groupCount)}`"
+            },
+            {
+              "kind": "field",
+              "name": "linkCount",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "knownTabs",
+              "type": {
+                "text": "AdsTab[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "shownTab",
+              "type": {
+                "text": "AdsTab | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "announcedTab",
+              "type": {
+                "text": "AdsTab | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "focusedTab",
+              "type": {
+                "text": "AdsTab | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "awaitedPanel",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "isOverflowing",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "isToReveal",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "sizeObserver",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ResizeObserver(() => { this.updateOverflow(); })"
+            },
+            {
+              "kind": "field",
+              "name": "tabs",
+              "type": {
+                "text": "AdsTab[]"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "panels",
+              "type": {
+                "text": "AdsTabPanel[]"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "findAvailable",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "AdsTab | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "panel",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "bar",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "isVertical",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "announceChange",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "previous",
+                  "type": {
+                    "text": "string | undefined"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "restoreFocus",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "observeSizes",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "findReplacement",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "AdsTab | undefined"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "linkTabsToPanels",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "updateTabStop",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "revealShownTab",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "createId",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "role",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "updateOverflow",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderScrollButton",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "icon",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "label",
+                  "type": {
+                    "text": "\"previousTabs\" | \"nextTabs\""
+                  }
+                },
+                {
+                  "name": "direction",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "tabOf",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "AdsTab | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "tab",
+                  "type": {
+                    "text": "AdsTab | undefined"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleTabsChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeyDown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "findDestination",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "AdsTab | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "key",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "from",
+                  "type": {
+                    "text": "AdsTab"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleFocusIn",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleFocusOut",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "name": "ads-tab-hide",
+              "type": {
+                "text": "{ name: string }"
+              },
+              "description": "Un panneau se masque ; `name` est le sien."
+            },
+            {
+              "name": "ads-tab-show",
+              "type": {
+                "text": "{ name: string }"
+              },
+              "description": "Un panneau s'affiche ; `name` est le sien."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "active",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom du panneau affiché. Un onglet demandé avant d'être dans la page est affiché à son arrivée ; un onglet actif\nretiré, désactivé ou masqué laisse la place au suivant.",
+              "default": "\"\"",
+              "fieldName": "active"
+            },
+            {
+              "name": "placement",
+              "type": {
+                "text": "AdsTabGroupPlacement"
+              },
+              "description": "Côté des onglets. Quand la place manque, `start` et `end` les placent au-dessus du panneau.",
+              "default": "\"top\"",
+              "fieldName": "placement"
+            },
+            {
+              "name": "activation",
+              "type": {
+                "text": "AdsTabGroupActivation"
+              },
+              "description": "Moment où le panneau change au clavier : dès que l'onglet a le focus, ou avec Entrée.",
+              "default": "\"auto\"",
+              "fieldName": "activation"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom du groupe d'onglets pour un lecteur d'écran.",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "name": "lang",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue des libellés internes. Par défaut, celle de la page.",
+              "fieldName": "lang"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ads-tab-group",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

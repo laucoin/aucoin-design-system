@@ -1,0 +1,203 @@
+{
+  "components": {
+    "composants-ads-qr-code": {
+      "id": "composants-ads-qr-code",
+      "name": "ads-qr-code",
+      "path": "./src/components/qr-code/qr-code.stories.ts",
+      "description": "QR code qui ouvre un lien, ou donne un texte, sur le téléphone qui le vise. Il reste foncé sur fond clair en mode sombre :\ndes téléphones ne lisent pas l'inverse.\n\nDonner aussi le lien en texte à côté, avec `ads-copy-button`, pour qui n'a pas de second appareil.\n\nUn QR code se photographie : ne pas y mettre un secret durable, comme un mot de passe ou un lien d'accès sans date de fin.",
+      "jsDocTags": {},
+      "argTypes": {
+        "errorCorrection": {
+          "name": "errorCorrection",
+          "description": "Part du code qui peut être abîmée sans empêcher la lecture : `L`, `M`, `Q` ou `H`, de la plus faible à la plus forte.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "L",
+              "M",
+              "Q",
+              "H"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"L\" | \"M\" | \"Q\" | \"H\""
+            },
+            "defaultValue": {
+              "summary": "\"M\""
+            },
+            "category": "properties"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Lien ou texte donné au téléphone.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nom du code pour un lecteur d'écran, par exemple « Lien d'invitation ». Obligatoire.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Côté du code, marge comprise, en pixels. Par défaut, 128. Il rétrécit quand la place manque.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "error-correction": {
+          "name": "error-correction",
+          "description": "Part du code qui peut être abîmée sans empêcher la lecture : `L`, `M`, `Q` ou `H`, de la plus faible à la plus forte.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "L",
+              "M",
+              "Q",
+              "H"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"L\" | \"M\" | \"Q\" | \"H\""
+            },
+            "defaultValue": {
+              "summary": "\"M\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsQrCodeAttributes = {\n  /** Lien ou texte donné au téléphone. */\n  value?: string;\n  /** Nom du code pour un lecteur d'écran, par exemple « Lien d'invitation ». Obligatoire. */\n  label?: string;\n  /** Côté du code, marge comprise, en pixels. Par défaut, 128. Il rétrécit quand la place manque. */\n  size?: number;\n  /** Part du code qui peut être abîmée sans empêcher la lecture : `L`, `M`, `Q` ou `H`, de la plus faible à la plus forte. */\n  'error-correction'?: \"L\" | \"M\" | \"Q\" | \"H\" = \"M\"; // property: errorCorrection\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "QR code qui ouvre un lien, ou donne un texte, sur le téléphone qui le vise. Il reste foncé sur fond clair en mode sombre :\ndes téléphones ne lisent pas l'inverse.\n\nDonner aussi le lien en texte à côté, avec `ads-copy-button`, pour qui n'a pas de second appareil.\n\nUn QR code se photographie : ne pas y mettre un secret durable, comme un mot de passe ou un lien d'accès sans date de fin.",
+          "name": "AdsQrCode",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Lien ou texte donné au téléphone.",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom du code pour un lecteur d'écran, par exemple « Lien d'invitation ». Obligatoire.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Côté du code, marge comprise, en pixels. Par défaut, 128. Il rétrécit quand la place manque.",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "errorCorrection",
+              "privacy": "public",
+              "type": {
+                "text": "\"L\" | \"M\" | \"Q\" | \"H\""
+              },
+              "description": "Part du code qui peut être abîmée sans empêcher la lecture : `L`, `M`, `Q` ou `H`, de la plus faible à la plus forte.",
+              "default": "\"M\"",
+              "attribute": "error-correction",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "handleColorChange",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Lien ou texte donné au téléphone.",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom du code pour un lecteur d'écran, par exemple « Lien d'invitation ». Obligatoire.",
+              "fieldName": "label"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "number"
+              },
+              "description": "Côté du code, marge comprise, en pixels. Par défaut, 128. Il rétrécit quand la place manque.",
+              "fieldName": "size"
+            },
+            {
+              "name": "error-correction",
+              "type": {
+                "text": "\"L\" | \"M\" | \"Q\" | \"H\""
+              },
+              "description": "Part du code qui peut être abîmée sans empêcher la lecture : `L`, `M`, `Q` ou `H`, de la plus faible à la plus forte.",
+              "default": "\"M\"",
+              "fieldName": "errorCorrection"
+            }
+          ],
+          "superclass": {
+            "name": "QrCodeBase",
+            "module": "src/components/qr-code/qr-code.ts"
+          },
+          "tagName": "ads-qr-code",
+          "customElement": true
+        }
+      }
+    }
+  }
+}
