@@ -282,11 +282,14 @@ En ligne sur [GitHub Pages](https://laucoin.github.io/aucoin-design-system/) : `
 versions sous `/X.Y.Z/` ([liste](https://laucoin.github.io/aucoin-design-system/versions/)), et une preview par pull
 request sous `/pr-preview/pr-N/`, dont le lien est commenté sur la PR.
 
-| Commande                   | Fait                                                                                                                                     |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm storybook`           | Régénère le manifest et lance Storybook sur http://localhost:6006                                                                        |
-| `pnpm build-storybook`     | Régénère le manifest et construit Storybook dans `storybook-static/`                                                                     |
-| `./scripts/build-pages.sh` | Construit le site Pages dans `site/` : `main`, les 5 derniers tags (installés dans un worktree, `NODE_AUTH_TOKEN` requis) et `versions/` |
+Une version en ligne n'est plus reconstruite. Pour la refaire, supprimer son dossier de la branche `gh-pages`, puis
+relancer le workflow « Pages ».
+
+| Commande                   | Fait                                                                                                                                                                  |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm storybook`           | Régénère le manifest et lance Storybook sur http://localhost:6006                                                                                                     |
+| `pnpm build-storybook`     | Régénère le manifest et construit Storybook dans `storybook-static/`                                                                                                  |
+| `./scripts/build-pages.sh` | Construit le site Pages dans `site/` : `main`, les 5 derniers tags (repris de `gh-pages`, sinon construits dans un worktree, `NODE_AUTH_TOKEN` requis) et `versions/` |
 
 ## Contribuer 💻
 
