@@ -1,0 +1,80 @@
+{
+  "components": {
+    "composants-ads-page-title": {
+      "id": "composants-ads-page-title",
+      "name": "ads-page-title",
+      "path": "./src/components/page-title/page-title.stories.ts",
+      "stories": {
+        "composants-ads-page-title--playground": {
+          "id": "composants-ads-page-title--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-page-title\n\ttitle=${'Rue des Lilas'}\n\tlevel=${1}\n\teyebrow=${'Chantier'}\n\tlede=${'Rénovation de la cuisine, du 3 au 21 mars.'}\n\t?with-back=${true}\n\tback-label=${''}\n\tlang=${''}\n>\n\t${'' ? html`<em slot=\"title\">${''}</em>` : nothing}\n\t${\n\t\ttrue\n\t\t\t? html`<wa-button slot=\"actions\" variant=\"neutral\">Archiver</wa-button>\n\t\t\t\t\t<wa-button slot=\"actions\" variant=\"brand\">Modifier</wa-button>`\n\t\t\t: nothing\n\t}\n</ads-page-title>`",
+          "template": [
+            "html`<ads-page-title\n\ttitle=${",
+            {
+              "kind": "code",
+              "arg": "title",
+              "text": "'Rue des Lilas'"
+            },
+            "}\n\tlevel=${",
+            {
+              "kind": "code",
+              "arg": "level",
+              "text": "1"
+            },
+            "}\n\teyebrow=${",
+            {
+              "kind": "code",
+              "arg": "eyebrow",
+              "text": "'Chantier'"
+            },
+            "}\n\tlede=${",
+            {
+              "kind": "code",
+              "arg": "lede",
+              "text": "'Rénovation de la cuisine, du 3 au 21 mars.'"
+            },
+            "}\n\t?with-back=${",
+            {
+              "kind": "code",
+              "arg": "withBack",
+              "text": "true"
+            },
+            "}\n\tback-label=${",
+            {
+              "kind": "code",
+              "arg": "backLabel",
+              "text": "''"
+            },
+            "}\n\tlang=${",
+            {
+              "kind": "code",
+              "arg": "lang",
+              "text": "''"
+            },
+            "}\n>\n\t${",
+            {
+              "kind": "code",
+              "arg": "titleSlot",
+              "text": "''"
+            },
+            " ? html`<em slot=\"title\">${",
+            {
+              "kind": "code",
+              "arg": "titleSlot",
+              "text": "''"
+            },
+            "}</em>` : nothing}\n\t${\n\t\t",
+            {
+              "kind": "code",
+              "arg": "hasActions",
+              "text": "true"
+            },
+            "\n\t\t\t? html`<wa-button slot=\"actions\" variant=\"neutral\">Archiver</wa-button>\n\t\t\t\t\t<wa-button slot=\"actions\" variant=\"brand\">Modifier</wa-button>`\n\t\t\t: nothing\n\t}\n</ads-page-title>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

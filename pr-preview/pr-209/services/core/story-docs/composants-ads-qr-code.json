@@ -1,0 +1,44 @@
+{
+  "components": {
+    "composants-ads-qr-code": {
+      "id": "composants-ads-qr-code",
+      "name": "ads-qr-code",
+      "path": "./src/components/qr-code/qr-code.stories.ts",
+      "stories": {
+        "composants-ads-qr-code--playground": {
+          "id": "composants-ads-qr-code--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-qr-code\n\tvalue=${'https://exemple.fr/invitation/42'}\n\tlabel=${'Lien d\\'invitation'}\n\tsize=${128}\n\terror-correction=${'M'}\n></ads-qr-code>`",
+          "template": [
+            "html`<ads-qr-code\n\tvalue=${",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "'https://exemple.fr/invitation/42'"
+            },
+            "}\n\tlabel=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Lien d\\'invitation'"
+            },
+            "}\n\tsize=${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "128"
+            },
+            "}\n\terror-correction=${",
+            {
+              "kind": "code",
+              "arg": "errorCorrection",
+              "text": "'M'"
+            },
+            "}\n></ads-qr-code>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

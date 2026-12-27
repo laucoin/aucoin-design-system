@@ -1,0 +1,32 @@
+{
+  "components": {
+    "composants-ads-tab-panel": {
+      "id": "composants-ads-tab-panel",
+      "name": "ads-tab-panel",
+      "path": "./src/components/tab-panel/tab-panel.stories.ts",
+      "stories": {
+        "composants-ads-tab-panel--playground": {
+          "id": "composants-ads-tab-panel--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-tab-group label=\"Devis\">\n\t<ads-tab panel=\"lignes\">Lignes</ads-tab>\n\t<ads-tab panel=\"client\">Client</ads-tab>\n\t<ads-tab-panel name=${'lignes'}>${'Charpente en chêne, 42 m².'}</ads-tab-panel>\n</ads-tab-group>`",
+          "template": [
+            "html`<ads-tab-group label=\"Devis\">\n\t<ads-tab panel=\"lignes\">Lignes</ads-tab>\n\t<ads-tab panel=\"client\">Client</ads-tab>\n\t<ads-tab-panel name=${",
+            {
+              "kind": "code",
+              "arg": "name",
+              "text": "'lignes'"
+            },
+            "}>${",
+            {
+              "kind": "code",
+              "arg": "content",
+              "text": "'Charpente en chêne, 42 m².'"
+            },
+            "}</ads-tab-panel>\n</ads-tab-group>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

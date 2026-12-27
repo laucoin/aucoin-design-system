@@ -1,0 +1,74 @@
+{
+  "components": {
+    "composants-ads-split-panel": {
+      "id": "composants-ads-split-panel",
+      "name": "ads-split-panel",
+      "path": "./src/components/split-panel/split-panel.stories.ts",
+      "stories": {
+        "composants-ads-split-panel--playground": {
+          "id": "composants-ads-split-panel--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-split-panel\n\tstyle=${styleMap({\n\t\tblockSize: \"16rem\",\n\t\t\"--ads-split-panel-min\": undefined || null,\n\t\t\"--ads-split-panel-max\": undefined || null,\n\t})}\n\tposition=${50}\n\torientation=${'horizontal'}\n\tprimary=${ifDefined(undefined)}\n\tsnap=${ifDefined('')}\n\t?disabled=${false}\n\tlabel=${''}\n\tlang=${''}\n>\n\t<p slot=\"start\">Liste des devis</p>\n\t<p slot=\"end\">Devis n° 12</p>\n</ads-split-panel>\n<button type=\"button\" @click=${resetPosition}>Partager l'espace en deux</button>`",
+          "template": [
+            "html`<ads-split-panel\n\tstyle=${styleMap({\n\t\tblockSize: \"16rem\",\n\t\t\"--ads-split-panel-min\": ",
+            {
+              "kind": "code",
+              "arg": "minimum",
+              "text": "undefined"
+            },
+            " || null,\n\t\t\"--ads-split-panel-max\": ",
+            {
+              "kind": "code",
+              "arg": "maximum",
+              "text": "undefined"
+            },
+            " || null,\n\t})}\n\tposition=${",
+            {
+              "kind": "code",
+              "arg": "position",
+              "text": "50"
+            },
+            "}\n\torientation=${",
+            {
+              "kind": "code",
+              "arg": "orientation",
+              "text": "'horizontal'"
+            },
+            "}\n\tprimary=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "primary",
+              "text": "undefined"
+            },
+            ")}\n\tsnap=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "snap",
+              "text": "''"
+            },
+            ")}\n\t?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n\tlabel=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "''"
+            },
+            "}\n\tlang=${",
+            {
+              "kind": "code",
+              "arg": "lang",
+              "text": "''"
+            },
+            "}\n>\n\t<p slot=\"start\">Liste des devis</p>\n\t<p slot=\"end\">Devis n° 12</p>\n</ads-split-panel>\n<button type=\"button\" @click=${resetPosition}>Partager l'espace en deux</button>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
