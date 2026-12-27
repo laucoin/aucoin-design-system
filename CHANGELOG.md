@@ -1,5 +1,11 @@
 # Notes de version
 
+## [1.5.0](https://github.com/laucoin/aucoin-design-system/compare/1.4.0...1.5.0) (2026-12-27)
+
+### Features
+
+* **#208:** passe les jetons en 2.2.0 et relie les nouveaux jetons aux composants ([#209](https://github.com/laucoin/aucoin-design-system/issues/209)) ([dfd0224](https://github.com/laucoin/aucoin-design-system/commit/dfd02247813dbe823e74b4c4a9582807b8b96ea0)), closes [#208](https://github.com/laucoin/aucoin-design-system/issues/208), references [#208](https://github.com/laucoin/aucoin-design-system/issues/208) [laucoin/aucoin-design-tokens#46](https://github.com/laucoin/aucoin-design-tokens/issues/46) [#205](https://github.com/laucoin/aucoin-design-system/issues/205) [#207](https://github.com/laucoin/aucoin-design-system/issues/207)
+
 ## [1.4.0](https://github.com/laucoin/aucoin-design-system/compare/1.3.0...1.4.0) (2026-12-27)
 
 ### Features
