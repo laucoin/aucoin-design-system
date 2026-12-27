@@ -107,10 +107,10 @@ export class AdsFooter extends LitElement {
 		::slotted(a) {
 			display: inline-flex;
 			align-items: center;
-			min-block-size: var(--wa-space-l);
+			min-block-size: var(--ads-link-minimum);
 			color: var(--wa-color-text-link);
 			text-decoration: underline var(--wa-border-width-s);
-			text-underline-offset: var(--wa-space-2xs);
+			text-underline-offset: var(--ads-link-underline-offset);
 		}
 
 		::slotted(a:hover),

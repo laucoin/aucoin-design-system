@@ -9,7 +9,7 @@ export const selectStyles = css`
 		border: var(--wa-border-width-s) var(--wa-border-style) var(--wa-color-surface-border);
 		border-radius: var(--wa-border-radius-m);
 		background: var(--wa-color-surface-raised);
-		box-shadow: var(--wa-shadow-s);
+		box-shadow: var(--ads-shadow-menu);
 	}
 
 	.select[active]::part(popup) {

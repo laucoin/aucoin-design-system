@@ -156,6 +156,8 @@ const borderPairs: [string, string][] = [
 	["--wa-color-danger-fill-loud", surface],
 	["--wa-form-control-activated-color", surface],
 	["--wa-form-control-border-color", "--wa-form-control-background-color"],
+	["--ads-interactive-border-color", surface],
+	["--ads-interactive-border-color", "--wa-color-surface-lowered"],
 	["--ads-switch-off-color", surface],
 	["--ads-switch-off-color", "--wa-color-surface-lowered"],
 	["--ads-switch-thumb-color", "--ads-switch-off-color"],

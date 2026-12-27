@@ -24,7 +24,7 @@ export const tileStyles = css`
 		block-size: 100%;
 		margin: 0;
 		padding: var(--wa-space-m);
-		border: var(--wa-panel-border-width) var(--wa-panel-border-style) var(--wa-color-surface-border);
+		border: var(--wa-panel-border-width) var(--wa-panel-border-style) var(--ads-interactive-border-color);
 		border-radius: var(--wa-panel-border-radius);
 		background: var(--wa-color-surface-default);
 		color: var(--wa-color-text-normal);

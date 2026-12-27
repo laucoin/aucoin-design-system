@@ -62,7 +62,7 @@ export class AdsMenuItem extends MenuItemBase {
 		:host {
 			box-sizing: border-box;
 			min-block-size: var(--wa-form-control-height);
-			border-radius: var(--ads-border-radius-option);
+			border-radius: var(--ads-menu-item-radius);
 			overflow-wrap: anywhere;
 		}
 
@@ -97,10 +97,11 @@ export class AdsMenuItem extends MenuItemBase {
 
 		#submenu[popover] {
 			box-sizing: border-box;
+			min-width: min(var(--ads-menu-min-width), 100vw - 2 * var(--wa-space-m));
 			max-width: calc(100vw - 2 * var(--wa-space-m));
 			max-height: calc(100dvh - 2 * var(--wa-space-m));
 			overflow: auto;
-			box-shadow: var(--wa-shadow-s);
+			box-shadow: var(--ads-shadow-menu);
 		}
 
 		::slotted(ads-menu-item) {

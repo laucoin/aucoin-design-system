@@ -78,6 +78,9 @@
 	/* Entre les lignes d'une liste, plus discret que le cadre qui les entoure */
 	--ads-separator-color: var(--color-border-separator);
 
+	/* Cadre d'une carte qui se clique : il ressort du fond, pas celui d'une carte simple */
+	--ads-interactive-border-color: var(--color-border-interactive);
+
 	--ads-progress-track-color: var(--color-progress-track);
 
 	/* Activé, le rail prend la couleur du logiciel, sarcelle par défaut comme dans la charte */
@@ -94,6 +97,9 @@
 	--wa-shadow-s: var(--shadow-small);
 	--wa-shadow-m: var(--shadow-medium);
 	--wa-shadow-l: var(--shadow-large);
+
+	/* Tout panneau ouvert depuis un bouton ou un champ : menu, liste, calendrier, bulle */
+	--ads-shadow-menu: var(--shadow-menu);
 
 	color: var(--color-text-primary);
 }
@@ -248,6 +254,10 @@
 	--ads-list-row-minimum: var(--size-list-row-minimum);
 	--ads-navbar-minimum: var(--layout-top-bar-min-height);
 	--ads-dialog-default-width: var(--layout-dialog-width);
+	--ads-menu-min-width: var(--menu-min-width);
+	--ads-menu-item-radius: var(--menu-item-radius);
+	--ads-link-underline-offset: var(--link-underline-offset);
+	--ads-link-minimum: var(--link-min-height);
 
 	/* Focus */
 	--wa-focus-ring-width: var(--focus-ring-width);

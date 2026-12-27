@@ -60,7 +60,7 @@ export class AdsPopover extends PopoverBase {
 			overflow-wrap: anywhere;
 			font-family: var(--wa-font-family-body);
 			font-weight: var(--wa-font-weight-body);
-			box-shadow: var(--wa-shadow-s);
+			box-shadow: var(--ads-shadow-menu);
 		}
 	`;
 

@@ -51,7 +51,7 @@ export class AdsBreadcrumbItem extends LitElement {
 			align-items: center;
 			gap: var(--wa-space-2xs);
 			min-inline-size: 0;
-			min-block-size: var(--wa-space-l);
+			min-block-size: var(--ads-link-minimum);
 			color: inherit;
 			overflow-wrap: anywhere;
 		}
@@ -61,7 +61,7 @@ export class AdsBreadcrumbItem extends LitElement {
 			color: var(--wa-color-text-link);
 			text-decoration-line: underline;
 			text-decoration-thickness: var(--wa-border-width-s);
-			text-underline-offset: var(--wa-space-2xs);
+			text-underline-offset: var(--ads-link-underline-offset);
 		}
 
 		@media (hover: hover) {
