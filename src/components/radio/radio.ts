@@ -32,6 +32,8 @@ export class AdsRadio extends RadioBase {
 		WaRadio.css,
 		css`
 			:host {
+				--wa-form-control-toggle-size: var(--ads-radio-size);
+
 				min-inline-size: 0;
 				font-family: var(--wa-font-family-body);
 				line-height: var(--wa-line-height-normal);

@@ -7,7 +7,7 @@ import "../icon/icon.js";
 /** Forme : ronde ou carrée aux coins arrondis. */
 export type AdsAvatarShape = "circle" | "rounded";
 
-/** Taille : 32, 40 ou 56 pixels. */
+/** Taille : 28, 36 ou 56 pixels. */
 export type AdsAvatarSize = "small" | "medium" | "large";
 
 type ImageState = "loading" | "loaded" | "failed";
@@ -44,25 +44,28 @@ export class AdsAvatar extends AvatarBase {
 		WaAvatar.css,
 		css`
 			:host {
-				--size: calc(var(--wa-space-xl) + var(--wa-space-xs));
+				--size: var(--ads-avatar-size-medium);
 
 				flex: none;
 				background: var(--wa-color-brand-fill-quiet);
 				color: var(--wa-color-brand-on-quiet);
-				font-size: var(--wa-font-size-m);
+				font-size: var(--wa-font-size-xs);
 				font-weight: var(--wa-font-weight-bold);
 			}
 
 			:host([size="small"]) {
-				--size: var(--wa-space-xl);
-
-				font-size: var(--wa-font-size-xs);
+				--size: var(--ads-avatar-size-small);
 			}
 
 			:host([size="large"]) {
-				--size: calc(var(--wa-space-3xl) + var(--wa-space-xs));
+				--size: var(--ads-avatar-size-large);
 
 				font-size: var(--wa-font-size-xl);
+			}
+
+			:host([size="large"]) ads-icon,
+			:host([size="large"]) ::slotted([slot="icon"]) {
+				font-size: var(--ads-avatar-icon-size-large);
 			}
 
 			.avatar {
@@ -96,7 +99,7 @@ export class AdsAvatar extends AvatarBase {
 	/** Forme : ronde (`circle`) ou carrée aux coins arrondis (`rounded`). */
 	declare shape: AdsAvatarShape;
 
-	/** Taille : 32 (`small`), 40 (`medium`) ou 56 pixels (`large`). */
+	/** Taille : 28 (`small`), 36 (`medium`) ou 56 pixels (`large`). */
 	declare size: AdsAvatarSize;
 
 	/** Photo chargée tout de suite (`eager`) ou quand elle approche de l'écran (`lazy`). */

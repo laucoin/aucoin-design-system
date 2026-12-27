@@ -93,7 +93,7 @@ export class AdsCheckboxGroup extends CheckboxGroupBase {
 	/** Sens dans lequel les cases se suivent. `horizontal` passe à la ligne sur un petit écran. */
 	declare orientation: AdsCheckboxGroupOrientation;
 
-	/** Taille des cases et du libellé. */
+	/** Taille du libellé des cases. Les cases gardent la leur. */
 	declare size: AdsFieldSize;
 
 	/** Langue des erreurs. Par défaut, celle de la page. */

@@ -43,7 +43,8 @@ export class AdsProgressBar extends LitElement {
 		}
 
 		wa-progress-bar {
-			--track-height: var(--wa-space-m);
+			--track-height: var(--ads-progress-height);
+			--track-color: var(--ads-progress-track-color);
 			--text-color: var(--wa-color-brand-on-loud);
 		}
 
@@ -62,7 +63,7 @@ export class AdsProgressBar extends LitElement {
 			--text-color: var(--wa-color-danger-on-loud);
 		}
 
-		/* Sans contour, rien ne montre ce qui reste à faire (WCAG 1.4.11) */
+		/* Sans contour, rien ne montre ce qui reste à faire (WCAG 1.4.11). */
 		wa-progress-bar::part(progress-bar) {
 			box-sizing: border-box;
 			border: var(--wa-border-width-s) solid var(--wa-color-neutral-border-loud);

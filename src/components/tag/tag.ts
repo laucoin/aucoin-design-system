@@ -59,6 +59,7 @@ export class AdsTag extends LitElement {
 			height: auto;
 			min-height: calc(1lh + 2 * var(--wa-space-xs));
 			border-radius: var(--ads-border-radius-chip);
+			font-weight: var(--wa-font-weight-semibold);
 			line-height: var(--wa-line-height-condensed);
 			white-space: normal;
 			overflow-wrap: anywhere;

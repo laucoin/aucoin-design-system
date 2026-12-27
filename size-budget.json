@@ -66,7 +66,7 @@
 	"dist/components/stat/stat.js": 8192,
 	"dist/components/step/step.js": 5120,
 	"dist/components/stepper/stepper.js": 10240,
-	"dist/components/switch/switch.js": 11264,
+	"dist/components/switch/switch.js": 11776,
 	"dist/components/tab-group/tab-group.js": 10240,
 	"dist/components/tab-panel/tab-panel.js": 1024,
 	"dist/components/tab/tab.js": 2048,
@@ -74,7 +74,7 @@
 	"dist/components/table-row/table-row.js": 1024,
 	"dist/components/table/table.js": 3072,
 	"dist/components/tag-input/tag-input.js": 12288,
-	"dist/components/tag/tag.js": 6144,
+	"dist/components/tag/tag.js": 6656,
 	"dist/components/textarea/textarea.js": 11264,
 	"dist/components/tile/tile.js": 4096,
 	"dist/components/time-picker/time-picker.js": 19456,
@@ -85,7 +85,7 @@
 	"dist/components/tree-item/tree-item.js": 9216,
 	"dist/components/tree/tree.js": 11264,
 	"dist/components/zoomable-frame/zoomable-frame.js": 10240,
-	"dist/theme/theme.css": 3072,
+	"dist/theme/theme.css": 3584,
 	"dist/theme/light.css": 512,
 	"dist/theme/dark.css": 512
 }

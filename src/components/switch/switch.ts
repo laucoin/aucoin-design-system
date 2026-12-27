@@ -45,8 +45,37 @@ export class AdsSwitch extends SwitchBase {
 		fieldBoxStyles,
 		toggleFieldStyles,
 		css`
+			:host {
+				--wa-form-control-toggle-size: var(--ads-switch-height);
+				--width: var(--ads-switch-width);
+				--thumb-size: var(--ads-switch-thumb-size);
+			}
+
 			.label {
 				line-height: inherit;
+			}
+
+			.switch {
+				background-color: var(--ads-switch-off-color);
+			}
+
+			.switch .thumb,
+			.checked .switch .thumb {
+				background-color: var(--ads-switch-thumb-color);
+			}
+
+			/* Un contour rouge ne ressort pas sur le rail gris (WCAG 1.4.11) : en erreur, tout le rail est rouge */
+			:host(:is(:state(user-invalid), [error]:not([error=""]))) [part~="base"] {
+				--ads-switch-off-color: var(--wa-color-danger-fill-loud);
+			}
+
+			/* Désactivé et coupé, le rail se vide : il ne se confond pas avec un réglage activé puis désactivé */
+			:disabled:not(:checked) + .switch {
+				background-color: var(--wa-form-control-background-color);
+			}
+
+			:disabled:not(:checked) + .switch .thumb {
+				background-color: var(--wa-form-control-border-color);
 			}
 
 			/* Couleurs forcées : les fonds disparaîtraient, et avec eux le rond et l'état */
@@ -109,7 +138,7 @@ export class AdsSwitch extends SwitchBase {
 	/** Erreur de l'application, affichée à la place de celle de la validation. */
 	declare error: string;
 
-	/** Taille de l'interrupteur et de son libellé. */
+	/** Taille du libellé. L'interrupteur garde la sienne. */
 	declare size: AdsFieldSize;
 
 	/** Langue des erreurs. Par défaut, celle de la page. */

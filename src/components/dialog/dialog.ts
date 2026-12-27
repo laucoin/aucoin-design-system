@@ -26,7 +26,7 @@ export type AdsDialogCloseSource = ModalCloseSource;
  * @fires {{ source: "close-button" | "escape" | "outside" | "application" }} ads-hide - La fenêtre va se fermer. Annulable : elle reste alors ouverte.
  * @fires {undefined} ads-after-hide - La fenêtre est fermée et le focus rendu : l'application peut le placer ailleurs.
  *
- * @cssproperty [--ads-dialog-width=31rem] - Largeur de la fenêtre, réduite si l'écran est plus étroit.
+ * @cssproperty [--ads-dialog-width=520px] - Largeur de la fenêtre, réduite si l'écran est plus étroit.
  */
 export class AdsDialog extends modalWindow(WaDialog) {
 	static properties = {
@@ -44,7 +44,7 @@ export class AdsDialog extends modalWindow(WaDialog) {
 		${modalWindowStyles}
 
 		.dialog {
-			width: var(--ads-dialog-width, var(--width));
+			width: var(--ads-dialog-width, var(--ads-dialog-default-width));
 			border: var(--wa-panel-border-width) solid var(--wa-color-surface-border);
 			border-radius: var(--wa-border-radius-l);
 		}

@@ -16,7 +16,7 @@
 	--wa-color-text-normal: var(--color-text-primary);
 	--wa-color-text-quiet: var(--color-text-secondary);
 
-	--wa-color-overlay-modal: var(--color-translucent-black-50);
+	--wa-color-overlay-modal: var(--color-scrim);
 	--wa-color-overlay-media: var(--color-translucent-black-60);
 	--wa-color-overlay-inline: var(--color-translucent-slate-900-12);
 
@@ -74,6 +74,15 @@
 	--ads-disabled-fill: var(--color-disabled-fill);
 	--ads-disabled-border: var(--color-disabled-border);
 	--ads-disabled-content: var(--color-disabled-content);
+
+	/* Entre les lignes d'une liste, plus discret que le cadre qui les entoure */
+	--ads-separator-color: var(--color-border-separator);
+
+	--ads-progress-track-color: var(--color-progress-track);
+
+	/* Activé, le rail prend la couleur du logiciel, sarcelle par défaut comme dans la charte */
+	--ads-switch-off-color: var(--color-switch-off);
+	--ads-switch-thumb-color: var(--color-switch-thumb);
 
 	/* Foncé sur clair dans les deux modes : des téléphones ne lisent pas un QR code clair sur foncé */
 	--ads-qr-code-fill: var(--color-slate-900);
@@ -178,7 +187,7 @@
 	--wa-font-weight-semibold: var(--font-weight-medium);
 	--wa-font-weight-bold: var(--font-weight-semibold);
 	--wa-font-weight-heading: var(--font-weight-bold);
-	--wa-form-control-label-font-weight: var(--wa-font-weight-bold);
+	--wa-form-control-label-font-weight: var(--wa-font-weight-semibold);
 
 	--wa-line-height-condensed: var(--font-line-height-tight);
 	--wa-line-height-normal: var(--font-line-height-normal);
@@ -220,6 +229,26 @@
 		calc(2 * var(--wa-form-control-padding-block) + 1em * var(--wa-form-control-value-line-height))
 	);
 
+	/* Mesures de la charte, les mêmes dans toutes les tailles d'un contrôle : seuls son texte et ses marges changent */
+	--wa-form-control-toggle-size: var(--size-checkbox);
+	--ads-border-radius-checkbox: var(--radius-checkbox);
+	--ads-radio-size: var(--size-radio);
+	--ads-switch-width: var(--switch-track-width);
+	--ads-switch-height: var(--switch-track-height);
+	--ads-switch-thumb-size: var(--switch-thumb-size);
+
+	--ads-avatar-size-small: var(--size-avatar-small);
+	--ads-avatar-size-medium: var(--size-avatar-default);
+	--ads-avatar-size-large: var(--size-avatar-large);
+	--ads-avatar-icon-size-large: var(--icon-size-xx-large);
+
+	--ads-progress-height: var(--progress-height-summary);
+	--ads-progress-height-card: var(--progress-height-card);
+	--ads-step-marker-size: var(--size-step-mark);
+	--ads-list-row-minimum: var(--size-list-row-minimum);
+	--ads-navbar-minimum: var(--layout-top-bar-min-height);
+	--ads-dialog-default-width: var(--layout-dialog-width);
+
 	/* Focus */
 	--wa-focus-ring-width: var(--focus-ring-width);
 	--wa-focus-ring-offset: var(--focus-ring-offset);
@@ -231,6 +260,15 @@
 	--wa-transition-slow: var(--motion-duration-moderate);
 
 	font-family: var(--font-family-text);
+}
+
+/* Cases et boutons radio natifs, stylés par Web Awesome sans composant */
+input[type="checkbox"] {
+	border-radius: var(--ads-border-radius-checkbox);
+}
+
+input[type="radio"] {
+	--wa-form-control-toggle-size: var(--ads-radio-size);
 }
 
 /* Mouvement réduit demandé : les éléments changent d'état sans transition (WCAG 2.3.3) */
