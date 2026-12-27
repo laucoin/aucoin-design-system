@@ -1,0 +1,579 @@
+{
+  "components": {
+    "composants-ads-toast-item": {
+      "id": "composants-ads-toast-item",
+      "name": "ads-toast-item",
+      "path": "./src/components/toast-item/toast-item.stories.ts",
+      "description": "Une notification : le résultat d'une action, sans interrompre l'utilisateur. Elle s'affiche quand l'application\nl'ajoute dans un `ads-toast`, puis disparaît et quitte la page. Une notification fermée ne se réaffiche pas : en\najouter une autre.\n\nLe titre ou le texte dit son sens ; la couleur et l'icône l'appuient. Elle est courte, et jamais indispensable : une erreur à corriger s'affiche dans la page avec `ads-callout`, une\ndécision à prendre avec `ads-dialog`. Avec un lien ou un bouton, mettre `duration=\"0\"` pour laisser le temps d'agir.\n\nLe délai s'arrête pendant le survol et le focus, puis repart du début. Échap ferme la plus récente.",
+      "jsDocTags": {},
+      "argTypes": {
+        "ads-show-event": {
+          "name": "ads-show",
+          "description": "La notification s'affiche.",
+          "type": {
+            "name": "other",
+            "value": "undefined"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "undefined"
+            },
+            "category": "events"
+          }
+        },
+        "ads-after-show-event": {
+          "name": "ads-after-show",
+          "description": "La notification est affichée, son délai commence.",
+          "type": {
+            "name": "other",
+            "value": "undefined"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "undefined"
+            },
+            "category": "events"
+          }
+        },
+        "ads-hide-event": {
+          "name": "ads-hide",
+          "description": "La notification va se fermer. Annulable : elle reste alors jusqu'à la prochaine demande.",
+          "type": {
+            "name": "other",
+            "value": "undefined"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "undefined"
+            },
+            "category": "events"
+          }
+        },
+        "ads-after-hide-event": {
+          "name": "ads-after-hide",
+          "description": "La notification est fermée, juste avant de quitter la page.",
+          "type": {
+            "name": "other",
+            "value": "undefined"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "undefined"
+            },
+            "category": "events"
+          }
+        },
+        "hide-method": {
+          "name": "hide",
+          "description": "Ferme la notification, puis la retire de la page.",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "() => Promise<void>"
+            },
+            "category": "methods"
+          }
+        },
+        "focus-method": {
+          "name": "focus",
+          "description": "Donne le focus au bouton de fermeture.",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(options?: FocusOptions) => void"
+            },
+            "category": "methods"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "Message court.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "title-slot": {
+          "name": "title",
+          "description": "Titre, à la place de l'attribut `title`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "icon-slot": {
+          "name": "icon",
+          "description": "Icône, à la place de celle de la variante.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "withoutIcon": {
+          "name": "withoutIcon",
+          "description": "Retire l'icône de la notification.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "closeLabel": {
+          "name": "closeLabel",
+          "description": "Nom du bouton de fermeture, « Fermer » par défaut.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Sens de la notification. `danger` est annoncé aussitôt, les autres après la lecture en cours.",
+          "type": {
+            "name": "other",
+            "value": "AdsToastItemVariant"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "AdsToastItemVariant"
+            },
+            "defaultValue": {
+              "summary": "\"neutral\""
+            },
+            "category": "attributes"
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Titre de la notification.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "duration": {
+          "name": "duration",
+          "description": "Durée d'affichage en millisecondes. `0` : elle reste jusqu'à sa fermeture.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "5000"
+            },
+            "category": "attributes"
+          }
+        },
+        "without-icon": {
+          "name": "without-icon",
+          "description": "Retire l'icône de la notification.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "close-label": {
+          "name": "close-label",
+          "description": "Nom du bouton de fermeture, « Fermer » par défaut.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "lang": {
+          "name": "lang",
+          "description": "Langue du libellé interne. Par défaut, celle de la page.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsToastItemAttributes = {\n  /** Sens de la notification. `danger` est annoncé aussitôt, les autres après la lecture en cours. */\n  variant?: AdsToastItemVariant = \"neutral\";\n  /** Titre de la notification. */\n  title?: string = \"\";\n  /** Durée d'affichage en millisecondes. `0` : elle reste jusqu'à sa fermeture. */\n  duration?: number = 5000;\n  /** Retire l'icône de la notification. */\n  'without-icon'?: boolean = false; // property: withoutIcon\n  /** Nom du bouton de fermeture, « Fermer » par défaut. */\n  'close-label'?: string | undefined; // property: closeLabel\n  /** Langue du libellé interne. Par défaut, celle de la page. */\n  lang?: string;\n}\n```\n\n## Events\n\n```\nexport type AdsToastItemEvents = {\n  /** La notification s'affiche. */\n  'ads-show': undefined;\n  /** La notification est affichée, son délai commence. */\n  'ads-after-show': undefined;\n  /** La notification va se fermer. Annulable : elle reste alors jusqu'à la prochaine demande. */\n  'ads-hide': undefined;\n  /** La notification est fermée, juste avant de quitter la page. */\n  'ads-after-hide': undefined;\n}\n```\n\n## Methods\n\n```\nexport type AdsToastItemMethods = {\n  /** Ferme la notification, puis la retire de la page. */\n  hide(): Promise<void>;\n  /** Donne le focus au bouton de fermeture. */\n  focus(options?: FocusOptions): void;\n}\n```\n\n## Slots\n\n- default: Message court.\n- title: Titre, à la place de l'attribut `title`.\n- icon: Icône, à la place de celle de la variante.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Une notification : le résultat d'une action, sans interrompre l'utilisateur. Elle s'affiche quand l'application\nl'ajoute dans un `ads-toast`, puis disparaît et quitte la page. Une notification fermée ne se réaffiche pas : en\najouter une autre.\n\nLe titre ou le texte dit son sens ; la couleur et l'icône l'appuient. Elle est courte, et jamais indispensable : une erreur à corriger s'affiche dans la page avec `ads-callout`, une\ndécision à prendre avec `ads-dialog`. Avec un lien ou un bouton, mettre `duration=\"0\"` pour laisser le temps d'agir.\n\nLe délai s'arrête pendant le survol et le focus, puis repart du début. Échap ferme la plus récente.",
+          "name": "AdsToastItem",
+          "slots": [
+            {
+              "description": "Message court.",
+              "name": ""
+            },
+            {
+              "description": "Titre, à la place de l'attribut `title`.",
+              "name": "title"
+            },
+            {
+              "description": "Icône, à la place de celle de la variante.",
+              "name": "icon"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "AdsToastItemVariant"
+              },
+              "description": "Sens de la notification. `danger` est annoncé aussitôt, les autres après la lecture en cours.",
+              "default": "\"neutral\"",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "title",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Titre de la notification.",
+              "default": "\"\"",
+              "attribute": "title",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "duration",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Durée d'affichage en millisecondes. `0` : elle reste jusqu'à sa fermeture.",
+              "default": "5000",
+              "attribute": "duration",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "withoutIcon",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Retire l'icône de la notification.",
+              "default": "false",
+              "attribute": "without-icon",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "closeLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Nom du bouton de fermeture, « Fermer » par défaut.",
+              "attribute": "close-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lang",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue du libellé interne. Par défaut, celle de la page.",
+              "attribute": "lang",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new AdsLocalizeController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "isShown",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "description": "Ferme la notification, puis la retire de la page."
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Donne le focus au bouton de fermeture."
+            },
+            {
+              "kind": "field",
+              "name": "inner",
+              "type": {
+                "text": "WaToastItem | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "timer",
+              "type": {
+                "text": "ToastItemTimer | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "closeButton",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "nameCloseButton",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "restartTimer",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderIcon",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "pauseTimer",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "resumeTimer",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleShow",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleAfterShow",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleHide",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleAfterHide",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "stopInnerEvent",
+              "privacy": "private",
+              "readonly": true,
+              "description": "Arrête un événement de Web Awesome, sauf s'il vient du contenu donné par l'application."
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "undefined"
+              },
+              "description": "La notification s'affiche.",
+              "name": "ads-show"
+            },
+            {
+              "type": {
+                "text": "undefined"
+              },
+              "description": "La notification est affichée, son délai commence.",
+              "name": "ads-after-show"
+            },
+            {
+              "type": {
+                "text": "undefined"
+              },
+              "description": "La notification va se fermer. Annulable : elle reste alors jusqu'à la prochaine demande.",
+              "name": "ads-hide"
+            },
+            {
+              "type": {
+                "text": "undefined"
+              },
+              "description": "La notification est fermée, juste avant de quitter la page.",
+              "name": "ads-after-hide"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "AdsToastItemVariant"
+              },
+              "description": "Sens de la notification. `danger` est annoncé aussitôt, les autres après la lecture en cours.",
+              "default": "\"neutral\"",
+              "fieldName": "variant"
+            },
+            {
+              "name": "title",
+              "type": {
+                "text": "string"
+              },
+              "description": "Titre de la notification.",
+              "default": "\"\"",
+              "fieldName": "title"
+            },
+            {
+              "name": "duration",
+              "type": {
+                "text": "number"
+              },
+              "description": "Durée d'affichage en millisecondes. `0` : elle reste jusqu'à sa fermeture.",
+              "default": "5000",
+              "fieldName": "duration"
+            },
+            {
+              "name": "without-icon",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Retire l'icône de la notification.",
+              "default": "false",
+              "fieldName": "withoutIcon"
+            },
+            {
+              "name": "close-label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Nom du bouton de fermeture, « Fermer » par défaut.",
+              "fieldName": "closeLabel"
+            },
+            {
+              "name": "lang",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue du libellé interne. Par défaut, celle de la page.",
+              "fieldName": "lang"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ads-toast-item",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

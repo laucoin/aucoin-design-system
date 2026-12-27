@@ -1,0 +1,160 @@
+{
+  "components": {
+    "composants-ads-tab": {
+      "id": "composants-ads-tab",
+      "name": "ads-tab",
+      "path": "./src/components/tab/tab.stories.ts",
+      "description": "Onglet d'un `ads-tab-group` : il montre le panneau du même nom. Il ne s'utilise pas hors d'un groupe.\n\nUne icône se place dans son contenu, avant le texte. Pour aller vers une autre page, utiliser `ads-navbar`.",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "Nom de l'onglet.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "panel": {
+          "name": "panel",
+          "description": "Nom du panneau montré, celui de son attribut `name`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Onglet désactivé : visible, mais pas disponible.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "hidden": {
+          "name": "hidden",
+          "description": "Onglet masqué, comme s'il n'était pas dans la page.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsTabAttributes = {\n  /** Nom du panneau montré, celui de son attribut `name`. */\n  panel?: string = \"\";\n  /** Onglet désactivé : visible, mais pas disponible. */\n  disabled?: boolean = false;\n  /** Onglet masqué, comme s'il n'était pas dans la page. */\n  hidden?: boolean = false;\n}\n```\n\n## Slots\n\n- default: Nom de l'onglet.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Onglet d'un `ads-tab-group` : il montre le panneau du même nom. Il ne s'utilise pas hors d'un groupe.\n\nUne icône se place dans son contenu, avant le texte. Pour aller vers une autre page, utiliser `ads-navbar`.",
+          "name": "AdsTab",
+          "slots": [
+            {
+              "description": "Nom de l'onglet.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "panel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom du panneau montré, celui de son attribut `name`.",
+              "default": "\"\"",
+              "attribute": "panel",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Onglet désactivé : visible, mais pas disponible.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hidden",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Onglet masqué, comme s'il n'était pas dans la page.",
+              "default": "false",
+              "attribute": "hidden",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "panel",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom du panneau montré, celui de son attribut `name`.",
+              "default": "\"\"",
+              "fieldName": "panel"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Onglet désactivé : visible, mais pas disponible.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "hidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Onglet masqué, comme s'il n'était pas dans la page.",
+              "default": "false",
+              "fieldName": "hidden"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ads-tab",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

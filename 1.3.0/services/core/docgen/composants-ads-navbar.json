@@ -1,0 +1,570 @@
+{
+  "components": {
+    "composants-ads-navbar": {
+      "id": "composants-ads-navbar",
+      "name": "ads-navbar",
+      "path": "./src/components/navbar/navbar.stories.ts",
+      "description": "En-tête d'une application : son logo, ses rubriques et les actions de l'utilisateur. Les rubriques qui ne tiennent pas\npassent dans le menu « Plus », celles du slot `end` d'abord.\n\nLe placer dans un `<header>`. S'il reste à l'écran pendant le défilement, l'application règle `scroll-padding-top` sur la\npage, sinon il cacherait l'élément qui prend le focus.\n\nLes actions, cloche ou menu du compte, sont composées par l'application. Sur le fond `solid`, leur donner des boutons qui\nont leur propre fond :\n\n```html\n<header>\n\t<ads-navbar label=\"Rubriques\">\n\t\t<a slot=\"brand\" href=\"/\">Atelier</a>\n\t\t<ads-nav-item href=\"/devis\" current>Devis</ads-nav-item>\n\t\t<ads-nav-item href=\"/clients\">Clients</ads-nav-item>\n\t\t<ads-icon-button slot=\"actions\" appearance=\"soft\" name=\"bell\" label=\"Notifications\"></ads-icon-button>\n\t\t<ads-menu slot=\"actions\">…</ads-menu>\n\t</ads-navbar>\n</header>\n```\n\nLes rubriques sont des enfants directs : transmises par le `<slot>` d'un autre composant, elles ne passent pas dans « Plus ».",
+      "jsDocTags": {},
+      "argTypes": {
+        "ads-navigate-event": {
+          "name": "ads-navigate",
+          "description": "Le lien d'une rubrique va être suivi dans la page. Annulable : l'application route alors elle-même.",
+          "type": {
+            "name": "other",
+            "value": "{ href: string }"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "{ href: string }"
+            },
+            "category": "events"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "Rubriques : des `ads-nav-item`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "end-slot": {
+          "name": "end",
+          "description": "Rubriques placées à la fin, près des actions.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "brand-slot": {
+          "name": "brand",
+          "description": "Logo ou nom de l'application.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "context-slot": {
+          "name": "context",
+          "description": "Sélecteur de ce que l'utilisateur regarde, par exemple le chantier ouvert.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "actions-slot": {
+          "name": "actions",
+          "description": "Boutons et menus de l'utilisateur, toujours visibles.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "subnav-slot": {
+          "name": "subnav",
+          "description": "Second niveau : des `ads-nav-item`, sous la barre.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "subnavLabel": {
+          "name": "subnavLabel",
+          "description": "Nom du second niveau pour un lecteur d'écran. Par défaut, « Navigation secondaire ».",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "moreLabel": {
+          "name": "moreLabel",
+          "description": "Texte du bouton qui montre les rubriques qui ne tiennent pas. Par défaut, « Plus ».",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nom des rubriques pour un lecteur d'écran. Par défaut, « Navigation principale ».",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "subnav-label": {
+          "name": "subnav-label",
+          "description": "Nom du second niveau pour un lecteur d'écran. Par défaut, « Navigation secondaire ».",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "more-label": {
+          "name": "more-label",
+          "description": "Texte du bouton qui montre les rubriques qui ne tiennent pas. Par défaut, « Plus ».",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "appearance": {
+          "name": "appearance",
+          "description": "Fond de la couleur du logiciel, ou de la page.",
+          "type": {
+            "name": "other",
+            "value": "AdsNavbarAppearance"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "AdsNavbarAppearance"
+            },
+            "defaultValue": {
+              "summary": "\"solid\""
+            },
+            "category": "attributes"
+          }
+        },
+        "lang": {
+          "name": "lang",
+          "description": "Langue des libellés internes. Par défaut, celle de la page.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsNavbarAttributes = {\n  /** Nom des rubriques pour un lecteur d'écran. Par défaut, « Navigation principale ». */\n  label?: string = \"\";\n  /** Nom du second niveau pour un lecteur d'écran. Par défaut, « Navigation secondaire ». */\n  'subnav-label'?: string = \"\"; // property: subnavLabel\n  /** Texte du bouton qui montre les rubriques qui ne tiennent pas. Par défaut, « Plus ». */\n  'more-label'?: string = \"\"; // property: moreLabel\n  /** Fond de la couleur du logiciel, ou de la page. */\n  appearance?: AdsNavbarAppearance = \"solid\";\n  /** Langue des libellés internes. Par défaut, celle de la page. */\n  lang?: string;\n}\n```\n\n## Events\n\n```\nexport type AdsNavbarEvents = {\n  /** Le lien d'une rubrique va être suivi dans la page. Annulable : l'application route alors elle-même. */\n  'ads-navigate': { href: string };\n}\n```\n\n## Slots\n\n- default: Rubriques : des `ads-nav-item`.\n- end: Rubriques placées à la fin, près des actions.\n- brand: Logo ou nom de l'application.\n- context: Sélecteur de ce que l'utilisateur regarde, par exemple le chantier ouvert.\n- actions: Boutons et menus de l'utilisateur, toujours visibles.\n- subnav: Second niveau : des `ads-nav-item`, sous la barre.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "En-tête d'une application : son logo, ses rubriques et les actions de l'utilisateur. Les rubriques qui ne tiennent pas\npassent dans le menu « Plus », celles du slot `end` d'abord.\n\nLe placer dans un `<header>`. S'il reste à l'écran pendant le défilement, l'application règle `scroll-padding-top` sur la\npage, sinon il cacherait l'élément qui prend le focus.\n\nLes actions, cloche ou menu du compte, sont composées par l'application. Sur le fond `solid`, leur donner des boutons qui\nont leur propre fond :\n\n```html\n<header>\n\t<ads-navbar label=\"Rubriques\">\n\t\t<a slot=\"brand\" href=\"/\">Atelier</a>\n\t\t<ads-nav-item href=\"/devis\" current>Devis</ads-nav-item>\n\t\t<ads-nav-item href=\"/clients\">Clients</ads-nav-item>\n\t\t<ads-icon-button slot=\"actions\" appearance=\"soft\" name=\"bell\" label=\"Notifications\"></ads-icon-button>\n\t\t<ads-menu slot=\"actions\">…</ads-menu>\n\t</ads-navbar>\n</header>\n```\n\nLes rubriques sont des enfants directs : transmises par le `<slot>` d'un autre composant, elles ne passent pas dans « Plus ».",
+          "name": "AdsNavbar",
+          "slots": [
+            {
+              "description": "Rubriques : des `ads-nav-item`.",
+              "name": ""
+            },
+            {
+              "description": "Rubriques placées à la fin, près des actions.",
+              "name": "end"
+            },
+            {
+              "description": "Logo ou nom de l'application.",
+              "name": "brand"
+            },
+            {
+              "description": "Sélecteur de ce que l'utilisateur regarde, par exemple le chantier ouvert.",
+              "name": "context"
+            },
+            {
+              "description": "Boutons et menus de l'utilisateur, toujours visibles.",
+              "name": "actions"
+            },
+            {
+              "description": "Second niveau : des `ads-nav-item`, sous la barre.",
+              "name": "subnav"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom des rubriques pour un lecteur d'écran. Par défaut, « Navigation principale ».",
+              "default": "\"\"",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "subnavLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom du second niveau pour un lecteur d'écran. Par défaut, « Navigation secondaire ».",
+              "default": "\"\"",
+              "attribute": "subnav-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "moreLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Texte du bouton qui montre les rubriques qui ne tiennent pas. Par défaut, « Plus ».",
+              "default": "\"\"",
+              "attribute": "more-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "appearance",
+              "privacy": "public",
+              "type": {
+                "text": "AdsNavbarAppearance"
+              },
+              "description": "Fond de la couleur du logiciel, ou de la page.",
+              "default": "\"solid\"",
+              "attribute": "appearance",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lang",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue des libellés internes. Par défaut, celle de la page.",
+              "attribute": "lang",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new AdsLocalizeController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "hiddenItems",
+              "type": {
+                "text": "Element[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "isMoreOpen",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "contentObserver",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => { this.requestUpdate(); })"
+            },
+            {
+              "kind": "field",
+              "name": "sizeObserver",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ResizeObserver(() => { requestAnimationFrame(() => { this.fitItems(); }); })"
+            },
+            {
+              "kind": "field",
+              "name": "moreButton",
+              "type": {
+                "text": "HTMLButtonElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "childrenOf",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Element[]"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "slot",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "observeSizes",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "assign",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "elements",
+                  "type": {
+                    "text": "Element[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "fitItems",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "placeItems",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "items",
+                  "type": {
+                    "text": "Element[]"
+                  }
+                },
+                {
+                  "name": "shownCount",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "updateMore",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "hiddenItems",
+                  "type": {
+                    "text": "Element[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "keepFocus",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "activeElement",
+                  "type": {
+                    "text": "Element | null"
+                  }
+                },
+                {
+                  "name": "returnedItem",
+                  "type": {
+                    "text": "Element | undefined"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "toggleMore",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "closeMore",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeyDown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handlePageKeyDown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleFocusOut",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleOutsidePress",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "{ href: string }"
+              },
+              "description": "Le lien d'une rubrique va être suivi dans la page. Annulable : l'application route alors elle-même.",
+              "name": "ads-navigate"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom des rubriques pour un lecteur d'écran. Par défaut, « Navigation principale ».",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "name": "subnav-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom du second niveau pour un lecteur d'écran. Par défaut, « Navigation secondaire ».",
+              "default": "\"\"",
+              "fieldName": "subnavLabel"
+            },
+            {
+              "name": "more-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Texte du bouton qui montre les rubriques qui ne tiennent pas. Par défaut, « Plus ».",
+              "default": "\"\"",
+              "fieldName": "moreLabel"
+            },
+            {
+              "name": "appearance",
+              "type": {
+                "text": "AdsNavbarAppearance"
+              },
+              "description": "Fond de la couleur du logiciel, ou de la page.",
+              "default": "\"solid\"",
+              "fieldName": "appearance"
+            },
+            {
+              "name": "lang",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue des libellés internes. Par défaut, celle de la page.",
+              "fieldName": "lang"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ads-navbar",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

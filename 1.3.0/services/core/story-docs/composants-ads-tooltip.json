@@ -1,0 +1,50 @@
+{
+  "components": {
+    "composants-ads-tooltip": {
+      "id": "composants-ads-tooltip",
+      "name": "ads-tooltip",
+      "path": "./src/components/tooltip/tooltip.stories.ts",
+      "stories": {
+        "composants-ads-tooltip--playground": {
+          "id": "composants-ads-tooltip--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-button id=\"delete\">Supprimer</ads-button>\n<ads-tooltip for=${'delete' ?? \"\"} placement=${'top'} ?open=${false} ?disabled=${false}\n\t>${'Définitif, sans corbeille'}</ads-tooltip\n>`",
+          "template": [
+            "html`<ads-button id=\"delete\">Supprimer</ads-button>\n<ads-tooltip for=${",
+            {
+              "kind": "code",
+              "arg": "for",
+              "text": "'delete'"
+            },
+            " ?? \"\"} placement=${",
+            {
+              "kind": "code",
+              "arg": "placement",
+              "text": "'top'"
+            },
+            "} ?open=${",
+            {
+              "kind": "code",
+              "arg": "open",
+              "text": "false"
+            },
+            "} ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n\t>${",
+            {
+              "kind": "code",
+              "arg": "text",
+              "text": "'Définitif, sans corbeille'"
+            },
+            "}</ads-tooltip\n>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

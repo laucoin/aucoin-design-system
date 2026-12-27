@@ -1,0 +1,38 @@
+{
+  "components": {
+    "composants-ads-table-cell": {
+      "id": "composants-ads-table-cell",
+      "name": "ads-table-cell",
+      "path": "./src/components/table-cell/table-cell.stories.ts",
+      "stories": {
+        "composants-ads-table-cell--playground": {
+          "id": "composants-ads-table-cell--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-table label=\"Pièces à peindre\">\n\t<ads-table-row>\n\t\t<ads-table-cell header>Pièce</ads-table-cell>\n\t\t<ads-table-cell header>Remarque</ads-table-cell>\n\t</ads-table-row>\n\t<ads-table-row>\n\t\t<ads-table-cell ?header=${false} ?row-header=${false} align=${'start'}\n\t\t\t>Cuisine</ads-table-cell\n\t\t>\n\t\t<ads-table-cell>Deux couches, plafond compris</ads-table-cell>\n\t</ads-table-row>\n</ads-table>`",
+          "template": [
+            "html`<ads-table label=\"Pièces à peindre\">\n\t<ads-table-row>\n\t\t<ads-table-cell header>Pièce</ads-table-cell>\n\t\t<ads-table-cell header>Remarque</ads-table-cell>\n\t</ads-table-row>\n\t<ads-table-row>\n\t\t<ads-table-cell ?header=${",
+            {
+              "kind": "code",
+              "arg": "header",
+              "text": "false"
+            },
+            "} ?row-header=${",
+            {
+              "kind": "code",
+              "arg": "rowHeader",
+              "text": "false"
+            },
+            "} align=${",
+            {
+              "kind": "code",
+              "arg": "align",
+              "text": "'start'"
+            },
+            "}\n\t\t\t>Cuisine</ads-table-cell\n\t\t>\n\t\t<ads-table-cell>Deux couches, plafond compris</ads-table-cell>\n\t</ads-table-row>\n</ads-table>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

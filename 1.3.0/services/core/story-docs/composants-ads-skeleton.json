@@ -1,0 +1,26 @@
+{
+  "components": {
+    "composants-ads-skeleton": {
+      "id": "composants-ads-skeleton",
+      "name": "ads-skeleton",
+      "path": "./src/components/skeleton/skeleton.stories.ts",
+      "stories": {
+        "composants-ads-skeleton--playground": {
+          "id": "composants-ads-skeleton--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-skeleton shape=${'text'}></ads-skeleton>`",
+          "template": [
+            "html`<ads-skeleton shape=${",
+            {
+              "kind": "code",
+              "arg": "shape",
+              "text": "'text'"
+            },
+            "}></ads-skeleton>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

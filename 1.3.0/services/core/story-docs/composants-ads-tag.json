@@ -1,0 +1,62 @@
+{
+  "components": {
+    "composants-ads-tag": {
+      "id": "composants-ads-tag",
+      "name": "ads-tag",
+      "path": "./src/components/tag/tag.stories.ts",
+      "stories": {
+        "composants-ads-tag--playground": {
+          "id": "composants-ads-tag--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-tag\n\tvariant=${'neutral'}\n\tappearance=${'soft'}\n\tsize=${'medium'}\n\t?removable=${true}\n\tremove-label=${ifDefined(undefined)}\n\tlang=${ifDefined(undefined)}\n\t>${'Plomberie'}</ads-tag\n>`",
+          "template": [
+            "html`<ads-tag\n\tvariant=${",
+            {
+              "kind": "code",
+              "arg": "variant",
+              "text": "'neutral'"
+            },
+            "}\n\tappearance=${",
+            {
+              "kind": "code",
+              "arg": "appearance",
+              "text": "'soft'"
+            },
+            "}\n\tsize=${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'medium'"
+            },
+            "}\n\t?removable=${",
+            {
+              "kind": "code",
+              "arg": "removable",
+              "text": "true"
+            },
+            "}\n\tremove-label=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "removeLabel",
+              "text": "undefined"
+            },
+            ")}\n\tlang=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "lang",
+              "text": "undefined"
+            },
+            ")}\n\t>${",
+            {
+              "kind": "code",
+              "arg": "text",
+              "text": "'Plomberie'"
+            },
+            "}</ads-tag\n>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

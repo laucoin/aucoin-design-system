@@ -1,0 +1,122 @@
+{
+  "components": {
+    "composants-ads-file-upload": {
+      "id": "composants-ads-file-upload",
+      "name": "ads-file-upload",
+      "path": "./src/components/file-upload/file-upload.stories.ts",
+      "stories": {
+        "composants-ads-file-upload--playground": {
+          "id": "composants-ads-file-upload--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-file-upload\n\tlabel=${'Plans du chantier'}\n\thint=${'PDF ou images, 5 Mo au plus par fichier'}\n\terror=${''}\n\tname=${'plans' ?? nothing}\n\t?required=${false}\n\t?disabled=${false}\n\t?multiple=${true}\n\taccept=${'.pdf, image/*'}\n\tmax-size=${5 * 1024 * 1024}\n\tmax-files=${5}\n\t?without-label=${false}\n\tlang=${''}\n\t.files=${[\n\tnew File([\"Plan\"], \"plan-masse.pdf\", { type: \"application/pdf\" }),\n\t{ name: \"facade.jpg\", size: 2_400_000, status: \"uploading\", progress: 40 },\n\t{ name: \"devis.pdf\", size: 180_000, href: \"./devis.pdf\" },\n\t{ name: \"coupe.pdf\", size: 900_000, status: \"failed\", error: \"Connexion perdue pendant l'envoi\" },\n]}\n\t>${'' ? html`<span slot=\"label\">${''}</span>` : nothing}${\n\t\t'' ? html`<span slot=\"hint\">${''}</span>` : nothing\n\t}</ads-file-upload\n>`",
+          "template": [
+            "html`<ads-file-upload\n\tlabel=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Plans du chantier'"
+            },
+            "}\n\thint=${",
+            {
+              "kind": "code",
+              "arg": "hint",
+              "text": "'PDF ou images, 5 Mo au plus par fichier'"
+            },
+            "}\n\terror=${",
+            {
+              "kind": "code",
+              "arg": "error",
+              "text": "''"
+            },
+            "}\n\tname=${",
+            {
+              "kind": "code",
+              "arg": "name",
+              "text": "'plans'"
+            },
+            " ?? nothing}\n\t?required=${",
+            {
+              "kind": "code",
+              "arg": "required",
+              "text": "false"
+            },
+            "}\n\t?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n\t?multiple=${",
+            {
+              "kind": "code",
+              "arg": "multiple",
+              "text": "true"
+            },
+            "}\n\taccept=${",
+            {
+              "kind": "code",
+              "arg": "accept",
+              "text": "'.pdf, image/*'"
+            },
+            "}\n\tmax-size=${",
+            {
+              "kind": "code",
+              "arg": "maxSize",
+              "text": "5 * 1024 * 1024"
+            },
+            "}\n\tmax-files=${",
+            {
+              "kind": "code",
+              "arg": "maxFiles",
+              "text": "5"
+            },
+            "}\n\t?without-label=${",
+            {
+              "kind": "code",
+              "arg": "withoutLabel",
+              "text": "false"
+            },
+            "}\n\tlang=${",
+            {
+              "kind": "code",
+              "arg": "lang",
+              "text": "''"
+            },
+            "}\n\t.files=${",
+            {
+              "kind": "code",
+              "arg": "files",
+              "text": "[\n\tnew File([\"Plan\"], \"plan-masse.pdf\", { type: \"application/pdf\" }),\n\t{ name: \"facade.jpg\", size: 2_400_000, status: \"uploading\", progress: 40 },\n\t{ name: \"devis.pdf\", size: 180_000, href: \"./devis.pdf\" },\n\t{ name: \"coupe.pdf\", size: 900_000, status: \"failed\", error: \"Connexion perdue pendant l'envoi\" },\n]"
+            },
+            "}\n\t>${",
+            {
+              "kind": "code",
+              "arg": "labelSlot",
+              "text": "''"
+            },
+            " ? html`<span slot=\"label\">${",
+            {
+              "kind": "code",
+              "arg": "labelSlot",
+              "text": "''"
+            },
+            "}</span>` : nothing}${\n\t\t",
+            {
+              "kind": "code",
+              "arg": "hintSlot",
+              "text": "''"
+            },
+            " ? html`<span slot=\"hint\">${",
+            {
+              "kind": "code",
+              "arg": "hintSlot",
+              "text": "''"
+            },
+            "}</span>` : nothing\n\t}</ads-file-upload\n>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

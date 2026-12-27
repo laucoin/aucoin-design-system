@@ -1,0 +1,158 @@
+{
+  "components": {
+    "composants-ads-tag-input": {
+      "id": "composants-ads-tag-input",
+      "name": "ads-tag-input",
+      "path": "./src/components/tag-input/tag-input.stories.ts",
+      "stories": {
+        "composants-ads-tag-input--playground": {
+          "id": "composants-ads-tag-input--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-tag-input\n\tlabel=${'Mots-clés'}\n\thint=${'Séparés par une virgule ou Entrée'}\n\terror=${''}\n\tname=${'mots-cles' ?? nothing}\n\tvalue=${'toiture,façade'}\n\t?required=${false}\n\t?disabled=${false}\n\t?readonly=${false}\n\tsize=${'medium'}\n\t?without-label=${false}\n\tlang=${''}\n\tplaceholder=${'Ajouter un mot-clé'}\n\tdelimiter=${','}\n\tmax-tags=${5}\n\tmin-tags=${0 ?? nothing}\n\t?allow-duplicates=${false}\n\t?with-clear=${true}\n\t>${'' ? html`<span slot=\"label\">${''}</span>` : nothing}${\n\t\t'' ? html`<span slot=\"hint\">${''}</span>` : nothing\n\t}${iconOf(\"start\", '')}${iconOf(\"end\", '')}</ads-tag-input\n>`",
+          "template": [
+            "html`<ads-tag-input\n\tlabel=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Mots-clés'"
+            },
+            "}\n\thint=${",
+            {
+              "kind": "code",
+              "arg": "hint",
+              "text": "'Séparés par une virgule ou Entrée'"
+            },
+            "}\n\terror=${",
+            {
+              "kind": "code",
+              "arg": "error",
+              "text": "''"
+            },
+            "}\n\tname=${",
+            {
+              "kind": "code",
+              "arg": "name",
+              "text": "'mots-cles'"
+            },
+            " ?? nothing}\n\tvalue=${",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "'toiture,façade'"
+            },
+            "}\n\t?required=${",
+            {
+              "kind": "code",
+              "arg": "required",
+              "text": "false"
+            },
+            "}\n\t?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n\t?readonly=${",
+            {
+              "kind": "code",
+              "arg": "readonly",
+              "text": "false"
+            },
+            "}\n\tsize=${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'medium'"
+            },
+            "}\n\t?without-label=${",
+            {
+              "kind": "code",
+              "arg": "withoutLabel",
+              "text": "false"
+            },
+            "}\n\tlang=${",
+            {
+              "kind": "code",
+              "arg": "lang",
+              "text": "''"
+            },
+            "}\n\tplaceholder=${",
+            {
+              "kind": "code",
+              "arg": "placeholder",
+              "text": "'Ajouter un mot-clé'"
+            },
+            "}\n\tdelimiter=${",
+            {
+              "kind": "code",
+              "arg": "delimiter",
+              "text": "','"
+            },
+            "}\n\tmax-tags=${",
+            {
+              "kind": "code",
+              "arg": "maxTags",
+              "text": "5"
+            },
+            "}\n\tmin-tags=${",
+            {
+              "kind": "code",
+              "arg": "minTags",
+              "text": "0"
+            },
+            " ?? nothing}\n\t?allow-duplicates=${",
+            {
+              "kind": "code",
+              "arg": "allowDuplicates",
+              "text": "false"
+            },
+            "}\n\t?with-clear=${",
+            {
+              "kind": "code",
+              "arg": "withClear",
+              "text": "true"
+            },
+            "}\n\t>${",
+            {
+              "kind": "code",
+              "arg": "labelSlot",
+              "text": "''"
+            },
+            " ? html`<span slot=\"label\">${",
+            {
+              "kind": "code",
+              "arg": "labelSlot",
+              "text": "''"
+            },
+            "}</span>` : nothing}${\n\t\t",
+            {
+              "kind": "code",
+              "arg": "hintSlot",
+              "text": "''"
+            },
+            " ? html`<span slot=\"hint\">${",
+            {
+              "kind": "code",
+              "arg": "hintSlot",
+              "text": "''"
+            },
+            "}</span>` : nothing\n\t}${iconOf(\"start\", ",
+            {
+              "kind": "code",
+              "arg": "start",
+              "text": "''"
+            },
+            ")}${iconOf(\"end\", ",
+            {
+              "kind": "code",
+              "arg": "end",
+              "text": "''"
+            },
+            ")}</ads-tag-input\n>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

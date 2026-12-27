@@ -1,0 +1,338 @@
+{
+  "components": {
+    "composants-ads-avatar": {
+      "id": "composants-ads-avatar",
+      "name": "ads-avatar",
+      "path": "./src/components/avatar/avatar.stories.ts",
+      "description": "Photo, initiales ou icône d'une personne. Les initiales, ou l'icône, tiennent la place de la photo tant qu'elle charge et\nsi elle échoue.\n\nÀ côté du nom écrit, ne pas donner de `label` : le nom ne serait pas lu deux fois. L'avatar ne se clique pas : pour\nouvrir un profil, le placer dans un bouton ou un lien.",
+      "jsDocTags": {},
+      "argTypes": {
+        "ads-error-event": {
+          "name": "ads-error",
+          "description": "L'image ne se charge pas.",
+          "type": {
+            "name": "other",
+            "value": "undefined"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "undefined"
+            },
+            "category": "events"
+          }
+        },
+        "icon-slot": {
+          "name": "icon",
+          "description": "Icône, quand il n'y a ni photo ni initiales. Par défaut, une personne.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "image": {
+          "name": "image",
+          "description": "Adresse de la photo, recadrée sans être déformée.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "initials": {
+          "name": "initials",
+          "description": "Initiales, deux lettres au plus.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nom de la personne, lu par un lecteur d'écran. Vide, l'avatar est décoratif et ignoré.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "shape": {
+          "name": "shape",
+          "description": "Forme : ronde (`circle`) ou carrée aux coins arrondis (`rounded`).",
+          "type": {
+            "name": "other",
+            "value": "AdsAvatarShape"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "AdsAvatarShape"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Taille : 32 (`small`), 40 (`medium`) ou 56 pixels (`large`).",
+          "type": {
+            "name": "other",
+            "value": "AdsAvatarSize"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "AdsAvatarSize"
+            },
+            "defaultValue": {
+              "summary": "\"medium\""
+            },
+            "category": "attributes"
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Photo chargée tout de suite (`eager`) ou quand elle approche de l'écran (`lazy`).",
+          "type": {
+            "name": "enum",
+            "value": [
+              "eager",
+              "lazy"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"eager\" | \"lazy\""
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "imageState": {
+          "name": "imageState",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"loading\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsAvatarAttributes = {\n  /** Adresse de la photo, recadrée sans être déformée. */\n  image?: string;\n  /** Initiales, deux lettres au plus. */\n  initials?: string;\n  /** Nom de la personne, lu par un lecteur d'écran. Vide, l'avatar est décoratif et ignoré. */\n  label?: string;\n  /** Forme : ronde (`circle`) ou carrée aux coins arrondis (`rounded`). */\n  shape?: AdsAvatarShape;\n  /** Taille : 32 (`small`), 40 (`medium`) ou 56 pixels (`large`). */\n  size?: AdsAvatarSize = \"medium\";\n  /** Photo chargée tout de suite (`eager`) ou quand elle approche de l'écran (`lazy`). */\n  loading?: \"eager\" | \"lazy\";\n  imageState?: string = \"loading\";\n}\n```\n\n## Events\n\n```\nexport type AdsAvatarEvents = {\n  /** L'image ne se charge pas. */\n  'ads-error': undefined;\n}\n```\n\n## Slots\n\n- icon: Icône, quand il n'y a ni photo ni initiales. Par défaut, une personne.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Photo, initiales ou icône d'une personne. Les initiales, ou l'icône, tiennent la place de la photo tant qu'elle charge et\nsi elle échoue.\n\nÀ côté du nom écrit, ne pas donner de `label` : le nom ne serait pas lu deux fois. L'avatar ne se clique pas : pour\nouvrir un profil, le placer dans un bouton ou un lien.",
+          "name": "AdsAvatar",
+          "slots": [
+            {
+              "description": "Icône, quand il n'y a ni photo ni initiales. Par défaut, une personne.",
+              "name": "icon"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "image",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Adresse de la photo, recadrée sans être déformée.",
+              "attribute": "image",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "initials",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Initiales, deux lettres au plus.",
+              "attribute": "initials",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom de la personne, lu par un lecteur d'écran. Vide, l'avatar est décoratif et ignoré.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "shape",
+              "privacy": "public",
+              "type": {
+                "text": "AdsAvatarShape"
+              },
+              "description": "Forme : ronde (`circle`) ou carrée aux coins arrondis (`rounded`).",
+              "attribute": "shape",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "AdsAvatarSize"
+              },
+              "description": "Taille : 32 (`small`), 40 (`medium`) ou 56 pixels (`large`).",
+              "default": "\"medium\"",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "\"eager\" | \"lazy\""
+              },
+              "description": "Photo chargée tout de suite (`eager`) ou quand elle approche de l'écran (`lazy`).",
+              "attribute": "loading",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "renderFallback",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleLoad",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleFailure",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "imageState",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"loading\"",
+              "attribute": "imageState"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "undefined"
+              },
+              "description": "L'image ne se charge pas.",
+              "name": "ads-error"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "image",
+              "type": {
+                "text": "string"
+              },
+              "description": "Adresse de la photo, recadrée sans être déformée.",
+              "fieldName": "image"
+            },
+            {
+              "name": "initials",
+              "type": {
+                "text": "string"
+              },
+              "description": "Initiales, deux lettres au plus.",
+              "fieldName": "initials"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom de la personne, lu par un lecteur d'écran. Vide, l'avatar est décoratif et ignoré.",
+              "fieldName": "label"
+            },
+            {
+              "name": "shape",
+              "type": {
+                "text": "AdsAvatarShape"
+              },
+              "description": "Forme : ronde (`circle`) ou carrée aux coins arrondis (`rounded`).",
+              "fieldName": "shape"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "AdsAvatarSize"
+              },
+              "description": "Taille : 32 (`small`), 40 (`medium`) ou 56 pixels (`large`).",
+              "default": "\"medium\"",
+              "fieldName": "size"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "\"eager\" | \"lazy\""
+              },
+              "description": "Photo chargée tout de suite (`eager`) ou quand elle approche de l'écran (`lazy`).",
+              "fieldName": "loading"
+            },
+            {
+              "name": "imageState",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"loading\"",
+              "fieldName": "imageState"
+            }
+          ],
+          "superclass": {
+            "name": "AvatarBase",
+            "module": "src/components/avatar/avatar.ts"
+          },
+          "tagName": "ads-avatar",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

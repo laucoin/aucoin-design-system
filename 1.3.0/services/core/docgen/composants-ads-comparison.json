@@ -1,0 +1,290 @@
+{
+  "components": {
+    "composants-ads-comparison": {
+      "id": "composants-ads-comparison",
+      "name": "ads-comparison",
+      "path": "./src/components/comparison/comparison.stories.ts",
+      "description": "Deux images superposées, un avant et un après, séparées par une limite que l'on déplace à la souris, au doigt ou au\nclavier : flèches, Maj + flèches pour aller plus vite, Début et Fin.\n\nChaque image porte son texte alternatif (`alt`) : les deux sont lues, quelle que soit la limite. Des images de proportions\ndifférentes restent entières, sans être déformées. Placer directement un `<img>` ou un `<svg>` dans le slot : l'image d'un\n`<picture>` n'est pas ajustée.",
+      "jsDocTags": {},
+      "argTypes": {
+        "change-event": {
+          "name": "change",
+          "description": "L'utilisateur déplace la limite ; émis à chaque pas.",
+          "type": {
+            "name": "other",
+            "value": "Event"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "Event"
+            },
+            "category": "events"
+          }
+        },
+        "before-slot": {
+          "name": "before",
+          "description": "Image d'avant, visible du début jusqu'à la limite.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "after-slot": {
+          "name": "after",
+          "description": "Image d'après, visible au-delà de la limite.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "handleLabel": {
+          "name": "handleLabel",
+          "description": "Nom de la poignée pour un lecteur d'écran. Par défaut, « Comparer avant et après ».",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "localize": {
+          "name": "localize",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {
+              "summary": "new AdsLocalizeController(this)"
+            },
+            "category": "properties"
+          }
+        },
+        "position": {
+          "name": "position",
+          "description": "Place de la limite : part visible de l'image d'avant, de 0 à 100. Par défaut, 50.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "handle-label": {
+          "name": "handle-label",
+          "description": "Nom de la poignée pour un lecteur d'écran. Par défaut, « Comparer avant et après ».",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "lang": {
+          "name": "lang",
+          "description": "Langue des libellés internes. Par défaut, celle de la page.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsComparisonAttributes = {\n  /** Place de la limite : part visible de l'image d'avant, de 0 à 100. Par défaut, 50. */\n  position?: number;\n  /** Nom de la poignée pour un lecteur d'écran. Par défaut, « Comparer avant et après ». */\n  'handle-label'?: string = \"\"; // property: handleLabel\n  /** Langue des libellés internes. Par défaut, celle de la page. */\n  lang?: string;\n}\n```\n\n## Properties\n\n```\nexport type AdsComparisonProperties = {\n  localize?: unknown = new AdsLocalizeController(this);\n}\n```\n\n## Events\n\n```\nexport type AdsComparisonEvents = {\n  /** L'utilisateur déplace la limite ; émis à chaque pas. */\n  change: Event;\n}\n```\n\n## Slots\n\n- before: Image d'avant, visible du début jusqu'à la limite.\n- after: Image d'après, visible au-delà de la limite.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Deux images superposées, un avant et un après, séparées par une limite que l'on déplace à la souris, au doigt ou au\nclavier : flèches, Maj + flèches pour aller plus vite, Début et Fin.\n\nChaque image porte son texte alternatif (`alt`) : les deux sont lues, quelle que soit la limite. Des images de proportions\ndifférentes restent entières, sans être déformées. Placer directement un `<img>` ou un `<svg>` dans le slot : l'image d'un\n`<picture>` n'est pas ajustée.",
+          "name": "AdsComparison",
+          "slots": [
+            {
+              "description": "Image d'avant, visible du début jusqu'à la limite.",
+              "name": "before"
+            },
+            {
+              "description": "Image d'après, visible au-delà de la limite.",
+              "name": "after"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "position",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Place de la limite : part visible de l'image d'avant, de 0 à 100. Par défaut, 50.",
+              "attribute": "position",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "handleLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom de la poignée pour un lecteur d'écran. Par défaut, « Comparer avant et après ».",
+              "default": "\"\"",
+              "attribute": "handle-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lang",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue des libellés internes. Par défaut, celle de la page.",
+              "attribute": "lang",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "isMovedByUser",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "drag",
+              "type": {
+                "text": "PointerDrag"
+              },
+              "privacy": "private",
+              "readonly": true,
+              "default": "new PointerDrag(this, ({ startValue, horizontal }) => { const share = (horizontal / this.clientWidth) * 100; this.moveTo(startValue + (this.localize.dir() === \"rtl\" ? -share : share)); })"
+            },
+            {
+              "kind": "field",
+              "name": "limit",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "moveTo",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "position",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleHandleKeyDown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleHandlePress",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "default": "new AdsLocalizeController(this)"
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "L'utilisateur déplace la limite ; émis à chaque pas."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "position",
+              "type": {
+                "text": "number"
+              },
+              "description": "Place de la limite : part visible de l'image d'avant, de 0 à 100. Par défaut, 50.",
+              "fieldName": "position"
+            },
+            {
+              "name": "handle-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom de la poignée pour un lecteur d'écran. Par défaut, « Comparer avant et après ».",
+              "default": "\"\"",
+              "fieldName": "handleLabel"
+            },
+            {
+              "name": "lang",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue des libellés internes. Par défaut, celle de la page.",
+              "fieldName": "lang"
+            }
+          ],
+          "superclass": {
+            "name": "ComparisonBase",
+            "module": "src/components/comparison/comparison.ts"
+          },
+          "tagName": "ads-comparison",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

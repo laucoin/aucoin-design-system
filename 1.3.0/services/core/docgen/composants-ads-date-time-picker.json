@@ -1,0 +1,1551 @@
+{
+  "components": {
+    "composants-ads-date-time-picker": {
+      "id": "composants-ads-date-time-picker",
+      "name": "ads-date-time-picker",
+      "path": "./src/components/date-time-picker/date-time-picker.stories.ts",
+      "description": "Champ pour une date, avec une heure si besoin, sans fuseau horaire. La date se tape dans l'ordre de la langue\n(`31/10/2026`, ou `31102026` d'un trait) ou se choisit dans un calendrier.\n\n`value` vaut `AAAA-MM-JJ`, ou `AAAA-MM-JJTHH:mm` avec une heure. Une date sans heure reste une date : elle ne vaut\njamais minuit. Elle est vide tant que la date manque.\n\nAu clavier, la flèche bas ouvre le calendrier, Échap le ferme. Il s'envoie, se vérifie et se remet à zéro avec son\nformulaire : voir `ads-input` pour les erreurs. Pour une heure seule, prendre `ads-time-picker`.",
+      "jsDocTags": {},
+      "argTypes": {
+        "input-event": {
+          "name": "input",
+          "description": "La saisie change, à chaque frappe ou au choix d'un jour ou d'une heure.",
+          "type": {
+            "name": "other",
+            "value": "InputEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "InputEvent"
+            },
+            "category": "events"
+          }
+        },
+        "change-event": {
+          "name": "change",
+          "description": "La valeur a changé : choisie, ou tapée une fois le champ quitté.",
+          "type": {
+            "name": "other",
+            "value": "Event"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "Event"
+            },
+            "category": "events"
+          }
+        },
+        "focus-event": {
+          "name": "focus",
+          "description": "Le champ prend le focus.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "blur-event": {
+          "name": "blur",
+          "description": "Le champ perd le focus.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "invalid-event": {
+          "name": "invalid",
+          "description": "La vérification du champ a échoué.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "ads-show-event": {
+          "name": "ads-show",
+          "description": "Le calendrier s'ouvre.",
+          "type": {
+            "name": "other",
+            "value": "undefined"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "undefined"
+            },
+            "category": "events"
+          }
+        },
+        "ads-hide-event": {
+          "name": "ads-hide",
+          "description": "Le calendrier va se fermer. Annulable : il reste alors ouvert.",
+          "type": {
+            "name": "other",
+            "value": "undefined"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "undefined"
+            },
+            "category": "events"
+          }
+        },
+        "focus-method": {
+          "name": "focus",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(options?: FocusOptions) => void"
+            },
+            "category": "methods"
+          }
+        },
+        "label-slot": {
+          "name": "label",
+          "description": "Libellé, à la place de l'attribut `label`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "hint-slot": {
+          "name": "hint",
+          "description": "Aide, à la place de l'attribut `hint`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "withTime": {
+          "name": "withTime",
+          "description": "Ajoute la saisie d'une heure.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "timeRequired": {
+          "name": "timeRequired",
+          "description": "Avec `with-time`, une date donnée sans heure est refusée.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "timeStep": {
+          "name": "timeStep",
+          "description": "Minutes entre deux heures de la liste, 5 au moins.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "defaultTimeStep"
+            },
+            "category": "properties"
+          }
+        },
+        "isDateDisabled": {
+          "name": "isDateDisabled",
+          "description": "Refuse des jours entre les bornes : reçoit `AAAA-MM-JJ`, répond `true` pour un jour refusé.",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "((day: string) => boolean) | undefined"
+            },
+            "defaultValue": {
+              "summary": "undefined"
+            },
+            "category": "properties"
+          }
+        },
+        "withClear": {
+          "name": "withClear",
+          "description": "Affiche un bouton pour effacer la saisie.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "withoutLabel": {
+          "name": "withoutLabel",
+          "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Valeur en cours, vide tant que la saisie est absente ou illisible. L'attribut donne la valeur de départ, reprise\nà la remise à zéro.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "Valeur en cours, vide tant que la saisie est absente ou illisible. L'attribut donne la valeur de départ, reprise\nà la remise à zéro.",
+          "type": {
+            "name": "other",
+            "value": "null"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "properties"
+          }
+        },
+        "with-time": {
+          "name": "with-time",
+          "description": "Ajoute la saisie d'une heure.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "time-required": {
+          "name": "time-required",
+          "description": "Avec `with-time`, une date donnée sans heure est refusée.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "time-step": {
+          "name": "time-step",
+          "description": "Minutes entre deux heures de la liste, 5 au moins.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "defaultTimeStep"
+            },
+            "category": "attributes"
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "Premier jour accepté, `AAAA-MM-JJ`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "Dernier jour accepté, `AAAA-MM-JJ`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "firstDayOfWeek": {
+          "name": "firstDayOfWeek",
+          "description": "Premier jour de la semaine du calendrier : 0 pour dimanche, 1 pour lundi. Par défaut, celui de la langue.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number | undefined"
+            },
+            "defaultValue": {
+              "summary": "undefined"
+            },
+            "category": "attributes"
+          }
+        },
+        "value-attr": {
+          "name": "value",
+          "description": "Valeur en cours, vide tant que la saisie est absente ou illisible. L'attribut donne la valeur de départ, reprise\nà la remise à zéro.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Libellé du champ.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "Aide sous le champ : ce qui est attendu.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Erreur de l'application, affichée à la place de celle de la validation.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Nom de la valeur dans le formulaire envoyé.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": "null"
+            },
+            "category": "attributes"
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Valeur obligatoire.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Champ désactivé : ni modifiable, ni envoyé.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "readonly": {
+          "name": "readonly",
+          "description": "Valeur non modifiable, mais envoyée.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Taille du champ.",
+          "type": {
+            "name": "other",
+            "value": "AdsFieldSize"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "AdsFieldSize"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "lang": {
+          "name": "lang",
+          "description": "Langue de la saisie, des libellés internes et des erreurs. Par défaut, celle de la page.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "with-clear": {
+          "name": "with-clear",
+          "description": "Affiche un bouton pour effacer la saisie.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "without-label": {
+          "name": "without-label",
+          "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsDateTimePickerAttributes = {\n  /** Ajoute la saisie d'une heure. */\n  'with-time'?: boolean = false; // property: withTime\n  /** Avec `with-time`, une date donnée sans heure est refusée. */\n  'time-required'?: boolean = false; // property: timeRequired\n  /** Minutes entre deux heures de la liste, 5 au moins. */\n  'time-step'?: number = defaultTimeStep; // property: timeStep\n  /** Premier jour accepté, `AAAA-MM-JJ`. */\n  min?: string = \"\";\n  /** Dernier jour accepté, `AAAA-MM-JJ`. */\n  max?: string = \"\";\n  /** Premier jour de la semaine du calendrier : 0 pour dimanche, 1 pour lundi. Par défaut, celui de la langue. */\n  firstDayOfWeek?: number | undefined;\n  /**\n   * Valeur en cours, vide tant que la saisie est absente ou illisible. L'attribut donne la valeur de départ, reprise\n   * à la remise à zéro.\n   */\n  value?: null = null; // property: defaultValue\n  /** Libellé du champ. */\n  label?: string = \"\";\n  /** Aide sous le champ : ce qui est attendu. */\n  hint?: string = \"\";\n  /** Erreur de l'application, affichée à la place de celle de la validation. */\n  error?: string;\n  /** Nom de la valeur dans le formulaire envoyé. */\n  name?: string | null = null;\n  /** Valeur obligatoire. */\n  required?: boolean = false;\n  /** Champ désactivé : ni modifiable, ni envoyé. */\n  disabled?: boolean;\n  /** Valeur non modifiable, mais envoyée. */\n  readonly?: boolean = false;\n  /** Taille du champ. */\n  size?: AdsFieldSize;\n  /** Langue de la saisie, des libellés internes et des erreurs. Par défaut, celle de la page. */\n  lang?: string;\n  /** Affiche un bouton pour effacer la saisie. */\n  'with-clear'?: boolean = false; // property: withClear\n  /** Masque le libellé à l'écran ; un lecteur d'écran le lit toujours. */\n  'without-label'?: boolean = false; // property: withoutLabel\n}\n```\n\n## Properties\n\n```\nexport type AdsDateTimePickerProperties = {\n  /** Refuse des jours entre les bornes : reçoit `AAAA-MM-JJ`, répond `true` pour un jour refusé. */\n  isDateDisabled?: ((day: string) => boolean) | undefined;\n  /**\n   * Valeur en cours, vide tant que la saisie est absente ou illisible. L'attribut donne la valeur de départ, reprise\n   * à la remise à zéro.\n   */\n  value?: string;\n}\n```\n\n## Events\n\n```\nexport type AdsDateTimePickerEvents = {\n  /** La saisie change, à chaque frappe ou au choix d'un jour ou d'une heure. */\n  input: InputEvent;\n  /** La valeur a changé : choisie, ou tapée une fois le champ quitté. */\n  change: Event;\n  /** Le champ prend le focus. */\n  focus: Event;\n  /** Le champ perd le focus. */\n  blur: Event;\n  /** La vérification du champ a échoué. */\n  invalid: Event;\n  /** Le calendrier s'ouvre. */\n  'ads-show': undefined;\n  /** Le calendrier va se fermer. Annulable : il reste alors ouvert. */\n  'ads-hide': undefined;\n}\n```\n\n## Methods\n\n```\nexport type AdsDateTimePickerMethods = {\n  focus(options?: FocusOptions): void;\n}\n```\n\n## Slots\n\n- label: Libellé, à la place de l'attribut `label`.\n- hint: Aide, à la place de l'attribut `hint`.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Champ pour une date, avec une heure si besoin, sans fuseau horaire. La date se tape dans l'ordre de la langue\n(`31/10/2026`, ou `31102026` d'un trait) ou se choisit dans un calendrier.\n\n`value` vaut `AAAA-MM-JJ`, ou `AAAA-MM-JJTHH:mm` avec une heure. Une date sans heure reste une date : elle ne vaut\njamais minuit. Elle est vide tant que la date manque.\n\nAu clavier, la flèche bas ouvre le calendrier, Échap le ferme. Il s'envoie, se vérifie et se remet à zéro avec son\nformulaire : voir `ads-input` pour les erreurs. Pour une heure seule, prendre `ads-time-picker`.",
+          "name": "AdsDateTimePicker",
+          "slots": [
+            {
+              "description": "Libellé, à la place de l'attribut `label`.",
+              "name": "label"
+            },
+            {
+              "description": "Aide, à la place de l'attribut `hint`.",
+              "name": "hint"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "withTime",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Ajoute la saisie d'une heure.",
+              "default": "false",
+              "attribute": "with-time",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "timeRequired",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Avec `with-time`, une date donnée sans heure est refusée.",
+              "default": "false",
+              "attribute": "time-required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "timeStep",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minutes entre deux heures de la liste, 5 au moins.",
+              "default": "defaultTimeStep",
+              "attribute": "time-step",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Premier jour accepté, `AAAA-MM-JJ`.",
+              "default": "\"\"",
+              "attribute": "min",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Dernier jour accepté, `AAAA-MM-JJ`.",
+              "default": "\"\"",
+              "attribute": "max",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "firstDayOfWeek",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Premier jour de la semaine du calendrier : 0 pour dimanche, 1 pour lundi. Par défaut, celui de la langue.",
+              "default": "undefined",
+              "attribute": "firstDayOfWeek"
+            },
+            {
+              "kind": "field",
+              "name": "isDateDisabled",
+              "privacy": "public",
+              "type": {
+                "text": "((day: string) => boolean) | undefined"
+              },
+              "description": "Refuse des jours entre les bornes : reçoit `AAAA-MM-JJ`, répond `true` pour un jour refusé.",
+              "default": "undefined"
+            },
+            {
+              "kind": "field",
+              "name": "calendar",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new CalendarPopup( this, () => this, (day) => { this.chooseDay(day); }, )"
+            },
+            {
+              "kind": "field",
+              "name": "entry",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MomentEntry(this, { date: dateId, time: \"time\" }, () => this, { ...this.entryListener, onOpen: this.calendar.open, })"
+            },
+            {
+              "kind": "method",
+              "name": "readValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "description": "Valeur de la saisie en cours.",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "showValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Remplace la saisie par une valeur ; illisible, par rien.",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "texts",
+              "type": {
+                "text": "TypedText[]"
+              },
+              "privacy": "protected",
+              "description": "Textes tapés par l'utilisateur, remis en forme quand il quitte le champ.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "chooseDay",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "day",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "findProblem",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "FieldProblem | undefined"
+                }
+              },
+              "description": "Ce qui empêche d'envoyer la saisie en cours.",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Libellé du champ.",
+              "default": "\"\"",
+              "attribute": "label",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hint",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Aide sous le champ : ce qui est attendu.",
+              "default": "\"\"",
+              "attribute": "hint",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Erreur de l'application, affichée à la place de celle de la validation.",
+              "attribute": "error",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Nom de la valeur dans le formulaire envoyé.",
+              "default": "null",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Valeur obligatoire.",
+              "default": "false",
+              "attribute": "required",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Champ désactivé : ni modifiable, ni envoyé.",
+              "attribute": "disabled",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Valeur non modifiable, mais envoyée.",
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "AdsFieldSize"
+              },
+              "description": "Taille du champ.",
+              "attribute": "size",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "lang",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue de la saisie, des libellés internes et des erreurs. Par défaut, celle de la page.",
+              "attribute": "lang",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "withClear",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Affiche un bouton pour effacer la saisie.",
+              "default": "false",
+              "attribute": "with-clear",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "withoutLabel",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+              "default": "false",
+              "attribute": "without-label",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isValueChanged",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isJustCommitted",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isBeingEdited",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "committedValue",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "\"\"",
+              "description": "Dernière valeur annoncée par `change`, ou donnée par l'application.",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Valeur en cours, vide tant que la saisie est absente ou illisible. L'attribut donne la valeur de départ, reprise\nà la remise à zéro.",
+              "attribute": "value",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "acceptValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "L'application a changé une option qui change la valeur : ce n'est pas un choix de l'utilisateur.",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "give",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "warnUnreadableLimits",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "changedProperties",
+                  "type": {
+                    "text": "PropertyValues"
+                  }
+                },
+                {
+                  "name": "isLimit",
+                  "type": {
+                    "text": "(text: string) => boolean"
+                  }
+                }
+              ],
+              "description": "Avertit d'une borne illisible, qui est ignorée.",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderField",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "control",
+                  "type": {
+                    "text": "TemplateResult"
+                  }
+                },
+                {
+                  "name": "firstInputId",
+                  "default": "\"input\"",
+                  "description": "Saisie qui reçoit le focus au clic sur le libellé."
+                }
+              ],
+              "description": "Place le libellé et l'aide autour du contrôle.",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderClear",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "hasEntry",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Bouton « Effacer », quand il y a quelque chose à effacer.",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleClear",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "handleTyping",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "L'utilisateur vient de changer la saisie.",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "handleChoice",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "L'utilisateur vient de choisir une valeur sans la taper, ou de l'effacer.",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "commit",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "L'utilisateur a fini de saisir : `change` n'est émis que si la valeur est nouvelle.",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "submitForm",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "description": "Comme dans un champ natif, Entrée envoie le formulaire par son bouton d'envoi.",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleFocusOut",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "problem",
+              "type": {
+                "text": "FieldProblem | undefined"
+              },
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "inputToFix",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "inputs",
+              "type": {
+                "text": "HTMLInputElement[]"
+              },
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "markInvalidInputs",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Une erreur de l'application porte sur toute la valeur ; une erreur de saisie, sur les saisies à corriger.",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "default": "null",
+              "attribute": "value",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "InputEvent"
+              },
+              "description": "La saisie change, à chaque frappe ou au choix d'un jour ou d'une heure.",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "La valeur a changé : choisie, ou tapée une fois le champ quitté.",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "description": "Le champ prend le focus.",
+              "name": "focus"
+            },
+            {
+              "description": "Le champ perd le focus.",
+              "name": "blur"
+            },
+            {
+              "description": "La vérification du champ a échoué.",
+              "name": "invalid"
+            },
+            {
+              "type": {
+                "text": "undefined"
+              },
+              "description": "Le calendrier s'ouvre.",
+              "name": "ads-show"
+            },
+            {
+              "type": {
+                "text": "undefined"
+              },
+              "description": "Le calendrier va se fermer. Annulable : il reste alors ouvert.",
+              "name": "ads-hide"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "with-time",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Ajoute la saisie d'une heure.",
+              "default": "false",
+              "fieldName": "withTime"
+            },
+            {
+              "name": "time-required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Avec `with-time`, une date donnée sans heure est refusée.",
+              "default": "false",
+              "fieldName": "timeRequired"
+            },
+            {
+              "name": "time-step",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minutes entre deux heures de la liste, 5 au moins.",
+              "default": "defaultTimeStep",
+              "fieldName": "timeStep"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "Premier jour accepté, `AAAA-MM-JJ`.",
+              "default": "\"\"",
+              "fieldName": "min"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Dernier jour accepté, `AAAA-MM-JJ`.",
+              "default": "\"\"",
+              "fieldName": "max"
+            },
+            {
+              "name": "firstDayOfWeek",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Premier jour de la semaine du calendrier : 0 pour dimanche, 1 pour lundi. Par défaut, celui de la langue.",
+              "default": "undefined",
+              "fieldName": "firstDayOfWeek"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "null"
+              },
+              "description": "Valeur en cours, vide tant que la saisie est absente ou illisible. L'attribut donne la valeur de départ, reprise\nà la remise à zéro.",
+              "fieldName": "defaultValue",
+              "default": "null",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Libellé du champ.",
+              "default": "\"\"",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "name": "hint",
+              "type": {
+                "text": "string"
+              },
+              "description": "Aide sous le champ : ce qui est attendu.",
+              "default": "\"\"",
+              "fieldName": "hint",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Erreur de l'application, affichée à la place de celle de la validation.",
+              "fieldName": "error",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Nom de la valeur dans le formulaire envoyé.",
+              "default": "null",
+              "fieldName": "name",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Valeur obligatoire.",
+              "default": "false",
+              "fieldName": "required",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Champ désactivé : ni modifiable, ni envoyé.",
+              "fieldName": "disabled",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Valeur non modifiable, mais envoyée.",
+              "default": "false",
+              "fieldName": "readonly",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "AdsFieldSize"
+              },
+              "description": "Taille du champ.",
+              "fieldName": "size",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "name": "lang",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue de la saisie, des libellés internes et des erreurs. Par défaut, celle de la page.",
+              "fieldName": "lang",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "name": "with-clear",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Affiche un bouton pour effacer la saisie.",
+              "default": "false",
+              "fieldName": "withClear",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            },
+            {
+              "name": "without-label",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Masque le libellé à l'écran ; un lecteur d'écran le lit toujours.",
+              "default": "false",
+              "fieldName": "withoutLabel",
+              "inheritedFrom": {
+                "name": "ValueField",
+                "module": "src/value-field.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "ValueField",
+            "module": "/src/value-field.js"
+          },
+          "tagName": "ads-date-time-picker",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

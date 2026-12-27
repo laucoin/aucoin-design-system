@@ -1,0 +1,122 @@
+{
+  "components": {
+    "composants-ads-footer": {
+      "id": "composants-ads-footer",
+      "name": "ads-footer",
+      "path": "./src/components/footer/footer.stories.ts",
+      "description": "Pied de page : le logo, les liens et les mentions fournis par l'application.\n\nIl contient un `<footer>` : le placer hors de `<main>`, `<article>` et `<section>`, sinon un lecteur d'écran ne l'annonce\nplus comme le pied de la page.\n\nLes liens se placent directement dans le composant. Dans une liste, ils ne sont lisibles sur le fond `solid` que si la page\ncharge `webawesome.css`. Un bouton y garde un fond à lui.\n\n```html\n<ads-footer>\n\t<img slot=\"brand\" src=\"/logo.svg\" alt=\"Atelier\" />\n\t<a href=\"/contact\">Contact</a>\n\t<a href=\"/aide\">Aide</a>\n\t<a slot=\"legal\" href=\"/mentions-legales\">Mentions légales</a>\n</ads-footer>\n```",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "Liens.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "brand-slot": {
+          "name": "brand",
+          "description": "Logo ou nom de l'application.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "legal-slot": {
+          "name": "legal",
+          "description": "Mentions légales, sous les liens.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "appearance": {
+          "name": "appearance",
+          "description": "Fond discret, ou de la couleur du logiciel.",
+          "type": {
+            "name": "other",
+            "value": "AdsFooterAppearance"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "AdsFooterAppearance"
+            },
+            "defaultValue": {
+              "summary": "\"soft\""
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsFooterAttributes = {\n  /** Fond discret, ou de la couleur du logiciel. */\n  appearance?: AdsFooterAppearance = \"soft\";\n}\n```\n\n## Slots\n\n- default: Liens.\n- brand: Logo ou nom de l'application.\n- legal: Mentions légales, sous les liens.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Pied de page : le logo, les liens et les mentions fournis par l'application.\n\nIl contient un `<footer>` : le placer hors de `<main>`, `<article>` et `<section>`, sinon un lecteur d'écran ne l'annonce\nplus comme le pied de la page.\n\nLes liens se placent directement dans le composant. Dans une liste, ils ne sont lisibles sur le fond `solid` que si la page\ncharge `webawesome.css`. Un bouton y garde un fond à lui.\n\n```html\n<ads-footer>\n\t<img slot=\"brand\" src=\"/logo.svg\" alt=\"Atelier\" />\n\t<a href=\"/contact\">Contact</a>\n\t<a href=\"/aide\">Aide</a>\n\t<a slot=\"legal\" href=\"/mentions-legales\">Mentions légales</a>\n</ads-footer>\n```",
+          "name": "AdsFooter",
+          "slots": [
+            {
+              "description": "Liens.",
+              "name": ""
+            },
+            {
+              "description": "Logo ou nom de l'application.",
+              "name": "brand"
+            },
+            {
+              "description": "Mentions légales, sous les liens.",
+              "name": "legal"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "appearance",
+              "privacy": "public",
+              "type": {
+                "text": "AdsFooterAppearance"
+              },
+              "description": "Fond discret, ou de la couleur du logiciel.",
+              "default": "\"soft\"",
+              "attribute": "appearance",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "appearance",
+              "type": {
+                "text": "AdsFooterAppearance"
+              },
+              "description": "Fond discret, ou de la couleur du logiciel.",
+              "default": "\"soft\"",
+              "fieldName": "appearance"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ads-footer",
+          "customElement": true
+        }
+      }
+    }
+  }
+}
