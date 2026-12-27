@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";function t(e){return n[e]??`circle-info`}var n;function r(){return(r=e((()=>{n={success:`circle-check`,warning:`triangle-exclamation`,danger:`circle-xmark`}})))()}export{t as n,r as t};
