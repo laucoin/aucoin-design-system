@@ -1,0 +1,460 @@
+{
+  "components": {
+    "composants-ads-copy-button": {
+      "id": "composants-ads-copy-button",
+      "name": "ads-copy-button",
+      "path": "./src/components/copy-button/copy-button.stories.ts",
+      "description": "Bouton qui copie un texte en un geste : un lien, un code, un identifiant. L'icône, l'infobulle et l'annonce au\nlecteur d'écran disent ensemble si la copie a réussi. Le bouton ignore les clics pendant ce message, deux à trois\nsecondes, puis revient au repos.\n\nLes navigateurs n'autorisent la copie qu'en HTTPS ou en local ; ailleurs, elle échoue toujours. Ne l'utilisez pas\npour un secret (mot de passe, clé, jeton) : toute application peut lire le presse-papiers, et il peut être conservé.",
+      "jsDocTags": {},
+      "argTypes": {
+        "ads-copy-event": {
+          "name": "ads-copy",
+          "description": "Le texte est dans le presse-papiers ; `detail.value` est ce texte.",
+          "type": {
+            "name": "other",
+            "value": "{ value: string }"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "{ value: string }"
+            },
+            "category": "events"
+          }
+        },
+        "ads-error-event": {
+          "name": "ads-error",
+          "description": "Rien n'est copié : `value` est vide ou le navigateur a refusé.",
+          "type": {
+            "name": "other",
+            "value": "undefined"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "undefined"
+            },
+            "category": "events"
+          }
+        },
+        "click-method": {
+          "name": "click",
+          "description": "Copie la valeur, comme un clic de l'utilisateur.",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            },
+            "category": "methods"
+          }
+        },
+        "focus-method": {
+          "name": "focus",
+          "description": "Donne le focus au bouton natif.",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(options?: FocusOptions) => void"
+            },
+            "category": "methods"
+          }
+        },
+        "button-part": {
+          "name": "button",
+          "description": "Le bouton natif.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "copyLabel": {
+          "name": "copyLabel",
+          "description": "Nom du bouton au repos, « Copier » par défaut. Dans une autre langue, remplacez les trois libellés.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "successLabel": {
+          "name": "successLabel",
+          "description": "Message d'une copie réussie, « Copié » par défaut.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "errorLabel": {
+          "name": "errorLabel",
+          "description": "Message d'une copie échouée, « Échec de la copie » par défaut.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "properties"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Texte à copier, tel quel : il n'est jamais interprété comme du HTML.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "copy-label": {
+          "name": "copy-label",
+          "description": "Nom du bouton au repos, « Copier » par défaut. Dans une autre langue, remplacez les trois libellés.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "success-label": {
+          "name": "success-label",
+          "description": "Message d'une copie réussie, « Copié » par défaut.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "error-label": {
+          "name": "error-label",
+          "description": "Message d'une copie échouée, « Échec de la copie » par défaut.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Désactive le bouton.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "lang": {
+          "name": "lang",
+          "description": "Langue des libellés du bouton. Par défaut, celle de la page.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsCopyButtonAttributes = {\n  /** Texte à copier, tel quel : il n'est jamais interprété comme du HTML. */\n  value?: string = \"\";\n  /** Nom du bouton au repos, « Copier » par défaut. Dans une autre langue, remplacez les trois libellés. */\n  'copy-label'?: string = \"\"; // property: copyLabel\n  /** Message d'une copie réussie, « Copié » par défaut. */\n  'success-label'?: string = \"\"; // property: successLabel\n  /** Message d'une copie échouée, « Échec de la copie » par défaut. */\n  'error-label'?: string = \"\"; // property: errorLabel\n  /** Désactive le bouton. */\n  disabled?: boolean = false;\n  /** Langue des libellés du bouton. Par défaut, celle de la page. */\n  lang?: string;\n}\n```\n\n## Events\n\n```\nexport type AdsCopyButtonEvents = {\n  /** Le texte est dans le presse-papiers ; `detail.value` est ce texte. */\n  'ads-copy': { value: string };\n  /** Rien n'est copié : `value` est vide ou le navigateur a refusé. */\n  'ads-error': undefined;\n}\n```\n\n## Methods\n\n```\nexport type AdsCopyButtonMethods = {\n  /** Copie la valeur, comme un clic de l'utilisateur. */\n  click(): void;\n  /** Donne le focus au bouton natif. */\n  focus(options?: FocusOptions): void;\n}\n```\n\n## CSS Parts\n\n- button: Le bouton natif.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Bouton qui copie un texte en un geste : un lien, un code, un identifiant. L'icône, l'infobulle et l'annonce au\nlecteur d'écran disent ensemble si la copie a réussi. Le bouton ignore les clics pendant ce message, deux à trois\nsecondes, puis revient au repos.\n\nLes navigateurs n'autorisent la copie qu'en HTTPS ou en local ; ailleurs, elle échoue toujours. Ne l'utilisez pas\npour un secret (mot de passe, clé, jeton) : toute application peut lire le presse-papiers, et il peut être conservé.",
+          "name": "AdsCopyButton",
+          "cssParts": [
+            {
+              "description": "Le bouton natif.",
+              "name": "button"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Texte à copier, tel quel : il n'est jamais interprété comme du HTML.",
+              "default": "\"\"",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "copyLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom du bouton au repos, « Copier » par défaut. Dans une autre langue, remplacez les trois libellés.",
+              "default": "\"\"",
+              "attribute": "copy-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "successLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Message d'une copie réussie, « Copié » par défaut.",
+              "default": "\"\"",
+              "attribute": "success-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "errorLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Message d'une copie échouée, « Échec de la copie » par défaut.",
+              "default": "\"\"",
+              "attribute": "error-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Désactive le bouton.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lang",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue des libellés du bouton. Par défaut, celle de la page.",
+              "attribute": "lang",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new AdsLocalizeController(this)"
+            },
+            {
+              "kind": "method",
+              "name": "click",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Copie la valeur, comme un clic de l'utilisateur."
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Donne le focus au bouton natif."
+            },
+            {
+              "kind": "field",
+              "name": "nativeButton",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "labelLanguage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "description": "Un libellé de l'application suit la langue de la page, même sans traduction fournie.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "stopEvent",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "emitCopy",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "emitError",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "{ value: string }"
+              },
+              "description": "Le texte est dans le presse-papiers ; `detail.value` est ce texte.",
+              "name": "ads-copy"
+            },
+            {
+              "type": {
+                "text": "undefined"
+              },
+              "description": "Rien n'est copié : `value` est vide ou le navigateur a refusé.",
+              "name": "ads-error"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Texte à copier, tel quel : il n'est jamais interprété comme du HTML.",
+              "default": "\"\"",
+              "fieldName": "value"
+            },
+            {
+              "name": "copy-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom du bouton au repos, « Copier » par défaut. Dans une autre langue, remplacez les trois libellés.",
+              "default": "\"\"",
+              "fieldName": "copyLabel"
+            },
+            {
+              "name": "success-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Message d'une copie réussie, « Copié » par défaut.",
+              "default": "\"\"",
+              "fieldName": "successLabel"
+            },
+            {
+              "name": "error-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Message d'une copie échouée, « Échec de la copie » par défaut.",
+              "default": "\"\"",
+              "fieldName": "errorLabel"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Désactive le bouton.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "lang",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue des libellés du bouton. Par défaut, celle de la page.",
+              "fieldName": "lang"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ads-copy-button",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

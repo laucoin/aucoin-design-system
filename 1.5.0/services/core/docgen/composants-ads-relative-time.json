@@ -1,0 +1,186 @@
+{
+  "components": {
+    "composants-ads-relative-time": {
+      "id": "composants-ads-relative-time",
+      "name": "ads-relative-time",
+      "path": "./src/components/relative-time/relative-time.stories.ts",
+      "description": "Temps écoulé ou restant, dans la langue de la page : « il y a 3 jours », « dans 2 heures ». Pour un jour précis,\nprendre `ads-format-date`.",
+      "jsDocTags": {},
+      "argTypes": {
+        "date": {
+          "name": "date",
+          "description": "Instant ISO 8601, avec son fuseau : `2026-10-31T13:30:00Z`. Vide, rien ne s'affiche ; illisible non plus, et la\nconsole le dit.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "format": {
+          "name": "format",
+          "description": "Longueur du texte.",
+          "type": {
+            "name": "other",
+            "value": "AdsRelativeTimeFormat"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "AdsRelativeTimeFormat"
+            },
+            "defaultValue": {
+              "summary": "\"long\""
+            },
+            "category": "attributes"
+          }
+        },
+        "sync": {
+          "name": "sync",
+          "description": "Garde le texte à jour pendant que le temps passe, sans l'annoncer.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "lang": {
+          "name": "lang",
+          "description": "Langue du texte. Par défaut, celle de la page.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsRelativeTimeAttributes = {\n  /**\n   * Instant ISO 8601, avec son fuseau : `2026-10-31T13:30:00Z`. Vide, rien ne s'affiche ; illisible non plus, et la\n   * console le dit.\n   */\n  date?: string = \"\";\n  /** Longueur du texte. */\n  format?: AdsRelativeTimeFormat = \"long\";\n  /** Garde le texte à jour pendant que le temps passe, sans l'annoncer. */\n  sync?: boolean = false;\n  /** Langue du texte. Par défaut, celle de la page. */\n  lang?: string;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Temps écoulé ou restant, dans la langue de la page : « il y a 3 jours », « dans 2 heures ». Pour un jour précis,\nprendre `ads-format-date`.",
+          "name": "AdsRelativeTime",
+          "members": [
+            {
+              "kind": "field",
+              "name": "date",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Instant ISO 8601, avec son fuseau : `2026-10-31T13:30:00Z`. Vide, rien ne s'affiche ; illisible non plus, et la\nconsole le dit.",
+              "default": "\"\"",
+              "attribute": "date",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "format",
+              "privacy": "public",
+              "type": {
+                "text": "AdsRelativeTimeFormat"
+              },
+              "description": "Longueur du texte.",
+              "default": "\"long\"",
+              "attribute": "format",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "sync",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Garde le texte à jour pendant que le temps passe, sans l'annoncer.",
+              "default": "false",
+              "attribute": "sync",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lang",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue du texte. Par défaut, celle de la page.",
+              "attribute": "lang",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new AdsLocalizeController(this)"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "date",
+              "type": {
+                "text": "string"
+              },
+              "description": "Instant ISO 8601, avec son fuseau : `2026-10-31T13:30:00Z`. Vide, rien ne s'affiche ; illisible non plus, et la\nconsole le dit.",
+              "default": "\"\"",
+              "fieldName": "date"
+            },
+            {
+              "name": "format",
+              "type": {
+                "text": "AdsRelativeTimeFormat"
+              },
+              "description": "Longueur du texte.",
+              "default": "\"long\"",
+              "fieldName": "format"
+            },
+            {
+              "name": "sync",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Garde le texte à jour pendant que le temps passe, sans l'annoncer.",
+              "default": "false",
+              "fieldName": "sync"
+            },
+            {
+              "name": "lang",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue du texte. Par défaut, celle de la page.",
+              "fieldName": "lang"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ads-relative-time",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

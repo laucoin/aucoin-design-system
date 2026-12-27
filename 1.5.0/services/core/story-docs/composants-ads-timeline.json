@@ -1,0 +1,62 @@
+{
+  "components": {
+    "composants-ads-timeline": {
+      "id": "composants-ads-timeline",
+      "name": "ads-timeline",
+      "path": "./src/components/timeline/timeline.stories.ts",
+      "stories": {
+        "composants-ads-timeline--playground": {
+          "id": "composants-ads-timeline--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-timeline\n\tstart=${'2026-10-01'}\n\tend=${'2026-10-31'}\n\t.ranges=${[{ start: '2026-09-25', end: '2026-10-05', label: 'Camille', variant: 'brand' }, { start: '2026-10-03', end: '2026-10-14', label: 'Dominique', variant: 'success' }, { start: '2026-10-10', end: '2026-10-20', label: 'Alix', variant: 'warning' }, { start: '2026-10-28', end: '2026-10-30', label: 'Claude', variant: 'danger' }, { start: '2026-11-02', end: '2026-11-08', label: 'Sacha', variant: 'neutral' }]}\n\tlabel=${'Disponibilités en octobre'}\n\t?with-legend=${true}\n\t?with-dates=${false}\n\tlang=${''}\n></ads-timeline>`",
+          "template": [
+            "html`<ads-timeline\n\tstart=${",
+            {
+              "kind": "code",
+              "arg": "start",
+              "text": "'2026-10-01'"
+            },
+            "}\n\tend=${",
+            {
+              "kind": "code",
+              "arg": "end",
+              "text": "'2026-10-31'"
+            },
+            "}\n\t.ranges=${",
+            {
+              "kind": "code",
+              "arg": "ranges",
+              "text": "[{ start: '2026-09-25', end: '2026-10-05', label: 'Camille', variant: 'brand' }, { start: '2026-10-03', end: '2026-10-14', label: 'Dominique', variant: 'success' }, { start: '2026-10-10', end: '2026-10-20', label: 'Alix', variant: 'warning' }, { start: '2026-10-28', end: '2026-10-30', label: 'Claude', variant: 'danger' }, { start: '2026-11-02', end: '2026-11-08', label: 'Sacha', variant: 'neutral' }]"
+            },
+            "}\n\tlabel=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Disponibilités en octobre'"
+            },
+            "}\n\t?with-legend=${",
+            {
+              "kind": "code",
+              "arg": "withLegend",
+              "text": "true"
+            },
+            "}\n\t?with-dates=${",
+            {
+              "kind": "code",
+              "arg": "withDates",
+              "text": "false"
+            },
+            "}\n\tlang=${",
+            {
+              "kind": "code",
+              "arg": "lang",
+              "text": "''"
+            },
+            "}\n></ads-timeline>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

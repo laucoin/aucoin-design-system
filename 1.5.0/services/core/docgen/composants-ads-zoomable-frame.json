@@ -1,0 +1,700 @@
+{
+  "components": {
+    "composants-ads-zoomable-frame": {
+      "id": "composants-ads-zoomable-frame",
+      "name": "ads-zoomable-frame",
+      "path": "./src/components/zoomable-frame/zoomable-frame.stories.ts",
+      "description": "Aperçu d'une page, que l'on agrandit et réduit. La page est isolée : sans `sandbox` donné, elle n'exécute aucun script, n'ouvre\naucune fenêtre, n'envoie aucun formulaire et ne lit rien de l'application.\n\nCertains sites refusent d'être affichés dans une autre page, et le navigateur ne le signale pas : ajouter à côté un lien\nvers la page. Un PDF ne s'affiche pas dans un cadre isolé : donner un lien vers le fichier.\n\nNe jamais ouvrir `allow-scripts` et `allow-same-origin` ensemble pour `srcdoc`, une adresse `blob:` ou une page du même\nsite : la page embarquée aurait tous les droits de l'application. Avec `allow-scripts`, une page connaît l'origine de\nl'application ; avec `srcdoc`, elle lit aussi son adresse complète : n'y mettre aucun jeton.",
+      "jsDocTags": {},
+      "argTypes": {
+        "ads-error-event": {
+          "name": "ads-error",
+          "description": "L'adresse est refusée : elle n'est pas valide, ou ne commence pas par `http:`, `https:`, `blob:` ou `data:`. Rien n'est chargé.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "ads-load-event": {
+          "name": "ads-load",
+          "description": "La page embarquée est chargée, même s'il s'agit d'une page d'erreur de son site.",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "zoomLevels": {
+          "name": "zoomLevels",
+          "description": "Niveaux proposés par les boutons, séparés par des espaces.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "withoutControls": {
+          "name": "withoutControls",
+          "description": "Retire la barre de zoom.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "withoutInteraction": {
+          "name": "withoutInteraction",
+          "description": "Montre la page comme une image : ni clic, ni focus, ni défilement.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "localize": {
+          "name": "localize",
+          "type": {
+            "name": "other",
+            "value": ""
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {
+              "summary": "new AdsLocalizeController(this)"
+            },
+            "category": "properties"
+          }
+        },
+        "src": {
+          "name": "src",
+          "description": "Adresse de la page à montrer.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "srcdoc": {
+          "name": "srcdoc",
+          "description": "Contenu HTML à montrer, à la place de `src`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Nom de l'aperçu pour un lecteur d'écran. Obligatoire.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "sandbox": {
+          "name": "sandbox",
+          "description": "Droits ouverts à la page embarquée, séparés par des espaces, comme sur `<iframe>`. Par défaut, aucun.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            },
+            "category": "attributes"
+          }
+        },
+        "allow": {
+          "name": "allow",
+          "description": "Fonctions du navigateur ouvertes à la page embarquée, comme sur `<iframe>`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "referrerpolicy": {
+          "name": "referrerpolicy",
+          "description": "Ce que le navigateur dit de l'adresse de l'application en chargeant la page. Par défaut, `no-referrer` : rien.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"no-referrer\""
+            },
+            "category": "attributes"
+          }
+        },
+        "zoom": {
+          "name": "zoom",
+          "description": "Niveau de zoom : 1 pour 100 %.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "zoom-levels": {
+          "name": "zoom-levels",
+          "description": "Niveaux proposés par les boutons, séparés par des espaces.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "without-controls": {
+          "name": "without-controls",
+          "description": "Retire la barre de zoom.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "without-interaction": {
+          "name": "without-interaction",
+          "description": "Montre la page comme une image : ni clic, ni focus, ni défilement.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Charge la page tout de suite (`eager`) ou quand l'aperçu approche de l'écran (`lazy`).",
+          "type": {
+            "name": "enum",
+            "value": [
+              "eager",
+              "lazy"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"eager\" | \"lazy\""
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "lang": {
+          "name": "lang",
+          "description": "Langue des libellés internes. Par défaut, celle de la page.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsZoomableFrameAttributes = {\n  /** Adresse de la page à montrer. */\n  src?: string | undefined;\n  /** Contenu HTML à montrer, à la place de `src`. */\n  srcdoc?: string | undefined;\n  /** Nom de l'aperçu pour un lecteur d'écran. Obligatoire. */\n  label?: string;\n  /** Droits ouverts à la page embarquée, séparés par des espaces, comme sur `<iframe>`. Par défaut, aucun. */\n  sandbox?: string = \"\";\n  /** Fonctions du navigateur ouvertes à la page embarquée, comme sur `<iframe>`. */\n  allow?: string | undefined;\n  /** Ce que le navigateur dit de l'adresse de l'application en chargeant la page. Par défaut, `no-referrer` : rien. */\n  referrerpolicy?: string = \"no-referrer\";\n  /** Niveau de zoom : 1 pour 100 %. */\n  zoom?: number;\n  /** Niveaux proposés par les boutons, séparés par des espaces. */\n  'zoom-levels'?: string; // property: zoomLevels\n  /** Retire la barre de zoom. */\n  'without-controls'?: boolean; // property: withoutControls\n  /** Montre la page comme une image : ni clic, ni focus, ni défilement. */\n  'without-interaction'?: boolean; // property: withoutInteraction\n  /** Charge la page tout de suite (`eager`) ou quand l'aperçu approche de l'écran (`lazy`). */\n  loading?: \"eager\" | \"lazy\";\n  /** Langue des libellés internes. Par défaut, celle de la page. */\n  lang?: string;\n}\n```\n\n## Properties\n\n```\nexport type AdsZoomableFrameProperties = {\n  localize?: unknown = new AdsLocalizeController(this);\n}\n```\n\n## Events\n\n```\nexport type AdsZoomableFrameEvents = {\n  /** L'adresse est refusée : elle n'est pas valide, ou ne commence pas par `http:`, `https:`, `blob:` ou `data:`. Rien n'est chargé. */\n  'ads-error': CustomEvent;\n  /** La page embarquée est chargée, même s'il s'agit d'une page d'erreur de son site. */\n  'ads-load': CustomEvent;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Aperçu d'une page, que l'on agrandit et réduit. La page est isolée : sans `sandbox` donné, elle n'exécute aucun script, n'ouvre\naucune fenêtre, n'envoie aucun formulaire et ne lit rien de l'application.\n\nCertains sites refusent d'être affichés dans une autre page, et le navigateur ne le signale pas : ajouter à côté un lien\nvers la page. Un PDF ne s'affiche pas dans un cadre isolé : donner un lien vers le fichier.\n\nNe jamais ouvrir `allow-scripts` et `allow-same-origin` ensemble pour `srcdoc`, une adresse `blob:` ou une page du même\nsite : la page embarquée aurait tous les droits de l'application. Avec `allow-scripts`, une page connaît l'origine de\nl'application ; avec `srcdoc`, elle lit aussi son adresse complète : n'y mettre aucun jeton.",
+          "name": "AdsZoomableFrame",
+          "members": [
+            {
+              "kind": "field",
+              "name": "src",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Adresse de la page à montrer.",
+              "attribute": "src",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "srcdoc",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Contenu HTML à montrer, à la place de `src`.",
+              "attribute": "srcdoc",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom de l'aperçu pour un lecteur d'écran. Obligatoire.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "sandbox",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Droits ouverts à la page embarquée, séparés par des espaces, comme sur `<iframe>`. Par défaut, aucun.",
+              "default": "\"\"",
+              "attribute": "sandbox",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "allow",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Fonctions du navigateur ouvertes à la page embarquée, comme sur `<iframe>`.",
+              "attribute": "allow",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "referrerpolicy",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Ce que le navigateur dit de l'adresse de l'application en chargeant la page. Par défaut, `no-referrer` : rien.",
+              "default": "\"no-referrer\"",
+              "attribute": "referrerpolicy",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "zoom",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Niveau de zoom : 1 pour 100 %.",
+              "attribute": "zoom",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "zoomLevels",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Niveaux proposés par les boutons, séparés par des espaces.",
+              "attribute": "zoom-levels",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "withoutControls",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Retire la barre de zoom.",
+              "attribute": "without-controls",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "withoutInteraction",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Montre la page comme une image : ni clic, ni focus, ni défilement.",
+              "attribute": "without-interaction",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "\"eager\" | \"lazy\""
+              },
+              "description": "Charge la page tout de suite (`eager`) ou quand l'aperçu approche de l'écran (`lazy`).",
+              "attribute": "loading",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lang",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue des libellés internes. Par défaut, celle de la page.",
+              "attribute": "lang",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "announcer",
+              "type": {
+                "text": "Announcer"
+              },
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Announcer(this)"
+            },
+            {
+              "kind": "field",
+              "name": "frameState",
+              "type": {
+                "text": "FrameState"
+              },
+              "privacy": "private",
+              "default": "\"empty\""
+            },
+            {
+              "kind": "field",
+              "name": "frameKey",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "focusWatch",
+              "type": {
+                "text": "ReturnType<typeof setInterval> | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "startingState",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "FrameState"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderFrame",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderState",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderControls",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderButton",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "label",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "icon",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "action",
+                  "type": {
+                    "text": "() => void"
+                  }
+                },
+                {
+                  "name": "isDisabled",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "level",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "enlarge",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "reduce",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleWindowBlur",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleWindowFocus",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleFrameLoad",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "default": "new AdsLocalizeController(this)"
+            }
+          ],
+          "events": [
+            {
+              "name": "ads-error",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "L'adresse est refusée : elle n'est pas valide, ou ne commence pas par `http:`, `https:`, `blob:` ou `data:`. Rien n'est chargé."
+            },
+            {
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "La page embarquée est chargée, même s'il s'agit d'une page d'erreur de son site.",
+              "name": "ads-load"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "src",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Adresse de la page à montrer.",
+              "fieldName": "src"
+            },
+            {
+              "name": "srcdoc",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Contenu HTML à montrer, à la place de `src`.",
+              "fieldName": "srcdoc"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Nom de l'aperçu pour un lecteur d'écran. Obligatoire.",
+              "fieldName": "label"
+            },
+            {
+              "name": "sandbox",
+              "type": {
+                "text": "string"
+              },
+              "description": "Droits ouverts à la page embarquée, séparés par des espaces, comme sur `<iframe>`. Par défaut, aucun.",
+              "default": "\"\"",
+              "fieldName": "sandbox"
+            },
+            {
+              "name": "allow",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Fonctions du navigateur ouvertes à la page embarquée, comme sur `<iframe>`.",
+              "fieldName": "allow"
+            },
+            {
+              "name": "referrerpolicy",
+              "type": {
+                "text": "string"
+              },
+              "description": "Ce que le navigateur dit de l'adresse de l'application en chargeant la page. Par défaut, `no-referrer` : rien.",
+              "default": "defaultReferrerPolicy",
+              "fieldName": "referrerpolicy"
+            },
+            {
+              "name": "zoom",
+              "type": {
+                "text": "number"
+              },
+              "description": "Niveau de zoom : 1 pour 100 %.",
+              "fieldName": "zoom"
+            },
+            {
+              "name": "zoom-levels",
+              "type": {
+                "text": "string"
+              },
+              "description": "Niveaux proposés par les boutons, séparés par des espaces.",
+              "fieldName": "zoomLevels"
+            },
+            {
+              "name": "without-controls",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Retire la barre de zoom.",
+              "fieldName": "withoutControls"
+            },
+            {
+              "name": "without-interaction",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Montre la page comme une image : ni clic, ni focus, ni défilement.",
+              "fieldName": "withoutInteraction"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "\"eager\" | \"lazy\""
+              },
+              "description": "Charge la page tout de suite (`eager`) ou quand l'aperçu approche de l'écran (`lazy`).",
+              "fieldName": "loading"
+            },
+            {
+              "name": "lang",
+              "type": {
+                "text": "string"
+              },
+              "description": "Langue des libellés internes. Par défaut, celle de la page.",
+              "fieldName": "lang"
+            }
+          ],
+          "superclass": {
+            "name": "ZoomableFrameBase",
+            "module": "src/components/zoomable-frame/zoomable-frame.ts"
+          },
+          "tagName": "ads-zoomable-frame",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

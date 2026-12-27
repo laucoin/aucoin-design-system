@@ -1,0 +1,159 @@
+{
+  "components": {
+    "composants-ads-radio": {
+      "id": "composants-ads-radio",
+      "name": "ads-radio",
+      "path": "./src/components/radio/radio.stories.ts",
+      "description": "Option d'un `ads-radio-group`, qui en retient une seule. Elle ne s'utilise pas hors d'un groupe.",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "Libellé de l'option.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Valeur du groupe quand l'option est choisie.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Option désactivée : visible, mais pas disponible. Dire pourquoi dans l'aide du groupe.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "appearance": {
+          "name": "appearance",
+          "description": "Présentation : `button` pour quelques options courtes, la même pour toutes celles du groupe.",
+          "type": {
+            "name": "other",
+            "value": "AdsRadioAppearance"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "AdsRadioAppearance"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type AdsRadioAttributes = {\n  /** Valeur du groupe quand l'option est choisie. */\n  value?: string;\n  /** Option désactivée : visible, mais pas disponible. Dire pourquoi dans l'aide du groupe. */\n  disabled?: boolean;\n  /** Présentation : `button` pour quelques options courtes, la même pour toutes celles du groupe. */\n  appearance?: AdsRadioAppearance;\n}\n```\n\n## Slots\n\n- default: Libellé de l'option.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Option d'un `ads-radio-group`, qui en retient une seule. Elle ne s'utilise pas hors d'un groupe.",
+          "name": "AdsRadio",
+          "slots": [
+            {
+              "description": "Libellé de l'option.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Valeur du groupe quand l'option est choisie.",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Option désactivée : visible, mais pas disponible. Dire pourquoi dans l'aide du groupe.",
+              "attribute": "disabled"
+            },
+            {
+              "kind": "field",
+              "name": "appearance",
+              "privacy": "public",
+              "type": {
+                "text": "AdsRadioAppearance"
+              },
+              "description": "Présentation : `button` pour quelques options courtes, la même pour toutes celles du groupe.",
+              "attribute": "appearance",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "updateGroup",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Valeur du groupe quand l'option est choisie.",
+              "fieldName": "value"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Option désactivée : visible, mais pas disponible. Dire pourquoi dans l'aide du groupe.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "appearance",
+              "type": {
+                "text": "AdsRadioAppearance"
+              },
+              "description": "Présentation : `button` pour quelques options courtes, la même pour toutes celles du groupe.",
+              "fieldName": "appearance"
+            }
+          ],
+          "superclass": {
+            "name": "RadioBase",
+            "module": "src/components/radio/radio.ts"
+          },
+          "tagName": "ads-radio",
+          "customElement": true
+        }
+      }
+    }
+  }
+}

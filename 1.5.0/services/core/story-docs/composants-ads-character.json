@@ -1,0 +1,44 @@
+{
+  "components": {
+    "composants-ads-character": {
+      "id": "composants-ads-character",
+      "name": "ads-character",
+      "path": "./src/components/character/character.stories.ts",
+      "stories": {
+        "composants-ads-character--playground": {
+          "id": "composants-ads-character--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-character\n\tname=${'hermes'}\n\tlabel=${ifDefined(undefined)}\n\tlang=${''}\n\tstyle=\"--ads-character-size: ${'96px'}\"\n></ads-character>`",
+          "template": [
+            "html`<ads-character\n\tname=${",
+            {
+              "kind": "code",
+              "arg": "name",
+              "text": "'hermes'"
+            },
+            "}\n\tlabel=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "undefined"
+            },
+            ")}\n\tlang=${",
+            {
+              "kind": "code",
+              "arg": "lang",
+              "text": "''"
+            },
+            "}\n\tstyle=\"--ads-character-size: ${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'96px'"
+            },
+            "}\"\n></ads-character>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

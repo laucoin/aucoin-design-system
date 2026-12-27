@@ -1083,7 +1083,7 @@ export type AdsAvatarAttributes = {
   label?: string;
   /** Forme : ronde (`circle`) ou carrée aux coins arrondis (`rounded`). */
   shape?: AdsAvatarShape;
-  /** Taille : 32 (`small`), 40 (`medium`) ou 56 pixels (`large`). */
+  /** Taille : 28 (`small`), 36 (`medium`) ou 56 pixels (`large`). */
   size?: AdsAvatarSize = &quot;medium&quot;;
   /** Photo chargée tout de suite (`eager`) ou quand elle approche de l&#39;écran (`lazy`). */
   loading?: &quot;eager&quot; | &quot;lazy&quot;;
@@ -2512,7 +2512,7 @@ export type AdsCheckboxAttributes = {
   hint?: string;
   /** Erreur de l&#39;application, affichée à la place de celle de la validation. */
   error?: string;
-  /** Taille de la case et de son libellé. */
+  /** Taille du libellé. La case garde la sienne. */
   size?: AdsFieldSize;
   /** Langue des erreurs. Par défaut, celle de la page. */
   lang?: string;
@@ -2656,7 +2656,7 @@ export type AdsCheckboxGroupAttributes = {
   disabled?: boolean;
   /** Sens dans lequel les cases se suivent. `horizontal` passe à la ligne sur un petit écran. */
   orientation?: AdsCheckboxGroupOrientation;
-  /** Taille des cases et du libellé. */
+  /** Taille du libellé des cases. Les cases gardent la leur. */
   size?: AdsFieldSize;
   /** Langue des erreurs. Par défaut, celle de la page. */
   lang?: string;
@@ -3697,7 +3697,7 @@ export type AdsDialogEvents = {
 
 ## CSS Custom Properties
 
-- --ads-dialog-width: Largeur de la fenêtre, réduite si l&#39;écran est plus étroit. Default: 31rem.</code></pre>
+- --ads-dialog-width: Largeur de la fenêtre, réduite si l&#39;écran est plus étroit. Default: 520px.</code></pre>
           </div>
         </div>
     
@@ -7638,7 +7638,7 @@ export type AdsRadioGroupAttributes = {
   disabled?: boolean;
   /** Choix non modifiable, mais envoyé. */
   readonly?: boolean = false;
-  /** Taille des options et du libellé. */
+  /** Taille du libellé des options. Leur rond garde la sienne. */
   size?: AdsFieldSize;
   /** Sens dans lequel les options se suivent. `horizontal` passe à la ligne sur un petit écran. */
   orientation?: AdsRadioGroupOrientation;
@@ -7792,7 +7792,7 @@ export type AdsRatingAttributes = {
   disabled?: boolean;
   /** Note à lire : elle ne se modifie pas et se lit comme une image, mais s&#39;envoie. */
   readonly?: boolean = false;
-  /** Taille des étoiles et du libellé. */
+  /** Taille des étoiles. */
   size?: AdsFieldSize;
   /** Langue de la note lue et des erreurs. Par défaut, celle de la page. */
   lang?: string;
@@ -9445,7 +9445,7 @@ export type AdsSwitchAttributes = {
   hint?: string;
   /** Erreur de l&#39;application, affichée à la place de celle de la validation. */
   error?: string;
-  /** Taille de l&#39;interrupteur et de son libellé. */
+  /** Taille du libellé. L&#39;interrupteur garde la sienne. */
   size?: AdsFieldSize;
   /** Langue des erreurs. Par défaut, celle de la page. */
   lang?: string;
@@ -12512,7 +12512,7 @@ Les variables de Web Awesome suivent les rôles de la charte :
 | `--wa-font-size-xl`               | 22 px   | Titre de fenêtre                           |
 | `--wa-font-size-2xl`              | 30 px   | Titre de page                              |
 | `--wa-font-size-3xl` et au-dessus | 34 px   | Grand titre, chiffre clé                   |
-| `--wa-font-weight-semibold`       | 500     | Bouton                                     |
+| `--wa-font-weight-semibold`       | 500     | Bouton, libellé, puce                      |
 | `--wa-font-weight-bold`           | 600     | Texte fort, titre de section ou de fenêtre |
 | `--wa-font-weight-heading`        | 700     | Titre de page                              |
 | `--wa-border-radius-s`            | 10 px   | Bouton, champ                              |
@@ -12522,6 +12522,10 @@ Les variables de Web Awesome suivent les rôles de la charte :
 
 Un bouton, un champ de saisie, une option ou une case font au moins 48 px de haut, dans toutes leurs tailles : `small`,
 `medium` et `large` changent le texte et les marges.
+
+Une case (24 px), un bouton radio (20 px) et un interrupteur (48 × 28 px) gardent leur mesure dans toutes les tailles :
+seul leur libellé change. Le rail d&#39;un interrupteur activé prend la couleur du logiciel, pas `--color-switch-on`, qui
+vaut toujours la sarcelle.
 
 ## Couleurs
 

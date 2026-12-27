@@ -202,7 +202,7 @@
         },
         "size": {
           "name": "size",
-          "description": "Taille de l'interrupteur et de son libellé.",
+          "description": "Taille du libellé. L'interrupteur garde la sienne.",
           "type": {
             "name": "other",
             "value": "AdsFieldSize"
@@ -231,7 +231,7 @@
           }
         }
       },
-      "apiDescription": "## Attributes\n\n```\nexport type AdsSwitchAttributes = {\n  /** Réglage activé. L'attribut donne l'état de départ, repris à la remise à zéro. */\n  checked?: boolean;\n  /** Valeur envoyée quand le réglage est activé. */\n  value?: string;\n  /** Nom de la valeur dans le formulaire envoyé. */\n  name?: string | null;\n  /** Réglage à activer obligatoirement pour envoyer le formulaire. */\n  required?: boolean;\n  /** Interrupteur désactivé : ni modifiable, ni envoyé. */\n  disabled?: boolean;\n  /** Aide sous l'interrupteur : ce que le réglage change. */\n  hint?: string;\n  /** Erreur de l'application, affichée à la place de celle de la validation. */\n  error?: string;\n  /** Taille de l'interrupteur et de son libellé. */\n  size?: AdsFieldSize;\n  /** Langue des erreurs. Par défaut, celle de la page. */\n  lang?: string;\n}\n```\n\n## Events\n\n```\nexport type AdsSwitchEvents = {\n  /** Le réglage est activé ou coupé. */\n  input: Event;\n  /** Le réglage est activé ou coupé. */\n  change: Event;\n  /** L'interrupteur prend le focus. */\n  focus: Event;\n  /** L'interrupteur perd le focus. */\n  blur: Event;\n  /** La vérification de l'interrupteur a échoué. */\n  invalid: Event;\n}\n```\n\n## Slots\n\n- default: Libellé.\n- hint: Aide, à la place de l'attribut `hint`.",
+      "apiDescription": "## Attributes\n\n```\nexport type AdsSwitchAttributes = {\n  /** Réglage activé. L'attribut donne l'état de départ, repris à la remise à zéro. */\n  checked?: boolean;\n  /** Valeur envoyée quand le réglage est activé. */\n  value?: string;\n  /** Nom de la valeur dans le formulaire envoyé. */\n  name?: string | null;\n  /** Réglage à activer obligatoirement pour envoyer le formulaire. */\n  required?: boolean;\n  /** Interrupteur désactivé : ni modifiable, ni envoyé. */\n  disabled?: boolean;\n  /** Aide sous l'interrupteur : ce que le réglage change. */\n  hint?: string;\n  /** Erreur de l'application, affichée à la place de celle de la validation. */\n  error?: string;\n  /** Taille du libellé. L'interrupteur garde la sienne. */\n  size?: AdsFieldSize;\n  /** Langue des erreurs. Par défaut, celle de la page. */\n  lang?: string;\n}\n```\n\n## Events\n\n```\nexport type AdsSwitchEvents = {\n  /** Le réglage est activé ou coupé. */\n  input: Event;\n  /** Le réglage est activé ou coupé. */\n  change: Event;\n  /** L'interrupteur prend le focus. */\n  focus: Event;\n  /** L'interrupteur perd le focus. */\n  blur: Event;\n  /** La vérification de l'interrupteur a échoué. */\n  invalid: Event;\n}\n```\n\n## Slots\n\n- default: Libellé.\n- hint: Aide, à la place de l'attribut `hint`.",
       "renderer": "web-components",
       "customElementsManifest": {
         "manifestPath": "custom-elements.json",
@@ -329,7 +329,7 @@
               "type": {
                 "text": "AdsFieldSize"
               },
-              "description": "Taille de l'interrupteur et de son libellé.",
+              "description": "Taille du libellé. L'interrupteur garde la sienne.",
               "attribute": "size",
               "reflects": true
             },
@@ -429,7 +429,7 @@
               "type": {
                 "text": "AdsFieldSize"
               },
-              "description": "Taille de l'interrupteur et de son libellé.",
+              "description": "Taille du libellé. L'interrupteur garde la sienne.",
               "fieldName": "size"
             },
             {

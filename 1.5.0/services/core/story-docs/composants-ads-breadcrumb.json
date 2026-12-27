@@ -1,0 +1,44 @@
+{
+  "components": {
+    "composants-ads-breadcrumb": {
+      "id": "composants-ads-breadcrumb",
+      "name": "ads-breadcrumb",
+      "path": "./src/components/breadcrumb/breadcrumb.stories.ts",
+      "stories": {
+        "composants-ads-breadcrumb--playground": {
+          "id": "composants-ads-breadcrumb--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-breadcrumb label=${''} lang=${''}>\n\t${'' ? html`<span slot=\"separator\">${''}</span>` : nothing}\n\t<ads-breadcrumb-item href=\"#chantiers\">Chantiers</ads-breadcrumb-item>\n\t<ads-breadcrumb-item href=\"#rue-des-lilas\">Rue des Lilas</ads-breadcrumb-item>\n\t<ads-breadcrumb-item current>Devis de charpente</ads-breadcrumb-item>\n</ads-breadcrumb>`",
+          "template": [
+            "html`<ads-breadcrumb label=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "''"
+            },
+            "} lang=${",
+            {
+              "kind": "code",
+              "arg": "lang",
+              "text": "''"
+            },
+            "}>\n\t${",
+            {
+              "kind": "code",
+              "arg": "separator",
+              "text": "''"
+            },
+            " ? html`<span slot=\"separator\">${",
+            {
+              "kind": "code",
+              "arg": "separator",
+              "text": "''"
+            },
+            "}</span>` : nothing}\n\t<ads-breadcrumb-item href=\"#chantiers\">Chantiers</ads-breadcrumb-item>\n\t<ads-breadcrumb-item href=\"#rue-des-lilas\">Rue des Lilas</ads-breadcrumb-item>\n\t<ads-breadcrumb-item current>Devis de charpente</ads-breadcrumb-item>\n</ads-breadcrumb>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

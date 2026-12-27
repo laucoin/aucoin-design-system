@@ -116,7 +116,7 @@
           "table": {
             "type": {},
             "defaultValue": {
-              "summary": "31rem"
+              "summary": "520px"
             },
             "category": "css custom properties"
           }
@@ -222,7 +222,7 @@
           }
         }
       },
-      "apiDescription": "## Attributes\n\n```\nexport type AdsDialogAttributes = {\n  /** Fenêtre ouverte. Pour la rouvrir aussitôt fermée, attendre `ads-after-hide`. */\n  open?: boolean;\n  /** Titre de la fenêtre, annoncé à l'ouverture. */\n  title?: string = \"\";\n  /** Un clic à l'extérieur ferme la fenêtre. */\n  'light-dismiss'?: boolean; // property: lightDismiss\n  /** Nom de la croix, « Fermer » par défaut. */\n  'close-label'?: string | undefined; // property: closeLabel\n  /** Langue du libellé interne. Par défaut, celle de la page. */\n  lang?: string;\n}\n```\n\n## Events\n\n```\nexport type AdsDialogEvents = {\n  /** La fenêtre s'ouvre. */\n  'ads-show': undefined;\n  /** La fenêtre est ouverte. */\n  'ads-after-show': undefined;\n  /** La fenêtre va se fermer. Annulable : elle reste alors ouverte. */\n  'ads-hide': { source: \"close-button\" | \"escape\" | \"outside\" | \"application\" };\n  /** La fenêtre est fermée et le focus rendu : l'application peut le placer ailleurs. */\n  'ads-after-hide': undefined;\n}\n```\n\n## Slots\n\n- default: Contenu. Trop haut pour l'écran, il défile seul.\n- title: Titre, à la place de l'attribut `title`.\n- header-actions: Actions de l'en-tête, avant la croix.\n- footer: Boutons de réponse.\n\n## CSS Custom Properties\n\n- --ads-dialog-width: Largeur de la fenêtre, réduite si l'écran est plus étroit. Default: 31rem.",
+      "apiDescription": "## Attributes\n\n```\nexport type AdsDialogAttributes = {\n  /** Fenêtre ouverte. Pour la rouvrir aussitôt fermée, attendre `ads-after-hide`. */\n  open?: boolean;\n  /** Titre de la fenêtre, annoncé à l'ouverture. */\n  title?: string = \"\";\n  /** Un clic à l'extérieur ferme la fenêtre. */\n  'light-dismiss'?: boolean; // property: lightDismiss\n  /** Nom de la croix, « Fermer » par défaut. */\n  'close-label'?: string | undefined; // property: closeLabel\n  /** Langue du libellé interne. Par défaut, celle de la page. */\n  lang?: string;\n}\n```\n\n## Events\n\n```\nexport type AdsDialogEvents = {\n  /** La fenêtre s'ouvre. */\n  'ads-show': undefined;\n  /** La fenêtre est ouverte. */\n  'ads-after-show': undefined;\n  /** La fenêtre va se fermer. Annulable : elle reste alors ouverte. */\n  'ads-hide': { source: \"close-button\" | \"escape\" | \"outside\" | \"application\" };\n  /** La fenêtre est fermée et le focus rendu : l'application peut le placer ailleurs. */\n  'ads-after-hide': undefined;\n}\n```\n\n## Slots\n\n- default: Contenu. Trop haut pour l'écran, il défile seul.\n- title: Titre, à la place de l'attribut `title`.\n- header-actions: Actions de l'en-tête, avant la croix.\n- footer: Boutons de réponse.\n\n## CSS Custom Properties\n\n- --ads-dialog-width: Largeur de la fenêtre, réduite si l'écran est plus étroit. Default: 520px.",
       "renderer": "web-components",
       "customElementsManifest": {
         "manifestPath": "custom-elements.json",
@@ -234,7 +234,7 @@
             {
               "description": "Largeur de la fenêtre, réduite si l'écran est plus étroit.",
               "name": "--ads-dialog-width",
-              "default": "31rem"
+              "default": "520px"
             }
           ],
           "slots": [

@@ -1,0 +1,98 @@
+{
+  "components": {
+    "composants-ads-list-item": {
+      "id": "composants-ads-list-item",
+      "name": "ads-list-item",
+      "path": "./src/components/list-item/list-item.stories.ts",
+      "stories": {
+        "composants-ads-list-item--playground": {
+          "id": "composants-ads-list-item--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-list label=\"Chantiers\">\n\t<ads-list-item\n\t\thref=${'#lilas' ?? nothing}\n\t\ttarget=${null ?? nothing}\n\t\trel=${null ?? nothing}\n\t\t?disabled=${false}\n\t\tsize=${'medium'}\n\t\t>${'house' ? html`<ads-icon slot=\"start\" name=${'house'}></ads-icon>` : \"\"}${'Rue des Lilas'}${\n\t\t\t'Rénovation de la toiture, 3 ouvriers' ? html`<span slot=\"description\">${'Rénovation de la toiture, 3 ouvriers'}</span>` : \"\"\n\t\t}${'En cours' ? html`<ads-badge slot=\"end\" variant=\"success\">${'En cours'}</ads-badge>` : \"\"}${\n\t\t\ttrue ? actions : \"\"\n\t\t}</ads-list-item\n\t>\n</ads-list>`",
+          "template": [
+            "html`<ads-list label=\"Chantiers\">\n\t<ads-list-item\n\t\thref=${",
+            {
+              "kind": "code",
+              "arg": "href",
+              "text": "'#lilas'"
+            },
+            " ?? nothing}\n\t\ttarget=${",
+            {
+              "kind": "code",
+              "arg": "target",
+              "text": "null"
+            },
+            " ?? nothing}\n\t\trel=${",
+            {
+              "kind": "code",
+              "arg": "rel",
+              "text": "null"
+            },
+            " ?? nothing}\n\t\t?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n\t\tsize=${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'medium'"
+            },
+            "}\n\t\t>${",
+            {
+              "kind": "code",
+              "arg": "start",
+              "text": "'house'"
+            },
+            " ? html`<ads-icon slot=\"start\" name=${",
+            {
+              "kind": "code",
+              "arg": "start",
+              "text": "'house'"
+            },
+            "}></ads-icon>` : \"\"}${",
+            {
+              "kind": "code",
+              "arg": "content",
+              "text": "'Rue des Lilas'"
+            },
+            "}${\n\t\t\t",
+            {
+              "kind": "code",
+              "arg": "description",
+              "text": "'Rénovation de la toiture, 3 ouvriers'"
+            },
+            " ? html`<span slot=\"description\">${",
+            {
+              "kind": "code",
+              "arg": "description",
+              "text": "'Rénovation de la toiture, 3 ouvriers'"
+            },
+            "}</span>` : \"\"\n\t\t}${",
+            {
+              "kind": "code",
+              "arg": "end",
+              "text": "'En cours'"
+            },
+            " ? html`<ads-badge slot=\"end\" variant=\"success\">${",
+            {
+              "kind": "code",
+              "arg": "end",
+              "text": "'En cours'"
+            },
+            "}</ads-badge>` : \"\"}${\n\t\t\t",
+            {
+              "kind": "code",
+              "arg": "withActions",
+              "text": "true"
+            },
+            " ? actions : \"\"\n\t\t}</ads-list-item\n\t>\n</ads-list>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

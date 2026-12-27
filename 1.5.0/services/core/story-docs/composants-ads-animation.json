@@ -1,0 +1,62 @@
+{
+  "components": {
+    "composants-ads-animation": {
+      "id": "composants-ads-animation",
+      "name": "ads-animation",
+      "path": "./src/components/animation/animation.stories.ts",
+      "stories": {
+        "composants-ads-animation--playground": {
+          "id": "composants-ads-animation--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-animation\n\tname=${'bounce'}\n\t?play=${false}\n\tduration=${ifDefined(undefined)}\n\teasing=${ifDefined(undefined)}\n\tdelay=${0}\n\titerations=${1}\n\tdirection=${'normal'}\n>\n\t<p>Devis envoyé</p>\n</ads-animation>`",
+          "template": [
+            "html`<ads-animation\n\tname=${",
+            {
+              "kind": "code",
+              "arg": "name",
+              "text": "'bounce'"
+            },
+            "}\n\t?play=${",
+            {
+              "kind": "code",
+              "arg": "play",
+              "text": "false"
+            },
+            "}\n\tduration=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "duration",
+              "text": "undefined"
+            },
+            ")}\n\teasing=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "easing",
+              "text": "undefined"
+            },
+            ")}\n\tdelay=${",
+            {
+              "kind": "code",
+              "arg": "delay",
+              "text": "0"
+            },
+            "}\n\titerations=${",
+            {
+              "kind": "code",
+              "arg": "iterations",
+              "text": "1"
+            },
+            "}\n\tdirection=${",
+            {
+              "kind": "code",
+              "arg": "direction",
+              "text": "'normal'"
+            },
+            "}\n>\n\t<p>Devis envoyé</p>\n</ads-animation>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

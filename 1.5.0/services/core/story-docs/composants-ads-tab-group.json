@@ -1,0 +1,50 @@
+{
+  "components": {
+    "composants-ads-tab-group": {
+      "id": "composants-ads-tab-group",
+      "name": "ads-tab-group",
+      "path": "./src/components/tab-group/tab-group.stories.ts",
+      "stories": {
+        "composants-ads-tab-group--playground": {
+          "id": "composants-ads-tab-group--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-tab-group\n\tactive=${'lignes'}\n\tplacement=${'top'}\n\tactivation=${'auto'}\n\tlabel=${'Devis'}\n\tlang=${''}\n>\n\t<ads-tab panel=\"lignes\">Lignes</ads-tab>\n\t<ads-tab panel=\"client\">Client</ads-tab>\n\t<ads-tab panel=\"factures\" disabled>Factures</ads-tab>\n\t<ads-tab panel=\"photos\">Photos</ads-tab>\n\t<ads-tab-panel name=\"lignes\">Charpente en chêne, 42 m².</ads-tab-panel>\n\t<ads-tab-panel name=\"client\">Mme Lilas, 12 rue des Acacias.</ads-tab-panel>\n\t<ads-tab-panel name=\"factures\">Aucune facture.</ads-tab-panel>\n\t<ads-tab-panel name=\"photos\">Trois photos de la toiture.</ads-tab-panel>\n</ads-tab-group>`",
+          "template": [
+            "html`<ads-tab-group\n\tactive=${",
+            {
+              "kind": "code",
+              "arg": "active",
+              "text": "'lignes'"
+            },
+            "}\n\tplacement=${",
+            {
+              "kind": "code",
+              "arg": "placement",
+              "text": "'top'"
+            },
+            "}\n\tactivation=${",
+            {
+              "kind": "code",
+              "arg": "activation",
+              "text": "'auto'"
+            },
+            "}\n\tlabel=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Devis'"
+            },
+            "}\n\tlang=${",
+            {
+              "kind": "code",
+              "arg": "lang",
+              "text": "''"
+            },
+            "}\n>\n\t<ads-tab panel=\"lignes\">Lignes</ads-tab>\n\t<ads-tab panel=\"client\">Client</ads-tab>\n\t<ads-tab panel=\"factures\" disabled>Factures</ads-tab>\n\t<ads-tab panel=\"photos\">Photos</ads-tab>\n\t<ads-tab-panel name=\"lignes\">Charpente en chêne, 42 m².</ads-tab-panel>\n\t<ads-tab-panel name=\"client\">Mme Lilas, 12 rue des Acacias.</ads-tab-panel>\n\t<ads-tab-panel name=\"factures\">Aucune facture.</ads-tab-panel>\n\t<ads-tab-panel name=\"photos\">Trois photos de la toiture.</ads-tab-panel>\n</ads-tab-group>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,50 @@
+{
+  "components": {
+    "composants-ads-menu": {
+      "id": "composants-ads-menu",
+      "name": "ads-menu",
+      "path": "./src/components/menu/menu.stories.ts",
+      "stories": {
+        "composants-ads-menu--playground": {
+          "id": "composants-ads-menu--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-menu ?open=${false} placement=${'bottom-start'} size=${'medium'}>\n\t<wa-button slot=\"trigger\">${'Actions du devis'}</wa-button>\n\t<ads-menu-item value=\"duplicate\">${'Dupliquer'}</ads-menu-item>\n\t<ads-menu-item value=\"pdf\" href=\"#devis\" target=\"_blank\">Ouvrir le PDF</ads-menu-item>\n\t<ads-menu-item value=\"archive\" disabled>Archiver</ads-menu-item>\n\t<ads-menu-item value=\"follow\" type=\"checkbox\" checked>Suivre</ads-menu-item>\n\t<ads-menu-item\n\t\t>Envoyer\n\t\t<ads-menu-item slot=\"submenu\" value=\"client\">Au client</ads-menu-item>\n\t\t<ads-menu-item slot=\"submenu\" value=\"accountant\">Au comptable</ads-menu-item>\n\t</ads-menu-item>\n\t<wa-divider></wa-divider>\n\t<ads-menu-item value=\"delete\" variant=\"danger\">Supprimer le devis</ads-menu-item>\n</ads-menu>`",
+          "template": [
+            "html`<ads-menu ?open=${",
+            {
+              "kind": "code",
+              "arg": "open",
+              "text": "false"
+            },
+            "} placement=${",
+            {
+              "kind": "code",
+              "arg": "placement",
+              "text": "'bottom-start'"
+            },
+            "} size=${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'medium'"
+            },
+            "}>\n\t<wa-button slot=\"trigger\">${",
+            {
+              "kind": "code",
+              "arg": "trigger",
+              "text": "'Actions du devis'"
+            },
+            "}</wa-button>\n\t<ads-menu-item value=\"duplicate\">${",
+            {
+              "kind": "code",
+              "arg": "content",
+              "text": "'Dupliquer'"
+            },
+            "}</ads-menu-item>\n\t<ads-menu-item value=\"pdf\" href=\"#devis\" target=\"_blank\">Ouvrir le PDF</ads-menu-item>\n\t<ads-menu-item value=\"archive\" disabled>Archiver</ads-menu-item>\n\t<ads-menu-item value=\"follow\" type=\"checkbox\" checked>Suivre</ads-menu-item>\n\t<ads-menu-item\n\t\t>Envoyer\n\t\t<ads-menu-item slot=\"submenu\" value=\"client\">Au client</ads-menu-item>\n\t\t<ads-menu-item slot=\"submenu\" value=\"accountant\">Au comptable</ads-menu-item>\n\t</ads-menu-item>\n\t<wa-divider></wa-divider>\n\t<ads-menu-item value=\"delete\" variant=\"danger\">Supprimer le devis</ads-menu-item>\n</ads-menu>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

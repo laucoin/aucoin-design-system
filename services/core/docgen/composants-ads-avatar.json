@@ -92,7 +92,7 @@
         },
         "size": {
           "name": "size",
-          "description": "Taille : 32 (`small`), 40 (`medium`) ou 56 pixels (`large`).",
+          "description": "Taille : 28 (`small`), 36 (`medium`) ou 56 pixels (`large`).",
           "type": {
             "name": "other",
             "value": "AdsAvatarSize"
@@ -142,7 +142,7 @@
           }
         }
       },
-      "apiDescription": "## Attributes\n\n```\nexport type AdsAvatarAttributes = {\n  /** Adresse de la photo, recadrée sans être déformée. */\n  image?: string;\n  /** Initiales, deux lettres au plus. */\n  initials?: string;\n  /** Nom de la personne, lu par un lecteur d'écran. Vide, l'avatar est décoratif et ignoré. */\n  label?: string;\n  /** Forme : ronde (`circle`) ou carrée aux coins arrondis (`rounded`). */\n  shape?: AdsAvatarShape;\n  /** Taille : 32 (`small`), 40 (`medium`) ou 56 pixels (`large`). */\n  size?: AdsAvatarSize = \"medium\";\n  /** Photo chargée tout de suite (`eager`) ou quand elle approche de l'écran (`lazy`). */\n  loading?: \"eager\" | \"lazy\";\n  imageState?: string = \"loading\";\n}\n```\n\n## Events\n\n```\nexport type AdsAvatarEvents = {\n  /** L'image ne se charge pas. */\n  'ads-error': undefined;\n}\n```\n\n## Slots\n\n- icon: Icône, quand il n'y a ni photo ni initiales. Par défaut, une personne.",
+      "apiDescription": "## Attributes\n\n```\nexport type AdsAvatarAttributes = {\n  /** Adresse de la photo, recadrée sans être déformée. */\n  image?: string;\n  /** Initiales, deux lettres au plus. */\n  initials?: string;\n  /** Nom de la personne, lu par un lecteur d'écran. Vide, l'avatar est décoratif et ignoré. */\n  label?: string;\n  /** Forme : ronde (`circle`) ou carrée aux coins arrondis (`rounded`). */\n  shape?: AdsAvatarShape;\n  /** Taille : 28 (`small`), 36 (`medium`) ou 56 pixels (`large`). */\n  size?: AdsAvatarSize = \"medium\";\n  /** Photo chargée tout de suite (`eager`) ou quand elle approche de l'écran (`lazy`). */\n  loading?: \"eager\" | \"lazy\";\n  imageState?: string = \"loading\";\n}\n```\n\n## Events\n\n```\nexport type AdsAvatarEvents = {\n  /** L'image ne se charge pas. */\n  'ads-error': undefined;\n}\n```\n\n## Slots\n\n- icon: Icône, quand il n'y a ni photo ni initiales. Par défaut, une personne.",
       "renderer": "web-components",
       "customElementsManifest": {
         "manifestPath": "custom-elements.json",
@@ -208,7 +208,7 @@
               "type": {
                 "text": "AdsAvatarSize"
               },
-              "description": "Taille : 32 (`small`), 40 (`medium`) ou 56 pixels (`large`).",
+              "description": "Taille : 28 (`small`), 36 (`medium`) ou 56 pixels (`large`).",
               "default": "\"medium\"",
               "attribute": "size",
               "reflects": true
@@ -304,7 +304,7 @@
               "type": {
                 "text": "AdsAvatarSize"
               },
-              "description": "Taille : 32 (`small`), 40 (`medium`) ou 56 pixels (`large`).",
+              "description": "Taille : 28 (`small`), 36 (`medium`) ou 56 pixels (`large`).",
               "default": "\"medium\"",
               "fieldName": "size"
             },

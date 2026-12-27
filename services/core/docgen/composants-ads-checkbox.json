@@ -216,7 +216,7 @@
         },
         "size": {
           "name": "size",
-          "description": "Taille de la case et de son libellé.",
+          "description": "Taille du libellé. La case garde la sienne.",
           "type": {
             "name": "other",
             "value": "AdsFieldSize"
@@ -245,7 +245,7 @@
           }
         }
       },
-      "apiDescription": "## Attributes\n\n```\nexport type AdsCheckboxAttributes = {\n  /** Case cochée. L'attribut donne l'état de départ, repris à la remise à zéro. */\n  checked?: boolean;\n  /** Valeur envoyée quand la case est cochée. */\n  value?: string;\n  /** État mixte, ni coché ni décoché : une partie seulement de ce que la case représente. Un clic y met fin. */\n  indeterminate?: boolean;\n  /** Nom de la valeur dans le formulaire envoyé. */\n  name?: string | null;\n  /** Case à cocher obligatoirement pour envoyer le formulaire. */\n  required?: boolean;\n  /** Case désactivée : ni modifiable, ni envoyée. */\n  disabled?: boolean;\n  /** Aide sous la case. */\n  hint?: string;\n  /** Erreur de l'application, affichée à la place de celle de la validation. */\n  error?: string;\n  /** Taille de la case et de son libellé. */\n  size?: AdsFieldSize;\n  /** Langue des erreurs. Par défaut, celle de la page. */\n  lang?: string;\n}\n```\n\n## Events\n\n```\nexport type AdsCheckboxEvents = {\n  /** La case est cochée ou décochée. */\n  input: Event;\n  /** La case est cochée ou décochée. */\n  change: Event;\n  /** La case prend le focus. */\n  focus: Event;\n  /** La case perd le focus. */\n  blur: Event;\n  /** La vérification de la case a échoué. */\n  invalid: Event;\n}\n```\n\n## Slots\n\n- default: Libellé. Un lien y reste utilisable : le suivre ne coche pas la case.\n- hint: Aide, à la place de l'attribut `hint`.",
+      "apiDescription": "## Attributes\n\n```\nexport type AdsCheckboxAttributes = {\n  /** Case cochée. L'attribut donne l'état de départ, repris à la remise à zéro. */\n  checked?: boolean;\n  /** Valeur envoyée quand la case est cochée. */\n  value?: string;\n  /** État mixte, ni coché ni décoché : une partie seulement de ce que la case représente. Un clic y met fin. */\n  indeterminate?: boolean;\n  /** Nom de la valeur dans le formulaire envoyé. */\n  name?: string | null;\n  /** Case à cocher obligatoirement pour envoyer le formulaire. */\n  required?: boolean;\n  /** Case désactivée : ni modifiable, ni envoyée. */\n  disabled?: boolean;\n  /** Aide sous la case. */\n  hint?: string;\n  /** Erreur de l'application, affichée à la place de celle de la validation. */\n  error?: string;\n  /** Taille du libellé. La case garde la sienne. */\n  size?: AdsFieldSize;\n  /** Langue des erreurs. Par défaut, celle de la page. */\n  lang?: string;\n}\n```\n\n## Events\n\n```\nexport type AdsCheckboxEvents = {\n  /** La case est cochée ou décochée. */\n  input: Event;\n  /** La case est cochée ou décochée. */\n  change: Event;\n  /** La case prend le focus. */\n  focus: Event;\n  /** La case perd le focus. */\n  blur: Event;\n  /** La vérification de la case a échoué. */\n  invalid: Event;\n}\n```\n\n## Slots\n\n- default: Libellé. Un lien y reste utilisable : le suivre ne coche pas la case.\n- hint: Aide, à la place de l'attribut `hint`.",
       "renderer": "web-components",
       "customElementsManifest": {
         "manifestPath": "custom-elements.json",
@@ -354,7 +354,7 @@
               "type": {
                 "text": "AdsFieldSize"
               },
-              "description": "Taille de la case et de son libellé.",
+              "description": "Taille du libellé. La case garde la sienne.",
               "attribute": "size",
               "reflects": true
             },
@@ -462,7 +462,7 @@
               "type": {
                 "text": "AdsFieldSize"
               },
-              "description": "Taille de la case et de son libellé.",
+              "description": "Taille du libellé. La case garde la sienne.",
               "fieldName": "size"
             },
             {
