@@ -1,0 +1,80 @@
+{
+  "components": {
+    "composants-ads-step": {
+      "id": "composants-ads-step",
+      "name": "ads-step",
+      "path": "./src/components/step/step.stories.ts",
+      "stories": {
+        "composants-ads-step--playground": {
+          "id": "composants-ads-step--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-stepper label=\"Demande de devis\" active=\"travaux\">\n\t<ads-step name=\"client\" completed>Client</ads-step>\n\t<ads-step\n\t\tname=${'travaux'}\n\t\t?completed=${false}\n\t\t?loading=${false}\n\t\t?disabled=${false}\n\t\tvariant=${'brand'}\n\t\t>${'' ? html`<wa-icon slot=\"icon\" name=${''}></wa-icon>` : nothing}${'Travaux'}${'Charpente et couverture' ? html`<span slot=\"description\">${'Charpente et couverture'}</span>` : nothing}</ads-step\n\t>\n\t<ads-step name=\"envoi\">Envoi</ads-step>\n</ads-stepper>`",
+          "template": [
+            "html`<ads-stepper label=\"Demande de devis\" active=\"travaux\">\n\t<ads-step name=\"client\" completed>Client</ads-step>\n\t<ads-step\n\t\tname=${",
+            {
+              "kind": "code",
+              "arg": "name",
+              "text": "'travaux'"
+            },
+            "}\n\t\t?completed=${",
+            {
+              "kind": "code",
+              "arg": "completed",
+              "text": "false"
+            },
+            "}\n\t\t?loading=${",
+            {
+              "kind": "code",
+              "arg": "loading",
+              "text": "false"
+            },
+            "}\n\t\t?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n\t\tvariant=${",
+            {
+              "kind": "code",
+              "arg": "variant",
+              "text": "'brand'"
+            },
+            "}\n\t\t>${",
+            {
+              "kind": "code",
+              "arg": "icon",
+              "text": "''"
+            },
+            " ? html`<wa-icon slot=\"icon\" name=${",
+            {
+              "kind": "code",
+              "arg": "icon",
+              "text": "''"
+            },
+            "}></wa-icon>` : nothing}${",
+            {
+              "kind": "code",
+              "arg": "content",
+              "text": "'Travaux'"
+            },
+            "}${",
+            {
+              "kind": "code",
+              "arg": "description",
+              "text": "'Charpente et couverture'"
+            },
+            " ? html`<span slot=\"description\">${",
+            {
+              "kind": "code",
+              "arg": "description",
+              "text": "'Charpente et couverture'"
+            },
+            "}</span>` : nothing}</ads-step\n\t>\n\t<ads-step name=\"envoi\">Envoi</ads-step>\n</ads-stepper>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

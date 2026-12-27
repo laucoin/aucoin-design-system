@@ -1,0 +1,17 @@
+{
+  "components": {
+    "documentation-readme--docs": {
+      "id": "documentation-readme--docs",
+      "name": "documentation-readme--docs",
+      "docs": {
+        "documentation-readme--docs": {
+          "id": "documentation-readme--docs",
+          "name": "Docs",
+          "path": "./src/docs/readme.mdx",
+          "title": "Documentation/README",
+          "content": "import { Markdown, Meta } from \"@storybook/addon-docs/blocks\";\n\nimport readme from \"../../README.md?raw\";\nimport { withGitHubLinks } from \"./github-links.ts\";\n\n<Meta title=\"Documentation/README\" />\n\n<Markdown>{withGitHubLinks(readme, \"\")}</Markdown>\n"
+        }
+      }
+    }
+  }
+}

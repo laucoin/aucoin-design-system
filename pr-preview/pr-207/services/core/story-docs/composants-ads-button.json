@@ -1,0 +1,134 @@
+{
+  "components": {
+    "composants-ads-button": {
+      "id": "composants-ads-button",
+      "name": "ads-button",
+      "path": "./src/components/button/button.stories.ts",
+      "stories": {
+        "composants-ads-button--playground": {
+          "id": "composants-ads-button--playground",
+          "name": "Playground",
+          "snippet": "html`<ads-button\n\tvariant=${'brand'}\n\tappearance=${'solid'}\n\tsize=${'medium'}\n\ttype=${'button'}\n\t?disabled=${false}\n\t?loading=${false}\n\t?block=${false}\n\tname=${''}\n\tvalue=${''}\n\thref=${''}\n\ttarget=${''}\n\trel=${''}\n\tdownload=${ifDefined(undefined)}\n\tlang=${ifDefined(undefined)}\n\t>${'' ? html`<ads-icon slot=\"start\" name=${''}></ads-icon>` : \"\"}${'Enregistrer'}${\n\t\t'' ? html`<ads-icon slot=\"end\" name=${''}></ads-icon>` : \"\"\n\t}</ads-button\n>`",
+          "template": [
+            "html`<ads-button\n\tvariant=${",
+            {
+              "kind": "code",
+              "arg": "variant",
+              "text": "'brand'"
+            },
+            "}\n\tappearance=${",
+            {
+              "kind": "code",
+              "arg": "appearance",
+              "text": "'solid'"
+            },
+            "}\n\tsize=${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'medium'"
+            },
+            "}\n\ttype=${",
+            {
+              "kind": "code",
+              "arg": "type",
+              "text": "'button'"
+            },
+            "}\n\t?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n\t?loading=${",
+            {
+              "kind": "code",
+              "arg": "loading",
+              "text": "false"
+            },
+            "}\n\t?block=${",
+            {
+              "kind": "code",
+              "arg": "block",
+              "text": "false"
+            },
+            "}\n\tname=${",
+            {
+              "kind": "code",
+              "arg": "name",
+              "text": "''"
+            },
+            "}\n\tvalue=${",
+            {
+              "kind": "code",
+              "arg": "value",
+              "text": "''"
+            },
+            "}\n\thref=${",
+            {
+              "kind": "code",
+              "arg": "href",
+              "text": "''"
+            },
+            "}\n\ttarget=${",
+            {
+              "kind": "code",
+              "arg": "target",
+              "text": "''"
+            },
+            "}\n\trel=${",
+            {
+              "kind": "code",
+              "arg": "rel",
+              "text": "''"
+            },
+            "}\n\tdownload=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "download",
+              "text": "undefined"
+            },
+            ")}\n\tlang=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "lang",
+              "text": "undefined"
+            },
+            ")}\n\t>${",
+            {
+              "kind": "code",
+              "arg": "startIcon",
+              "text": "''"
+            },
+            " ? html`<ads-icon slot=\"start\" name=${",
+            {
+              "kind": "code",
+              "arg": "startIcon",
+              "text": "''"
+            },
+            "}></ads-icon>` : \"\"}${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Enregistrer'"
+            },
+            "}${\n\t\t",
+            {
+              "kind": "code",
+              "arg": "endIcon",
+              "text": "''"
+            },
+            " ? html`<ads-icon slot=\"end\" name=${",
+            {
+              "kind": "code",
+              "arg": "endIcon",
+              "text": "''"
+            },
+            "}></ads-icon>` : \"\"\n\t}</ads-button\n>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

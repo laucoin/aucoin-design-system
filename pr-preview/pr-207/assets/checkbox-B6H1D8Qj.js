@@ -1,0 +1,5 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{h as t,t as n}from"./lit-C-yi4tJF.js";import{n as r}from"./default-options-CATmW9KE.js";import{n as i,t as a}from"./checkbox-PcKycTwm.js";import{a as o,i as s,r as c}from"./form-field-kCu20ilx.js";import{i as l,n as u,r as d,t as f}from"./toggle-field-styles-C617vUvs.js";var p,m;function h(){return(h=e((()=>{a(),n(),o(),d(),f(),p=l(i),m=class extends p{static properties={indeterminate:{type:Boolean,reflect:!0},name:{reflect:!0},required:{type:Boolean,reflect:!0},disabled:{type:Boolean},hint:{reflect:!0},error:{reflect:!0},size:{reflect:!0},lang:{reflect:!0}};static css=[i.css,s,c,u,t`
+			[part~="control"] {
+				border-radius: var(--ads-border-radius-checkbox);
+			}
+		`];constructor(){super(),r(this)}parentGroup(){return this.closest(`ads-checkbox-group`)}validationTerm(e){return e.valueMissing?this.localize.adsTerm(`checkboxRequired`):super.validationTerm(e)}},customElements.define(`ads-checkbox`,m)})))()}export{h as n,m as t};

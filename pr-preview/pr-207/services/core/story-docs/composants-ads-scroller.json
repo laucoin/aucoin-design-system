@@ -1,0 +1,56 @@
+{
+  "components": {
+    "composants-ads-scroller": {
+      "id": "composants-ads-scroller",
+      "name": "ads-scroller",
+      "path": "./src/components/scroller/scroller.stories.ts",
+      "stories": {
+        "composants-ads-scroller--playground": {
+          "id": "composants-ads-scroller--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => {\n\tconst isVertical = 'horizontal' === \"vertical\";\n\treturn html`<ads-scroller\n\t\tstyle=${styleMap(isVertical ? { blockSize: \"8rem\" } : { maxInlineSize: \"24rem\" })}\n\t\tlabel=${'Dépenses par mois'}\n\t\torientation=${'horizontal'}\n\t\t?without-scrollbar=${false}\n\t\t?without-shadow=${false}\n\t\tlang=${''}\n\t>\n\t\t<div style=${styleMap({ display: \"flex\", flexDirection: isVertical ? \"column\" : \"row\", gap: \"1rem\" })}>\n\t\t\t${months.map((month) => html`<span>${month}</span>`)}\n\t\t</div>\n\t</ads-scroller>`;\n};",
+          "template": [
+            "const Playground = () => {\n\tconst isVertical = ",
+            {
+              "kind": "code",
+              "arg": "orientation",
+              "text": "'horizontal'"
+            },
+            " === \"vertical\";\n\treturn html`<ads-scroller\n\t\tstyle=${styleMap(isVertical ? { blockSize: \"8rem\" } : { maxInlineSize: \"24rem\" })}\n\t\tlabel=${",
+            {
+              "kind": "code",
+              "arg": "label",
+              "text": "'Dépenses par mois'"
+            },
+            "}\n\t\torientation=${",
+            {
+              "kind": "code",
+              "arg": "orientation",
+              "text": "'horizontal'"
+            },
+            "}\n\t\t?without-scrollbar=${",
+            {
+              "kind": "code",
+              "arg": "withoutScrollbar",
+              "text": "false"
+            },
+            "}\n\t\t?without-shadow=${",
+            {
+              "kind": "code",
+              "arg": "withoutShadow",
+              "text": "false"
+            },
+            "}\n\t\tlang=${",
+            {
+              "kind": "code",
+              "arg": "lang",
+              "text": "''"
+            },
+            "}\n\t>\n\t\t<div style=${styleMap({ display: \"flex\", flexDirection: isVertical ? \"column\" : \"row\", gap: \"1rem\" })}>\n\t\t\t${months.map((month) => html`<span>${month}</span>`)}\n\t\t</div>\n\t</ads-scroller>`;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
