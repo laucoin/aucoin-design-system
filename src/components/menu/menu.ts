@@ -72,9 +72,10 @@ export class AdsMenu extends MenuBase {
 		css`
 			#menu {
 				box-sizing: border-box;
+				min-width: min(var(--ads-menu-min-width), var(--auto-size-available-width, 100vw));
 				font-family: var(--wa-font-family-body);
 				font-weight: var(--wa-font-weight-body);
-				box-shadow: var(--wa-shadow-s);
+				box-shadow: var(--ads-shadow-menu);
 			}
 		`,
 	];

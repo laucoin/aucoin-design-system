@@ -13,25 +13,31 @@ import "../components/copy-button/copy-button.js";
 import "../components/dialog/dialog.js";
 import "../components/icon-button/icon-button.js";
 import "../components/input/input.js";
-import "../components/list-item/list-item.js";
 import "../components/list/list.js";
-import "../components/menu-item/menu-item.js";
+import "../components/list-item/list-item.js";
 import "../components/menu/menu.js";
+import type { AdsMenuPlacement } from "../components/menu/menu.js";
+import "../components/menu-item/menu-item.js";
+import "../components/nav-item/nav-item.js";
 import "../components/navbar/navbar.js";
 import "../components/option/option.js";
 import "../components/page-title/page-title.js";
+import "../components/popover/popover.js";
 import "../components/progress-bar/progress-bar.js";
-import "../components/radio-group/radio-group.js";
 import "../components/radio/radio.js";
+import "../components/radio-group/radio-group.js";
 import "../components/rating/rating.js";
+import "../components/select/select.js";
 import "../components/slider/slider.js";
 import "../components/step/step.js";
 import "../components/stepper/stepper.js";
 import "../components/switch/switch.js";
 import "../components/tag/tag.js";
 import "../components/textarea/textarea.js";
-import "../components/tree-item/tree-item.js";
+import "../components/tile/tile.js";
+import "../components/time-picker/time-picker.js";
 import "../components/tree/tree.js";
+import "../components/tree-item/tree-item.js";
 
 type Settled = HTMLElement & { updateComplete: Promise<unknown> };
 
@@ -64,13 +70,53 @@ function token(name: string): string {
 }
 
 /** Écrite comme le navigateur la calcule, pour la comparer à celle d'un élément. */
-function colourOf(name: string): string {
+function computedOf(property: "color" | "box-shadow", name: string): string {
 	const sample = document.createElement("span");
-	sample.style.color = `var(${name})`;
+	sample.style.setProperty(property, `var(${name})`);
 	document.documentElement.append(sample);
-	const { color } = getComputedStyle(sample);
+	const value = getComputedStyle(sample).getPropertyValue(property);
 	sample.remove();
-	return color;
+	return value;
+}
+
+function colourOf(name: string): string {
+	return computedOf("color", name);
+}
+
+function shadowOf(name: string): string {
+	return computedOf("box-shadow", name);
+}
+
+function openMenu(placement: AdsMenuPlacement = "bottom-start"): TemplateResult {
+	return html`<ads-menu open placement=${placement}
+		><button slot="trigger">Actions</button><ads-menu-item>Voir</ads-menu-item></ads-menu
+	>`;
+}
+
+async function openSubmenu(): Promise<Element> {
+	const menu = await show(
+		html`<ads-menu open
+			><button slot="trigger">Actions</button
+			><ads-menu-item>Exporter<ads-menu-item slot="submenu">PDF</ads-menu-item></ads-menu-item></ads-menu
+		>`,
+	);
+	const item = menu.querySelector("ads-menu-item");
+	if (!item) throw new Error("Action introuvable");
+	await item.updateComplete;
+	item.submenuOpen = true;
+	await item.updateComplete;
+	return insideOf(item, "#submenu");
+}
+
+async function openMore(): Promise<Element> {
+	const names = ["Devis", "Factures", "Clients", "Chantiers", "Fournisseurs", "Réglages"];
+	const navbar = await show(
+		html`<ads-navbar>${names.map((name) => html`<ads-nav-item href="#">${name}</ads-nav-item>`)}</ads-navbar>`,
+	);
+	const more = insideOf(navbar, "slot[name='more']") as HTMLSlotElement;
+	await expect.poll(() => more.assignedElements().length).toBeGreaterThan(0);
+	(insideOf(navbar, ".more") as HTMLElement).click();
+	return insideOf(navbar, ".panel");
 }
 
 afterEach(() => {
@@ -375,6 +421,104 @@ describe("charte", () => {
 		// then
 		expect(getComputedStyle(field).getPropertyValue("--wa-form-control-toggle-size")).toBe(token(size));
 		if (radius) expect(getComputedStyle(field).borderStartStartRadius).toBe(token(radius));
+	});
+
+	it.each(modes)("entoure une tuile de la bordure des cartes cliquables, en %s", async (mode) => {
+		// given
+		setMode(mode);
+		// when
+		const tile = await show(html`<ads-tile title="Devis"></ads-tile>`);
+		// then
+		const { borderBlockStartColor } = getComputedStyle(insideOf(tile, ".tile"));
+		expect(borderBlockStartColor).toBe(colourOf("--color-border-interactive"));
+	});
+
+	it.each(modes)("donne à un menu la largeur et l'ombre de la charte, en %s", async (mode) => {
+		// given
+		setMode(mode);
+		await page.viewport(800, 600);
+		// when
+		const menu = await show(openMenu());
+		// then
+		const panel = getComputedStyle(insideOf(menu, "#menu"));
+		expect(panel.minWidth).toBe(token("--menu-min-width"));
+		expect(panel.boxShadow).toBe(shadowOf("--shadow-menu"));
+	});
+
+	it("donne à un sous-menu la largeur et l'ombre de la charte", async () => {
+		// given
+		await page.viewport(800, 600);
+		// when
+		const panel = getComputedStyle(await openSubmenu());
+		// then
+		expect(panel.minWidth).toBe(token("--menu-min-width"));
+		expect(panel.boxShadow).toBe(shadowOf("--shadow-menu"));
+	});
+
+	it.each([
+		{ name: "menu sous son bouton", open: async () => insideOf(await show(openMenu()), "#menu") },
+		{ name: "menu à côté de son bouton", open: async () => insideOf(await show(openMenu("right")), "#menu") },
+		{ name: "sous-menu", open: openSubmenu },
+		{ name: "« Plus » de la barre", open: openMore },
+	])("garde dans une fenêtre étroite : $name", async ({ open }) => {
+		// given
+		const narrowWidth = 200;
+		await page.viewport(narrowWidth, 600);
+		// when
+		const panel = await open();
+		// then
+		await expect
+			.poll(() => {
+				const { left, right, width } = panel.getBoundingClientRect();
+				const isStill = panel.getAnimations().length === 0;
+				return isStill && width > 0 && left >= 0 && right <= narrowWidth;
+			})
+			.toBe(true);
+	});
+
+	it("dessine « Plus » de la barre comme un menu", async () => {
+		// given
+		await page.viewport(400, 600);
+		// when
+		const panel = await openMore();
+		// then
+		expect(getComputedStyle(panel).minInlineSize).toBe(token("--menu-min-width"));
+		const item = document.querySelector("ads-nav-item:last-child");
+		expect(item && getComputedStyle(insideOf(item, "a")).borderStartStartRadius).toBe(token("--menu-item-radius"));
+	});
+
+	it.each([
+		{
+			name: "liste d'un choix",
+			content: html`<ads-select label="Lot"><ads-option value="a">Gros œuvre</ads-option></ads-select>`,
+			part: '[part~="popup"]',
+		},
+		{ name: "bulle", content: html`<ads-popover label="Filtres">Lot</ads-popover>`, part: ".body" },
+		{ name: "« Plus » de la barre", content: html`<ads-navbar></ads-navbar>`, part: ".panel" },
+	])("donne la même ombre à tout panneau ouvert : $name", async ({ content, part }) => {
+		// when
+		const element = await show(content);
+		// then
+		expect(getComputedStyle(insideOf(element, part)).boxShadow).toBe(shadowOf("--shadow-menu"));
+	});
+
+	it("donne la même ombre à la liste des heures", async () => {
+		// given
+		const picker = (await show(html`<ads-time-picker label="Heure"></ads-time-picker>`)) as Settled;
+		// when
+		(insideOf(picker, "button[aria-expanded]") as HTMLElement).click();
+		await picker.updateComplete;
+		// then
+		const list = insideOf(picker, ".popup") as Settled;
+		await list.updateComplete;
+		expect(getComputedStyle(insideOf(picker, '[part~="popup"]')).boxShadow).toBe(shadowOf("--shadow-menu"));
+	});
+
+	it("arrondit une action de menu selon la charte", async () => {
+		// when
+		const item = await show(html`<ads-menu-item>Dupliquer</ads-menu-item>`);
+		// then
+		expect(getComputedStyle(item).borderStartStartRadius).toBe(token("--menu-item-radius"));
 	});
 
 	it("ouvre une fenêtre à la largeur de la charte", async () => {

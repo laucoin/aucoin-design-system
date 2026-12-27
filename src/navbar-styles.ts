@@ -174,9 +174,10 @@ export const navbarStyles = css`
 		--ads-nav-current-fill: initial;
 		--ads-nav-current-text: initial;
 		--ads-nav-focus-ring: initial;
-		--ads-nav-item-radius: calc(var(--wa-border-radius-m) - var(--wa-space-xs));
+		--ads-nav-item-radius: var(--ads-menu-item-radius);
 
 		box-sizing: border-box;
+		min-inline-size: min(var(--ads-menu-min-width), 100vw);
 		max-inline-size: 100vw;
 		/* Laisse voir la page derrière, même avec beaucoup de rubriques */
 		max-block-size: 70dvh;
@@ -185,7 +186,7 @@ export const navbarStyles = css`
 		border: var(--wa-border-width-s) solid var(--wa-color-surface-border);
 		border-radius: var(--wa-border-radius-m);
 		background-color: var(--wa-color-surface-raised);
-		box-shadow: var(--wa-shadow-s);
+		box-shadow: var(--ads-shadow-menu);
 		color: var(--wa-color-text-normal);
 	}
 
