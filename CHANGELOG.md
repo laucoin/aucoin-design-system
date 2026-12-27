@@ -1,5 +1,11 @@
 # Notes de version
 
+## [1.4.0](https://github.com/laucoin/aucoin-design-system/compare/1.3.0...1.4.0) (2026-12-27)
+
+### Features
+
+* **#206:** passe les jetons en 2.1.1 et aligne les composants sur la charte ([#207](https://github.com/laucoin/aucoin-design-system/issues/207)) ([0a6ce8a](https://github.com/laucoin/aucoin-design-system/commit/0a6ce8a92d2b3e508bc279e51ca8b42ecbddb13f)), closes [#206](https://github.com/laucoin/aucoin-design-system/issues/206), references [#206](https://github.com/laucoin/aucoin-design-system/issues/206) [laucoin/aucoin-design-tokens#42](https://github.com/laucoin/aucoin-design-tokens/issues/42)
+
 ## [1.3.0](https://github.com/laucoin/aucoin-design-system/compare/1.2.0...1.3.0) (2026-12-27)
 
 ### Features
