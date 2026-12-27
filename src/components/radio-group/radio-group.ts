@@ -112,7 +112,7 @@ export class AdsRadioGroup extends RadioGroupBase {
 	/** Choix non modifiable, mais envoyé. */
 	declare readonly: boolean;
 
-	/** Taille des options et du libellé. */
+	/** Taille du libellé des options. Leur rond garde la sienne. */
 	declare size: AdsFieldSize;
 
 	/** Sens dans lequel les options se suivent. `horizontal` passe à la ligne sur un petit écran. */

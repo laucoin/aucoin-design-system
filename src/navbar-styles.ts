@@ -27,6 +27,11 @@ export const navbarStyles = css`
 		padding: var(--wa-space-xs) var(--wa-space-m);
 	}
 
+	.bar {
+		box-sizing: border-box;
+		min-block-size: var(--ads-navbar-minimum);
+	}
+
 	.soft {
 		border-block-end: var(--wa-border-width-s) solid var(--wa-color-surface-border);
 		background-color: var(--wa-color-surface-default);

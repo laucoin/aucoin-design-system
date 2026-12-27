@@ -5,7 +5,7 @@ export const listItemStyles = css`
 	:host {
 		display: block;
 		min-inline-size: 0;
-		border-block-end: var(--wa-border-width-s) solid var(--wa-color-surface-border);
+		border-block-end: var(--wa-border-width-s) solid var(--ads-separator-color);
 		color: var(--wa-color-text-normal);
 		font-family: var(--wa-font-family-body);
 		font-size: var(--wa-font-size-m);
@@ -33,11 +33,14 @@ export const listItemStyles = css`
 		flex-wrap: wrap;
 		align-items: center;
 		gap: var(--wa-space-xs) var(--wa-space-s);
+		box-sizing: border-box;
+		min-block-size: var(--ads-list-row-minimum);
 		padding: var(--wa-space-s) var(--wa-space-m);
 		overflow-wrap: anywhere;
 	}
 
 	:host([size="small"]) .item {
+		min-block-size: 0;
 		padding: var(--wa-space-2xs) var(--wa-space-s);
 	}
 

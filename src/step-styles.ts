@@ -58,7 +58,7 @@ export const stepStyles = css`
 
 	.vertical .content {
 		grid-area: 1 / 2 / -1 / auto;
-		padding-block: var(--wa-space-2xs) var(--wa-space-l);
+		padding-block: calc((var(--ads-step-marker-size) - 1lh) / 2) var(--wa-space-l);
 	}
 
 	.vertical .line {
@@ -78,8 +78,8 @@ export const stepStyles = css`
 		align-items: center;
 		justify-content: center;
 		box-sizing: border-box;
-		inline-size: var(--wa-space-xl);
-		block-size: var(--wa-space-xl);
+		inline-size: var(--ads-step-marker-size);
+		block-size: var(--ads-step-marker-size);
 		border: var(--wa-border-width-m) solid var(--wa-form-control-border-color);
 		border-radius: var(--wa-border-radius-circle);
 		background-color: var(--wa-color-surface-default);

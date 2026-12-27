@@ -35,6 +35,8 @@ export class AdsCard extends LitElement {
 
 	static override styles = css`
 		:host {
+			--ads-progress-height: var(--ads-progress-height-card);
+
 			display: flex;
 			min-width: 0;
 		}

@@ -156,6 +156,11 @@ const borderPairs: [string, string][] = [
 	["--wa-color-danger-fill-loud", surface],
 	["--wa-form-control-activated-color", surface],
 	["--wa-form-control-border-color", "--wa-form-control-background-color"],
+	["--ads-switch-off-color", surface],
+	["--ads-switch-off-color", "--wa-color-surface-lowered"],
+	["--ads-switch-thumb-color", "--ads-switch-off-color"],
+	["--ads-switch-thumb-color", "--wa-form-control-activated-color"],
+	["--ads-switch-thumb-color", "--wa-color-danger-fill-loud"],
 ];
 for (const variant of ["brand", "success", "warning", "danger", "neutral"]) {
 	for (const emphasis of ["quiet", "normal", "loud"]) {
@@ -164,6 +169,7 @@ for (const variant of ["brand", "success", "warning", "danger", "neutral"]) {
 	// Boutons en contour ou sans fond : le texte est posé sur la surface
 	textPairs.push([`--wa-color-${variant}-on-quiet`, surface]);
 	borderPairs.push([`--wa-color-${variant}-border-loud`, surface]);
+	if (variant !== "neutral") borderPairs.push([`--wa-color-${variant}-fill-loud`, "--ads-progress-track-color"]);
 }
 
 interface Palette {

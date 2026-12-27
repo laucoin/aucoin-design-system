@@ -122,7 +122,7 @@ export class AdsRating extends OwnField {
 	/** Note à lire : elle ne se modifie pas et se lit comme une image, mais s'envoie. */
 	declare readonly: boolean;
 
-	/** Taille des étoiles et du libellé. */
+	/** Taille des étoiles. */
 	declare size: AdsFieldSize;
 
 	/** Langue de la note lue et des erreurs. Par défaut, celle de la page. */

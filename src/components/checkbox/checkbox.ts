@@ -1,4 +1,5 @@
 import WaCheckbox from "@awesome.me/webawesome/dist/components/checkbox/checkbox.js";
+import { css } from "lit";
 
 import type { AdsFieldSize } from "../../form-field.js";
 import { fieldBoxStyles, formFieldStyles } from "../../form-field-styles.js";
@@ -39,7 +40,17 @@ export class AdsCheckbox extends CheckboxBase {
 	};
 
 	/** @internal */
-	static css = [WaCheckbox.css, formFieldStyles, fieldBoxStyles, toggleFieldStyles];
+	static css = [
+		WaCheckbox.css,
+		formFieldStyles,
+		fieldBoxStyles,
+		toggleFieldStyles,
+		css`
+			[part~="control"] {
+				border-radius: var(--ads-border-radius-checkbox);
+			}
+		`,
+	];
 
 	/**
 	 * Case cochée. L'attribut donne l'état de départ, repris à la remise à zéro.
@@ -73,7 +84,7 @@ export class AdsCheckbox extends CheckboxBase {
 	/** Erreur de l'application, affichée à la place de celle de la validation. */
 	declare error: string;
 
-	/** Taille de la case et de son libellé. */
+	/** Taille du libellé. La case garde la sienne. */
 	declare size: AdsFieldSize;
 
 	/** Langue des erreurs. Par défaut, celle de la page. */

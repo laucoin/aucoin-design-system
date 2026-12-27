@@ -59,6 +59,10 @@ export const treeItemStyles = css`
 		flex: none;
 	}
 
+	wa-checkbox::part(control) {
+		border-radius: var(--ads-border-radius-checkbox);
+	}
+
 	.label {
 		flex: 1;
 		min-width: 0;

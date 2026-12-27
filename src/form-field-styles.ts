@@ -20,6 +20,11 @@ export const formFieldStyles = css`
 		overflow-wrap: anywhere;
 	}
 
+	[part~="form-control-label"],
+	#label {
+		font-size: var(--wa-font-size-xs);
+	}
+
 	:host([without-label]) :is([part~="form-control-label"], #label) {
 		position: absolute;
 		inline-size: 1px;

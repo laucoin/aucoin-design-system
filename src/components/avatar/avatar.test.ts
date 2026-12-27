@@ -110,8 +110,8 @@ describe("ads-avatar", () => {
 	});
 
 	it.each([
-		{ size: "small", pixels: 32 },
-		{ size: "medium", pixels: 40 },
+		{ size: "small", pixels: 28 },
+		{ size: "medium", pixels: 36 },
 		{ size: "large", pixels: 56 },
 	] as const)("mesure $pixels pixels en $size", async ({ size, pixels }) => {
 		// when
